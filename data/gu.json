@@ -2586,7 +2586,12 @@
   "dropped_info": [
    "시흥시 누리집 차량등록사업소 안내 페이지는 접속이 막혀 직접 열지 못했고, 주소는 새청사 이전 보도로 확인했습니다."
   ],
-  "checked_on": "2026-10-04"
+  "checked_on": "2026-10-04",
+  "deep": {
+   "since": "2026-11-28",
+   "inquiries": 2,
+   "window": "2026-10-30~2026-11-28"
+  }
  },
  {
   "slug": "chungnam-cheonan-dongnam",
@@ -4485,7 +4490,74 @@
    "공주시 2026년 하반기 조기폐차 추가 공고 여부는 확인하지 못함",
    "차량등록팀 창구 위치(청사 층)는 확인하지 못함"
   ],
-  "checked_on": "2026-10-08"
+  "checked_on": "2026-10-08",
+  "deep": {
+   "since": "2026-11-28",
+   "inquiries": 2,
+   "window": "2026-10-30~2026-11-28"
+  },
+  "area_notes": [
+   {
+    "dong": "신관동",
+    "line": "공주종합버스터미널이 있는 신관동은 아파트 주차장이든 골목이든 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-11-29",
+     "items": [
+      {
+       "name": "공주종합버스터미널",
+       "evidence": "충청남도 공주시 신관로 74, 지번 충청남도 공주시 신관동 609",
+       "url": "https://transportation.asamaru.net/%EA%B3%A0%EC%86%8D%EB%B2%84%EC%8A%A4/%ED%84%B0%EB%AF%B8%EB%84%90/%EA%B3%B5%EC%A3%BC%EC%A2%85%ED%95%A9%EB%B2%84%EC%8A%A4%ED%84%B0%EB%AF%B8%EB%84%90/",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "금흥동",
+    "line": "금흥동은 공주교도소 쪽 동네로, 세워 둔 차가 있는 곳까지 기사가 찾아갑니다.",
+    "fact_check": {
+     "checked_on": "2026-11-29",
+     "items": [
+      {
+       "name": "공주교도소",
+       "evidence": "법무부 교정본부 기관연혁: 1978년 9월 13일 공주시 금흥동 360번지 현재 위치로 이전",
+       "url": "https://www.moj.go.kr/corrections/1380/subview.do",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "유구읍",
+    "line": "유구벽화마을이 있는 유구읍도 시동이 안 걸리는 차까지 견인차가 직접 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-11-29",
+     "items": [
+      {
+       "name": "유구벽화마을",
+       "evidence": "공주시 문화관광: 충청남도 공주시 유구읍 시장길 29-4",
+       "url": "https://www.gongju.go.kr/prog/tursmCn/tour/sub02_03/view.do?cntno=46",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "계룡면",
+    "line": "갑사가 자리한 계룡면 마을 마당에 둔 차도 기사가 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-11-29",
+     "items": [
+      {
+       "name": "갑사",
+       "evidence": "공주시 문화관광 갑사 템플스테이: 충청남도 공주시 계룡면 갑사로 567-3 (중장리 52)",
+       "url": "https://www.gongju.go.kr/prog/tursmCn/tour/sub02_03/view.do?cntno=85",
+       "grade": "opened"
+      }
+     ]
+    }
+   }
+  ]
  },
  {
   "slug": "gyeonggi-hwaseong-byeongjeom",

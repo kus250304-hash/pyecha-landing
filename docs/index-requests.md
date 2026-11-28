@@ -1633,3 +1633,11 @@
 - https://pyecha119.com/gu/%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/동두천시-폐차장.html (바뀜: 2026-11-27 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EB%B6%80%EC%B2%9C%EC%8B%9C-%EC%86%8C%EC%82%AC%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/부천시-소사구-폐차장.html (바뀜: 2026-11-27 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EB%B6%80%EC%B2%9C%EC%8B%9C-%EC%98%A4%EC%A0%95%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/부천시-오정구-폐차장.html (바뀜: 2026-11-27 본문 바뀜(구·시군))
+
+## 2026-11-29 네이버
+
+- https://pyecha119.com/gu/%EA%B3%B5%EC%A3%BC%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/공주시-폐차장.html (반응: 최근 7일 폼 2)
+- https://pyecha119.com/gu/%ED%8F%AC%ED%95%AD%EC%8B%9C-%EB%82%A8%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/포항시-남구-폐차장.html (반응: 최근 7일 폼 2)
+- https://pyecha119.com/gu/%EA%B2%80%EB%8B%A8%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/검단구-폐차장.html (반응: 최근 7일 폼 1)
+- https://pyecha119.com/gu/%EB%8B%AC%EC%84%9C%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/달서구-폐차장.html (반응: 최근 7일 전화 1)
+- https://pyecha119.com/gu/%EC%8B%9C%ED%9D%A5%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/시흥시-폐차장.html (반응: 최근 7일 전화 1)
