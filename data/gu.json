@@ -3573,7 +3573,12 @@
     "asked": "2026-11",
     "source": "통화표"
    }
-  ]
+  ],
+  "deep": {
+   "since": "2026-11-28",
+   "inquiries": 2,
+   "window": "2026-10-30~2026-11-28"
+  }
  },
  {
   "slug": "gyeongbuk-pohang-namgu",
@@ -4560,6 +4565,21 @@
        "name": "갑사",
        "evidence": "공주시 문화관광 갑사 템플스테이: 충청남도 공주시 계룡면 갑사로 567-3 (중장리 52)",
        "url": "https://www.gongju.go.kr/prog/tursmCn/tour/sub02_03/view.do?cntno=85",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "옥룡동",
+    "line": "옥룡동 행정복지센터가 있는 옥룡동은 아파트 주차장이든 좁은 골목이든 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-11-30",
+     "items": [
+      {
+       "name": "옥룡동 행정복지센터",
+       "evidence": "공주시 문화관광 '옥룡동 효 문화제' 장소: 옥룡동 행정복지센터, 충청남도 공주시 무령로 335",
+       "url": "https://www.gongju.go.kr/prog/tursmCn/tour/sub02_03/view.do?cntno=110",
        "grade": "opened"
       }
      ]
