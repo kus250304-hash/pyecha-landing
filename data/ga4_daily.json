@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-11-28T12:25+09:00",
+ "updated": "2026-11-29T12:47+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -5344,7 +5344,7 @@
     "구글": 0,
     "유튜브": 0,
     "직접": 4,
-    "기타": 3
+    "기타": 0
    },
    "events": {
     "네이버": {
@@ -5374,7 +5374,7 @@
     }
    },
    "totals": {
-    "sessions": 28,
+    "sessions": 25,
     "quote_submit": 5,
     "call_click": 5,
     "sms_click": 0
@@ -5391,10 +5391,6 @@
     {
      "source": "(direct) / (none)",
      "sessions": 4
-    },
-    {
-     "source": "(not set) / (not set)",
-     "sessions": 3
     }
    ],
    "pages": [
@@ -5437,11 +5433,6 @@
    "landing": [
     {
      "page": "(not set)",
-     "bucket": "기타",
-     "sessions": 2
-    },
-    {
-     "page": "(not set)",
      "bucket": "네이버",
      "sessions": 2
     },
@@ -5468,11 +5459,6 @@
     {
      "page": "/gu/강릉시-폐차장.html",
      "bucket": "네이버",
-     "sessions": 1
-    },
-    {
-     "page": "/gu/검단구-폐차장.html",
-     "bucket": "기타",
      "sessions": 1
     },
     {
@@ -5542,6 +5528,155 @@
     },
     {
      "page": "/pages/seoul-dobong-chang.html",
+     "bucket": "네이버",
+     "sessions": 1
+    }
+   ]
+  },
+  "2026-11-28": {
+   "sessions": {
+    "네이버": 16,
+    "구글": 0,
+    "유튜브": 0,
+    "직접": 2,
+    "기타": 1
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 1,
+     "call_click": 0,
+     "sms_click": 1
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0
+    },
+    "유튜브": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0
+    },
+    "기타": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0
+    }
+   },
+   "totals": {
+    "sessions": 19,
+    "quote_submit": 1,
+    "call_click": 0,
+    "sms_click": 1
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 14
+    },
+    {
+     "source": "(direct) / (none)",
+     "sessions": 2
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 2
+    },
+    {
+     "source": "kus250304-hash.github.io / referral",
+     "sessions": 1
+    }
+   ],
+   "pages": [
+    {
+     "page": "/pages/gyeonggi-yeoju-hongmun.html",
+     "quote_submit": 1,
+     "call_click": 0
+    }
+   ],
+   "landing": [
+    {
+     "page": "/gu/전주시-완산구-폐차장.html",
+     "bucket": "직접",
+     "sessions": 2
+    },
+    {
+     "page": "/gu/제주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/pages/gyeonggi-yeoju-hongmun.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "(not set)",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/김포시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/서천군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/영천시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/전주시-완산구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/파주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/포항시-남구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/홍성군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/상속차-법인차-서류.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/조기폐차-지원-안내.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeonggi-uijeongbu-jangam.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/si/경북-폐차장.html",
      "bucket": "네이버",
      "sessions": 1
     }
