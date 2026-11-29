@@ -1,21 +1,21 @@
 {
- "updated": "2026-11-22",
+ "updated": "2026-11-29",
  "site": "sc-domain:pyecha119.com",
- "start": "2026-10-25",
- "end": "2026-11-21",
+ "start": "2026-11-01",
+ "end": "2026-11-28",
  "totals": {
   "clicks": 1,
-  "impressions": 122,
-  "position": 12.7
+  "impressions": 123,
+  "position": 13.7
  },
  "dropped_private": 0,
  "rows": [
   {
    "query": "가까운 폐차장",
-   "page": "https://pyecha119.com/si/%EC%84%9C%EC%9A%B8-%ED%8F%90%EC%B0%A8%EC%9E%A5.html",
+   "page": "https://pyecha119.com/pages/incheon-junggu-jungangdong1ga.html",
    "clicks": 0,
    "impressions": 2,
-   "position": 4
+   "position": 9
   },
   {
    "query": "가까운 폐차장",
@@ -26,10 +26,10 @@
   },
   {
    "query": "가까운 폐차장",
-   "page": "https://pyecha119.com/pages/busan-gangseo-daejeo1.html",
+   "page": "https://pyecha119.com/pages/gyeonggi-seongnam-bundang-jeongja.html",
    "clicks": 0,
    "impressions": 1,
-   "position": 9
+   "position": 4
   },
   {
    "query": "대구 폐차장",
@@ -53,18 +53,25 @@
    "position": 2
   },
   {
-   "query": "마산폐차장",
-   "page": "https://pyecha119.com/gu/%EC%B0%BD%EC%9B%90%EC%8B%9C-%EB%A7%88%EC%82%B0%ED%9A%8C%EC%9B%90%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html",
+   "query": "부산 폐차장",
+   "page": "https://pyecha119.com/si/%EB%B6%80%EC%82%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html",
    "clicks": 0,
    "impressions": 1,
-   "position": 11
+   "position": 47
   },
   {
-   "query": "신세계남산",
-   "page": "https://pyecha119.com/gu/%EC%B2%9C%EC%95%88%EC%8B%9C-%EB%8F%99%EB%82%A8%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html",
+   "query": "인천폐차사업소",
+   "page": "https://pyecha119.com/si/%EC%9D%B8%EC%B2%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html",
    "clicks": 0,
    "impressions": 1,
-   "position": 30
+   "position": 40
+  },
+  {
+   "query": "인천폐차장",
+   "page": "https://pyecha119.com/si/%EC%9D%B8%EC%B2%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 40
   }
  ]
 }
