@@ -29,5 +29,42 @@
     ],
     "checked_on": "2026-11-11",
     "added_on": "2026-11-12"
+  },
+  {
+    "sido": "강원특별자치도",
+    "sigungu": "춘천시",
+    "short": "춘천시",
+    "agency": "춘천시",
+    "target": "춘천시에 등록된 배출가스 4·5등급 차량(노후 건설기계도 따로 지원)",
+    "target_short": "4·5등급 차",
+    "deadline": "2026-12-05",
+    "deadline_text": "12월 5일(토)",
+    "early_close": "남은 물량은 춘천시 기후에너지과에 확인하세요",
+    "grade5_last_year": 2026,
+    "contacts": [
+      {
+        "name": "춘천시 기후에너지과",
+        "tel": "033-250-4333"
+      },
+      {
+        "name": "한국자동차환경협회",
+        "tel": "1577-7121"
+      }
+    ],
+    "grade_check": {
+      "site": "mecar.or.kr",
+      "site_name": "자동차 배출가스 종합전산시스템",
+      "tel": "1833-7435"
+    },
+    "sources": [
+      {
+        "name": "춘천시청 보도자료 「배출가스 5등급 차량 지원 올해 종료… 신청 서두르세요」(2026-07-27)",
+        "url": "https://www.chuncheon.go.kr/mayor/newsroom/press-release/?bbsId=BBSMSTR_000000000335&nttId=525915&flag=view",
+        "grade": "opened",
+        "note": "신청은 12월 5일까지, 배출가스 4·5등급 차량과 노후 건설기계 대상, 5등급 지원 올해 종료, 한국자동차환경협회(1577-7121)·mecar.or.kr·시청 6층 기후에너지과 접수, 담당 기후에너지과 033-250-4333"
+      }
+    ],
+    "checked_on": "2026-11-30",
+    "added_on": "2026-11-30"
   }
 ]
