@@ -2591,7 +2591,84 @@
    "since": "2026-11-28",
    "inquiries": 2,
    "window": "2026-10-30~2026-11-28"
-  }
+  },
+  "area_notes": [
+   {
+    "dong": "배곧동",
+    "line": "서울대학교 시흥캠퍼스가 있는 배곧동도 아파트 지하주차장까지 기사가 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-01",
+     "items": [
+      {
+       "name": "서울대학교 시흥캠퍼스",
+       "evidence": "건물 정보(safehomes)에 서울대학교 시흥캠퍼스 경기도 시흥시 배곧2로 82, 지역 분류 시흥시 배곧동",
+       "url": "https://safehomes.kr/risk-map/경기도/시흥시/배곧동/기타/building/서울대학교시흥캠퍼스/11121100325203",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "은행동",
+    "line": "은행동은 은빛초등학교가 있는 동네로, 차를 세워 둔 곳까지 견인차가 찾아갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-01",
+     "items": [
+      {
+       "name": "은빛초등학교",
+       "evidence": "학교 정보(yugacrew)에 경기도 시흥시 은계로142번길 6 (은행동, 은빛초등학교)",
+       "url": "https://www.yugacrew.com/gyeonggi/siheung/school/b000024246-",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "장곡동",
+    "line": "시흥갯골생태공원이 있는 장곡동에서도 전화 한 통이면 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-01",
+     "items": [
+      {
+       "name": "시흥갯골생태공원",
+       "evidence": "관광 안내(한국관광공사 자료를 옮긴 곳)에 시흥 갯골생태공원 주소 [14971] 경기도 시흥시 동서로 287 (장곡동)",
+       "url": "https://www.ktriptips.com/kor/tourspot/756625",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "조남동",
+    "line": "운흥초등학교가 있는 조남동은 아파트 단지든 골목이든 기사가 차 있는 곳으로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-01",
+     "items": [
+      {
+       "name": "운흥초등학교",
+       "evidence": "건물 정보(safehomes)에 운흥초등학교 경기도 시흥시 목감둘레로 109, 지역 분류 시흥시 조남동",
+       "url": "https://safehomes.kr/risk-map/경기도/시흥시/조남동/기타/building/운흥초등학교/11121100235520",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "장현동",
+    "line": "장현동은 시흥시청이 있는 곳이고, 여기도 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-01",
+     "items": [
+      {
+       "name": "시흥시청",
+       "evidence": "시흥시청 누리집 맨 아래 주소 (우 14998) 경기도 시흥시 시청로 20 (장현동)",
+       "url": "https://www.siheung.go.kr/main/main.do",
+       "grade": "opened"
+      }
+     ]
+    }
+   }
+  ]
  },
  {
   "slug": "chungnam-cheonan-dongnam",

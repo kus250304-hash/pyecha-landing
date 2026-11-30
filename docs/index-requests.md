@@ -1644,3 +1644,16 @@
 - https://pyecha119.com/gu/%EA%B2%80%EB%8B%A8%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/검단구-폐차장.html (반응: 최근 7일 폼 1)
 - https://pyecha119.com/gu/%EB%8B%AC%EC%84%9C%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/달서구-폐차장.html (반응: 최근 7일 전화 1)
 - https://pyecha119.com/gu/%EC%8B%9C%ED%9D%A5%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/시흥시-폐차장.html (반응: 최근 7일 전화 1)
+
+## 2026-12-01 네이버
+
+- https://pyecha119.com/gu/%EB%B3%B4%EB%A0%B9%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/보령시-폐차장.html (바뀜: 2026-11-30 사례가 새로 붙음(보령시))
+- https://pyecha119.com/pages/gyeonggi-yeoju-hongmun.html — pages/gyeonggi-yeoju-hongmun.html (반응: 최근 7일 폼 1)
+- https://pyecha119.com/guide/%EC%95%95%EB%A5%98-%EC%9E%88%EB%8A%94-%EC%B0%A8-%ED%8F%90%EC%B0%A8.html — guide/압류-있는-차-폐차.html (바뀜: 2026-11-30 본문 바뀜(안내))
+- https://pyecha119.com/gu/%EA%B3%84%EB%A3%A1%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/계룡시-폐차장.html (바뀜: 2026-11-30 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EB%85%BC%EC%82%B0%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/논산시-폐차장.html (바뀜: 2026-11-30 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EB%8B%B9%EC%A7%84%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/당진시-폐차장.html (바뀜: 2026-11-30 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EB%B6%80%EC%97%AC%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/부여군-폐차장.html (바뀜: 2026-11-30 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EC%84%9C%EC%B2%9C%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/서천군-폐차장.html (바뀜: 2026-11-30 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EC%95%84%EC%82%B0%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/아산시-폐차장.html (바뀜: 2026-11-30 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EC%97%AC%EC%A3%BC%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/여주시-폐차장.html (바뀜: 2026-11-30 본문 바뀜(구·시군))
