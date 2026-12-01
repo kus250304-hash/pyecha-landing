@@ -19,7 +19,7 @@ PC에서 하는 "사례 가져오기" 작업이다. 원본 사진·메모는 이
 - 원본 폴더에는 pc_cases.py mark 가 만드는 반영됨.txt 와 inbox_cases.py apply 가 만드는 우선/ 새 폴더 말고는 아무것도 만들거나 고치거나 옮기거나 지우지 않는다.
 - 구글 드라이브 인박스(G:\내 드라이브\폐차_인박스)는 scripts/inbox_cases.py 로만 다룬다. 사진·영상은 .cases_staging/inbox/ 의 미리보기만 본다. 등록증 사진은 지역만 읽고(이름·주민번호·주소 번지 등 다른 칸은 읽지도 적지도 않는다) answer.json 의 "등록증" 에 적어 스크립트가 지우게 한다. GPS 좌표·차번호·말 내용은 저장소에 쓰지 않는다.
 - 금액·시세, "수출 된다/안 된다" 같은 단정, 고객 이름·전화번호·차량번호·주소는 어디에도 쓰지 않는다(스크립트가 메모에서 걸러 낸다. 메모를 손으로 고쳐 통과시키지 않는다).
-- 하루 건수와 고르는 순서는 scan 이 정한다(data/case_priority.json, 2026-10-28: 밀린 대상이 3건보다 많은 동안 10건, 아니면 3건. 순서는 ① 문의 온 시·군 ② 빈 땅 ③ 지인 공략 ④ 나머지). 얇은 사례(걱정·확인 칸이 비는 건)도 그대로 올린다. 원본 폴더는 읽기만 한다. scripts/, templates/, CLAUDE.md, docs/ 는 고치지 않는다. 예외: 2-1 단계의 scripts/inquiry_log.py 가 고치는 docs/index-requests.md 와 data/population_dong.json, scripts/form_inquiries.py 가 쓰는 data/form_inquiries.json(손으로 고치지 않는다). (15 단계 네이버 순위의 data/naver_rank/·docs/naver-rank.md 예외는 2026-11-11 병한님 결정으로 하지 않는다 — 15 단계를 안 하므로 그 파일들을 쓰지 않는다.) 또 하나의 예외: 18 단계가 새로 쓰는 docs/blog-drafts/YYYY-MM-DD/ 초안 파일과 data/blog_drafts.json(2026-11-20). 그리고 2-5 단계의 scripts/pc_health.py 가 쓰는 data/pc_health.json(2026-11-24, 손으로 고치지 않는다)과 2-6 단계가 한 번 쓰는 docs/blog-board-facts.md(2026-11-24). 2026-12-01 에 더한 예외: 18-1 단계가 쓰는 사진 글 초안(18 과 같은 docs/blog-drafts/YYYY-MM-DD/ 와 data/blog_drafts.json), 2-7 단계가 한 번 덧붙이는 docs/blog-board-facts.md 의 "⑨" 칸, 2-8 단계가 쓰는 docs/blog-board-log.md.
+- 하루 건수와 고르는 순서는 scan 이 정한다(data/case_priority.json, 2026-10-28: 밀린 대상이 3건보다 많은 동안 10건, 아니면 3건. 순서는 ① 문의 온 시·군 ② 빈 땅 ③ 지인 공략 ④ 나머지). 얇은 사례(걱정·확인 칸이 비는 건)도 그대로 올린다. 원본 폴더는 읽기만 한다. scripts/, templates/, CLAUDE.md, docs/ 는 고치지 않는다. 예외: 2-1 단계의 scripts/inquiry_log.py 가 고치는 docs/index-requests.md 와 data/population_dong.json, scripts/form_inquiries.py 가 쓰는 data/form_inquiries.json(손으로 고치지 않는다). (15 단계 네이버 순위의 data/naver_rank/·docs/naver-rank.md 예외는 2026-11-11 병한님 결정으로 하지 않는다 — 15 단계를 안 하므로 그 파일들을 쓰지 않는다.) 또 하나의 예외: 18 단계가 새로 쓰는 docs/blog-drafts/YYYY-MM-DD/ 초안 파일과 data/blog_drafts.json(2026-11-20). 그리고 2-5 단계의 scripts/pc_health.py 가 쓰는 data/pc_health.json(2026-11-24, 손으로 고치지 않는다)과 2-6 단계가 한 번 쓰는 docs/blog-board-facts.md(2026-11-24). 2026-12-01 에 더한 예외: 18-1 단계가 쓰는 사진 글 초안(18 과 같은 docs/blog-drafts/YYYY-MM-DD/ 와 data/blog_drafts.json), 2-7 단계가 한 번 덧붙이는 docs/blog-board-facts.md 의 "⑨" 칸, 2-8 단계가 쓰는 docs/blog-board-log.md. 2026-12-02 에 더한 예외: 2-9 단계의 scripts/wiki_sync.py 가 쓰는 data/wiki_sync.json(손으로 고치지 않는다). 업무위키의 `마케팅\클로드문서\자동\` 폴더는 그 스크립트만 쓴다(직접 열거나 고치지 않는다).
 - 거래 기록부(C:\Users\AOMG\Documents\병한-업무위키\폐차\거래기록)는 scripts/inquiry_log.py 와 scripts/pc_cases.py(ledger·stage, 날짜 칸만)로만 읽는다. 직접 열지 않고, 전화·차번호·이름·금액은 어디에도 쓰지 않는다.
 - 통화 글자본(C:\Users\AOMG\Documents\통화녹음백업\_분석)은 8-1 단계의 걱정 후보를 찾을 때만 읽는다. 이름·전화번호·차번호·금액·주소는 옮기지 않는다.
 - 법인 차, 서류를 못 받는 경우, "차만 폐차", 명의자와 연락 안 됨, 서류 없이 진행 같은 사정은 개인 상담으로만 다루는 일이라 사례 칸·extra.json 어디에도 쓰지 않고, 통화 글자본에 이런 내용이 나오면 그 통화는 걱정 후보에서 뺀다(2026-10-27, build_cases.py 가 case_story.PRIVATE_RE 로 막음).
@@ -81,6 +81,9 @@ PC에서 하는 "사례 가져오기" 작업이다. 원본 사진·메모는 이
    - 사진 글이 들어갔으면 글마다 한 줄 더: 발행판에 실린 그 글 본문과 저장소 초안 본문을 견줘, 초안에는 있는데 발행판에는 없는 문장이 있으면 "  지워진 문장 N줄: (문장마다 앞 12자)", 없으면 "  지워진 문장 없음".
    - 손님 이름·전화번호·차번호·금액·폐차장·회사 이름과 PC 사용자 이름이 든 경로는 적지 않는다. `git add docs/blog-board-log.md` → `git status --short` 로 그 밖의 파일이 들어가지 않았는지 확인 → `git commit -m "Blog board log (YYYY-MM-DD)"` → `git push origin main`(거절되면 pull --rebase 후 한 번 더).
    - 보고: "발행판 결과: 적음(들어감 N편 · 빠짐 N편 · 그중 사진 글 들어감 N편) / 이미 적음 / 실패(이유)". 이 단계가 실패해도 다음 단계로 간다.
+2-9. 작업 기록을 업무위키(옵시디언)로 복사(2026-12-02 병한님 "작업한 것, 필요한 것이 옵시디언에 다 저장돼야 하는 것 아니야?", 사례가 0건이거나 오늘 이미 올렸어도 매번 한다): `python scripts/wiki_sync.py --push` 를 실행한다(저장소 docs/wiki/ 의 작업 기록·지금 할 일과 docs/current-rules.md·docs/changelog.md 를 업무위키 `마케팅\클로드문서\자동\` 폴더에 새것·바뀐 것만 복사한다. 클라우드 세션은 PC 의 업무위키에 쓸 수 없어서, 저장소에 적어 둔 것을 PC 가 옮기는 것이다. 복사한 글이 있을 때와 기록이 7일 넘게 묵었을 때만 data/wiki_sync.json — 시각·개수·파일 이름뿐 — 을 커밋·푸시한다).
+   - 그 폴더는 스크립트만 쓴다. 스크립트는 그 폴더 밖의 위키 글을 읽지도 고치지도 지우지도 않는다.
+   - 출력 첫 줄("위키 복사: …")을 보고에 옮긴다. "하지 않음(업무위키 폴더 없음)"이나 "실패"가 나와도 여기서 고치지 않는다(알리기만 한다). 이 단계가 실패해도 사례 가져오기는 이어서 한다.
 3. `python -m pip install -q pillow` (python 이 안 되면 py 로). 이후 명령도 같은 것으로 실행한다.
 3-1. 오늘(한국 시간) 이미 올렸는지 본다: `git log origin/main --since=00:00 --format=%s` 에 "Add N case inputs (오늘 날짜)" 가 있으면 아무것도 하지 않고 "성공: 오늘 이미 N건 올라감(커밋 <번호>)"이라고 보고하고 끝낸다(13:55 재시도 실행이 13:40 실행을 두 번 하지 않게).
 3-2. 이어 하기: .cases_staging/scan.json 이 있고 그 안의 "date" 가 오늘이며 status 가 marked 가 아닌 건이 있으면, 앞 실행이 중간에 끊긴 것이다. 이때는 4단계 scan 을 하지 않는다(scan 은 오늘 고른 목록을 지운다). 대신 `python scripts/pc_cases.py prepare` 로 아직 준비 안 된(picked) 건만 준비하고, 건마다 status 를 보고 이어 간다: prepared → 6~8단계, masked → 8단계 확인 뒤 10단계, staged → 11단계로. 이어서 한 사실을 보고에 적는다.
@@ -178,6 +181,7 @@ PC에서 하는 "사례 가져오기" 작업이다. 원본 사진·메모는 이
 - 사진 글 초안(18-1): 쓴 1편(지역·차종·제목·주제·쓴 사진 번호) / 대상 0건(next --photo 의 그 줄) / 건너뜀(사례마다 까닭). 뺀 사진이 있으면 "가릴 사진: 사례 slug N번(무엇)" 으로 적는다
 - 사진 글 알아보기(2-7): 적음(결론 한 줄) / 이미 있음 / 실패(이유)
 - 발행판 결과(2-8): 적음(들어감 N편 · 빠짐 N편 · 사진 글 들어감 N편) / 이미 적음 / 실패(이유)
+- 위키 복사(2-9): `wiki_sync.py` 출력 첫 줄
 - 인쇄: 보냄 <파일 이름> / 실패(이유) / 없음 (2-4)
 - PC 상태(2-5): `pc_health.py` 출력 첫 줄, "블로그: …" 줄, 그 아래 이상 줄
 - 발행판 알아보기(2-6): 적음 / 이미 있음 / 실패(이유)
