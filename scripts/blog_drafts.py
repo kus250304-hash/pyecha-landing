@@ -103,6 +103,10 @@ PHOTO_RESULT_RE = re.compile(
     r"|(?:폐차|수출)(?:했어요|했습니다|됐어요|됐습니다|하게 됐)|이 차는\s*(?:폐차|수출)\s*쪽")
 # 사진 글의 "많이 물으시는 것"으로 쓰지 않는 질문(금액 흥정·매매·법인·조기폐차·건설기계·잘라 말하는 답)
 FAQ_SKIP_RE = re.compile(r"더 준다|더 주시|중고로|매도용|법인|조기폐차|건설기계|말소가 안 되면")
+# 날짜를 모르는 사례(옛사진 폴더, 2026-12-02 병한님 "날짜가 없어도 사진 4장이면")의 사진 글 첫머리에서 때를 짐작한 말.
+# 연·월을 지어내거나 요즘 일처럼 쓰지 않고 "예전에"로 지나간 일임만 밝힌다(연식 "2008년식"은 걸리지 않음)
+UNDATED_GUESS_RE = re.compile(r"(?:19|20)\d{2}\s*년\s*\d{1,2}\s*월|지난\s*(?:주|달|해)|이번\s*(?:주|달)|최근|얼마\s*전|며칠\s*전"
+                              r"|어제|그제|올해|작년|요즘|요새")
 # 주제 표. key 는 초안 머리말 "- 주제:" 에 글자 그대로 쓴다. say 는 그 주제에서 쓸 수 있는 사실(고정 문구·실제 통화 질문·
 # 우리 안내 페이지에 이미 있는 것)이고, 문장은 블로그 말투로 다시 쓴다. 주제를 더할 때는 사실의 출처를 같이 적는다.
 PHOTO_TOPICS = [
@@ -569,8 +573,13 @@ def inquiry_counts() -> dict:
 
 
 def photo_packet(c: dict) -> dict:
-    """사진 글 재료. 걱정·확인·고른 쪽·처리 같은 사연 칸은 일부러 넣지 않는다(기록이 없거나, 결과를 쓰지 않으므로)."""
-    y, m = int(c["date"][:4]), int(c["date"][5:7])
+    """사진 글 재료. 걱정·확인·고른 쪽·처리 같은 사연 칸은 일부러 넣지 않는다(기록이 없거나, 결과를 쓰지 않으므로).
+    날짜를 모르는 사례(2026-12-02)는 "그날" 대신 "예전에"로 쓰라고 알린다(연·월을 짐작해 쓰지 않음)."""
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", c.get("date") or ""):
+        when_car = {"그날(첫 문장에 이대로)": f"{int(c['date'][:4])}년 {int(c['date'][5:7])}월"}
+    else:
+        when_car = {"그날": "모름 — 연·월이나 '최근·얼마 전'을 쓰지 말고, 첫 문장에 '예전에'로 지나간 일임만 밝힘"
+                           "(예: \"예전에 ○○ ○○동에서 2008년식 아반떼를 정리했어요.\")"}
     gus = load(ROOT / "data" / "gu.json", [])
     g = next((x for x in gus if (x["sido"], x["sigungu"]) == (c["sido"], c["sigungu"])), None) or {}
     facts = {k: v for k, v in c.get("facts", []) if k in ("차종", "연식", "시동", "운행", "문의 내용")}
@@ -581,7 +590,7 @@ def photo_packet(c: dict) -> dict:
             for r in g.get("public_info", []) if r.get("grade") == "opened" and "말소" in (r.get("label") or "")]
     base = load(ROOT / "data" / "site_config.json")["site_base_url"].rstrip("/")
     return {
-        "사례": c["slug"], "그날(첫 문장에 이대로)": f"{y}년 {m}월",
+        "사례": c["slug"], **when_car,
         "지역": " ".join(x for x in (c["sido"], c["sigungu"], c.get("dong")) if x), "차": c.get("car"),
         "사례 칸(지나간 일로 쓸 수 있는 것은 이것과 사진에 보이는 것뿐)": facts,
         "사진(한 장씩 열어 보고 고름)": [f"cases/images/{p}" for p in c.get("photos", [])],
@@ -619,7 +628,7 @@ def cmd_next_photo(n: int) -> None:
             hold.add(prefix(c["sido"], c["sigungu"]))
     asked = inquiry_counts()
     gu_dir = ROOT / "gu"
-    why_not = {"걱정이 적힌 사례(걱정 글 몫)": 0, "날짜 없음": 0, f"사진 {PHOTO_MIN}장 미만": 0, "구 페이지 없음": 0,
+    why_not = {"걱정이 적힌 사례(걱정 글 몫)": 0, f"사진 {PHOTO_MIN}장 미만": 0, "구 페이지 없음": 0,
                "이미 초안·건너뜀": 0, "지역 쉬는 중": 0, "걱정 글 몫으로 남긴 지역": 0}
     cands = []
     for c in cs:
@@ -630,8 +639,6 @@ def cmd_next_photo(n: int) -> None:
             why_not["이미 초안·건너뜀"] += 1
         elif st.get("걱정"):
             why_not["걱정이 적힌 사례(걱정 글 몫)"] += 1
-        elif not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c.get("date") or ""):
-            why_not["날짜 없음"] += 1
         elif len(c.get("photos", [])) < PHOTO_MIN:
             why_not[f"사진 {PHOTO_MIN}장 미만"] += 1
         elif not (gu_dir / gf).exists():
@@ -641,8 +648,10 @@ def cmd_next_photo(n: int) -> None:
         elif reg in hold:
             why_not["걱정 글 몫으로 남긴 지역"] += 1
         else:
+            # 같은 지역 안에서는 최근 날짜 먼저, 날짜를 모르는 사례(2026-12-02 옛사진)는 맨 뒤
+            dkey = "".join(chr(255 - ord(ch)) for ch in c["date"]) if c.get("date") else "￿"
             cands.append((-asked.get(gf, 0), -top_keyword(c["sido"], c["sigungu"])[1],
-                          "".join(chr(255 - ord(ch)) for ch in c["date"]), c["slug"], c, asked.get(gf, 0)))
+                          dkey, c["slug"], c, asked.get(gf, 0)))
     cands.sort(key=lambda x: x[:4])
     room = min(STOCK_CAP - len(stock), PHOTO_STOCK_CAP - len(pstock), PHOTO_WEEK_CAP - len(week))
     folder = DRAFTS / today().isoformat()
@@ -705,8 +714,12 @@ def check_photo(d: dict, c: dict | None, posts: list[dict]) -> tuple[list[str], 
             ym = f"{int(c['date'][:4])}년 {int(c['date'][5:7])}월"
             if not any(ym in l for l in d["lines"][:3]):
                 err.append(f"첫 두 문장에 그날(\"{ym}\")이 없음 — 옛 날짜를 숨기지 않고 밝힘")
-        else:
-            err.append("날짜가 없는 사례는 사진 글로 쓰지 않음")
+        else:  # 날짜를 모르는 사례(2026-12-02 옛사진 폴더): 지나간 일임을 "예전에"로 밝히고, 때를 짐작해 쓰지 않는다
+            head = "\n".join(d["lines"][:3])
+            if "예전" not in head:
+                err.append("날짜를 모르는 사례 — 첫 두 문장에 \"예전에\"로 지나간 일임을 밝힘(연·월은 쓰지 않음)")
+            if (m := UNDATED_GUESS_RE.search(head)):
+                err.append(f"날짜를 모르는 사례인데 첫머리에 때를 짐작한 말: \"{m.group(0)}\" — 날짜를 지어내지 않음")
     if len(d["photos"]) < PHOTO_USE_MIN:
         err.append(f"사진 {len(d['photos'])}장 — 사진 글은 {PHOTO_USE_MIN}장 이상")
     for k in sorted(d["photos"]):
