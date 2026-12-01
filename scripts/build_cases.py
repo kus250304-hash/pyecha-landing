@@ -492,8 +492,42 @@ def check_folder(folder: Path, rows: list[dict]) -> tuple[dict | None, str]:
 
 
 def attach_slug(folder: Path) -> str:
+    """메모의 붙일사례. 그 사례가 다른 사례에 합쳐졌으면(data/case_merges.json, 2026-12-02) 남은 사례로."""
     memo_path = next((folder / n for n in MEMO_NAMES if (folder / n).exists()), None)
-    return parse_memo(read_text_any(memo_path)).get("붙일사례", "") if memo_path else ""
+    slug = parse_memo(read_text_any(memo_path)).get("붙일사례", "") if memo_path else ""
+    if slug:
+        import case_merge
+        slug = case_merge.merge_map().get(slug, slug)
+    return slug
+
+
+def merge_new_into(case: dict, info: dict) -> str:
+    """새로 만들려던 폴더(check_folder 결과)를 같은 차인 이미 만든 사례에 합친다(2026-12-02, case_merge.same_car_case).
+    사진은 6장까지 이어 붙이고(가리고 줄인 새 파일), 사례에 없는 사연 칸·영상에서 한 말·유튜브만 채운다. 한 줄 요약."""
+    import case_merge
+    slug = case["slug"]
+    have = list(case.get("photos") or [])
+    room = MAX_PHOTOS - len(have)
+    names: list[str] = []
+    if room > 0 and info["photos"]:
+        used = [int(m.group(1)) for n in have if (m := re.match(rf"{re.escape(slug)}-(\d+)\.jpg$", n))]
+        start = max(used, default=0) + 1
+        IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+        names = [save_photo(p, IMAGES_DIR / f"{slug}-{start + i}") for i, p in enumerate(info["photos"][:room])]
+        case["photos"] = have + names
+        case["thumb"] = case.get("thumb") or names[0]
+        case["photos_added"] = datetime.now(KST).strftime("%Y-%m-%d")
+    filled = case_merge.fill_story(case, info["body"]["story"])
+    if not case.get("spoken") and info.get("spoken"):
+        case["spoken"] = info["spoken"]
+        filled.append("영상에서 한 말")
+    vids = {v.get("id") for v in case.get("videos") or []}
+    for v in info["body"].get("videos") or []:
+        if v.get("id") not in vids:
+            case.setdefault("videos", []).append(v)
+            filled.append("유튜브")
+    case_story.finalize(case)
+    return f"사진 {len(names)}장 붙임(지금 {len(case.get('photos') or [])}장)" + (f", 채운 칸 {', '.join(filled)}" if filled else "")
 
 
 def check_attach(folder: Path, index: list[dict] | None = None) -> tuple[dict | None, list[Path], str]:
@@ -727,12 +761,15 @@ def write_index(index: list[dict]) -> None:
 
 def apply_slug_fixes(index: list[dict]) -> int:
     """data/case_text_fixes.json 의 slug 고침을 이미 만든 사례의 story 에 덮어쓴다. 바뀐 사례 수."""
+    import case_merge
     by_slug = {c["slug"]: c for c in index}
+    merged_to = case_merge.merge_map()  # 합쳐진 사례 앞으로 온 고침(#번호 사연 등)은 남은 사례로(2026-12-02)
     n = 0
     for fix in load_text_fixes():
         slug = fix.get("slug")
         if not slug:
             continue
+        slug = merged_to.get(slug, slug)
         c = by_slug.get(slug)
         if not c:
             print(f"고침 건너뜀 {slug}: cases/index.json 에 없는 사례")
@@ -782,6 +819,17 @@ def render_all_cases(regions: list[dict], cfg: dict) -> list[str]:
         if not out.exists() or out.read_text(encoding="utf-8") != text:
             out.write_text(text, encoding="utf-8")
             changed.append(f"cases/{c['slug']}.html")
+    # 합쳐진 사례의 옛 주소: 남은 사례로 넘기는 자동 이동 페이지(사이트맵·rss 밖, data/case_merges.json, 2026-12-02)
+    import case_merge
+    live = {c["slug"] for c in index}
+    for src, dst in case_merge.merge_map().items():
+        if src in live or dst not in live:
+            continue
+        out = ROOT / "cases" / f"{src}.html"
+        text = case_merge.redirect_html(src, dst, cfg["site_base_url"].rstrip("/"))
+        if not out.exists() or out.read_text(encoding="utf-8") != text:
+            out.write_text(text, encoding="utf-8")
+            changed.append(f"cases/{src}.html")
     return changed
 
 
@@ -830,6 +878,13 @@ def main() -> None:
     attach_folders = [f for f in folders if attach_slug(f)]
     folders = [f for f in folders if f not in attach_folders]
     for folder in attach_folders:
+        target = next((c for c in index if c.get("slug") == attach_slug(folder)), None)
+        if target and len(target.get("photos") or []) >= MAX_PHOTOS:
+            # 이미 6장인 사례에 붙일 사진(같은 사진을 다시 올린 경우 등)은 오류가 아니다: 붙이지 않고 끝낸다(2026-12-02)
+            DONE_DIR.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(folder), str(DONE_DIR / folder.name))
+            print(f"붙일 자리 없음: {folder.name} → cases/{target['slug']}.html 은 이미 사진 {MAX_PHOTOS}장이라 붙이지 않고 끝냄")
+            continue
         c = attach_photos(folder, index)
         if not c:
             skipped += 1
@@ -850,6 +905,21 @@ def main() -> None:
             waiting.append(folder.name)
             print(f"대기(실험 B) {folder.name}: {r['sigungu']} 사례. 3주 실험 B 지역이라 기간 끝(data/experiment_ab.json)까지 cases/input 에 둡니다")
             continue
+        if info:  # 같은 차 막기(2026-12-02 병한님 "1"): 같은 차인 사례가 이미 있으면 새로 만들지 않고 그 사례에 합친다
+            import case_merge
+            r = info["region"]
+            new = {"sido": r["sido"], "sigungu": r["sigungu"], "dong": r["dong"], "car": info["body"]["car"], "date": info["date"]}
+            same, near = case_merge.same_car_case(new, index)
+            if same:
+                note = merge_new_into(same, info)
+                DONE_DIR.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(folder), str(DONE_DIR / folder.name))
+                attached.append(same)
+                print(f"같은 차라 새로 만들지 않음: {folder.name} → cases/{same['slug']}.html ({note})")
+                continue
+            for c in near:
+                print(f"주의 {folder.name}: 같은 차일 수도 있음 — cases/{c['slug']}.html ({c.get('car')}, {c.get('date')}). "
+                      f"같은 차면 python3 scripts/case_merge.py apply 로 합칠 것")
         c = process_folder(folder, rows, page_slugs, used_slugs)
         if not c:
             skipped += 1

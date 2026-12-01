@@ -43,63 +43,6 @@
   "added": "2026-11-30"
  },
  {
-  "slug": "case-20261118-gyeonggi-anyang-dongan-2",
-  "date": "2026-11-18",
-  "sido": "경기도",
-  "sigungu": "안양시 동안구",
-  "dong": "",
-  "region_slug": null,
-  "car": "2007년식 르노삼성 뉴SM5 LE BLACK",
-  "title": "안양시 동안구 2007년식 르노삼성 뉴SM5 LE BLACK 폐차·수출 비교 상담 사례",
-  "summary": "2007년식 르노삼성 뉴SM5 LE BLACK 차량으로, 시동은 걸리는 상태였습니다.",
-  "facts": [
-   [
-    "차종",
-    "르노삼성 뉴SM5 LE BLACK"
-   ],
-   [
-    "연식",
-    "2007년식"
-   ],
-   [
-    "시동",
-    "걸림"
-   ],
-   [
-    "운행",
-    "가능"
-   ]
-  ],
-  "situation": "2007년식 르노삼성 뉴SM5 LE BLACK 차량으로, 시동은 걸리는 상태였습니다. 운행은 가능한 상태였습니다.",
-  "method": "",
-  "result": "",
-  "quote": "",
-  "thumb": "case-20261118-gyeonggi-anyang-dongan-2-1.jpg",
-  "photos": [
-   "case-20261118-gyeonggi-anyang-dongan-2-1.jpg"
-  ],
-  "videos": [],
-  "spoken": "",
-  "story": {
-   "걱정": "다른 데서는 더 준다던데, 와서 가져가시나요?",
-   "확인": [
-    "운행 잘 되는 휘발유 차",
-    "압류·저당 없음",
-    "이 차종은 수출 쪽 수요가 없음"
-   ],
-   "고른쪽": "폐차",
-   "이유": "이 차종은 수출 쪽 수요가 없어 폐차로 진행, 차를 가져간 날 말소까지 끝남"
-  },
-  "depth": [
-   "걱정",
-   "확인",
-   "고른쪽"
-  ],
-  "thin": false,
-  "card_line": "다른 데서는 더 준다던데, 와서 가져가시나요?",
-  "added": "2026-11-27"
- },
- {
   "slug": "case-20261001-gyeonggi-seongnam-jungwon",
   "date": "2026-10-01",
   "sido": "경기도",
@@ -2021,53 +1964,6 @@
   "added": "2026-11-10"
  },
  {
-  "slug": "case-20240306-seoul-gangbuk",
-  "date": "2024-03-06",
-  "sido": "서울특별시",
-  "sigungu": "강북구",
-  "dong": "",
-  "region_slug": null,
-  "car": "2007년식 프라이드",
-  "title": "강북구 2007년식 프라이드 폐차·수출 비교 상담 사례",
-  "summary": "2007년식 프라이드 차량으로, 시동은 걸리는 상태였습니다.",
-  "facts": [
-   [
-    "차종",
-    "프라이드"
-   ],
-   [
-    "연식",
-    "2007년식"
-   ],
-   [
-    "시동",
-    "걸림"
-   ]
-  ],
-  "situation": "2007년식 프라이드 차량으로, 시동은 걸리는 상태였습니다. 옆면 찍힘 여러 곳 있는 소형 해치백",
-  "method": "",
-  "result": "",
-  "quote": "",
-  "thumb": "case-20240306-seoul-gangbuk-1.jpg",
-  "photos": [
-   "case-20240306-seoul-gangbuk-1.jpg",
-   "case-20240306-seoul-gangbuk-2.jpg",
-   "case-20240306-seoul-gangbuk-3.jpg",
-   "case-20240306-seoul-gangbuk-4.jpg",
-   "case-20240306-seoul-gangbuk-5.jpg",
-   "case-20240306-seoul-gangbuk-6.jpg"
-  ],
-  "videos": [],
-  "spoken": "",
-  "story": {
-   "인수일": "2024-03-06"
-  },
-  "depth": [],
-  "thin": true,
-  "card_line": "2007년식 프라이드 차량으로, 시동은 걸리는 상태였습니다.",
-  "added": "2026-11-10"
- },
- {
   "slug": "case-20240305-gwangju-namgu-wolsan",
   "date": "2024-03-05",
   "sido": "전남광주통합특별시",
@@ -2294,54 +2190,6 @@
   "depth": [],
   "thin": true,
   "card_line": "2007년식 그랜저 TG 차량으로, 시동은 걸리는 상태였습니다.",
-  "added": "2026-11-10"
- },
- {
-  "slug": "case-20231220-gangwon-wonju-dangu",
-  "date": "2023-12-20",
-  "sido": "강원특별자치도",
-  "sigungu": "원주시",
-  "dong": "단구동",
-  "region_slug": null,
-  "car": "2006년식 쎄라토",
-  "title": "단구동 2006년식 쎄라토 폐차·수출 비교 상담 사례",
-  "summary": "2006년식 쎄라토 차량으로, 시동은 걸리는 상태였습니다.",
-  "facts": [
-   [
-    "차종",
-    "쎄라토"
-   ],
-   [
-    "연식",
-    "2006년식"
-   ],
-   [
-    "시동",
-    "걸림"
-   ],
-   [
-    "문의 내용",
-    "눈 쌓인 주차장의 쎄라토"
-   ]
-  ],
-  "situation": "2006년식 쎄라토 차량으로, 시동은 걸리는 상태였습니다.",
-  "method": "",
-  "result": "",
-  "quote": "",
-  "thumb": "case-20231220-gangwon-wonju-dangu-1.jpg",
-  "photos": [
-   "case-20231220-gangwon-wonju-dangu-1.jpg",
-   "case-20231220-gangwon-wonju-dangu-2.jpg",
-   "case-20231220-gangwon-wonju-dangu-3.jpg"
-  ],
-  "videos": [],
-  "spoken": "",
-  "story": {
-   "인수일": "2023-12-20"
-  },
-  "depth": [],
-  "thin": true,
-  "card_line": "2006년식 쎄라토 차량으로, 시동은 걸리는 상태였습니다.",
   "added": "2026-11-10"
  },
  {
@@ -2799,51 +2647,6 @@
   "thin": true,
   "card_line": "2015년식 포터 더블캡 차량으로, 시동은 걸리는 상태였습니다.",
   "added": "2026-11-09"
- },
- {
-  "slug": "case-20230912-gyeonggi-uiwang-naeson-2",
-  "date": "2023-09-12",
-  "sido": "경기도",
-  "sigungu": "의왕시",
-  "dong": "내손동",
-  "region_slug": null,
-  "car": "2011년식 쏘렌토R",
-  "title": "내손동 2011년식 쏘렌토R 폐차·수출 비교 상담 사례",
-  "summary": "2011년식 쏘렌토R 차량으로, 시동은 걸리는 상태였습니다.",
-  "facts": [
-   [
-    "차종",
-    "쏘렌토R"
-   ],
-   [
-    "연식",
-    "2011년식"
-   ],
-   [
-    "시동",
-    "걸림"
-   ]
-  ],
-  "situation": "2011년식 쏘렌토R 차량으로, 시동은 걸리는 상태였습니다. 외관 무난한 은색 쏘렌토R SUV",
-  "method": "",
-  "result": "",
-  "quote": "",
-  "thumb": "case-20230912-gyeonggi-uiwang-naeson-2-1.jpg",
-  "photos": [
-   "case-20230912-gyeonggi-uiwang-naeson-2-1.jpg",
-   "case-20230912-gyeonggi-uiwang-naeson-2-2.jpg",
-   "case-20230912-gyeonggi-uiwang-naeson-2-3.jpg",
-   "case-20230912-gyeonggi-uiwang-naeson-2-4.jpg"
-  ],
-  "videos": [],
-  "spoken": "",
-  "story": {
-   "인수일": "2023-09-12"
-  },
-  "depth": [],
-  "thin": true,
-  "card_line": "2011년식 쏘렌토R 차량으로, 시동은 걸리는 상태였습니다.",
-  "added": "2026-11-08"
  },
  {
   "slug": "case-20230907-incheon-michuhol-dohwa",
@@ -3393,51 +3196,6 @@
   "depth": [],
   "thin": true,
   "card_line": "1997년식 아반떼 차량으로, 시동은 걸리는 상태였습니다.",
-  "added": "2026-11-07"
- },
- {
-  "slug": "case-20230425-jeju-jeju",
-  "date": "2023-04-25",
-  "sido": "제주특별자치도",
-  "sigungu": "제주시",
-  "dong": "",
-  "region_slug": null,
-  "car": "2010년식 푸조 3008",
-  "title": "제주시 2010년식 푸조 3008 폐차·수출 비교 상담 사례",
-  "summary": "2010년식 푸조 3008 차량으로, 시동은 걸리는 상태였습니다.",
-  "facts": [
-   [
-    "차종",
-    "푸조 3008"
-   ],
-   [
-    "연식",
-    "2010년식"
-   ],
-   [
-    "시동",
-    "걸림"
-   ]
-  ],
-  "situation": "2010년식 푸조 3008 차량으로, 시동은 걸리는 상태였습니다. 제주 등록 은색 푸조 3008",
-  "method": "",
-  "result": "",
-  "quote": "",
-  "thumb": "case-20230425-jeju-jeju-1.jpg",
-  "photos": [
-   "case-20230425-jeju-jeju-1.jpg",
-   "case-20230425-jeju-jeju-2.jpg",
-   "case-20230425-jeju-jeju-3.jpg",
-   "case-20230425-jeju-jeju-4.jpg"
-  ],
-  "videos": [],
-  "spoken": "",
-  "story": {
-   "인수일": "2023-04-25"
-  },
-  "depth": [],
-  "thin": true,
-  "card_line": "2010년식 푸조 3008 차량으로, 시동은 걸리는 상태였습니다.",
   "added": "2026-11-07"
  },
  {
@@ -5148,7 +4906,11 @@
   "quote": "",
   "thumb": "case-20230424-jeju-jeju-nohyeong-1.jpg",
   "photos": [
-   "case-20230424-jeju-jeju-nohyeong-1.jpg"
+   "case-20230424-jeju-jeju-nohyeong-1.jpg",
+   "case-20230424-jeju-jeju-nohyeong-2.jpg",
+   "case-20230424-jeju-jeju-nohyeong-3.jpg",
+   "case-20230424-jeju-jeju-nohyeong-4.jpg",
+   "case-20230424-jeju-jeju-nohyeong-5.jpg"
   ],
   "videos": [],
   "spoken": "",
@@ -5158,7 +4920,8 @@
   "depth": [],
   "thin": true,
   "card_line": "2010년식 푸조 3008 차량으로, 시동은 걸리는 상태였습니다.",
-  "added": "2026-11-03"
+  "added": "2026-11-03",
+  "photos_added": "2026-12-02"
  },
  {
   "slug": "case-20230410-seoul-nowon-gongneung",
@@ -6026,7 +5789,9 @@
    "case-20250409-gyeonggi-siheung-wolgot-1.jpg",
    "case-20250409-gyeonggi-siheung-wolgot-2.jpg",
    "case-20250409-gyeonggi-siheung-wolgot-3.jpg",
-   "case-20250409-gyeonggi-siheung-wolgot-4.jpg"
+   "case-20250409-gyeonggi-siheung-wolgot-4.jpg",
+   "case-20250409-gyeonggi-siheung-wolgot-5.jpg",
+   "case-20250409-gyeonggi-siheung-wolgot-6.jpg"
   ],
   "videos": [],
   "spoken": "",
@@ -6036,7 +5801,8 @@
   "depth": [],
   "thin": true,
   "card_line": "2012년식 모닝 차량으로, 시동은 걸리는 상태였습니다.",
-  "added": "2026-11-01"
+  "added": "2026-11-01",
+  "photos_added": "2026-12-02"
  },
  {
   "slug": "case-20240528-gyeonggi-pocheon",
@@ -6579,7 +6345,8 @@
    "case-20240228-gyeongbuk-yeongdeok-ganggu-2.jpg",
    "case-20240228-gyeongbuk-yeongdeok-ganggu-3.jpg",
    "case-20240228-gyeongbuk-yeongdeok-ganggu-4.jpg",
-   "case-20240228-gyeongbuk-yeongdeok-ganggu-5.jpg"
+   "case-20240228-gyeongbuk-yeongdeok-ganggu-5.jpg",
+   "case-20240228-gyeongbuk-yeongdeok-ganggu-6.jpg"
   ],
   "videos": [],
   "spoken": "",
@@ -6589,7 +6356,8 @@
   "depth": [],
   "thin": true,
   "card_line": "2012년식 YF 쏘나타 차량으로, 시동은 걸리는 상태였습니다.",
-  "added": "2026-10-31"
+  "added": "2026-10-31",
+  "photos_added": "2026-12-02"
  },
  {
   "slug": "case-20230921-gyeonggi-namyangju-hwado",
@@ -7101,51 +6869,6 @@
   "added": "2026-10-30"
  },
  {
-  "slug": "case-20240226-gyeongbuk-yeongdeok-ganggu",
-  "date": "2024-02-26",
-  "sido": "경상북도",
-  "sigungu": "영덕군",
-  "dong": "강구면",
-  "region_slug": null,
-  "car": "2011년식 쏘나타",
-  "title": "강구면 2011년식 쏘나타 폐차·수출 비교 상담 사례",
-  "summary": "2011년식 쏘나타 차량으로, 시동은 걸리는 상태였습니다.",
-  "facts": [
-   [
-    "차종",
-    "쏘나타"
-   ],
-   [
-    "연식",
-    "2011년식"
-   ],
-   [
-    "시동",
-    "걸림"
-   ]
-  ],
-  "situation": "2011년식 쏘나타 차량으로, 시동은 걸리는 상태였습니다. 앞범퍼 긁힘·찍힘 있는 검정 쏘나타 YF",
-  "method": "",
-  "result": "",
-  "quote": "",
-  "thumb": "case-20240226-gyeongbuk-yeongdeok-ganggu-1.jpg",
-  "photos": [
-   "case-20240226-gyeongbuk-yeongdeok-ganggu-1.jpg",
-   "case-20240226-gyeongbuk-yeongdeok-ganggu-2.jpg",
-   "case-20240226-gyeongbuk-yeongdeok-ganggu-3.jpg",
-   "case-20240226-gyeongbuk-yeongdeok-ganggu-4.jpg"
-  ],
-  "videos": [],
-  "spoken": "",
-  "story": {
-   "인수일": "2024-02-26"
-  },
-  "depth": [],
-  "thin": true,
-  "card_line": "2011년식 쏘나타 차량으로, 시동은 걸리는 상태였습니다.",
-  "added": "2026-10-30"
- },
- {
   "slug": "case-20230622-daegu-donggu-deokgok",
   "date": "2023-06-22",
   "sido": "대구광역시",
@@ -7186,51 +6909,6 @@
   "depth": [],
   "thin": true,
   "card_line": "2009년식 그랜드 스타렉스 차량으로, 시동은 걸리는 상태였습니다.",
-  "added": "2026-10-30"
- },
- {
-  "slug": "case-20230422-gyeongbuk-gumi-inui",
-  "date": "2023-04-22",
-  "sido": "경상북도",
-  "sigungu": "구미시",
-  "dong": "인의동",
-  "region_slug": null,
-  "car": "2007년식 아반떼 HD",
-  "title": "인의동 2007년식 아반떼 HD 폐차·수출 비교 상담 사례",
-  "summary": "2007년식 아반떼 HD 차량으로, 시동은 걸리는 상태였습니다.",
-  "facts": [
-   [
-    "차종",
-    "아반떼 HD"
-   ],
-   [
-    "연식",
-    "2007년식"
-   ],
-   [
-    "시동",
-    "걸림"
-   ]
-  ],
-  "situation": "2007년식 아반떼 HD 차량으로, 시동은 걸리는 상태였습니다. 앞범퍼·펜더 찍힘 있는 아반떼 HD",
-  "method": "",
-  "result": "",
-  "quote": "",
-  "thumb": "case-20230422-gyeongbuk-gumi-inui-1.jpg",
-  "photos": [
-   "case-20230422-gyeongbuk-gumi-inui-1.jpg",
-   "case-20230422-gyeongbuk-gumi-inui-2.jpg",
-   "case-20230422-gyeongbuk-gumi-inui-3.jpg",
-   "case-20230422-gyeongbuk-gumi-inui-4.jpg"
-  ],
-  "videos": [],
-  "spoken": "",
-  "story": {
-   "인수일": "2023-04-22"
-  },
-  "depth": [],
-  "thin": true,
-  "card_line": "2007년식 아반떼 HD 차량으로, 시동은 걸리는 상태였습니다.",
   "added": "2026-10-30"
  },
  {
@@ -7887,7 +7565,8 @@
    "case-20230423-gyeongbuk-gumi-inui-2.jpg",
    "case-20230423-gyeongbuk-gumi-inui-3.jpg",
    "case-20230423-gyeongbuk-gumi-inui-4.jpg",
-   "case-20230423-gyeongbuk-gumi-inui-5.jpg"
+   "case-20230423-gyeongbuk-gumi-inui-5.jpg",
+   "case-20230423-gyeongbuk-gumi-inui-6.jpg"
   ],
   "videos": [],
   "spoken": "",
@@ -7897,7 +7576,8 @@
   "depth": [],
   "thin": true,
   "card_line": "2007년식 아반떼 HD 차량으로, 시동은 걸리는 상태였습니다.",
-  "added": "2026-10-29"
+  "added": "2026-10-29",
+  "photos_added": "2026-12-02"
  },
  {
   "slug": "case-20230331-gyeongnam-gimhae-jinyeong",
@@ -8877,51 +8557,6 @@
   "card_line": "2007년식 아반떼 HD 차량으로, 시동은 걸리는 상태였습니다."
  },
  {
-  "slug": "case-20250410-gyeonggi-siheung-wolgot",
-  "date": "2025-04-10",
-  "sido": "경기도",
-  "sigungu": "시흥시",
-  "dong": "월곶동",
-  "region_slug": null,
-  "car": "2012년식 모닝",
-  "title": "월곶동 2012년식 모닝 폐차·수출 비교 상담 사례",
-  "summary": "2012년식 모닝 차량으로, 시동은 걸리는 상태였습니다.",
-  "facts": [
-   [
-    "차종",
-    "모닝"
-   ],
-   [
-    "연식",
-    "2012년식"
-   ],
-   [
-    "시동",
-    "걸림"
-   ],
-   [
-    "운행",
-    "가능"
-   ]
-  ],
-  "situation": "2012년식 모닝 차량으로, 시동은 걸리는 상태였습니다. 운행은 가능한 상태였습니다.",
-  "method": "",
-  "result": "",
-  "quote": "",
-  "thumb": "case-20250410-gyeonggi-siheung-wolgot-1.jpg",
-  "photos": [
-   "case-20250410-gyeonggi-siheung-wolgot-1.jpg",
-   "case-20250410-gyeonggi-siheung-wolgot-2.jpg",
-   "case-20250410-gyeonggi-siheung-wolgot-3.jpg",
-   "case-20250410-gyeonggi-siheung-wolgot-4.jpg"
-  ],
-  "videos": [],
-  "spoken": "",
-  "depth": [],
-  "thin": true,
-  "card_line": "2012년식 모닝 차량으로, 시동은 걸리는 상태였습니다."
- },
- {
   "slug": "case-20250314-chungnam-seosan-jang",
   "date": "2025-03-14",
   "sido": "충청남도",
@@ -8966,51 +8601,6 @@
   "depth": [],
   "thin": true,
   "card_line": "2010년식 뉴 SM5 차량으로, 시동은 걸리는 상태였습니다."
- },
- {
-  "slug": "case-20241119-gyeongbuk-uljin-hupo",
-  "date": "2024-11-19",
-  "sido": "경상북도",
-  "sigungu": "울진군",
-  "dong": "후포면",
-  "region_slug": null,
-  "car": "2007년식 스포티지",
-  "title": "후포면 2007년식 스포티지 폐차·수출 비교 상담 사례",
-  "summary": "2007년식 스포티지 차량으로, 시동은 걸리는 상태였습니다.",
-  "facts": [
-   [
-    "차종",
-    "스포티지"
-   ],
-   [
-    "연식",
-    "2007년식"
-   ],
-   [
-    "시동",
-    "걸림"
-   ],
-   [
-    "운행",
-    "가능"
-   ]
-  ],
-  "situation": "2007년식 스포티지 차량으로, 시동은 걸리는 상태였습니다. 운행은 가능한 상태였습니다.",
-  "method": "",
-  "result": "",
-  "quote": "",
-  "thumb": "case-20241119-gyeongbuk-uljin-hupo-1.jpg",
-  "photos": [
-   "case-20241119-gyeongbuk-uljin-hupo-1.jpg",
-   "case-20241119-gyeongbuk-uljin-hupo-2.jpg",
-   "case-20241119-gyeongbuk-uljin-hupo-3.jpg",
-   "case-20241119-gyeongbuk-uljin-hupo-4.jpg"
-  ],
-  "videos": [],
-  "spoken": "",
-  "depth": [],
-  "thin": true,
-  "card_line": "2007년식 스포티지 차량으로, 시동은 걸리는 상태였습니다."
  },
  {
   "slug": "case-20230511-daegu-junggu",
@@ -9245,13 +8835,15 @@
    "case-20241111-gyeongbuk-uljin-hupo-2.jpg",
    "case-20241111-gyeongbuk-uljin-hupo-3.jpg",
    "case-20241111-gyeongbuk-uljin-hupo-4.jpg",
-   "case-20241111-gyeongbuk-uljin-hupo-5.jpg"
+   "case-20241111-gyeongbuk-uljin-hupo-5.jpg",
+   "case-20241111-gyeongbuk-uljin-hupo-6.jpg"
   ],
   "videos": [],
   "spoken": "",
   "depth": [],
   "thin": true,
-  "card_line": "2007년식 스포티지 차량으로, 시동은 걸리는 상태였습니다."
+  "card_line": "2007년식 스포티지 차량으로, 시동은 걸리는 상태였습니다.",
+  "photos_added": "2026-12-02"
  },
  {
   "slug": "case-20240524-gyeonggi-suwon-gwonseon-guun",
@@ -9564,13 +9156,18 @@
    "case-20231221-gangwon-wonju-dangu-2.jpg",
    "case-20231221-gangwon-wonju-dangu-3.jpg",
    "case-20231221-gangwon-wonju-dangu-4.jpg",
-   "case-20231221-gangwon-wonju-dangu-5.jpg"
+   "case-20231221-gangwon-wonju-dangu-5.jpg",
+   "case-20231221-gangwon-wonju-dangu-6.jpg"
   ],
   "videos": [],
   "spoken": "",
   "depth": [],
   "thin": true,
-  "card_line": "2006년식 뉴세라토 차량으로, 시동은 걸리는 상태였습니다."
+  "card_line": "2006년식 뉴세라토 차량으로, 시동은 걸리는 상태였습니다.",
+  "photos_added": "2026-12-02",
+  "story": {
+   "인수일": "2023-12-20"
+  }
  },
  {
   "slug": "case-20261010-jeonnam-mokpo-yonghae",
@@ -9721,13 +9318,18 @@
    "case-20230912-gyeonggi-uiwang-naeson-2.jpg",
    "case-20230912-gyeonggi-uiwang-naeson-3.jpg",
    "case-20230912-gyeonggi-uiwang-naeson-4.jpg",
-   "case-20230912-gyeonggi-uiwang-naeson-5.jpg"
+   "case-20230912-gyeonggi-uiwang-naeson-5.jpg",
+   "case-20230912-gyeonggi-uiwang-naeson-6.jpg"
   ],
   "videos": [],
   "spoken": "",
   "depth": [],
   "thin": true,
-  "card_line": "2011년식 쏘렌토R 차량으로, 시동은 걸리는 상태였습니다."
+  "card_line": "2011년식 쏘렌토R 차량으로, 시동은 걸리는 상태였습니다.",
+  "photos_added": "2026-12-02",
+  "story": {
+   "인수일": "2023-09-12"
+  }
  },
  {
   "slug": "case-20230904-ulsan-bukgu-sanha",
@@ -9913,12 +9515,14 @@
    "case-20230614-gangwon-pyeongchang-jinbu-2.jpg",
    "case-20230614-gangwon-pyeongchang-jinbu-3.jpg",
    "case-20230614-gangwon-pyeongchang-jinbu-4.jpg",
-   "case-20230614-gangwon-pyeongchang-jinbu-5.jpg"
+   "case-20230614-gangwon-pyeongchang-jinbu-5.jpg",
+   "case-20230614-gangwon-pyeongchang-jinbu-6.jpg"
   ],
   "videos": [],
   "depth": [],
   "thin": true,
-  "card_line": "2008년식 아반떼 차량으로, 시동은 걸리는 상태였습니다."
+  "card_line": "2008년식 아반떼 차량으로, 시동은 걸리는 상태였습니다.",
+  "photos_added": "2026-12-02"
  },
  {
   "slug": "case-20241231-incheon-yeonsu-okryeon",
@@ -10008,50 +9612,6 @@
   "depth": [],
   "thin": true,
   "card_line": "2010년식 스포티지 차량으로, 시동은 걸리는 상태였습니다."
- },
- {
-  "slug": "case-20230613-gangwon-pyeongchang-jinbu",
-  "date": "2023-06-13",
-  "sido": "강원특별자치도",
-  "sigungu": "평창군",
-  "dong": "진부면",
-  "region_slug": null,
-  "car": "2008년식 아반떼 HD",
-  "title": "진부면 2008년식 아반떼 HD 폐차·수출 비교 상담 사례",
-  "summary": "2008년식 아반떼 HD 차량으로, 시동은 걸리는 상태였습니다.",
-  "facts": [
-   [
-    "차종",
-    "아반떼 HD"
-   ],
-   [
-    "연식",
-    "2008년식"
-   ],
-   [
-    "시동",
-    "걸림"
-   ],
-   [
-    "운행",
-    "가능"
-   ]
-  ],
-  "situation": "2008년식 아반떼 HD 차량으로, 시동은 걸리는 상태였습니다. 운행은 가능한 상태였습니다.",
-  "method": "",
-  "result": "",
-  "quote": "",
-  "thumb": "case-20230613-gangwon-pyeongchang-jinbu-1.jpg",
-  "photos": [
-   "case-20230613-gangwon-pyeongchang-jinbu-1.jpg",
-   "case-20230613-gangwon-pyeongchang-jinbu-2.jpg",
-   "case-20230613-gangwon-pyeongchang-jinbu-3.jpg",
-   "case-20230613-gangwon-pyeongchang-jinbu-4.jpg"
-  ],
-  "videos": [],
-  "depth": [],
-  "thin": true,
-  "card_line": "2008년식 아반떼 HD 차량으로, 시동은 걸리는 상태였습니다."
  },
  {
   "slug": "case-20221128-gyeonggi-suwon-gwonseon",
@@ -11404,7 +10964,10 @@
   ],
   "depth": [],
   "thin": true,
-  "card_line": "2007년식 프라이드 차량으로, 시동은 걸리는 상태였습니다."
+  "card_line": "2007년식 프라이드 차량으로, 시동은 걸리는 상태였습니다.",
+  "story": {
+   "인수일": "2024-03-06"
+  }
  },
  {
   "slug": "case-20230822-jeonbuk-jeonju-wansan",

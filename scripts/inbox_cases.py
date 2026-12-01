@@ -62,7 +62,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_cases import load_csv_rows, resolve_region  # noqa: E402
+from build_cases import MAX_PHOTOS, load_csv_rows, resolve_region  # noqa: E402
 from build_site import load_json  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -416,6 +416,10 @@ def folder_draft(folder: Path, files: list[Path], rows: list[dict], names: set[s
     hits = match_cases(parsed, "" if old_dir else day, index)
     if len(hits) == 1:
         c = hits[0]
+        if len(c.get("photos") or []) >= MAX_PHOTOS:  # 이미 6장: 붙일 자리가 없다(같은 사진을 다시 올린 경우 등, 2026-12-02)
+            info["hold"] = (f"확인 필요: 이 차는 이미 사이트 사례에 사진 {MAX_PHOTOS}장이 다 붙어 있어 더 붙일 자리가 없음 — "
+                            "이 폴더는 지우셔도 됩니다")
+            return None, info
         info["attach"] = c["slug"]
         region = " ".join(x for x in (c["sido"], c["sigungu"], c["dong"]) if x)
         return {**plain, "지역": region, "지역근거": "사례", "차종": case_car(c), "연식": case_year(c) or parsed["year"],
@@ -626,6 +630,14 @@ def cmd_scan(args) -> None:
             # 사진이 아직 안 들어간 차 폴더(업로드가 안 됐거나 '스캔'으로 올라감): 보고에 알린다(2026-11-20)
             "empty_folders": [(f"{OLD_DIR}/" if f.parent.name == OLD_DIR else "") + safe_label(f.name)
                               for f in all_folders if not folder_files(f)]}
+    # 빈 차 폴더 가운데 그 차가 이미 사진 붙은 사례인 것(사진을 옮기고 폴더만 남은 경우): 다시 올리라고 하지 않는다(2026-12-02)
+    plan["empty_done"] = {}
+    for f in all_folders:
+        if folder_files(f):
+            continue
+        hits = match_cases(parse_folder_name(f.name, rows, names_all), "", index)
+        if len(hits) == 1 and hits[0].get("photos"):
+            plan["empty_done"][(f"{OLD_DIR}/" if f.parent.name == OLD_DIR else "") + safe_label(f.name)] = hits[0]["slug"]
     for gi, (car, files) in enumerate(groups, 1):
         gid = f"g{gi}"
         d = STAGING / gid
@@ -854,13 +866,20 @@ def cmd_apply(args) -> None:
           + (f" — 사례 {ans['붙일사례']} 에 사진만 붙일 차" if ans.get("붙일사례") else ""))
 
 
+def empty_note(name: str, plan: dict) -> str:
+    """빈 차 폴더 한 줄. 그 차 사진이 이미 사례에 붙었으면 지워도 된다고, 아니면 다시 올려 달라고."""
+    if name in (plan.get("empty_done") or {}):
+        return "이 차 사진은 이미 사이트 사례에 붙어 있어요. 빈 폴더는 지우셔도 됩니다(다시 올리지 않아도 됨)"
+    return "사진이 안 올라갔습니다. 폴더 안에서 + → 업로드로 다시 올려 주세요"
+
+
 def cmd_report(args) -> None:
     plan = load_json(STAGING / "plan.json", default=None) or {"groups": {}}
     made = [g for g in plan["groups"].values() if g.get("status") == "applied"]
     held = [g for g in plan["groups"].values() if g.get("status") != "applied"]
     print(f"인박스: 폴더 만든 차 {len(made)}대, 보류 {len(held)}대")
     for name in plan.get("empty_folders", []):
-        print(f"  확인 필요: 폴더 '{name}' — 폴더가 비어 있음(사진이 안 올라감. 폴더 안에서 + → 업로드로 다시 올려 주세요)")
+        print(f"  확인 필요: 폴더 '{name}' — {empty_note(name, plan)}")
     for g in made:
         print(f"  만듦: {g.get('made') or g.get('folder')}" + (f" (사례 {g['attach']} 에 사진 붙임)" if g.get("attach") else ""))
     rows = []
@@ -882,7 +901,7 @@ def cmd_report(args) -> None:
         "파일은 인박스에 그대로 있습니다. 영상 끝에 지역을 다시 말해 올리거나 병한님이 알려 주시면 다음 실행 때 들어갑니다.\n\n"
         f"기준: {date.today().isoformat()}\n\n"
         + ("| 올린 시각 | 파일 | 차종 | 이유 |\n|---|---|---|---|\n" + "\n".join(rows) + "\n" if rows else "보류된 차 없음\n")
-        + "".join(f"\n빈 폴더: '{n}' — 사진이 안 올라갔습니다. 폴더 안에서 + → 업로드로 다시 올려 주세요\n" for n in plan.get("empty_folders", [])),
+        + "".join(f"\n빈 폴더: '{n}' — {empty_note(n, plan)}\n" for n in plan.get("empty_folders", [])),
         encoding="utf-8")
 
 

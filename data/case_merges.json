@@ -1,0 +1,65 @@
+{
+ "note": "같은 차가 사례 두 건으로 올라간 것을 하나로 합친 기록(scripts/case_merge.py). from 사례 주소는 to 로 넘기는 자동 이동 페이지로 남는다(build_cases.render_all_cases). 손으로 고치지 않음.",
+ "merges": [
+  {
+   "from": "case-20230912-gyeonggi-uiwang-naeson-2",
+   "to": "case-20230912-gyeonggi-uiwang-naeson",
+   "day": "2026-12-02",
+   "why": "같은 차(12/1 사이트 점검, 병한님 12/2 \"1\" 합치기)"
+  },
+  {
+   "from": "case-20240306-seoul-gangbuk",
+   "to": "case-20240306-seoul-gangbuk-suyu",
+   "day": "2026-12-02",
+   "why": "같은 차(12/1 사이트 점검, 병한님 12/2 \"1\" 합치기)"
+  },
+  {
+   "from": "case-20261118-gyeonggi-anyang-dongan-2",
+   "to": "case-20261118-gyeonggi-anyang-dongan",
+   "day": "2026-12-02",
+   "why": "같은 차(12/1 사이트 점검, 병한님 12/2 \"1\" 합치기)"
+  },
+  {
+   "from": "case-20230425-jeju-jeju",
+   "to": "case-20230424-jeju-jeju-nohyeong",
+   "day": "2026-12-02",
+   "why": "같은 차(12/1 사이트 점검, 병한님 12/2 \"1\" 합치기)"
+  },
+  {
+   "from": "case-20230613-gangwon-pyeongchang-jinbu",
+   "to": "case-20230614-gangwon-pyeongchang-jinbu",
+   "day": "2026-12-02",
+   "why": "같은 차(12/1 사이트 점검, 병한님 12/2 \"1\" 합치기)"
+  },
+  {
+   "from": "case-20250410-gyeonggi-siheung-wolgot",
+   "to": "case-20250409-gyeonggi-siheung-wolgot",
+   "day": "2026-12-02",
+   "why": "같은 차(12/1 사이트 점검, 병한님 12/2 \"1\" 합치기)"
+  },
+  {
+   "from": "case-20230422-gyeongbuk-gumi-inui",
+   "to": "case-20230423-gyeongbuk-gumi-inui",
+   "day": "2026-12-02",
+   "why": "같은 차(12/1 사이트 점검, 병한님 12/2 \"1\" 합치기)"
+  },
+  {
+   "from": "case-20240226-gyeongbuk-yeongdeok-ganggu",
+   "to": "case-20240228-gyeongbuk-yeongdeok-ganggu",
+   "day": "2026-12-02",
+   "why": "같은 차(12/1 사이트 점검, 병한님 12/2 \"1\" 합치기)"
+  },
+  {
+   "from": "case-20241119-gyeongbuk-uljin-hupo",
+   "to": "case-20241111-gyeongbuk-uljin-hupo",
+   "day": "2026-12-02",
+   "why": "같은 차(12/1 사이트 점검, 병한님 12/2 \"1\" 합치기)"
+  },
+  {
+   "from": "case-20231220-gangwon-wonju-dangu",
+   "to": "case-20231221-gangwon-wonju-dangu",
+   "day": "2026-12-02",
+   "why": "같은 차(같은 아파트 주차장·같은 은색 쎄라토, 하루 차이 사진 — 12/2 사진 비교)"
+  }
+ ]
+}

@@ -235,6 +235,8 @@ def check_site_pages(cfg: dict) -> list[str]:
             problems.append(f"{f.relative_to(ROOT)}: 파일 없음")
             continue
         text = f.read_text(encoding="utf-8")
+        if 'http-equiv="refresh"' in text:  # 합쳐진 사례의 옛 주소(자동 이동 페이지, data/case_merges.json 2026-12-02)
+            continue
         problems += [f"{f.relative_to(ROOT)}: {p} (build_index.py 또는 템플릿 확인)" for p in footer_problems(text, cfg)]
     # 접수 화면 출구(2026-11-19 전환 변경 #3): "견적서 사진 문자로 보내기" 버튼이 문자 번호(sms_number)로 가고 측정 표시가 있는지
     thanks = (ROOT / "thanks.html").read_text(encoding="utf-8") if (ROOT / "thanks.html").exists() else ""
