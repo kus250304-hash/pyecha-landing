@@ -907,7 +907,69 @@
    "since": "2026-11-26",
    "inquiries": 2,
    "window": "2026-10-28~2026-11-26"
-  }
+  },
+  "area_notes": [
+   {
+    "dong": "조촌동",
+    "line": "동군산병원이 있는 조촌동도 기사가 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-01",
+     "items": [
+      {
+       "name": "동군산병원",
+       "evidence": "병원 정보(하이닥) 검색 결과 제목에 의료법인 오성의료재단 동군산병원 주소 전라북도 군산시 조촌로 149 (조촌동)",
+       "url": "https://mobile.hidoc.co.kr/find/result/view/H0000152417",
+       "grade": "summary_with_address"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "수송동",
+    "line": "수송동은 군산시보건소가 있는 동네로, 차를 세워 둔 자리까지 견인차가 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-01",
+     "items": [
+      {
+       "name": "군산시보건소",
+       "evidence": "병원 정보(하이닥) 검색 결과 제목에 군산시보건소 주소 전라북도 군산시 수송동로 58 (수송동)",
+       "url": "https://mobile.hidoc.co.kr/find/result/view/H0000200818",
+       "grade": "summary_with_address"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "지곡동",
+    "line": "군산의료원이 있는 지곡동은 기사가 차 있는 곳으로 와서 확인하고 가져갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-01",
+     "items": [
+      {
+       "name": "군산의료원",
+       "evidence": "병원 정보(하이닥) 검색 결과 제목에 전라북도 군산의료원 주소 전라북도 군산시 의료원로 27 (지곡동, 군산의료원)",
+       "url": "https://mobile.hidoc.co.kr/find/result/view/H0000152513",
+       "grade": "summary_with_address"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "미룡동",
+    "line": "미룡동은 군산대학교가 있는 동네이고, 여기도 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-01",
+     "items": [
+      {
+       "name": "군산대학교",
+       "evidence": "우편번호 사이트(apt4.kr) 검색 결과 제목 '전라북도 군산시 대학로 558 (군산대학교) [미룡동 290-2]'",
+       "url": "http://www.apt4.kr/postalcodes/kr/?bld_id=4513014500102900002001551",
+       "grade": "summary_with_address"
+      }
+     ]
+    }
+   }
+  ]
  },
  {
   "slug": "sejong",
@@ -3661,7 +3723,69 @@
    "since": "2026-11-28",
    "inquiries": 2,
    "window": "2026-10-30~2026-11-28"
-  }
+  },
+  "area_notes": [
+   {
+    "dong": "교동",
+    "line": "여주대학교가 있는 교동도 기사가 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-01",
+     "items": [
+      {
+       "name": "여주대학교",
+       "evidence": "부동산 정보(zippoom) 검색 결과 제목 \"'여주대학' (경기도 여주시 교동 454-4, 세종로 338)\", 건물 정보(safehomes) 주소 경로 '경기도/여주시/교동/…/여주대학교'",
+       "url": "https://zippoom.com/review/h7R86YBXINf1z2jXNoTLXB",
+       "grade": "summary_with_address"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "가남읍",
+    "line": "가남읍은 가남초등학교가 있는 곳으로, 차를 세워 둔 자리까지 견인차가 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-01",
+     "items": [
+      {
+       "name": "가남초등학교",
+       "evidence": "학교 누리집 페이지를 열어 봄: 가남초등학교 주소 경기도 여주시 가남읍 태평 4길 2 (우편번호 12662)",
+       "url": "https://ganam-e.goeyj.kr/ganam-e/cm/cntnts/cntntsView.do?mi=1342&cntntsId=158",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "대신면",
+    "line": "대신초등학교가 있는 대신면은 기사가 차 있는 곳으로 와서 확인하고 가져갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-01",
+     "items": [
+      {
+       "name": "대신초등학교",
+       "evidence": "학교 정보(zippoom) 페이지를 열어 봄: 대신초등학교 주소 경기 여주시 대신면 여양로 1440 (경기도 여주군 대신면 율촌리 285, 대신초등학교)",
+       "url": "https://zippoom.com/학교/경기-여주시-대신면-대신초등학교/0xnjx8",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "점봉동",
+    "line": "점봉동은 점봉초등학교가 있는 동네이고, 여기도 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-01",
+     "items": [
+      {
+       "name": "점봉초등학교",
+       "evidence": "우편번호 사이트(apt4.kr) 검색 결과 제목 '경기도 여주시 세종로 488-4 (점봉초등학교) [점봉동 336]'",
+       "url": "http://www.apt4.kr/postalcodes/kr/?bld_id=4173025035103360000021676",
+       "grade": "summary_with_address"
+      }
+     ]
+    }
+   }
+  ]
  },
  {
   "slug": "gyeongbuk-pohang-namgu",
