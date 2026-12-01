@@ -37,6 +37,7 @@ SUB = ("마케팅", "클로드문서", "자동")      # 업무위키 안에서 �
 EXTRA = {                                    # 저장소 문서 → 위키 파일 이름(늘 최신으로 볼 것)
     "docs/current-rules.md": "지금-규칙.md",
     "docs/changelog.md": "변경-기록.md",
+    "docs/old-cases-targets.md": "옛-사진-찾을-지역.md",   # 2026-12-02: 병한님이 옛 사진을 찾을 때 PC 에서 바로 보게
 }
 HEARTBEAT_DAYS = 7                           # 복사한 글이 없어도 이만큼 지나면 한 번 적는다(돌고 있는지 클라우드가 보려고)
 NOTE = ("> 이 글은 저장소(pyecha-landing)의 `{src}` 를 PC 작업이 자동으로 복사한 것입니다. "

@@ -16,6 +16,10 @@ PC "사례 가져오기" 앞 단계: 구글 드라이브 인박스(G:\\내 드�
   ② 아니면 새 차: 거래 기록부에서 하나만 맞으면 그 지역(지역근거 "기록부"), 없으면 폴더 이름의 지역(시·군·구까지 정해질 때, "폴더이름")
   ③ 못 정하면 초안 없이 보류("확인 필요: '대구' 만으로는 구를 모름 — 폴더 이름에 구를 넣어 주세요"), 폴더는 인박스에 그대로.
   다 옮긴 폴더는 지운다. 이름에 "후기"가 든 폴더는 reviews.py 몫이라 보지 않는다.
+  옛 차를 한꺼번에 올릴 때(2026-12-02 병한님 "이전에 폐차했던 사진을 싹 다 뒤져서"): 폴더 이름에 거래 날짜와 시동 여부도 적는다 —
+  "20230417 청주 흥덕구 아반떼 08년 시동됨". 날짜는 20230417·2023-04-17·2023.04.17 꼴, 시동은 시동됨·시동안됨(운행가능·운행불가도 됨).
+  새 차의 날짜는 폴더 메모 → 폴더 이름의 날짜 → 사진에 적힌 촬영 날짜가 올린 날보다 7일 넘게 앞설 때 그 날 → 올린 날 순으로 정한다
+  (옛 사진이 오늘 날짜의 사례가 되지 않게). 30일 넘게 지난 옛 차인데 시동 여부를 모르면 사례가 되지 못하므로 보류하고 묻는다.
 
 병한님 알림(2026-10-28): 인박스에 _지역알림.json 이 있으면(클로드 채팅이 병한님 "○○ 올림"을 받고 적음)
   ① 시간 묶음보다 먼저 그 "차" 목록으로 나눈다. "파일" 이 이름 목록이면 그 파일만, 글자(예: "그 시각 묶음 전부")면
@@ -132,6 +136,13 @@ def notice_groups(files: list[Path], cars: list[dict]) -> tuple[list[tuple[dict,
 # ---- 차 폴더(2026-11-20 병한님): 인박스 안에 "탁송기사 대구 02년 아반떼" 처럼 이름 붙인 폴더 하나 = 차 한 대 ----
 FOLDER_DROP_RE = re.compile(r"^(탁송기사|탁송|기사님?|사진|영상)$")
 FOLDER_YEAR_RE = re.compile(r"^((?:19|20)?\d{2})(?:년식?|식)?$")
+# 폴더 이름 속 거래 날짜(2026-12-02, 옛 사진을 한꺼번에 올릴 때): 20230417 · 2023-04-17 · 2023.04.17 꼴만. 앞뒤가 숫자·'-'·'.' 이면
+# 날짜로 보지 않는다(전화번호 "010-2023-0417" 을 날짜로 읽지 않게).
+FOLDER_DATE_RE = re.compile(r"(?<![\d\-.])(20\d{2})[-.]?(0[1-9]|1[0-2])[-.]?(0[1-9]|[12]\d|3[01])(?![\d\-.])")
+FOLDER_START_RE = re.compile(r"시동\s*(안\s*됨|안\s*걸림|불가|불량|[Xx×]|됨|가능|걸림|양호|[Oo○])")
+FOLDER_DRIVE_RE = re.compile(r"운행\s*(안\s*됨|불가|못\s*함|[Xx×]|됨|가능|[Oo○])")
+OLD_SHOT_DAYS = 7    # 사진에 적힌 촬영 날짜가 올린 날보다 이만큼 넘게 앞서면 옛 사진으로 보고 그 촬영 날짜를 거래 날짜로 쓴다
+OLD_CAR_DAYS = 30    # 거래 날짜가 이만큼 넘게 지난 새 차는 기록부·통화로 시동을 채울 길이 없어, 폴더 이름에 없으면 묻는다
 PLACE_SUFFIX = ("시", "군", "구", "동", "읍", "면")
 ATTACH_DAYS = 30  # 사진이 있는 사례는 사례 날짜와 촬영 날짜가 이 안일 때만 같은 차로 본다(사진 없는 사례는 날짜를 보지 않음)
 
@@ -168,12 +179,28 @@ def place_names(rows: list[dict]) -> set[str]:
 
 
 def parse_folder_name(name: str, rows: list[dict], names: set[str] | None = None) -> dict:
-    """'탁송기사 대구 02년 아반떼' → {"places": ["대구"], "year": "2002", "car": "아반떼"}.
+    """'탁송기사 대구 02년 아반떼' → {"places": ["대구"], "year": "2002", "car": "아반떼", "date": "", "start": "", "drive": ""}.
     지역 낱말은 법정동 목록의 이름(끝의 시·군·구·동·읍·면을 빼고 적어도 됨: 의왕 → 의왕시, 신탄진 → 신탄진동), 나머지는 차종.
-    순서는 상관없다. 연식은 '02년'·'2002'·'02년식'."""
+    순서는 상관없다. 연식은 '02년'·'2002'·'02년식'. 거래 날짜(20230417 꼴)와 시동됨·시동안됨·운행가능·운행불가는 따로 뗀다(2026-12-02)."""
     names = names if names is not None else place_names(rows)
     places, car, year = [], [], ""
     text = re.sub(r"\(\d+\)$", "", name.strip())
+    day = start = drive = ""
+    if m := FOLDER_DATE_RE.search(text):
+        try:
+            d = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            d = None
+        if d and d <= date.today():   # 앞날은 날짜로 보지 않는다
+            day = d.isoformat()
+            text = f"{text[:m.start()]} {text[m.end():]}"
+    if m := FOLDER_START_RE.search(text):
+        start = "시동안됨" if re.match(r"안|불|[Xx×]", m.group(1)) else "시동됨"
+        text = f"{text[:m.start()]} {text[m.end():]}"
+    if m := FOLDER_DRIVE_RE.search(text):
+        drive = "운행 불가" if re.match(r"안|불|못|[Xx×]", m.group(1)) else "운행 가능"
+        text = f"{text[:m.start()]} {text[m.end():]}"
+    text = text.strip()
     # 띄어 쓰지 않은 이름("의왕sm3", "대구02년아반떼")도 한글 ↔ 영문·숫자 사이를 나눠 읽는다("14년"·"02년식"은 붙여 둠)
     text = re.sub(r"(?<=[가-힣])(?=[A-Za-z0-9])|(?<=[A-Za-z])(?=[가-힣])|(?<=\d)(?=[가-힣])(?!년|식)|(?<=년)(?=[가-힣])(?!식)|(?<=식)(?=[가-힣])", " ", text)
     for tok in re.split(r"[\s_\-·,]+", text):
@@ -204,7 +231,7 @@ def parse_folder_name(name: str, rows: list[dict], names: set[str] | None = None
             if not tok:
                 continue
         car.append(tok)
-    return {"places": places, "year": year, "car": " ".join(car)}
+    return {"places": places, "year": year, "car": " ".join(car), "date": day, "start": start, "drive": drive}
 
 
 def case_year(c: dict) -> str:
@@ -311,10 +338,25 @@ def new_car_hold(region: dict, year: str, rows: list[dict]) -> str:
     return f"확인 필요: 폴더 이름에 {'·'.join(need)}을 넣어 주세요 (예: 탁송기사 {ex} …)"
 
 
+def old_car_hold(day: str, base: dict) -> str:
+    """거래 날짜가 OLD_CAR_DAYS 넘게 지난 옛 차인데 시동 여부가 없으면 묻는다(2026-12-02). 기록부·통화로 채울 길이 없고,
+    시동 칸이 비면 pc_cases 가 고르지 못해 원본 폴더에서 멈추기 때문이다. 걱정·고른쪽이 폴더 메모에 있으면 시동 없이도
+    사례가 되므로(pc_cases.apply_fix) 묻지 않는다. 물을 것이 없으면 ""."""
+    if str(base.get("시동") or "").strip() or (base.get("걱정") and base.get("고른쪽")):
+        return ""
+    try:
+        old = (date.today() - date.fromisoformat(day)).days > OLD_CAR_DAYS
+    except (TypeError, ValueError):
+        return ""
+    return ("확인 필요: 옛 차는 폴더 이름에 시동됨·시동안됨을 넣어 주세요 (예: 20230417 청주 흥덕구 아반떼 08년 시동됨)" if old else "")
+
+
 def safe_label(name: str) -> str:
-    """보고·저장소 목록에 적을 폴더 이름. 차번호·전화번호 꼴이 섞였으면 이름 대신 '(이름에 번호가 있어 숨김)'."""
+    """보고·저장소 목록에 적을 폴더 이름. 차번호·전화번호 꼴이 섞였으면 이름 대신 '(이름에 번호가 있어 숨김)'.
+    따로 떨어져 적힌 거래 날짜(20230417 · 2023-04-17)는 번호로 보지 않는다(2026-12-02)."""
     import ledger_read as L
-    return "(이름에 번호가 있어 숨김)" if re.search(r"\d{2,3}\s?[가-힣]\s?\d{4}|\d{3,4}-?\d{4}", name) or L.CAR_BAD_RE.search(name) else name
+    rest = FOLDER_DATE_RE.sub(" ", name)
+    return "(이름에 번호가 있어 숨김)" if re.search(r"\d{2,3}\s?[가-힣]\s?\d{4}|\d{3,4}-?\d{4}", rest) or L.CAR_BAD_RE.search(rest) else name
 
 
 def folder_draft(folder: Path, files: list[Path], rows: list[dict], names: set[str], index: list[dict]) -> tuple[dict | None, dict]:
@@ -322,12 +364,27 @@ def folder_draft(folder: Path, files: list[Path], rows: list[dict], names: set[s
     ① 이미 만든 사례와 하나만 맞으면 그 사례에 사진만 붙인다(붙일사례) ② 아니면 새 차: 기록부에서 하나만 맞으면 그 지역,
     없으면 폴더 이름의 지역(시·군·구까지 정해질 때) ③ 못 정하면 초안 없이 보류 이유만."""
     parsed = parse_folder_name(folder.name, rows, names)
-    days = [shot_day(p) for p in files if kind_of(p) in ("image", "video")] or [upload_time(files[0])[:10]]
-    day = max(set(days), key=days.count)
+    media = [p for p in files if kind_of(p) in ("image", "video")]
+    days = [shot_day(p) for p in media] or [upload_time(files[0])[:10]]
+    memo = folder_memo(folder)
+    memo_day = str(memo.get("날짜") or "").strip()
+    memo_day = memo_day if re.fullmatch(r"\d{4}-\d{2}-\d{2}", memo_day) else ""
+    old = "" if (memo_day or parsed["date"]) else old_shot_day(media)
+    # 같은 차·기록부를 맞춰 볼 날: 병한님이 알려 준 거래 날짜(메모 → 폴더 이름) → 옛 사진의 촬영 날짜 → 가장 많은 촬영 날짜
+    day = memo_day or parsed["date"] or old or max(set(days), key=days.count)
     info = {"folder": safe_label(folder.name), "parsed": parsed, "shot_day": day}
     base = {"시동": "", "운행": "", "상황": "", "처리": "", "차번호": "", "압류": "", "등록증": [], "조회": [], "보류": ""}
     plain = dict(base)  # 사진 붙이기 초안에는 폴더 메모를 넣지 않는다(그 사례에 이미 있음)
-    base.update(folder_memo(folder))
+    base.update(memo)
+    # 새 차의 거래 날짜·시동(2026-12-02): 폴더 메모가 먼저, 없으면 폴더 이름 → 옛 사진의 촬영 날짜. 다 없으면 지금처럼 올린 날(apply).
+    if memo_day:
+        info["date"], info["date_from"] = memo_day, "폴더 메모"
+    elif parsed["date"] or old:
+        base["날짜"] = parsed["date"] or old
+        info["date"], info["date_from"] = base["날짜"], "폴더 이름" if parsed["date"] else "촬영 날짜"
+    for key, val in (("시동", parsed["start"]), ("운행", parsed["drive"])):
+        if val and not str(base.get(key) or "").strip():
+            base[key] = val
     if not parsed["car"]:
         info["hold"] = "확인 필요: 폴더 이름에서 차종을 못 찾음 (예: 탁송기사 대구 북구 02년 아반떼)"
         return None, info
@@ -355,7 +412,7 @@ def folder_draft(folder: Path, files: list[Path], rows: list[dict], names: set[s
             return {**base, "지역": " ".join(x for x in (region["sido"], region["sigungu"], region["dong"]) if x),
                     "지역근거": "기록부", "차종": parsed["car"], "연식": parsed["year"] or h["연식"]}, info
     region = folder_region(parsed, rows)
-    if region and (why := new_car_hold(region, parsed["year"], rows)):
+    if region and (why := new_car_hold(region, parsed["year"], rows) or old_car_hold(day, base)):
         info["hold"] = why
         return None, info
     if region:
@@ -411,6 +468,25 @@ def video_gps(p: Path):
 
 def shot_day(p: Path) -> str:
     """촬영 날짜(YYYY-MM-DD): 사진 EXIF DateTimeOriginal → DateTime, 영상 creation_time, 없으면 올린 날(2026-11-05)."""
+    return meta_day(p) or upload_time(p)[:10]
+
+
+def old_shot_day(files: list[Path]) -> str:
+    """옛 사진 묶음의 촬영 날짜(2026-12-02): 파일에 적힌 촬영 날짜 가운데 가장 많은 날이 올린 날보다 OLD_SHOT_DAYS 넘게
+    앞서면 그 날, 아니면 "". 옛 사진을 오늘 올려도 오늘 날짜의 사례가 되지 않게 한다."""
+    days = [d for p in files if (d := meta_day(p))]
+    if not days:
+        return ""
+    day = max(set(days), key=days.count)
+    try:
+        gap = (date.fromisoformat(min(upload_time(p)[:10] for p in files)) - date.fromisoformat(day)).days
+    except ValueError:
+        return ""
+    return day if gap > OLD_SHOT_DAYS else ""
+
+
+def meta_day(p: Path) -> str:
+    """파일에 적힌 촬영 날짜(YYYY-MM-DD): 사진 EXIF DateTimeOriginal → DateTime, 영상 creation_time. 없으면 ""."""
     try:
         if kind_of(p) == "image":
             from PIL import Image
@@ -425,7 +501,8 @@ def shot_day(p: Path) -> str:
                 return v[:10]
     except Exception:
         pass
-    return upload_time(p)[:10]
+    return ""
+
 
 def near_partner(lat: float, lon: float) -> str:
     for pt in load_json(PARTNERS, default=[]) or []:
@@ -599,7 +676,8 @@ def cmd_scan(args) -> None:
         if g.get("attach"):
             print(f"     이미 만든 사례 {g['attach']} 에 사진만 붙임(answer.json 초안 씀, 붙일사례)")
         elif g.get("folder") and not g.get("hold"):
-            print("     새 차(answer.json 초안 씀, 지역근거 " + ("기록부" if g.get("ledger") else "폴더이름") + ")")
+            print("     새 차(answer.json 초안 씀, 지역근거 " + ("기록부" if g.get("ledger") else "폴더이름")
+                  + (f", 거래 날짜 {g['date']} — {g['date_from']}에서" if g.get("date") else "") + ")")
         if g.get("hold"):
             print(f"     {g['hold']} (폴더는 인박스에 그대로 둠)")
         if g.get("ledger"):
