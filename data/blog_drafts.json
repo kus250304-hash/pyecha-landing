@@ -8,5 +8,37 @@
  },
  "dead_drafts": [
   "docs/blog-drafts/2026-11-05/4_전주.md"
+ ],
+ "outside_posts": [
+  {
+   "file": "docs/fable-2026-12-01/blog-photo-samples/1_시흥.md",
+   "on": "2026-12-11",
+   "written": "2026-12-01"
+  },
+  {
+   "file": "docs/fable-2026-12-01/blog-photo-samples/6_부평.md",
+   "on": "2026-12-12",
+   "written": "2026-12-01"
+  },
+  {
+   "file": "docs/fable-2026-12-01/blog-photo-samples/3_천안동남구.md",
+   "on": "2026-12-13",
+   "written": "2026-12-01"
+  },
+  {
+   "file": "docs/fable-2026-12-01/blog-photo-samples/2_인천검단구.md",
+   "on": "2026-12-14",
+   "written": "2026-12-01"
+  },
+  {
+   "file": "docs/fable-2026-12-01/blog-photo-samples/5_완도.md",
+   "on": "2026-12-15",
+   "written": "2026-12-01"
+  },
+  {
+   "file": "docs/fable-2026-12-01/blog-photo-samples/4_수원권선구.md",
+   "on": "2026-12-16",
+   "written": "2026-12-01"
+  }
  ]
 }
