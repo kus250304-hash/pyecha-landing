@@ -20,8 +20,8 @@
   3. 구글 색인     커밋 제목 "GSC index check (날짜): … indexed A/B" 의 A 가 7일 전보다 10 넘게 줄면 고장,
                    이 커밋이 3일 넘게 없으면 고장
   4. 랜딩 생성     오늘 "Add N region pages (오늘)" 커밋이 없으면 고장("Add 0" 도 정상 — 동 0장은 11/11 결정)
-  5. 낮 12시 PC    아침 판은 어제, 저녁 판은 오늘 날짜의 "GA4 sources (날짜)" 나 "GSC index check (날짜)" 커밋이 없으면 고장
-  6. 낮 1시 40분 PC 같은 날짜의 "Log landing inquiries (날짜)" 커밋이 없으면 고장
+  5. 낮 12시 PC    오후 1시가 지났으면 오늘, 아니면 어제 날짜의 "GA4 sources (날짜)" 나 "GSC index check (날짜)" 커밋이 없으면 고장
+  6. 낮 1시 40분 PC 오후 2시 30분이 지났으면 오늘, 아니면 어제 날짜의 "Log landing inquiries (날짜)" 커밋이 없으면 고장
   7. PC 상태 기록  data/pc_health.json 의 written 이 오늘·어제가 아니면 고장. mode 가 "alert" 일 때만 problems 줄도 고장
                    (mode "observe" 동안은 기준이 실제 PC 와 맞는지 보는 기간이라 세지 않음 — pc_health.py 맨 위)
   예약 작업 실패(8번)는 예약 작업 쪽(list_triggers)이 본다.
@@ -126,7 +126,13 @@ def naver_avg(days: dict, last: date, n: int = 7):
 def run(now: datetime, deploy: bool = True) -> dict:
     today = now.date()
     morning = now.hour < 12
-    pc_day = today - timedelta(days=1) if morning else today   # 낮 PC 작업을 볼 날짜
+
+    def due_day(hh: int, mm: int) -> date:
+        """그 작업이 끝났어야 할 시각(여유 포함)이 지났으면 오늘, 아니면 어제 것을 본다(낮 12~2시에 돌려도 가짜 고장이 안 나게)."""
+        return today if (now.hour, now.minute) >= (hh, mm) else today - timedelta(days=1)
+
+    noon_day = due_day(13, 0)     # 낮 12시 10분 무렵 PC 작업(커밋은 12시 20~50분에 옴)
+    case_day = due_day(14, 30)    # 낮 1시 40분 PC 작업(커밋은 1시 40분~2시에 옴)
     faults, seen = [], []
 
     def fault(what: str, since: str, todo: str):
@@ -196,22 +202,23 @@ def run(now: datetime, deploy: bool = True) -> dict:
             fault("랜딩 생성 커밋 없음", f"마지막 {hm(prev[0]) if prev else '없음'}", "클로드가 볼게요(매일 아침 루틴)")
 
         # 5. 낮 12시 PC 작업(구글 색인 확인 + GA4)
-        p = pc_day.isoformat()
+        p = noon_day.isoformat()
         hit = first(rows, lambda s: s.startswith((f"GA4 sources ({p})", f"GSC index check ({p})")))
         if hit:
             seen.append(f"낮 12시 PC 작업({hm(hit[0])})")
         else:
             prev = first(rows, lambda s: s.startswith(("GA4 sources (", "GSC index check (")))
-            fault(f"낮 12시 PC 작업 안 돎({mmdd(pc_day)})", f"마지막 {hm(prev[0]) if prev else '없음'}",
+            fault(f"낮 12시 PC 작업 안 돎({mmdd(noon_day)})", f"마지막 {hm(prev[0]) if prev else '없음'}",
                   "병한님: PC가 켜져 있고 클로드 앱이 열려 있었는지")
 
         # 6. 낮 1시 40분 PC 작업(사례 가져오기)
+        p = case_day.isoformat()
         hit = first(rows, lambda s: s.startswith(f"Log landing inquiries ({p})"))
         if hit:
             seen.append(f"낮 1시 40분 PC 작업({hm(hit[0])})")
         else:
             prev = first(rows, lambda s: s.startswith("Log landing inquiries ("))
-            fault(f"낮 1시 40분 PC 작업 안 돎({mmdd(pc_day)})", f"마지막 {hm(prev[0]) if prev else '없음'}",
+            fault(f"낮 1시 40분 PC 작업 안 돎({mmdd(case_day)})", f"마지막 {hm(prev[0]) if prev else '없음'}",
                   "병한님: PC가 켜져 있고 클로드 앱이 열려 있었는지")
 
     # 7. PC 상태 기록
