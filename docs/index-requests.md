@@ -1660,3 +1660,16 @@
 - https://pyecha119.com/gu/%EC%84%9C%EC%B2%9C%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/서천군-폐차장.html (바뀜: 2026-11-30 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EC%95%84%EC%82%B0%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/아산시-폐차장.html (바뀜: 2026-11-30 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EC%97%AC%EC%A3%BC%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/여주시-폐차장.html (바뀜: 2026-11-30 본문 바뀜(구·시군))
+
+## 2026-12-02 네이버
+
+- https://pyecha119.com/pages/incheon-yeonsu-yeonsu.html — pages/incheon-yeonsu-yeonsu.html (반응: 최근 7일 폼 2)
+- https://pyecha119.com/gu/%EA%B2%BD%EC%82%B0%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/경산시-폐차장.html (반응: 최근 7일 전화 1)
+- https://pyecha119.com/guide/%EA%B3%A0%EC%B3%90-%ED%83%88%EA%B9%8C-%ED%8F%90%EC%B0%A8%ED%95%A0%EA%B9%8C.html — guide/고쳐-탈까-폐차할까.html (바뀜: 2026-12-01 본문 바뀜(안내))
+- https://pyecha119.com/guide/%EB%B0%A9%EC%B9%98%EC%B0%A8-%EC%98%A4%EB%9E%98-%EC%84%B8%EC%9B%8C%EB%91%94-%EC%B0%A8.html — guide/방치차-오래-세워둔-차.html (바뀜: 2026-12-01 본문 바뀜(안내))
+- https://pyecha119.com/guide/%EC%83%81%EC%86%8D%EC%B0%A8-%EB%B2%95%EC%9D%B8%EC%B0%A8-%EC%84%9C%EB%A5%98.html — guide/상속차-법인차-서류.html (바뀜: 2026-12-01 본문 바뀜(안내))
+- https://pyecha119.com/guide/%EC%8B%9C%EB%8F%99-%EC%95%88-%EA%B1%B8%EB%A6%AC%EB%8A%94-%EC%B0%A8.html — guide/시동-안-걸리는-차.html (바뀜: 2026-12-01 본문 바뀜(안내))
+- https://pyecha119.com/guide/%EC%A1%B0%EA%B8%B0%ED%8F%90%EC%B0%A8-%EC%A7%80%EC%9B%90-%EC%95%88%EB%82%B4.html — guide/조기폐차-지원-안내.html (바뀜: 2026-12-01 본문 바뀜(안내))
+- https://pyecha119.com/gu/%EA%B4%80%EC%95%85%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/관악구-폐차장.html (바뀜: 2026-12-01 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B4%91%EC%A3%BC%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/광주시-폐차장.html (바뀜: 2026-12-01 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B4%91%EC%A7%84%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/광진구-폐차장.html (바뀜: 2026-12-01 본문 바뀜(구·시군))

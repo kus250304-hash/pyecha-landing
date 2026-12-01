@@ -3784,6 +3784,21 @@
       }
      ]
     }
+   },
+   {
+    "dong": "현암동",
+    "line": "여주시 수상센터가 있는 현암동도 차가 서 있는 곳까지 기사가 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-02",
+     "items": [
+      {
+       "name": "여주시 수상센터",
+       "evidence": "관광 정보(koreacharts) 페이지를 열어 봄: 여주시 수상센터 주소 경기도 여주시 강변북로 163 (현암동)",
+       "url": "https://info.koreacharts.com/tour/2781718/contents.html",
+       "grade": "opened"
+      }
+     ]
+    }
    }
   ]
  },
