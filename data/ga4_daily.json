@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-11-30T12:26+09:00",
+ "updated": "2026-12-01T12:24+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -5545,34 +5545,46 @@
     "네이버": {
      "quote_submit": 1,
      "call_click": 0,
-     "sms_click": 1
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
     }
    },
    "totals": {
     "sessions": 19,
     "quote_submit": 1,
     "call_click": 0,
-    "sms_click": 1
+    "sms_click": 1,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0
    },
    "sources": [
     {
@@ -5694,34 +5706,46 @@
     "네이버": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
     }
    },
    "totals": {
     "sessions": 12,
     "quote_submit": 0,
     "call_click": 0,
-    "sms_click": 0
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0
    },
    "sources": [
     {
@@ -5787,6 +5811,237 @@
     },
     {
      "page": "/guide/차령초과-폐차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    }
+   ]
+  },
+  "2026-11-30": {
+   "sessions": {
+    "네이버": 30,
+    "구글": 0,
+    "유튜브": 2,
+    "직접": 0,
+    "기타": 4
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 2,
+     "call_click": 1,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "유튜브": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "기타": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    }
+   },
+   "totals": {
+    "sessions": 36,
+    "quote_submit": 2,
+    "call_click": 1,
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 19
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 11
+    },
+    {
+     "source": "(not set) / (not set)",
+     "sessions": 4
+    },
+    {
+     "source": "youtube.com / referral",
+     "sessions": 2
+    }
+   ],
+   "pages": [
+    {
+     "page": "/pages/incheon-yeonsu-yeonsu.html",
+     "quote_submit": 2,
+     "call_click": 0
+    },
+    {
+     "page": "/gu/경산시-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    }
+   ],
+   "landing": [
+    {
+     "page": "(not set)",
+     "bucket": "기타",
+     "sessions": 4
+    },
+    {
+     "page": "(not set)",
+     "bucket": "네이버",
+     "sessions": 3
+    },
+    {
+     "page": "/",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/gu/달서구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/",
+     "bucket": "유튜브",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/강원-고성군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/검단구-폐차장.html",
+     "bucket": "유튜브",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/경산시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/계양구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/고양시-덕양구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/공주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/나주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/부평구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/삼척시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/서초구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/성주군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/세종-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/순창군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/예천군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/울산-북구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/울산-중구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/의왕시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/창원시-진해구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/칠곡군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/조기폐차-지원-안내.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/busan-namgu-yongho.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeongnam-jinju-juyak.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/incheon-junggu-sa.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/incheon-yeonsu-yeonsu.html",
      "bucket": "네이버",
      "sessions": 1
     }
