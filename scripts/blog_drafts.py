@@ -379,6 +379,19 @@ def stock_from_pc(rec: dict, state: dict) -> list[dict]:
             and (draft_key(d) in waiting or (d["date"] and d["date"] >= day and draft_key(d) not in done))]
 
 
+def stock_now(state: dict) -> tuple[list[dict], dict | None, str]:
+    """(안 나간 초안, 공개 목록, 첫 줄에 덧붙일 말). 공개 목록(RSS)을 못 읽는 곳(클라우드)에서는 PC 가 낮에 적어 둔 기록으로 세고,
+    그것도 없으면 최근 21일 초안으로 어림한다."""
+    pub = public_posts()
+    if pub is not None:
+        return stock_rows(pub, state), pub, ""
+    rec = pc_record()
+    if rec:
+        w = rec["written"]
+        return stock_from_pc(rec, state), pub, f" — PC 기록({w.month}/{w.day} {w:%H:%M}) 기준(예약만 걸린 글은 '안 나감'에 들어 있음)"
+    return stock_rows(pub, state), pub, " — 공개 목록을 못 읽어 최근 21일 초안으로 어림"
+
+
 def region_of_draft(d: dict, by_slug: dict) -> str:
     c = by_slug.get(d["slug"])
     return prefix(c["sido"], c["sigungu"]) if c else d["region"]
@@ -445,9 +458,8 @@ def cmd_next(n: int) -> None:
     cs = cases()
     by_slug = {c["slug"]: c for c in cs}
     drafts = all_drafts()
-    pub = public_posts()
-    stock = stock_rows(pub, state)
-    print(f"쌓인 초안(안 나감) {len(stock)}편 / 한도 {STOCK_CAP}편" + ("" if pub is not None else " — 공개 목록을 못 읽어 최근 21일 초안으로 어림"))
+    stock, pub, note = stock_now(state)
+    print(f"쌓인 초안(안 나감) {len(stock)}편 / 한도 {STOCK_CAP}편" + note)
     if len(stock) >= STOCK_CAP:
         print("대상 0건: 한도가 차서 오늘은 쓰지 않습니다.")
         return
@@ -584,11 +596,9 @@ def cmd_next_photo(n: int) -> None:
     cs = cases()
     by_slug = {c["slug"]: c for c in cs}
     drafts = all_drafts()
-    pub = public_posts()
-    stock = stock_rows(pub, state)
+    stock, pub, note = stock_now(state)
     pstock = [d for d in stock if d["kind"] == "photo"]
-    print(f"쌓인 초안(안 나감) {len(stock)}편 / 한도 {STOCK_CAP}편 · 그중 사진 글 {len(pstock)}편 / 한도 {PHOTO_STOCK_CAP}편"
-          + ("" if pub is not None else " — 공개 목록을 못 읽어 최근 21일 초안으로 어림"))
+    print(f"쌓인 초안(안 나감) {len(stock)}편 / 한도 {STOCK_CAP}편 · 그중 사진 글 {len(pstock)}편 / 한도 {PHOTO_STOCK_CAP}편" + note)
     if len(stock) >= STOCK_CAP or len(pstock) >= PHOTO_STOCK_CAP:
         print("대상 0건: 한도가 차서 오늘은 사진 글을 쓰지 않습니다.")
         return
