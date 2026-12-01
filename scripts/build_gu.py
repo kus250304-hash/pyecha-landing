@@ -440,6 +440,13 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], groups: dict
                if deep and worry_line(c) else "")  # 깊은 구: 깊은 사례의 걱정 한 줄
             + f'<span>{esc(" ".join(x for x in (c["sigungu"] or SIDO_SHORT[sido], c["dong"]) if x))} 작업 사례'
             + (f' · {esc(c["date"])}' if c.get("date") else "") + "</span></li>" for c in nearby) + "</ul>") if nearby else ""
+        # 카드(MAX_CASES 건)에 못 든 그 구 사례는 "지난 사례" 목록으로 잇는다(2026-12-01, 12월 사이트 점검의 고아 페이지 1장:
+        # 경기 광주시 사례 9건 가운데 가장 오래된 것이 어디에도 안 걸려 있었음). 가까운 지역 사례와 같은 모양(제목 링크 + 지역·날짜)
+        older = my_cases[MAX_CASES:]
+        older_html = (f'<h3 class="nearby-title">{esc(gu)} 지난 사례</h3><ul class="nearby-cases">' + "".join(
+            f'<li><a href="../cases/{esc(c["slug"])}.html">{esc(c["title"])}</a>'
+            f'<span>{esc(" ".join(x for x in (c["sigungu"] or SIDO_SHORT[sido], c["dong"]) if x))} 작업 사례'
+            + (f' · {esc(c["date"])}' if c.get("date") else "") + "</span></li>" for c in older) + "</ul>") if older else ""
         # 구마다 다른 질문 3개 + 실제 통화 FAQ 풀에서 4개(2026-10-03)
         # 조기폐차 공고가 확인된 시·도(2026-11-12, data/early_scrap_notices.json)는 안심 FAQ 바로 뒤에 조기폐차 FAQ 3개.
         # 지역 FAQ 답에 공고 마감일이 있으면 마감 다음 날부터 "마감했습니다" 답으로(2026-11-13, early_scrap.closed_faqs)
@@ -498,7 +505,7 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], groups: dict
             "DONG_LIST_HTML": dong_list,
             "OTHER_DONGS_HTML": other_html,
             "AREA_NOTES_HTML": area_notes_html(g, gu, esc),  # 깊은 구: 주민 많은 읍·면·동 한 줄(2026-11-18)
-            "NEARBY_CASES_HTML": nearby_html,
+            "NEARBY_CASES_HTML": nearby_html + older_html,
             # 최근 진행한 차·손님 후기(2026-11-05, scripts/proof_blocks.py, 기록 0건이면 빈칸)
             "PROOF_HTML": proof_blocks.gu_html(sido, sigungu),
             "FAQ_HTML": faq_html,
