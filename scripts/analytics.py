@@ -82,10 +82,14 @@ BODY_END = "<!-- naver-analytics:end -->"
 
 
 def body_end_html(cfg: dict) -> str:
-    """</body> 바로 앞에 넣을 네이버 애널리틱스 기본 스크립트(2026-10-10). naver_analytics_id 가 비면 빈 문자열."""
+    """</body> 바로 앞에 넣을 네이버 애널리틱스 기본 스크립트(2026-10-10). naver_analytics_id 가 비면 빈 문자열.
+    견적 폼 막이(scripts/form_guard.py, site_config 의 form_guard 가 true 일 때만)도 같은 표시 안에 넣는다 —
+    맨 위 폴더 페이지(index·thanks·privacy)는 이 표시 사이를 통째로 갈아 끼우므로 표시 밖에 두면 빌드할 때마다 겹쳐 쌓인다."""
+    import form_guard
+    guard = form_guard.script_html(cfg)
     naver = (cfg.get("naver_analytics_id") or "").strip()
     if not naver:
-        return ""
+        return "\n".join([BODY_START, guard, BODY_END]) if guard else ""
     return "\n".join([BODY_START,
                       # wcslog.js 를 <script src> 로 두면(async 여도) 처음부터 받아 와 모바일 LCP 가 약 1.5초 → 3.2초로 늘어,
                       # 페이지가 다 뜨고(load) 제목 글꼴까지 그려진 뒤 1초 있다가 불러오고, 다 온 뒤 wcs_do() 를 부른다
@@ -94,8 +98,8 @@ def body_end_html(cfg: dict) -> str:
                       "(function(){function L(){var s=document.createElement('script');s.async=true;s.src='https://wcs.pstatic.net/wcslog.js';"
                       "s.onload=function(){if(window.wcs){wcs_do();}};document.body.appendChild(s);}"
                       "function W(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){setTimeout(L,1000);});}"
-                      "if(document.readyState==='complete')W();else window.addEventListener('load',W);})();</script>",
-                      BODY_END])
+                      "if(document.readyState==='complete')W();else window.addEventListener('load',W);})();</script>"]
+                     + ([guard] if guard else []) + [BODY_END])
 
 
 def region_name(sido_short: str, *parts: str) -> str:

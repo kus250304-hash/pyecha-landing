@@ -1009,6 +1009,23 @@ def check_lead_hook(cfg: dict) -> list[str]:
     return problems
 
 
+def check_form_guard(cfg: dict) -> list[str]:
+    """견적 폼 막이(scripts/form_guard.py, 2026-12-01): site_config 의 form_guard 가 true 면 폼 스크립트가 있는 모든 페이지와
+    접수 화면에 정확히 1개, false 면 어느 페이지에도 없어야 한다(켜고 끈 뒤 빌드를 빼먹지 않게)."""
+    import form_guard
+    on = form_guard.enabled(cfg)
+    problems = []
+    for f in html_files():
+        text = f.read_text(encoding="utf-8")
+        n = text.count(form_guard.MARK)
+        rel = f.relative_to(ROOT).as_posix()
+        if not on and n:
+            problems.append(f"{rel}: form_guard 가 꺼져 있는데 폼 막이 스크립트가 있음 (빌드 다시 실행)")
+        elif on and ("function formatPhone" in text or rel == "thanks.html") and n != 1:
+            problems.append(f"{rel}: 폼 막이 스크립트가 정확히 1개 있어야 함(지금 {n}개, 빌드 다시 실행)")
+    return problems
+
+
 # 손님이 묻지 않는 지역 FAQ(2026-10-22 눈가리개 감사 11번). 새 페이지는 이런 질문을 쓰지 않는다(docs/daily-routine-prompt.md)
 FAQ_BAD_RE = re.compile(r"(방문|서비스|출장)\s*가능한\s*지역인가요|가능 지역인가요|실제\s*(방문|서비스)\s*가능한")
 
@@ -1328,6 +1345,7 @@ def main() -> None:
         errors.extend(check_sido_links())
         errors.extend(check_phone_links(site_cfg))
         errors.extend(check_lead_hook(site_cfg))
+        errors.extend(check_form_guard(site_cfg))
         warnings.extend(check_dong_wording(regions))
         # 사례 글 틀 v2(2026-10-23): 깊은/얇은 사례와 noindex·사이트맵·rss, 새 칸 금지 표현, 같은 문장 5장 이상 반복(경고)
         case_errors, case_warnings = check_case_story()

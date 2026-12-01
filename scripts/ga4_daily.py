@@ -55,7 +55,10 @@ RUN_URL = "https://analyticsdata.googleapis.com/v1beta/properties/{pid}:runRepor
 # 둘 다 sms_click 에도 들어가 있으므로 문의 행동으로 볼 문자 누름 = sms_click − thanks_sms_click. 옛 날짜에는 이 두 칸이 없다(.get 으로 읽기)
 BASE_EVENTS = ["quote_submit", "call_click", "sms_click"]
 EXIT_EVENTS = ["estimate_sms_click", "thanks_sms_click"]
-EVENTS = BASE_EVENTS + EXIT_EVENTS
+# 견적 폼 막이에 걸린 횟수(2026-12-01, scripts/form_guard.py — site_config 의 form_guard 가 켜진 뒤에만 생긴다):
+# guard_phone = 연락처가 번호 꼴이 아님, guard_fast = 열자마자 누름, guard_many = 10분 안에 되풀이. 문의 행동 합에는 넣지 않는다
+GUARD_EVENTS = ["guard_phone", "guard_fast", "guard_many"]
+EVENTS = BASE_EVENTS + EXIT_EVENTS + GUARD_EVENTS
 BUCKETS = ["네이버", "구글", "유튜브", "직접", "기타"]
 WEEK = "월화수목금토일"
 PAGE_TOP = 20
@@ -241,6 +244,8 @@ def report(today: date) -> None:
     parts = " · ".join(f"{b} {s[b]}" for b in BUCKETS[:4]) + (f" · 기타 {s['기타']}" if s["기타"] else "")
     exits = "".join(f" · {label} {t[e]}" for e, label in (("estimate_sms_click", "견적서 문자 출구"), ("thanks_sms_click", "접수 화면 사진 문자"))
                     if t.get(e))  # 전환 변경 #3 출구 누름(2026-11-19), 문자 클릭 안에 이미 들어 있는 수
+    exits += "".join(f" · {label} {t[e]}" for e, label in (("guard_phone", "폼 막힘(번호 꼴)"), ("guard_fast", "폼 막힘(너무 빠름)"),
+                                                          ("guard_many", "폼 막힘(되풀이)")) if t.get(e))  # 견적 폼 막이(2026-12-01)
     print(f"어디서 왔나({when}, 방문 세션): {parts} "
           f"(폼 전송 {t['quote_submit']} · 전화 클릭 {t['call_click']} · 문자 클릭 {t['sms_click']}{exits})")
     base = lambda b: sum(day["events"][b].get(e, 0) for e in BASE_EVENTS)  # noqa: E731  출구 누름은 문자 클릭과 겹치므로 합에 넣지 않는다
