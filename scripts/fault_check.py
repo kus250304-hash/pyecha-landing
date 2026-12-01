@@ -1,0 +1,258 @@
+"""
+고장 점검 계산(2026-12-01, 클로드 예약 작업 "폐차 고장 점검 (아침·저녁)" 2차 판이 부른다).
+
+왜: 1차 판(11/17) 지시문은 PC 폴더를 원격 기기 도구로 직접 읽으려 했는데, 그 예약 작업은 클라우드에서 돌아 PC 폴더를
+읽을 수 없었다. 그래서 11/28 무렵부터 날마다 "⚠ 고장 1건: PC 폴더 못 읽음" 가짜 경보가 떴다(PC 작업은 실제로 정상).
+11/24 설계(CLAUDE.md "고장 점검·PC 상태 기록")대로, PC 쪽은 PC가 저장소에 올리는 data/pc_health.json 으로만 보고,
+문의가 들어오는 길과 검색 노출을 먼저 본다. 계산은 이 스크립트가 하고, 예약 작업은 결과를 캘린더에 옮기기만 한다
+(말로 된 지시문이 숫자를 세다 틀리는 일을 막으려는 것).
+
+사용법
+  python3 scripts/fault_check.py                      지금 시각(한국) 기준 고장 목록
+  python3 scripts/fault_check.py --now 2026-12-01T17:12   시각을 정해서(시험용)
+  python3 scripts/fault_check.py --json               결과를 json 한 덩어리로
+  python3 scripts/fault_check.py --no-deploy          배포 확인(gh api)을 건너뜀(시험용)
+
+볼 것(순서 = 중요한 순서, 11/24 병한님 "본질은 문의·전환, 노출 조심")
+  1. 사이트 배포   main 최신 커밋의 GitHub Pages 배포(check-runs 의 deploy)가 실패면 고장. 진행 중은 정상
+  2. 네이버 방문   data/ga4_daily.json 의 네이버 휴대폰 검색(m.search.naver.com) 방문 7일 하루 평균이
+                   8 아래거나 그 앞 7일의 60% 아래면 고장(구멍 날은 빼고 나눔 — ga4_daily.naver_mobile_avg 와 같은 규칙)
+  3. 구글 색인     커밋 제목 "GSC index check (날짜): … indexed A/B" 의 A 가 7일 전보다 10 넘게 줄면 고장,
+                   이 커밋이 3일 넘게 없으면 고장
+  4. 랜딩 생성     오늘 "Add N region pages (오늘)" 커밋이 없으면 고장("Add 0" 도 정상 — 동 0장은 11/11 결정)
+  5. 낮 12시 PC    아침 판은 어제, 저녁 판은 오늘 날짜의 "GA4 sources (날짜)" 나 "GSC index check (날짜)" 커밋이 없으면 고장
+  6. 낮 1시 40분 PC 같은 날짜의 "Log landing inquiries (날짜)" 커밋이 없으면 고장
+  7. PC 상태 기록  data/pc_health.json 의 written 이 오늘·어제가 아니면 고장. mode 가 "alert" 일 때만 problems 줄도 고장
+                   (mode "observe" 동안은 기준이 실제 PC 와 맞는지 보는 기간이라 세지 않음 — pc_health.py 맨 위)
+  예약 작업 실패(8번)는 예약 작업 쪽(list_triggers)이 본다.
+
+- 읽기만 한다. 파일을 쓰지 않는다. 손님 이름·전화·차번호·금액은 읽지도 쓰지도 않는다.
+- 저장소 목록(git log)은 이 스크립트가 있는 저장소에서 읽는다. 예약 작업은 매번 새로 받은 저장소에서 돌린다
+  (WebFetch 로 GitHub 를 읽으면 옛 사본이 돌아와 2026-11-18~23 가짜 고장이 떴음).
+- 무엇을 확인하지 못하면 "확인 못 함" 줄로 고장 목록에 넣는다(조용히 넘어가지 않음).
+- 종료 코드는 늘 0 이다.
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+KST = timezone(timedelta(hours=9))
+REPO = "kus250304-hash/pyecha-landing"
+WEEK = "월화수목금토일"
+
+NAVER_MOBILE = "m.search.naver.com / referral"   # ga4_daily.NAVER_MOBILE 과 같은 글자
+NAVER_ALERT = 8          # 7일 하루 평균이 이 아래면 고장(docs/current-rules.md 안전장치)
+NAVER_DROP = 0.6         # 그 앞 7일의 이 비율 아래면 고장
+GSC_DROP = 10            # 색인 수가 7일 전보다 이만큼 넘게 줄면 고장
+GSC_STALE_DAYS = 3       # 색인 확인 커밋이 이 날 수보다 오래 없으면 고장
+GA4_STALE_DAYS = 3       # GA4 자료의 마지막 날이 이보다 오래되면 네이버 방문은 "확인 못 함"(5번이 같이 뜸)
+
+GSC_RE = re.compile(r"GSC index check \((\d{4}-\d{2}-\d{2})\).*?indexed (\d+)/(\d+)")
+
+
+def mmdd(d: str | date) -> str:
+    x = date.fromisoformat(d) if isinstance(d, str) else d
+    return f"{x.month}/{x.day}({WEEK[x.weekday()]})"
+
+
+def hm(when: str) -> str:
+    """'2026-11-30 12:26' → '11/30 12:26'."""
+    return f"{int(when[5:7])}/{int(when[8:10])} {when[11:]}" if len(when) >= 16 else when
+
+
+def git_log(n: int = 600) -> list[tuple[str, str]]:
+    """(한국 시각 'YYYY-MM-DD HH:MM', 커밋 첫 줄) 목록, 최신부터."""
+    out = subprocess.run(
+        ["git", "-C", str(ROOT), "log", f"-{n}", "--date=format-local:%Y-%m-%d %H:%M", "--format=%ad\t%s"],
+        capture_output=True, text=True, env={**os.environ, "TZ": "Asia/Seoul"}, timeout=60)
+    if out.returncode != 0:
+        raise RuntimeError(out.stderr.strip()[:200])
+    rows = []
+    for line in out.stdout.splitlines():
+        when, _, subj = line.partition("\t")
+        rows.append((when, subj))
+    return rows
+
+
+def first(rows, pred):
+    """조건에 맞는 가장 최신 커밋 (시각, 제목) 또는 None."""
+    return next(((w, s) for w, s in rows if pred(s)), None)
+
+
+def check_deploy() -> tuple[str, str]:
+    """(상태, 설명). 상태: ok | fault | unknown."""
+    try:
+        sha = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True,
+                             timeout=20).stdout.strip()
+        out = subprocess.run(["gh", "api", f"repos/{REPO}/commits/{sha}/check-runs",
+                              "--jq", '[.check_runs[] | select(.name=="deploy") | {status, conclusion, completed_at}]'],
+                             capture_output=True, text=True, timeout=60)
+        if out.returncode != 0:
+            return "unknown", "배포 상태를 못 읽음(gh api)"
+        runs = json.loads(out.stdout or "[]")
+    except Exception as e:  # gh 가 없거나 시간 초과
+        return "unknown", f"배포 상태를 못 읽음({type(e).__name__})"
+    if not runs:
+        return "ok", "최신 반영의 배포가 아직 시작 전"
+    r = runs[0]
+    if r.get("status") != "completed":
+        return "ok", "최신 반영 배포 진행 중"
+    when = ""
+    if r.get("completed_at"):
+        t = datetime.fromisoformat(r["completed_at"].replace("Z", "+00:00")).astimezone(KST)
+        when = f"{t.month}/{t.day} {t:%H:%M}"
+    if r.get("conclusion") == "success":
+        return "ok", f"배포 성공 {when}"
+    return "fault", f"최신 반영의 사이트 배포가 실패({r.get('conclusion')}, {when})"
+
+
+def naver_avg(days: dict, last: date, n: int = 7):
+    """ga4_daily.naver_mobile_avg 와 같은 규칙: last 까지 n 일, 구멍 날(세션 0 + 출처 없음) 빼고 하루 평균. 모자라면 None."""
+    ks = [(last - timedelta(days=i)).isoformat() for i in range(n)]
+    if any(k not in days for k in ks):
+        return None
+    hole = lambda d: not d.get("sources") and not (d.get("totals") or {}).get("sessions")  # noqa: E731
+    good = [k for k in ks if not hole(days[k])]
+    if len(good) < n - 2:
+        return None
+    return sum(s["sessions"] for k in good for s in days[k].get("sources", []) if s["source"] == NAVER_MOBILE) / len(good)
+
+
+def run(now: datetime, deploy: bool = True) -> dict:
+    today = now.date()
+    morning = now.hour < 12
+    pc_day = today - timedelta(days=1) if morning else today   # 낮 PC 작업을 볼 날짜
+    faults, seen = [], []
+
+    def fault(what: str, since: str, todo: str):
+        faults.append(f"{what} — {since} — {todo}")
+
+    # 1. 사이트 배포
+    if deploy:
+        st, msg = check_deploy()
+        if st == "fault":
+            fault("사이트 배포 실패", msg, "클로드가 볼게요")
+        elif st == "unknown":
+            fault("확인 못 함: 사이트 배포", msg, "클로드가 볼게요")
+        else:
+            seen.append(f"사이트 배포({msg})")
+
+    # 2. 네이버 방문
+    try:
+        days = json.loads((ROOT / "data" / "ga4_daily.json").read_text(encoding="utf-8"))["days"]
+        keys = sorted(k for k in days if k < today.isoformat())
+        last = date.fromisoformat(keys[-1]) if keys else None
+        if not last or (today - last).days > GA4_STALE_DAYS:
+            fault("확인 못 함: 네이버 방문", f"GA4 자료 마지막 날 {mmdd(last) if last else '없음'}", "클로드가 볼게요")
+        else:
+            a, b = naver_avg(days, last), naver_avg(days, last - timedelta(days=7))
+            if a is None:
+                fault("확인 못 함: 네이버 방문", f"{mmdd(last)}까지 7일 GA4 자료에 빈 날이 많음", "클로드가 볼게요")
+            elif a < NAVER_ALERT or (b and a < NAVER_DROP * b):
+                fault("네이버 휴대폰 검색 방문 급감",
+                      f"{mmdd(last)}까지 7일 하루 {a:.1f}" + (f"(그 앞 7일 {b:.1f})" if b else ""),
+                      "클로드가 볼게요(검색 노출이 떨어졌는지 클로드 채팅에서 같이 보기)")
+            else:
+                seen.append(f"네이버 휴대폰 방문 7일 하루 {a:.1f}" + (f"(그 앞 7일 {b:.1f})" if b else ""))
+    except Exception as e:
+        fault("확인 못 함: 네이버 방문", f"GA4 자료를 못 읽음({type(e).__name__})", "클로드가 볼게요")
+
+    try:
+        rows = git_log()
+    except Exception as e:
+        fault("확인 못 함: 저장소 목록", f"git log 실패({e})", "클로드가 볼게요")
+        rows = None
+
+    if rows is not None:
+        # 3. 구글 색인
+        recs = []
+        for w, s in rows:
+            if m := GSC_RE.search(s):
+                recs.append((date.fromisoformat(m.group(1)), int(m.group(2)), int(m.group(3))))
+        if not recs:
+            fault("구글 색인 확인 기록 없음", "최근 커밋에 'GSC index check' 가 없음", "클로드가 볼게요")
+        else:
+            d0, a0, b0 = recs[0]
+            if (today - d0).days > GSC_STALE_DAYS:
+                fault("구글 색인 확인이 멈춤", f"마지막 {mmdd(d0)}", "클로드가 볼게요(PC 낮 12시 작업)")
+            old = [r for r in recs if r[0] <= d0 - timedelta(days=7)]
+            if old and a0 < old[0][1] - GSC_DROP:
+                fault("구글 색인 수 급감", f"{mmdd(old[0][0])} {old[0][1]} → {mmdd(d0)} {a0}", "클로드가 볼게요")
+            else:
+                seen.append(f"구글 색인 {a0}/{b0}({mmdd(d0)})" + (f", 7일 전 {old[0][1]}" if old else ""))
+
+        # 4. 랜딩 생성(매일 아침 6시 2분)
+        t = today.isoformat()
+        hit = first(rows, lambda s: re.match(rf"Add \d+ region pages \({t}\)", s))
+        if hit:
+            seen.append(f"랜딩 생성({hit[0][11:]})")
+        else:
+            prev = first(rows, lambda s: re.match(r"Add \d+ region pages \(", s))
+            fault("랜딩 생성 커밋 없음", f"마지막 {hm(prev[0]) if prev else '없음'}", "클로드가 볼게요(매일 아침 루틴)")
+
+        # 5. 낮 12시 PC 작업(구글 색인 확인 + GA4)
+        p = pc_day.isoformat()
+        hit = first(rows, lambda s: s.startswith((f"GA4 sources ({p})", f"GSC index check ({p})")))
+        if hit:
+            seen.append(f"낮 12시 PC 작업({hm(hit[0])})")
+        else:
+            prev = first(rows, lambda s: s.startswith(("GA4 sources (", "GSC index check (")))
+            fault(f"낮 12시 PC 작업 안 돎({mmdd(pc_day)})", f"마지막 {hm(prev[0]) if prev else '없음'}",
+                  "병한님: PC가 켜져 있고 클로드 앱이 열려 있었는지")
+
+        # 6. 낮 1시 40분 PC 작업(사례 가져오기)
+        hit = first(rows, lambda s: s.startswith(f"Log landing inquiries ({p})"))
+        if hit:
+            seen.append(f"낮 1시 40분 PC 작업({hm(hit[0])})")
+        else:
+            prev = first(rows, lambda s: s.startswith("Log landing inquiries ("))
+            fault(f"낮 1시 40분 PC 작업 안 돎({mmdd(pc_day)})", f"마지막 {hm(prev[0]) if prev else '없음'}",
+                  "병한님: PC가 켜져 있고 클로드 앱이 열려 있었는지")
+
+    # 7. PC 상태 기록
+    try:
+        h = json.loads((ROOT / "data" / "pc_health.json").read_text(encoding="utf-8"))
+        written = datetime.fromisoformat(h["written"])
+        wd = written.astimezone(KST).date()
+        mode = h.get("mode", "observe")
+        if wd not in (today, today - timedelta(days=1)):
+            fault("PC 상태 기록이 안 옴", f"마지막 {written.astimezone(KST):%m/%d %H:%M}",
+                  "병한님: PC가 켜져 있고 클로드 앱이 열려 있었는지")
+        elif mode == "alert" and h.get("problems"):
+            for line in h["problems"]:
+                faults.append(f"PC: {line}")
+        else:
+            note = f"PC 상태 기록({written.astimezone(KST):%m/%d %H:%M}"
+            note += ", 관찰 기간이라 PC 이상 줄은 세지 않음)" if mode != "alert" else ")"
+            seen.append(note)
+    except Exception as e:
+        fault("확인 못 함: PC 상태 기록", f"data/pc_health.json 을 못 읽음({type(e).__name__})", "클로드가 볼게요")
+
+    return {"now": now.strftime("%Y-%m-%d %H:%M"), "edition": "아침 판" if morning else "저녁 판",
+            "faults": faults, "seen": seen}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
+    ap.add_argument("--now", help="한국 시각 YYYY-MM-DDTHH:MM (시험용)")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--no-deploy", action="store_true")
+    a = ap.parse_args()
+    now = datetime.fromisoformat(a.now).replace(tzinfo=KST) if a.now else datetime.now(KST)
+    res = run(now, deploy=not a.no_deploy)
+    if a.json:
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        return
+    print(f"{res['edition']} {res['now']} · 고장 {len(res['faults'])}건")
+    for f in res["faults"]:
+        print(f"- {f}")
+    print("정상으로 본 것: " + " · ".join(res["seen"]))
+
+
+if __name__ == "__main__":
+    main()
