@@ -41,7 +41,8 @@ PC "사례 가져오기" 앞 단계: 구글 드라이브 인박스(G:\\내 드�
   - GPS 좌표는 PC 안(미리보기 폴더·보고)에만 두고 저장소에 올리지 않는다.
 
 answer.json 형식 (Claude 가 씀)
-  {"지역": "전남광주통합특별시 목포시 용해동", "지역근거": "말",          ← 말 / 등록증 / GPS / 병한님
+  {"지역": "전남광주통합특별시 목포시 용해동", "지역근거": "말",          ← 말 / 등록증 / GPS / 병한님 / 기록부 / 통화표 / 캘린더
+   "날짜": "",                                                           ← (있을 때만) 그 거래의 입고일 YYYY-MM-DD — 올린 날 대신 이 날이 사례 날짜가 된다
    "차종": "에쿠스", "연식": "2010", "시동": "시동됨", "운행": "운행 가능",
    "상황": "차령초과말소", "처리": "",
    "차번호": "", "압류": "",                                             ← 간편조회 캡처에서(원본 메모에만 남음)
@@ -71,9 +72,13 @@ SRC_DEFAULT = r"C:\Users\AOMG\Documents\카카오톡 받은 파일\폐차사진�
 STAGING = ROOT / ".cases_staging" / "inbox"
 PARTNERS = ROOT / "data" / "partner_locations.json"
 HOLD_MD = ROOT / "cases" / "input" / "인박스-확인-필요.md"
+STUCK_MARK = "## 원본 폴더에서 멈춘 차"  # pc_cases.STUCK_MARK 와 같은 글자(그 칸은 pc_cases.py stuck --write 가 씀)
 NOTICE = "_지역알림.json"  # 병한님 "○○ 올림" 알림(클로드 채팅이 씀)
-REGION_SOURCES = ("말", "등록증", "GPS", "병한님", "기록부", "폴더이름", "사례")  # 기록부 = 촬영 날짜가 입고일인 거래가 하나뿐(2026-11-05)
+REGION_SOURCES = ("말", "등록증", "GPS", "병한님", "기록부", "폴더이름", "사례", "통화표", "캘린더")  # 기록부 = 촬영 날짜가 입고일인 거래가 하나뿐(2026-11-05)
 # 폴더이름 = 병한님이 붙인 차 폴더 이름(병한님과 같은 급), 사례 = 이미 만든 사례에 사진만 붙임(2026-11-20)
+# 통화표·캘린더(2026-12-02) = 기록부의 거래는 찾았는데 그 지역 칸이 동 이름뿐이라 구를 모를 때, 같은 거래의 통화표 줄·캘린더 진행 줄에서
+#   시·군·구를 읽은 것(PC 지시문 3-4 "보류하기 전에 거래 찾기"). 기록부와 같은 급.
+LEDGER_GRADE = ("병한님", "폴더이름", "기록부", "사례", "통화표", "캘린더")  # "안산시"처럼 구를 모르는 시여도 폴더는 만든다
 VIDEO_EXT = {".mp4", ".mov", ".3gp", ".m4v"}
 IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic"}
 AUDIO_EXT = {".mp3", ".m4a", ".wav", ".aac", ".amr"}
@@ -791,13 +796,13 @@ def cmd_apply(args) -> None:
     region, why = (None, "")
     if not hold:
         if src_kind not in REGION_SOURCES:
-            hold = "확인 필요: 지역근거가 말·등록증·GPS·병한님·기록부 중 하나가 아님"
+            hold = "확인 필요: 지역근거가 말·등록증·GPS·병한님·기록부·통화표·캘린더 중 하나가 아님"
         elif src_kind == "GPS" and not partners_ready():
             hold = "확인 필요: 위치 정보로만 지역을 추정함(거래처 주소 미등록)"
         else:
             rows = load_csv_rows()
             region, why = resolve_region(ans.get("지역", ""), rows)
-            if not region and src_kind in ("병한님", "폴더이름", "기록부", "사례"):
+            if not region and src_kind in LEDGER_GRADE:
                 region = whole_city(ans.get("지역", ""), rows)  # "안산시"처럼 구를 모르는 시: 폴더는 만들고 사례는 구가 정해질 때까지 대기
             if not region:
                 hold = f"확인 필요: 지역 '{ans.get('지역', '')}' — {why}"
@@ -895,13 +900,17 @@ def cmd_report(args) -> None:
         rows.append(f"| {t}" + (f" (폴더 {g['folder']})" if g.get("folder") else "") + f" | 영상 {kinds['video']} · 사진 {kinds['image']} · 녹음 {kinds['audio']} | "
                     f"{g.get('car') or g.get('notice', {}).get('차종') or g.get('parsed', {}).get('car') or '모름'} | {reason} |")
     HOLD_MD.parent.mkdir(parents=True, exist_ok=True)
+    # 맨 아래 "원본 폴더에서 멈춘 차" 칸(2026-12-02, pc_cases.py stuck --write 가 씀)은 이 표와 따로라 그대로 둔다
+    old = HOLD_MD.read_text(encoding="utf-8") if HOLD_MD.exists() else ""
+    stuck = ("\n" + STUCK_MARK + old.split(STUCK_MARK, 1)[1].rstrip() + "\n") if STUCK_MARK in old else ""
     HOLD_MD.write_text(
         "# 인박스 확인 필요 (PC 사례 가져오기가 매일 다시 씀)\n\n"
         "구글 드라이브 `폐차_인박스` 에 올린 차 중 지역·차종을 알아내지 못해 보류한 것입니다. "
         "파일은 인박스에 그대로 있습니다. 영상 끝에 지역을 다시 말해 올리거나 병한님이 알려 주시면 다음 실행 때 들어갑니다.\n\n"
         f"기준: {date.today().isoformat()}\n\n"
         + ("| 올린 시각 | 파일 | 차종 | 이유 |\n|---|---|---|---|\n" + "\n".join(rows) + "\n" if rows else "보류된 차 없음\n")
-        + "".join(f"\n빈 폴더: '{n}' — {empty_note(n, plan)}\n" for n in plan.get("empty_folders", [])),
+        + "".join(f"\n빈 폴더: '{n}' — {empty_note(n, plan)}\n" for n in plan.get("empty_folders", []))
+        + stuck,
         encoding="utf-8")
 
 

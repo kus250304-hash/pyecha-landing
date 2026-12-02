@@ -879,6 +879,192 @@ def cmd_clean(args) -> None:
     print(".cases_staging 삭제함")
 
 
+# ── 원본 폴더에서 멈춘 차(2026-12-02, docs/fable-2026-12-02/photo-path.md) ─────────────────────────────
+# 인박스에서 원본 우선/ 폴더까지는 만들어졌는데 연식·시동이 비었거나 구를 몰라 scan 이 "조건 미달"로 건너뛰는 차는
+# 어디에도 보이지 않은 채 멈춰 있었다. stuck 이 그 차를 보여 주고, deals 가 거래 기록부의 가까운 거래를(지역·차종·연식·차 상태만)
+# 보여 주며, fix 가 확실한 칸만 data/case_region_fixes.json 에 적는다(원본 메모는 고치지 않는다 — 기존 고침 통로).
+STUCK_DAYS = 60
+STUCK_SHOW = 15  # 화면·보고 글에 보이는 줄 수(가까운 날부터). 옛 폴더가 한꺼번에 걸려도 보고가 길어지지 않게
+STUCK_MARK = "## 원본 폴더에서 멈춘 차"
+STUCK_MD = INPUT_DIR / "인박스-확인-필요.md"
+FIX_KEYS = ("연식", "시동", "운행")  # 기록부로 채울 수 있는 칸만. 사연 칸(걱정·고른쪽 등)은 8-1·16단계 몫
+FOLDER_DAY_RE = re.compile(r"^(\d{4})(\d{2})(\d{2})_")
+
+
+def folder_day(name: str, memo: dict):
+    m = FOLDER_DAY_RE.match(name)
+    if m:
+        try:
+            return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            return None
+    return case_story.parse_day((memo or {}).get("날짜", ""))
+
+
+def stuck_rows(src: Path, days: int = STUCK_DAYS, today: date | None = None) -> list[dict]:
+    """우선/ 폴더 중 scan 이 건너뛰는 최근 차. [{rel, day, seen, 지역, 차종, 연식, 시동, missing, why}]
+    "최근"은 폴더 이름·메모의 날짜와 폴더가 만들어진(바뀐) 날 가운데 늦은 쪽으로 본다 — 옛 차 사진을 요즘 올려 생긴 폴더도 보이고,
+    몇 해 전에 손으로 만든 폴더는 안 보이게."""
+    today = today or date.today()
+    rows_csv = load_csv_rows()
+    fixes = load_fixes()
+    score = load_score(src)
+    out = []
+    tier_dir = src / TIERS[0]
+    for folder in case_folders(tier_dir) if tier_dir.exists() else []:
+        rel = str(folder.relative_to(src))
+        if (folder / DONE_MARK).exists():
+            continue
+        fix = fixes.get(rel.replace("/", "\\"))
+        if fix and fix.get("hold"):
+            continue
+        memo, origin = folder_memo(folder, src, score)
+        memo = apply_fix(memo or {}, fix)
+        if memo.get("붙일사례"):
+            continue
+        day = folder_day(folder.name, memo)
+        try:
+            made = date.fromtimestamp(folder.stat().st_mtime)
+        except OSError:
+            made = None
+        seen = max([d for d in (day, made) if d and d <= today], default=None)
+        if not seen or (today - seen).days > days:
+            continue
+        missing = [k for k in PC_REQUIRED if not memo.get(k)]
+        if missing and all(memo.get(k) for k in ("지역", "차종", "상황", "처리", "걱정", "고른쪽")):
+            missing = []
+        why = ""
+        if not missing:
+            region, why = resolve_region((fix or {}).get("region") or memo.get("지역", ""), rows_csv)
+            if region:
+                body, why = compose(memo)
+                if body and (photo_files(folder) or video_files(folder)):
+                    continue  # 멈춘 차가 아님(scan 이 고를 수 있음)
+                why = why or "사진·영상 없음"
+        out.append({"rel": rel.replace("\\", "/"), "day": day.isoformat() if day else "미상", "seen": seen.isoformat(),
+                    **{k: memo.get(k, "") for k in ("지역", "차종", "연식", "시동")},
+                    "missing": missing, "why": ("·".join(missing) + " 없음") if missing else why})
+    return sorted(out, key=lambda r: (r["seen"], r["rel"]), reverse=True)
+
+
+def public_rel(rel: str) -> str:
+    """저장소(공개)에 적어도 되는 폴더 이름만 돌려준다. 이름에 차번호·전화번호 꼴이 섞인 폴더(손으로 만든 옛 폴더)는 "-"."""
+    tail = FOLDER_DAY_RE.sub("", rel.split("/")[-1])
+    return "-" if re.search(r"\d{2,3}\s?[가-힣]\s?\d{4}|\d{3,4}-?\d{4}|\d{7,}", tail) else rel
+
+
+def write_stuck(rows: list[dict]) -> None:
+    """인박스-확인-필요.md 맨 아래 "원본 폴더에서 멈춘 차" 칸만 다시 쓴다(위쪽 인박스 표는 inbox_cases report 몫)."""
+    before = STUCK_MD.read_text(encoding="utf-8") if STUCK_MD.exists() else ""
+    if not rows and STUCK_MARK not in before:
+        return  # 적을 것도 지울 칸도 없음
+    text = (before or "# 인박스 확인 필요\n").split(STUCK_MARK)[0].rstrip() + "\n"
+    if rows:
+        text += (f"\n{STUCK_MARK} (PC가 거래 기록부로 못 채운 것)\n\n"
+                 "사진은 PC 원본 폴더까지 왔는데 아래 칸을 몰라 사례가 되지 못한 차입니다. 클로드 채팅에 그 칸만 한 줄로 알려 주시면 들어갑니다"
+                 "(예: \"창동 알페온 14년 시동됨\"). 클로드는 받은 칸을 그 줄의 폴더 이름으로 `data/case_region_fixes.json` 에 적습니다.\n\n"
+                 "| 날짜 | 지역 | 차종 | 모르는 것 | 폴더 |\n|---|---|---|---|---|\n"
+                 + "\n".join(f"| {r['day']} | {r['지역'] or '-'} | {(r['차종'] + ' ' + r['연식']).strip() or '-'} | {r['why']} | {public_rel(r['rel'])} |"
+                             for r in rows[:STUCK_SHOW]) + "\n"
+                 + (f"\n그 밖에 {len(rows) - STUCK_SHOW}대 더 있음(`python scripts/pc_cases.py stuck` 으로 봄)\n" if len(rows) > STUCK_SHOW else ""))
+    if text == before:
+        return
+    STUCK_MD.parent.mkdir(parents=True, exist_ok=True)
+    STUCK_MD.write_text(text, encoding="utf-8")
+
+
+def cmd_stuck(args) -> None:
+    src = Path(args.src)
+    if not src.exists():
+        raise SystemExit(f"원본 폴더가 없습니다: {src}")
+    rows = stuck_rows(src, args.days)
+    print(f"멈춘 차: {len(rows)}대 (원본 우선/ 폴더, 최근 {args.days}일, scan 이 건너뛰는 것)")
+    for i, r in enumerate(rows[:args.show], 1):
+        print(f"  s{i}: {r['rel']} · {r['day']} · {r['지역'] or '지역 ?'} · {r['차종'] or '차종 ?'} {r['연식']} · 시동 {r['시동'] or '?'} — {r['why']}")
+    if len(rows) > args.show:
+        print(f"  … 그 밖에 {len(rows) - args.show}대(가까운 날부터 {args.show}대만 보임, 더 보려면 --show N)")
+    if args.write:
+        write_stuck(rows)
+        print(f"  ({STUCK_MD.name} 맨 아래 칸 다시 씀)")
+
+
+def cmd_deals(args) -> None:
+    """거래 기록부에서 그 날짜와 가까운 거래(입고일, 없으면 날짜)를 지역·차종·연식·차 상태만 보여 준다(읽기만).
+    전화·차번호·이름·금액 칸은 읽지 않는다(ledger_read.FIELDS). 인박스 묶음·멈춘 차가 어느 거래인지 찾을 때 쓴다."""
+    import ledger_read as L
+    day = case_story.parse_day(args.day)
+    if not day:
+        raise SystemExit("날짜는 YYYY-MM-DD 로 적어 주세요")
+    hits = []
+    for r in L.records(Path(args.dir) if args.dir else WIKI_DIR):
+        d = case_story.parse_day(r.get("입고일", "")) or case_story.parse_day(r.get("날짜", ""))
+        if not d or abs((d - day).days) > args.days:
+            continue
+        car = L.car_name(r.get("차종", ""))
+        if args.car and not (car and (car_key(args.car) in car_key(car) or car_key(car) in car_key(args.car))):
+            continue
+        hits.append((abs((d - day).days), r, car))
+    print(f"가까운 거래 {len(hits)}건 ({args.day} ±{args.days}일" + (f", 차종 '{args.car}'" if args.car else "") + ")")
+    for _, r, car in sorted(hits, key=lambda h: h[0]):
+        state = r.get("차상태", "")
+        start = {"가능": "시동됨", "불가": "시동안됨"}.get(L.start_state(state), "시동 ?")
+        drive = "운행 가능" if re.search(r"운행\s*(가능|됨|O)", state) else "운행 불가" if re.search(r"운행\s*(불가|안|X)|견인", state) else "운행 ?"
+        # 지역 칸에 번지·동호수·전화가 섞여 있어도 보이지 않게: 숫자가 둘 이상 이어지거나 "3-2" 꼴인 낱말은 뺀다("종로5가"는 남음)
+        area = " ".join([t for t in (r.get("지역") or "").split() if not re.search(r"\d{2,}|\d-\d", t)][:4])
+        print(f"  날짜 {r.get('날짜') or '-'} | 입고 {r.get('입고일') or '-'} | 지역 {area or '-'} | 차종 {car or '-'} | 연식 {L.model_year(r.get('연식', '')) or '-'}"
+              f" | {start} · {drive} | {r.get('거래상태') or '-'}")
+
+
+def cmd_fix(args) -> None:
+    """멈춘 차의 빈 칸을 data/case_region_fixes.json 에 적는다(원본 메모는 그대로). 확실한 값만 — 값 꼴을 검사한다."""
+    src = Path(args.src)
+    rel = args.rel.replace("\\", "/").strip("/")
+    folder = src / rel
+    if rel.split("/")[0] not in TIERS or any(blocked(p) for p in rel.split("/")) or not folder.is_dir():
+        raise SystemExit(f"원본 폴더가 아닙니다: {rel}")
+    memo = {}
+    for kv in args.memo or []:
+        k, _, v = kv.partition("=")
+        k, v = k.strip(), v.strip()
+        if k not in FIX_KEYS or not v:
+            raise SystemExit(f"적을 수 있는 칸은 {'·'.join(FIX_KEYS)} 뿐입니다: {kv}")
+        if k == "연식" and not (re.fullmatch(r"(19[89]\d|20[0-4]\d)", v) and int(v) <= date.today().year + 1):
+            raise SystemExit(f"연식은 네 자리 해로 적어 주세요: {v}")
+        if k == "시동":
+            from build_cases import start_state
+            if not start_state(v):
+                raise SystemExit(f"시동은 시동됨 / 시동안됨 으로 적어 주세요: {v}")
+        if k == "운행":
+            from build_cases import drive_state
+            if not drive_state(v):
+                raise SystemExit(f"운행은 운행 가능 / 운행 불가 로 적어 주세요: {v}")
+        memo[k] = v
+    region = (args.region or "").strip()
+    if region:
+        got, why = resolve_region(region, load_csv_rows())
+        if not got:
+            raise SystemExit(f"지역 '{region}' — {why}")
+    if not memo and not region:
+        raise SystemExit("적을 것이 없습니다(--memo 칸=값 또는 --region)")
+    if not args.source.strip():
+        raise SystemExit("--source 에 근거(기록부 / 통화표·기록부 / 병한님)를 적어 주세요")
+    fixes = load_json(REGION_FIXES, default=[]) or []
+    entry = next((f for f in fixes if f["folder"].replace("\\", "/") == rel), None)
+    if entry and entry.get("hold"):
+        raise SystemExit(f"보류로 적혀 있는 폴더입니다(병한님 답을 기다림): {entry['hold']}")
+    if not entry:
+        entry = {"folder": rel}
+        fixes.append(entry)
+    if memo:
+        entry["memo"] = {**(entry.get("memo") or {}), **memo}
+    if region:
+        entry["region"] = region
+    stamp = f"{date.today().isoformat()} {args.source.strip()}(PC)"
+    entry["confirmed"] = (entry["confirmed"] + " · " + stamp) if entry.get("confirmed") and stamp not in entry["confirmed"] else stamp
+    REGION_FIXES.write_text(json.dumps(fixes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")  # 지금 파일과 같은 들여쓰기
+    print(f"적음: {rel} — " + " · ".join([f"{k} {v}" for k, v in memo.items()] + ([f"지역 {region}"] if region else [])) + f" ({stamp})")
+
+
 def main() -> None:
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -916,9 +1102,26 @@ def main() -> None:
     th.add_argument("--since", default="", help="통화표·기록부가 시작되는 날 YYYY-MM-DD(그 전 사례는 뺌)")
     th.add_argument("--tried", default="", help="통화·기록부가 안 맞은 slug(쉼표로 여러 개)를 적고 끝냄")
     sub.add_parser("ledger").add_argument("--dir", default="", help="거래 기록부 폴더(기본: 저장소 옆 병한-업무위키\\폐차\\거래기록)")
+    st = sub.add_parser("stuck", help="원본 우선/ 폴더에서 연식·시동·구를 몰라 멈춘 최근 차")
+    st.add_argument("--src", default=SRC_DEFAULT)
+    st.add_argument("--days", type=int, default=STUCK_DAYS)
+    st.add_argument("--show", type=int, default=STUCK_SHOW, help="보여 줄 줄 수(가까운 날부터)")
+    st.add_argument("--write", action="store_true", help="인박스-확인-필요.md 맨 아래 칸에 남은 차를 적는다")
+    dl = sub.add_parser("deals", help="거래 기록부에서 그 날짜와 가까운 거래(지역·차종·연식·차 상태만)")
+    dl.add_argument("day")
+    dl.add_argument("--days", type=int, default=3)
+    dl.add_argument("--car", default="")
+    dl.add_argument("--dir", default="")
+    fx = sub.add_parser("fix", help="멈춘 차의 빈 칸(연식·시동·운행)·지역을 고침 파일에 적는다")
+    fx.add_argument("rel", help="stuck 이 보여 준 폴더(예: 우선/20261128_창동_알페온_일반폐차)")
+    fx.add_argument("--memo", action="append", help="칸=값 (연식=2014, 시동=시동됨, 운행=운행 가능)")
+    fx.add_argument("--region", default="", help="구까지 확인된 지역(예: 서울특별시 도봉구 창동)")
+    fx.add_argument("--source", required=True, help="근거: 기록부 / 통화표·기록부 / 병한님")
+    fx.add_argument("--src", default=SRC_DEFAULT)
     args = ap.parse_args()
     {"scan": cmd_scan, "prepare": cmd_prepare, "mask": cmd_mask, "stage": cmd_stage, "drop": cmd_drop,
-     "mark": cmd_mark, "report": cmd_report, "clean": cmd_clean, "ledger": cmd_ledger, "score": cmd_score, "restage": cmd_restage, "ledger-near": cmd_ledger_near, "priority": cmd_priority, "thin": cmd_thin}[args.cmd](args)
+     "mark": cmd_mark, "report": cmd_report, "clean": cmd_clean, "ledger": cmd_ledger, "score": cmd_score, "restage": cmd_restage, "ledger-near": cmd_ledger_near, "priority": cmd_priority, "thin": cmd_thin,
+     "stuck": cmd_stuck, "deals": cmd_deals, "fix": cmd_fix}[args.cmd](args)
 
 
 if __name__ == "__main__":
