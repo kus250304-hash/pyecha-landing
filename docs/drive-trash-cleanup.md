@@ -90,9 +90,57 @@ function setup() {
   ScriptApp.newTrigger('cleanTrash').timeBased().everyDays(1).atHour(3).create();
   cleanTrash();
 }
+
+// 휴지통에 무엇이 남았는지 보기만 함(지우지 않음)
+function trashReport() {
+  var info = {};
+  function up(id) {
+    if (!(id in info)) {
+      try {
+        var f = Drive.Files.get(id, {fields: 'name, parents'});
+        info[id] = [f.name, (f.parents || [])[0] || null];
+      } catch (e) {
+        info[id] = ['(알 수 없음)', null];
+      }
+    }
+    return info[id];
+  }
+  function place(id) {
+    var names = [], guard = 0;
+    while (id && guard++ < 20) {
+      var x = up(id);
+      names.unshift(x[0]);
+      id = x[1];
+    }
+    return names.slice(0, 2).join(' > ') || '(위치 없음)';
+  }
+  var groups = {}, total = 0, count = 0, token = null;
+  do {
+    var args = {q: 'trashed = true', fields: 'nextPageToken, files(size, parents)', pageSize: 1000};
+    if (token) args.pageToken = token;
+    var res = Drive.Files.list(args);
+    (res.files || []).forEach(function (f) {
+      var key = place((f.parents || [])[0]);
+      var g = groups[key] || (groups[key] = {n: 0, b: 0});
+      var s = Number(f.size || 0);
+      g.n++;
+      g.b += s;
+      total += s;
+      count++;
+    });
+    token = res.nextPageToken;
+  } while (token);
+  console.log('휴지통 전체: ' + count + '개, 약 ' + (total / 1e9).toFixed(2) + 'GB');
+  Object.keys(groups).sort(function (a, b) { return groups[b].b - groups[a].b; }).slice(0, 10)
+    .forEach(function (k) {
+      console.log((groups[k].b / 1e9).toFixed(2) + 'GB · ' + groups[k].n + '개 · ' + k);
+    });
+}
 ```
 
 ## 확인
 
 - Google One 저장용량 화면(one.google.com/storage, 계정 abh777900)에서 "휴지통에 있는 파일"이 며칠 뒤에도 거의 0이면 돌고 있는 것입니다.
 - 실행 기록: script.google.com → "폐차 휴지통 정리" → 왼쪽 "실행" 목록.
+- 휴지통에 무엇이 남았나: 함수 칸에서 `trashReport` 를 골라 "실행" — 지우지 않고, 휴지통 전체 개수·크기와 위치(맨 위 두 단계 폴더 이름)별 상위 10줄을 실행 로그에 보입니다.
+- 설치·첫 실행: 2026-12-02 오후 12시 32분~35분(병한님), 영구 삭제 295개·약 0.13GB.
