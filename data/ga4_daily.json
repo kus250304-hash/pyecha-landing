@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-12-01T12:24+09:00",
+ "updated": "2026-12-02T12:25+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -5708,35 +5708,50 @@
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
@@ -5745,7 +5760,10 @@
     "call_click": 0,
     "sms_click": 0,
     "estimate_sms_click": 0,
-    "thanks_sms_click": 0
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0
    },
    "sources": [
     {
@@ -5822,7 +5840,7 @@
     "구글": 0,
     "유튜브": 2,
     "직접": 0,
-    "기타": 4
+    "기타": 0
    },
    "events": {
     "네이버": {
@@ -5830,44 +5848,62 @@
      "call_click": 1,
      "sms_click": 0,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
-    "sessions": 36,
+    "sessions": 32,
     "quote_submit": 2,
     "call_click": 1,
     "sms_click": 0,
     "estimate_sms_click": 0,
-    "thanks_sms_click": 0
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0
    },
    "sources": [
     {
@@ -5877,10 +5913,6 @@
     {
      "source": "naver / organic",
      "sessions": 11
-    },
-    {
-     "source": "(not set) / (not set)",
-     "sessions": 4
     },
     {
      "source": "youtube.com / referral",
@@ -5900,11 +5932,6 @@
     }
    ],
    "landing": [
-    {
-     "page": "(not set)",
-     "bucket": "기타",
-     "sessions": 4
-    },
     {
      "page": "(not set)",
      "bucket": "네이버",
@@ -6042,6 +6069,251 @@
     },
     {
      "page": "/pages/incheon-yeonsu-yeonsu.html",
+     "bucket": "네이버",
+     "sessions": 1
+    }
+   ]
+  },
+  "2026-12-01": {
+   "sessions": {
+    "네이버": 24,
+    "구글": 0,
+    "유튜브": 0,
+    "직접": 0,
+    "기타": 1
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 1,
+     "call_click": 5,
+     "sms_click": 2,
+     "estimate_sms_click": 1,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "유튜브": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "기타": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    }
+   },
+   "totals": {
+    "sessions": 25,
+    "quote_submit": 1,
+    "call_click": 5,
+    "sms_click": 2,
+    "estimate_sms_click": 1,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 20
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 4
+    },
+    {
+     "source": "(not set) / (not set)",
+     "sessions": 1
+    }
+   ],
+   "pages": [
+    {
+     "page": "/gu/울진군-폐차장.html",
+     "quote_submit": 1,
+     "call_click": 0
+    },
+    {
+     "page": "/gu/김제시-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    },
+    {
+     "page": "/gu/상주시-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    },
+    {
+     "page": "/gu/영천시-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    },
+    {
+     "page": "/pages/gyeonggi-goyang-ilsanseo-ilsan.html",
+     "quote_submit": 0,
+     "call_click": 1
+    },
+    {
+     "page": "/si/인천-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    }
+   ],
+   "landing": [
+    {
+     "page": "(not set)",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/cases/case-20261026-gyeonggi-seongnam-bundang.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/검단구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/고양시-덕양구-폐차장.html",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/고양시-덕양구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/광주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/김제시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/상주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/서울-강서구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/양산시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/영천시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/용인시-처인구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/울진군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/익산시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/정읍시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/시동-안-걸리는-차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/폐차-절차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/폐차-필요-서류.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/daegu-dalseong-hyeonpung.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeonggi-goyang-ilsanseo-ilsan.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeonggi-seongnam-bundang-sunae.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeongnam-changwon-seongsan-gaeumjeong.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/jeonnam-mokpo-yeonsan.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/ulsan-ulju-eonyang.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/si/인천-폐차장.html",
      "bucket": "네이버",
      "sessions": 1
     }
