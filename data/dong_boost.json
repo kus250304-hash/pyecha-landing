@@ -14,6 +14,12 @@
    "last": "2026-11-18"
   },
   {
+   "slug": "gyeonggi-goyang-ilsanseo-ilsan",
+   "quote_submit": 0,
+   "call_click": 2,
+   "last": "2026-12-01"
+  },
+  {
    "slug": "gyeonggi-uijeongbu-jangam",
    "quote_submit": 2,
    "call_click": 0,
@@ -54,12 +60,6 @@
    "quote_submit": 0,
    "call_click": 1,
    "last": "2026-11-21"
-  },
-  {
-   "slug": "gyeonggi-goyang-ilsanseo-ilsan",
-   "quote_submit": 0,
-   "call_click": 1,
-   "last": "2026-11-02"
   },
   {
    "slug": "gyeonggi-gwacheon-jungang",

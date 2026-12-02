@@ -3610,6 +3610,88 @@
     "asked": "2026-11",
     "source": "통화표"
    }
+  ],
+  "deep": {
+   "since": "2026-12-02",
+   "inquiries": 2,
+   "window": "2026-11-03~2026-12-02"
+  },
+  "area_notes": [
+   {
+    "dong": "완산동",
+    "line": "영천공설시장이 있는 완산동은 골목에 세워 둔 차도 기사가 그 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-03",
+     "items": [
+      {
+       "name": "영천공설시장",
+       "evidence": "관광 안내(한국관광공사 자료를 옮긴 곳)에 주소 경상북도 영천시 시장4길 52 (완산동)",
+       "url": "https://www.ktriptips.com/kor/shopping/2756110",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "금호읍",
+    "line": "금호읍행정복지센터가 있는 금호읍도 마당이나 길가에 둔 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-03",
+     "items": [
+      {
+       "name": "금호읍행정복지센터",
+       "evidence": "행정복지센터 목록에 금호읍행정복지센터 주소 경상북도 영천시 금호읍 금호로 153",
+       "url": "https://tools.devcomma.com/tools/waste-medicine-collection/%EA%B2%BD%EC%83%81%EB%B6%81%EB%8F%84/%EC%98%81%EC%B2%9C%EC%8B%9C",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "고경면",
+    "line": "국립영천호국원이 있는 고경면, 시동이 안 걸리는 차라도 견인차가 직접 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-03",
+     "items": [
+      {
+       "name": "국립영천호국원",
+       "evidence": "국가보훈부 국립영천호국원 찾아오시는길에 주소 경상북도 영천시 고경면 호국로 1720",
+       "url": "https://mpva.go.kr/ycnc/contents.do?key=526",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "문외동",
+    "line": "문외동은 영천시청이 있는 동네라, 시내 주차장에 둔 차도 기사가 찾아갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-03",
+     "items": [
+      {
+       "name": "영천시청",
+       "evidence": "위키 문서 영천시 정보에 영천시청 시청로 16 (문외동)",
+       "url": "https://thewiki.kr/w/영천",
+       "grade": "summary_with_address"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "북안면",
+    "line": "북안면행정복지센터 쪽 북안면 마을까지, 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-03",
+     "items": [
+      {
+       "name": "북안면행정복지센터",
+       "evidence": "행정복지센터 목록에 북안면행정복지센터 주소 경상북도 영천시 북안면 운북로 1995",
+       "url": "https://tools.devcomma.com/tools/waste-medicine-collection/%EA%B2%BD%EC%83%81%EB%B6%81%EB%8F%84/%EC%98%81%EC%B2%9C%EC%8B%9C",
+       "grade": "opened"
+      }
+     ]
+    }
+   }
   ]
  },
  {
