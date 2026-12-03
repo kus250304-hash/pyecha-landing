@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-12-02T12:25+09:00",
+ "updated": "2026-12-03T12:25+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -6080,7 +6080,7 @@
     "구글": 0,
     "유튜브": 0,
     "직접": 0,
-    "기타": 1
+    "기타": 0
    },
    "events": {
     "네이버": {
@@ -6135,7 +6135,7 @@
     }
    },
    "totals": {
-    "sessions": 25,
+    "sessions": 24,
     "quote_submit": 1,
     "call_click": 5,
     "sms_click": 2,
@@ -6153,10 +6153,6 @@
     {
      "source": "naver / organic",
      "sessions": 4
-    },
-    {
-     "source": "(not set) / (not set)",
-     "sessions": 1
     }
    ],
    "pages": [
@@ -6205,11 +6201,6 @@
     {
      "page": "/gu/검단구-폐차장.html",
      "bucket": "네이버",
-     "sessions": 1
-    },
-    {
-     "page": "/gu/고양시-덕양구-폐차장.html",
-     "bucket": "기타",
      "sessions": 1
     },
     {
@@ -6315,6 +6306,288 @@
     {
      "page": "/si/인천-폐차장.html",
      "bucket": "네이버",
+     "sessions": 1
+    }
+   ]
+  },
+  "2026-12-02": {
+   "sessions": {
+    "네이버": 31,
+    "구글": 0,
+    "유튜브": 1,
+    "직접": 1,
+    "기타": 2
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 4,
+     "call_click": 8,
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "유튜브": {
+     "quote_submit": 1,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "기타": {
+     "quote_submit": 1,
+     "call_click": 0,
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 1,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    }
+   },
+   "totals": {
+    "sessions": 35,
+    "quote_submit": 6,
+    "call_click": 8,
+    "sms_click": 2,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 1,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 19
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 10
+    },
+    {
+     "source": "(not set) / (not set)",
+     "sessions": 2
+    },
+    {
+     "source": "m.blog.naver.com / referral",
+     "sessions": 2
+    },
+    {
+     "source": "(direct) / (none)",
+     "sessions": 1
+    },
+    {
+     "source": "youtube.com / referral",
+     "sessions": 1
+    }
+   ],
+   "pages": [
+    {
+     "page": "/",
+     "quote_submit": 4,
+     "call_click": 0
+    },
+    {
+     "page": "/gu/용인시-처인구-폐차장.html",
+     "quote_submit": 2,
+     "call_click": 0
+    },
+    {
+     "page": "/guide/고쳐-탈까-폐차할까.html",
+     "quote_submit": 0,
+     "call_click": 4
+    },
+    {
+     "page": "/gu/용인시-기흥구-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    },
+    {
+     "page": "/gu/해남군-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    },
+    {
+     "page": "/pages/gyeongnam-gimhae-jeonha.html",
+     "quote_submit": 0,
+     "call_click": 1
+    },
+    {
+     "page": "/pages/incheon-yeonsu-songdo.html",
+     "quote_submit": 0,
+     "call_click": 1
+    }
+   ],
+   "landing": [
+    {
+     "page": "/",
+     "bucket": "네이버",
+     "sessions": 4
+    },
+    {
+     "page": "/pages/gyeongnam-gimhae-jeonha.html",
+     "bucket": "네이버",
+     "sessions": 3
+    },
+    {
+     "page": "/gu/용인시-처인구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "(not set)",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/",
+     "bucket": "유튜브",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/김제시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/달서구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/부안군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/부평구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/사하구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/성남시-분당구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/성남시-중원구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/여주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/용인시-기흥구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/해남군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/고쳐-탈까-폐차할까.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/압류-있는-차-폐차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/조기폐차-지원-안내.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/차령초과-폐차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeongnam-gimhae-jeonha.html",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/incheon-bupyeong-sipjeong.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/incheon-yeonsu-songdo.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/jeonnam-mokpo-sanjeong.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/ulsan-ulju-eonyang.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/si/경북-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/si/대전-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/si/전남광주-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/thanks.html",
+     "bucket": "직접",
      "sessions": 1
     }
    ]
