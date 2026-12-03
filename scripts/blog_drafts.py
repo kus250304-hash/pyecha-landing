@@ -111,10 +111,54 @@ UNDATED_GUESS_RE = re.compile(r"(?:19|20)\d{2}\s*년\s*\d{1,2}\s*월|지난\s*(?
 # 그 지역·차종의 거래 노트·사례 메모·통화표에서 같은 종류 낱말을 못 찾을 때 문장째 지운다 — 사진 글은 옛 차라 근거가 없고,
 # 꾸러미가 파일 이름의 지역("천안동남구")을 사례 메모("천안시 동남구")와 못 맞춰 본보기 3줄이 지워졌다. 질문(?),
 # "수 있어요"·"보통" 같은 일반 설명, [사진 N: …] 설명 줄은 건드리지 않으므로 이 차의 상태는 사진 설명 줄에만 쓴다.
-# STATE_HARD = ⑨-2 에 적힌 낱말(오류), STATE_SOFT = 꾸러미 목록에 있는지 확인 못 한 비슷한 낱말(볼 것)
-STATE_HARD_RE = re.compile(r"찍[히혀힌힘]|벗겨|녹슨|멀쩡|깨끗|고장")
-STATE_SOFT_RE = re.compile(r"녹(?:이|은|점| 점|물)|긁[히혀힌힘]|찌그러|상처|흠집|부식|움푹|깨[진져짐]|파손|들[뜬떠뜸]")
-BUNDLE_SAFE_RE = re.compile(r"\?|수 있|보통")
+# STATE_HARD = 꾸러미가 상태 문장으로 보는 낱말 53개 그대로(⑨-7 ①, 2026-12-03 PC 가 꾸러미 코드를 읽어 적음. "고장"만으로는 안 걸리고
+# 엔진·미션 가까이에 있을 때만 걸림). BUNDLE_SAFE = 꾸러미가 지우지 않고 넘기는 조건 그대로(⑨-7 ②). 꾸러미 목록에 없는 낱말은
+# 지워지지 않으므로 여기서 보지 않는다(STATE_SOFT 는 2026-12-03 없앰). 문장은 꾸러미처럼 마침표·느낌표 뒤 띄어쓰기와 줄바꿈으로 나눈다.
+STATE_HARD_RE = re.compile(
+    r"긁|흠집|스크래치|찌그러|찍힌|찍혀|찍힘|움푹|들어간 자국|덴트|녹이(?=\s)|녹슨|녹슬|부식|깨진|깨져|금이 간|금 간|파손|부서진|부서져"
+    r"|사고 흔적|사고 자국|사고가 난 흔적|벗겨|까진|까져|변색|바랜|빛이 바|휘어|휜(?=\s)|펑크|바람이 빠|누유|기름이 새|오일이 새|물이 새|누수"
+    r"|찢어|뜯어|떨어져 나|떨어져 있|외관|깨끗|멀쩡|광택|새 차 같|엔진.{0,6}?(?:고장|나갔|안 좋|이상|문제)|미션.{0,6}?(?:고장|나갔|이상|문제)"
+    r"|라디에이터|냉각수|방전")
+BUNDLE_SAFE_RE = re.compile(r"\?|나요|까요|경우|수도 있|수 있어요|는지는|보통|대부분|차는 |차도 |보고 판단"
+                            r"|(?:이어도|여도|라도|도)\s*(?:폐차|수출|말소|가능|할 수|받을 수)")
+# 꾸러미가 초안의 지역을 읽는 법(⑨-7 ③): 파일 이름(숫자_ 뒤)과 제목 괄호 안 글자를 띄어쓰기·기호로 나눠 한글만 남기고, 세 글자 이상이고
+# 끝이 시·군·구면 그 글자를 뗀다. 사례 메모의 "지역:" 칸도 같은 방법으로 나눠 낱말이 하나라도 겹쳐야 그 차의 근거(메모·거래 노트·통화표)를 읽는다.
+# "인천서해구"처럼 붙여 쓴 파일 이름은 "인천서해"가 되어 메모의 "서해"와 안 맞으므로, 제목 괄호 안에 동(없으면 구) 이름이 있어야 한다.
+BUNDLE_STOP = frozenset("폐차 폐차장 사례 경기 전남 전북 경북 경남 충남 충북 강원".split())
+
+
+def bundle_words(text: str) -> set[str]:
+    out = set()
+    for w in re.split(r"[\s·,()\[\]/_\-]+", text or ""):
+        w = re.sub(r"[^가-힣]", "", w)
+        if len(w) >= 3 and w[-1] in "시군구":
+            w = w[:-1]
+        if len(w) >= 2 and w not in BUNDLE_STOP:
+            out.add(w)
+    return out
+
+
+def bundle_region_ok(d: dict, case: dict | None) -> bool:
+    """주간꾸러미가 이 초안의 지역을 그 사례의 지역과 같은 곳으로 읽는가(사례를 모르면 True — 따로 오류가 남)."""
+    if not case:
+        return True
+    mine = bundle_words(d["region"]) | bundle_words(" ".join(re.findall(r"\(([^)]*)\)", d["title"])))
+    return bool(mine & bundle_words(" ".join([case.get("sido", ""), case.get("sigungu", ""), case.get("dong", "")])))
+
+
+def state_sentences(d: dict) -> list[tuple[str, str]]:
+    """본문에서 꾸러미가 '차 상태 문장'으로 보는 문장(낱말, 문장). 소제목·링크 줄·[사진 N: …] 설명 줄과 넘기는 조건이 든 문장은 뺌."""
+    out = []
+    for l in d["lines"]:      # [사진 N: …] 설명 줄은 d["lines"] 에 없음
+        if l.startswith("■") or "http" in l:
+            continue
+        for s in re.split(r"(?<=[.!])\s+", l):
+            m = STATE_HARD_RE.search(s)
+            if m and not BUNDLE_SAFE_RE.search(s):
+                out.append((m.group(0), s))
+    return out
+
+
 # 주제 표. key 는 초안 머리말 "- 주제:" 에 글자 그대로 쓴다. say 는 그 주제에서 쓸 수 있는 사실(고정 문구·실제 통화 질문·
 # 우리 안내 페이지에 이미 있는 것)이고, 문장은 블로그 말투로 다시 쓴다. 주제를 더할 때는 사실의 출처를 같이 적는다.
 PHOTO_TOPICS = [
@@ -762,15 +806,10 @@ def check_photo(d: dict, c: dict | None, posts: list[dict]) -> tuple[list[str], 
         err.append(f"이 차가 폐차였는지 수출이었는지 쓴 문장: \"{m.group(0)}\" — 결과는 쓰지 않음('정리했어요'·'두 쪽을 같이 알아봐요'로)")
     if d["lines"] and d["lines"][0][:1] in "\"'“‘「":
         err.append("첫 문장이 따옴표로 시작 — 사진 글은 그날의 차로 시작")
-    for l in d["lines"]:      # [사진 N: …] 설명 줄은 d["lines"] 에 없음
-        if BUNDLE_SAFE_RE.search(l):
-            continue
-        if (m := STATE_HARD_RE.search(l)):
-            err.append(f"차 상태 낱말 \"{m.group(0)}\" 이 본문 문장에 있음: \"{l[:40]}\" — 주간꾸러미가 근거를 못 찾아 문장째 "
-                       "지움(blog-board-facts ⑨-2). 이 차의 상태는 [사진 N: …] 설명 줄에만 쓰고, 본문은 상태 낱말 없이")
-        elif (m := STATE_SOFT_RE.search(l)):
-            warn.append(f"차 상태 낱말 \"{m.group(0)}\": \"{l[:40]}\" — 이 차의 상태면 [사진 N: …] 설명 줄로 옮김"
-                        "(꾸러미가 지울 수 있음. 일반 안내면 '…수 있어요'·'보통 …' 꼴로)")
+    for w, s in state_sentences(d):
+        err.append(f"차 상태 낱말 \"{w}\" 이 본문 문장에 있음: \"{s[:40]}\" — 주간꾸러미가 근거를 못 찾아 문장째 "
+                   "지움(blog-board-facts ⑨-2·⑨-7). 이 차의 상태는 [사진 N: …] 설명 줄에만 쓰고, 본문은 상태 낱말 없이"
+                   "(일반 안내면 '…수 있어요'·'보통 …'·'…차도 ' 꼴로)")
     return err, warn
 
 
@@ -935,6 +974,24 @@ def check_one(d: dict, others: list[dict], by_slug: dict, posts: list[dict] | No
         e2, w2 = check_photo(d, c, posts or [])
         err += e2
         warn += w2
+    # 주간꾸러미가 지역을 못 맞추면 이 차의 근거(사례 메모·거래 노트·통화표)를 못 읽어 차 상태 문장을 문장째 지운다(⑨-7 ③, 2026-12-03)
+    if c and not bundle_region_ok(d, c):
+        gu_words = (c.get("sigungu") or "").split()
+        hint = c.get("dong") or (gu_words[-1] if gu_words else "")
+        how = f"제목 괄호 안 맨 앞에 \"{hint}\"처럼 동(없으면 구·읍·면) 이름을 띄어 써서 넣을 것" if hint else "제목 괄호 안에 동·구 이름을 넣을 것"
+        gone = [] if photo else state_sentences(d)      # 사진 글의 상태 문장은 check_photo 가 이미 오류로 냄
+        if gone:
+            err.append(f"주간꾸러미가 이 글의 지역(파일 이름 \"{d['region']}\")을 사례의 지역과 못 맞춰, 차 상태 문장 {len(gone)}개가 "
+                       f"발행판에서 문장째 지워짐: \"{gone[0][1][:30]}\" — {how} (blog-board-facts ⑨-7 ③)")
+        else:
+            warn.append(f"주간꾸러미가 이 글의 지역(파일 이름 \"{d['region']}\")을 사례의 지역과 못 맞춤 — {how}"
+                        "(지금은 지워질 문장이 없어 그대로 둬도 됨)")
+    # 꾸러미는 차종을 제목의 "○○년식 차종"(또는 "— 차종")에서 읽고, 못 읽으면 근거가 없는 것으로 본다(⑨-7 ③)
+    if c and not photo and not re.search(r"년식\s*\S|—\s*\S", d["title"]):
+        gone = state_sentences(d)
+        if gone:
+            err.append(f"제목에 \"○○년식 차종\"이 없어 주간꾸러미가 차를 못 읽음 — 차 상태 문장 {len(gone)}개가 발행판에서 문장째 지워짐: "
+                       f"\"{gone[0][1][:30]}\". 제목 괄호에 연식을 넣을 것 (blog-board-facts ⑨-7 ③)")
     # 다른 초안과 겹침 (주간꾸러미 shared_run·skeleton 과 같은 기준)
     la = d["cmp_lines"]
     skel = tuple(re.sub(r"[가-힣]+(시|군|구)?\s*폐차장", "○○폐차장", h) for h in hs)
