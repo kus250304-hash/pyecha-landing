@@ -14,16 +14,10 @@
    "last": "2026-11-18"
   },
   {
-   "slug": "gyeonggi-goyang-ilsanseo-ilsan",
+   "slug": "incheon-yeonsu-songdo",
    "quote_submit": 0,
    "call_click": 2,
-   "last": "2026-12-01"
-  },
-  {
-   "slug": "gyeonggi-uijeongbu-jangam",
-   "quote_submit": 2,
-   "call_click": 0,
-   "last": "2026-11-02"
+   "last": "2026-12-02"
   },
   {
    "slug": "incheon-yeonsu-yeonsu",
@@ -62,6 +56,12 @@
    "last": "2026-11-21"
   },
   {
+   "slug": "gyeonggi-goyang-ilsanseo-ilsan",
+   "quote_submit": 0,
+   "call_click": 1,
+   "last": "2026-12-01"
+  },
+  {
    "slug": "gyeonggi-gwacheon-jungang",
    "quote_submit": 0,
    "call_click": 1,
@@ -80,10 +80,10 @@
    "last": "2026-11-26"
   },
   {
-   "slug": "incheon-yeonsu-songdo",
+   "slug": "gyeongnam-gimhae-jeonha",
    "quote_submit": 0,
    "call_click": 1,
-   "last": "2026-11-20"
+   "last": "2026-12-02"
   },
   {
    "slug": "jeonnam-mokpo-daeyang",

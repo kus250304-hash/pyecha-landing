@@ -1,5 +1,344 @@
 [
  {
+  "slug": "case-20261203-gyeonggi-yongin-cheoin-yangji",
+  "date": "2026-12-03",
+  "sido": "경기도",
+  "sigungu": "용인시 처인구",
+  "dong": "양지읍",
+  "region_slug": null,
+  "car": "2003년식 현대 뉴그랜저 XG 3.0",
+  "title": "양지읍 2003년식 현대 뉴그랜저 XG 3.0 폐차·수출 비교 상담 사례",
+  "summary": "2003년식 현대 뉴그랜저 XG 3.0 차량으로, 시동이 걸리지 않는 상태였습니다.",
+  "facts": [
+   [
+    "차종",
+    "현대 뉴그랜저 XG 3.0"
+   ],
+   [
+    "연식",
+    "2003년식"
+   ],
+   [
+    "시동",
+    "안 걸림"
+   ],
+   [
+    "운행",
+    "어려움"
+   ]
+  ],
+  "situation": "2003년식 현대 뉴그랜저 XG 3.0 차량으로, 시동이 걸리지 않는 상태였습니다. 운행은 어려운 상태였습니다.",
+  "method": "",
+  "result": "",
+  "quote": "",
+  "thumb": "case-20261203-gyeonggi-yongin-cheoin-yangji-1.jpg",
+  "photos": [
+   "case-20261203-gyeonggi-yongin-cheoin-yangji-1.jpg",
+   "case-20261203-gyeonggi-yongin-cheoin-yangji-2.jpg"
+  ],
+  "videos": [],
+  "spoken": "",
+  "story": {
+   "걱정": "시동이 아예 안 걸리는 차도 가져갈 수 있는지 / 등록증이 없는데 폐차가 되는지",
+   "확인": [
+    "엔진이 완전히 망가져 시동이 안 걸림",
+    "운행 불가라 견인",
+    "견인차가 차를 들어 촉매가 정품인지 확인"
+   ],
+   "고른쪽": "폐차",
+   "이유": "엔진이 망가져 운행이 안 되는 차라 견인해서 폐차로(촉매는 정품)",
+   "문의일": "2026-12-02",
+   "끝한줄": "견인차가 가서 차와 촉매를 확인하고 그 자리에서 입금해 드렸습니다"
+  },
+  "depth": [
+   "걱정",
+   "확인",
+   "고른쪽",
+   "끝한줄"
+  ],
+  "thin": false,
+  "card_line": "시동이 아예 안 걸리는 차도 가져갈 수 있는지 / 등록증이 없는데 폐차가 되는지",
+  "added": "2026-12-04"
+ },
+ {
+  "slug": "case-20261203-gyeongbuk-gumi",
+  "date": "2026-12-03",
+  "sido": "경상북도",
+  "sigungu": "구미시",
+  "dong": "",
+  "region_slug": null,
+  "car": "2006년식 현대 포터2 1.0톤 더블캡 초장축 슈퍼",
+  "title": "구미시 2006년식 현대 포터2 1.0톤 더블캡 초장축 슈퍼 폐차·수출 비교 상담 사례",
+  "summary": "2006년식 현대 포터2 1.0톤 더블캡 초장축 슈퍼 차량입니다.",
+  "facts": [
+   [
+    "차종",
+    "현대 포터2 1.0톤 더블캡 초장축 슈퍼"
+   ],
+   [
+    "연식",
+    "2006년식"
+   ]
+  ],
+  "situation": "2006년식 현대 포터2 1.0톤 더블캡 초장축 슈퍼 차량입니다. 말소증을 보험회사에 어떻게 내야 보험이 해지되는지",
+  "method": "더블캡이고 차 상태가 좋지 않아 수출보다 폐차로 진행",
+  "result": "",
+  "quote": "",
+  "thumb": "case-20261203-gyeongbuk-gumi-1.jpg",
+  "photos": [
+   "case-20261203-gyeongbuk-gumi-1.jpg",
+   "case-20261203-gyeongbuk-gumi-2.jpg",
+   "case-20261203-gyeongbuk-gumi-3.jpg",
+   "case-20261203-gyeongbuk-gumi-4.jpg",
+   "case-20261203-gyeongbuk-gumi-5.jpg",
+   "case-20261203-gyeongbuk-gumi-6.jpg"
+  ],
+  "videos": [],
+  "spoken": "",
+  "story": {
+   "걱정": "말소증을 보험회사에 어떻게 내야 보험이 해지되는지",
+   "확인": [
+    "더블캡",
+    "차 상태가 좋지 않음",
+    "검사가 오래전에 끝남"
+   ],
+   "고른쪽": "폐차",
+   "이유": "더블캡이고 차 상태가 좋지 않아 수출보다 폐차로 진행",
+   "문의일": "2026-12-03",
+   "끝한줄": "말소증은 보험회사에 팩스로 바로 넣어 드리기로 했습니다"
+  },
+  "depth": [
+   "걱정",
+   "확인",
+   "고른쪽",
+   "끝한줄"
+  ],
+  "thin": false,
+  "card_line": "말소증을 보험회사에 어떻게 내야 보험이 해지되는지",
+  "added": "2026-12-04"
+ },
+ {
+  "slug": "case-20261203-seoul-gangseo-gonghang",
+  "date": "2026-12-03",
+  "sido": "서울특별시",
+  "sigungu": "강서구",
+  "dong": "공항동",
+  "region_slug": null,
+  "car": "2008년식 현대 투싼 VGT 2WD 디젤 2.0",
+  "title": "공항동 2008년식 현대 투싼 VGT 2WD 디젤 2.0 폐차·수출 비교 상담 사례",
+  "summary": "2008년식 현대 투싼 VGT 2WD 디젤 2.0 차량입니다.",
+  "facts": [
+   [
+    "차종",
+    "현대 투싼 VGT 2WD 디젤 2.0"
+   ],
+   [
+    "연식",
+    "2008년식"
+   ]
+  ],
+  "situation": "2008년식 현대 투싼 VGT 2WD 디젤 2.0 차량입니다. 일이 있어 직접 못 나오는데 차 키와 서류만 차 안에 두면 되는지",
+  "method": "찌그러진 곳이 많아서 수출보다 폐차로",
+  "result": "",
+  "quote": "",
+  "thumb": "case-20261203-seoul-gangseo-gonghang-1.jpg",
+  "photos": [
+   "case-20261203-seoul-gangseo-gonghang-1.jpg",
+   "case-20261203-seoul-gangseo-gonghang-2.jpg",
+   "case-20261203-seoul-gangseo-gonghang-3.jpg",
+   "case-20261203-seoul-gangseo-gonghang-4.jpg",
+   "case-20261203-seoul-gangseo-gonghang-5.jpg",
+   "case-20261203-seoul-gangseo-gonghang-6.jpg"
+  ],
+  "videos": [],
+  "spoken": "",
+  "story": {
+   "걱정": "일이 있어 직접 못 나오는데 차 키와 서류만 차 안에 두면 되는지",
+   "확인": [
+    "여기저기 찌그러진 곳이 많음",
+    "주행거리 27만km 넘음",
+    "지하주차장에서 탁송으로 출발"
+   ],
+   "고른쪽": "폐차",
+   "이유": "찌그러진 곳이 많아서 수출보다 폐차로",
+   "끝한줄": "기사님이 차 안에 있던 짐을 같이 빼 드리고 출발했습니다"
+  },
+  "depth": [
+   "걱정",
+   "확인",
+   "고른쪽",
+   "끝한줄"
+  ],
+  "thin": false,
+  "card_line": "일이 있어 직접 못 나오는데 차 키와 서류만 차 안에 두면 되는지",
+  "added": "2026-12-04"
+ },
+ {
+  "slug": "case-20261203-gyeonggi-yongin-cheoin-gorim",
+  "date": "2026-12-03",
+  "sido": "경기도",
+  "sigungu": "용인시 처인구",
+  "dong": "고림동",
+  "region_slug": null,
+  "car": "2015년식 기아 K3",
+  "title": "고림동 2015년식 기아 K3 폐차·수출 비교 상담 사례",
+  "summary": "2015년식 기아 K3 차량으로, 시동은 걸리는 상태였습니다.",
+  "facts": [
+   [
+    "차종",
+    "기아 K3"
+   ],
+   [
+    "연식",
+    "2015년식"
+   ],
+   [
+    "시동",
+    "걸림"
+   ]
+  ],
+  "situation": "2015년식 기아 K3 차량으로, 시동은 걸리는 상태였습니다.",
+  "method": "",
+  "result": "",
+  "quote": "",
+  "thumb": "case-20261203-gyeonggi-yongin-cheoin-gorim-1.jpg",
+  "photos": [
+   "case-20261203-gyeonggi-yongin-cheoin-gorim-1.jpg",
+   "case-20261203-gyeonggi-yongin-cheoin-gorim-2.jpg",
+   "case-20261203-gyeonggi-yongin-cheoin-gorim-3.jpg",
+   "case-20261203-gyeonggi-yongin-cheoin-gorim-4.jpg"
+  ],
+  "videos": [],
+  "spoken": "",
+  "story": {
+   "걱정": "엔진 소리가 심한데 몰고 가도 되는지",
+   "확인": [
+    "시동은 걸림",
+    "엔진 소리가 매우 큼(카센터에서 실린더헤드가 깨졌다고 함)",
+    "계속 타면 위험"
+   ],
+   "고른쪽": "폐차",
+   "이유": "엔진 안쪽이 망가져 몰고 가지 않고 견인해서 폐차로",
+   "문의일": "2026-12-02",
+   "끝한줄": "견인부터 말소증까지 그날 하루에 끝났습니다"
+  },
+  "depth": [
+   "걱정",
+   "확인",
+   "고른쪽",
+   "끝한줄"
+  ],
+  "thin": false,
+  "card_line": "엔진 소리가 심한데 몰고 가도 되는지",
+  "added": "2026-12-04"
+ },
+ {
+  "slug": "case-20261203-gangwon-goseong-geojin",
+  "date": "2026-12-03",
+  "sido": "강원특별자치도",
+  "sigungu": "고성군",
+  "dong": "거진읍",
+  "region_slug": "gangwon-goseong-geojin",
+  "car": "2010년식 르노삼성 뉴SM5",
+  "title": "거진읍 2010년식 르노삼성 뉴SM5 폐차·수출 비교 상담 사례",
+  "summary": "2010년식 르노삼성 뉴SM5 차량으로, 시동은 걸리는 상태였습니다.",
+  "facts": [
+   [
+    "차종",
+    "르노삼성 뉴SM5"
+   ],
+   [
+    "연식",
+    "2010년식"
+   ],
+   [
+    "시동",
+    "걸림"
+   ],
+   [
+    "운행",
+    "가능"
+   ]
+  ],
+  "situation": "2010년식 르노삼성 뉴SM5 차량으로, 시동은 걸리는 상태였습니다. 운행은 가능한 상태였습니다.",
+  "method": "",
+  "result": "",
+  "quote": "",
+  "thumb": "case-20261203-gangwon-goseong-geojin-1.jpg",
+  "photos": [
+   "case-20261203-gangwon-goseong-geojin-1.jpg",
+   "case-20261203-gangwon-goseong-geojin-2.jpg",
+   "case-20261203-gangwon-goseong-geojin-3.jpg",
+   "case-20261203-gangwon-goseong-geojin-4.jpg",
+   "case-20261203-gangwon-goseong-geojin-5.jpg"
+  ],
+  "videos": [],
+  "spoken": "",
+  "story": {
+   "걱정": "뒷브레이크가 약한데 먼 곳까지 가져갈 수 있는지",
+   "확인": [
+    "운행 됨",
+    "오른쪽 뒤 브레이크 파이프가 터져 뒷브레이크가 약함",
+    "외관은 깨끗"
+   ],
+   "고른쪽": "폐차",
+   "이유": "수출 쪽도 알아봤지만 맞는 곳이 없어 폐차로, 기사에게 브레이크 상태를 미리 알리고 진행",
+   "끝한줄": "다음 날 말소증을 문자로 보내 드렸습니다"
+  },
+  "depth": [
+   "걱정",
+   "확인",
+   "고른쪽",
+   "끝한줄"
+  ],
+  "thin": false,
+  "card_line": "뒷브레이크가 약한데 먼 곳까지 가져갈 수 있는지",
+  "added": "2026-12-04"
+ },
+ {
+  "slug": "case-20261106-seoul-gangnam-samseong",
+  "date": "2026-11-06",
+  "sido": "서울특별시",
+  "sigungu": "강남구",
+  "dong": "삼성동",
+  "region_slug": "seoul-gangnam-samseong",
+  "car": "2007년식 체어맨",
+  "title": "삼성동 2007년식 체어맨 폐차·수출 비교 상담 사례",
+  "summary": "2007년식 체어맨 차량으로, 시동이 걸리지 않는 상태였습니다.",
+  "facts": [
+   [
+    "차종",
+    "체어맨"
+   ],
+   [
+    "연식",
+    "2007년식"
+   ],
+   [
+    "시동",
+    "안 걸림"
+   ]
+  ],
+  "situation": "2007년식 체어맨 차량으로, 시동이 걸리지 않는 상태였습니다.",
+  "method": "",
+  "result": "",
+  "quote": "",
+  "thumb": "case-20261106-seoul-gangnam-samseong-1.jpg",
+  "photos": [
+   "case-20261106-seoul-gangnam-samseong-1.jpg",
+   "case-20261106-seoul-gangnam-samseong-2.jpg",
+   "case-20261106-seoul-gangnam-samseong-3.jpg",
+   "case-20261106-seoul-gangnam-samseong-4.jpg"
+  ],
+  "videos": [],
+  "spoken": "",
+  "story": {},
+  "depth": [],
+  "thin": true,
+  "card_line": "2007년식 체어맨 차량으로, 시동이 걸리지 않는 상태였습니다.",
+  "added": "2026-12-04"
+ },
+ {
   "slug": "case-20261129-chungnam-boryeong-ungcheon",
   "date": "2026-11-29",
   "sido": "충청남도",
@@ -185,7 +524,9 @@
    "case-20261119-seoul-geumcheon-1.jpg",
    "case-20261119-seoul-geumcheon-2.jpg",
    "case-20261119-seoul-geumcheon-3.jpg",
-   "case-20261119-seoul-geumcheon-4.jpg"
+   "case-20261119-seoul-geumcheon-4.jpg",
+   "case-20261119-seoul-geumcheon-5.jpg",
+   "case-20261119-seoul-geumcheon-6.jpg"
   ],
   "videos": [],
   "spoken": "",
@@ -203,7 +544,8 @@
   ],
   "thin": false,
   "card_line": "2012년식 현대 엑센트 1.4 휘발유 차량으로, 시동은 걸리는 상태였습니다.",
-  "added": "2026-11-26"
+  "added": "2026-11-26",
+  "photos_added": "2026-12-04"
  },
  {
   "slug": "case-20261124-gyeonggi-pocheon",

@@ -1694,3 +1694,16 @@
 - https://pyecha119.com/guide/%EC%A0%80%EB%8B%B9%EB%A7%8C-%EC%9E%88%EB%8A%94-%EC%B0%A8.html — guide/저당만-있는-차.html (바뀜: 2026-12-02 본문 바뀜(안내))
 - https://pyecha119.com/guide/%EC%B0%A8%EB%A0%B9%EC%B4%88%EA%B3%BC-%ED%8F%90%EC%B0%A8.html — guide/차령초과-폐차.html (바뀜: 2026-12-02 본문 바뀜(안내))
 - https://pyecha119.com/gu/%EA%B0%95%EB%B6%81%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/강북구-폐차장.html (바뀜: 2026-12-02 본문 바뀜(구·시군))
+
+## 2026-12-04 네이버
+
+- https://pyecha119.com/gu/%EC%9A%A9%EC%9D%B8%EC%8B%9C-%EC%B2%98%EC%9D%B8%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/용인시-처인구-폐차장.html (바뀜: 2026-12-04 사례가 새로 붙음(용인시 처인구))
+- https://pyecha119.com/gu/%EA%B5%AC%EB%AF%B8%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/구미시-폐차장.html (바뀜: 2026-12-04 사례가 새로 붙음(구미시))
+- https://pyecha119.com/gu/%EC%84%9C%EC%9A%B8-%EA%B0%95%EC%84%9C%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/서울-강서구-폐차장.html (바뀜: 2026-12-04 사례가 새로 붙음(강서구))
+- https://pyecha119.com/gu/%EA%B0%95%EC%9B%90-%EA%B3%A0%EC%84%B1%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/강원-고성군-폐차장.html (바뀜: 2026-12-04 사례가 새로 붙음(고성군))
+- https://pyecha119.com/gu/%EA%B0%95%EB%82%A8%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/강남구-폐차장.html (바뀜: 2026-12-04 사례가 새로 붙음(강남구))
+- https://pyecha119.com/gu/%EC%9A%A9%EC%9D%B8%EC%8B%9C-%EA%B8%B0%ED%9D%A5%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/용인시-기흥구-폐차장.html (반응: 최근 7일 전화 1)
+- https://pyecha119.com/gu/%ED%8F%AC%ED%95%AD%EC%8B%9C-%EB%B6%81%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/포항시-북구-폐차장.html (반응: 최근 7일 전화 1)
+- https://pyecha119.com/gu/%ED%95%B4%EB%82%A8%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/해남군-폐차장.html (반응: 최근 7일 전화 1)
+- https://pyecha119.com/pages/gyeongnam-gimhae-jeonha.html — pages/gyeongnam-gimhae-jeonha.html (반응: 최근 7일 전화 1)
+- https://pyecha119.com/pages/incheon-yeonsu-songdo.html — pages/incheon-yeonsu-songdo.html (반응: 최근 7일 전화 1)

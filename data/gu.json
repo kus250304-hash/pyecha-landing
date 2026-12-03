@@ -9572,7 +9572,89 @@
    "해남군청 행정기구 페이지에는 차량등록팀이 안전교통과 아래에 있다는 것만 나오고 말소 업무를 따로 적지 않아, '자동차 등록 업무'로 적었습니다.",
    "해남군의 2026년 조기폐차 공고는 찾지 못했고(2024년 보도만 있음) 조기폐차 줄은 넣지 않았습니다."
   ],
-  "checked_on": "2026-10-15"
+  "checked_on": "2026-10-15",
+  "deep": {
+   "since": "2026-12-03",
+   "inquiries": 2,
+   "window": "2026-11-04~2026-12-03"
+  },
+  "area_notes": [
+   {
+    "dong": "송지면",
+    "line": "땅끝탑 스카이워크가 있는 송지면 끝자락까지도 기사가 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-04",
+     "items": [
+      {
+       "name": "땅끝탑 스카이워크",
+       "evidence": "[59065] 전남광주통합특별시 해남군 송지면 송호리 산 43-3",
+       "url": "https://www.ktriptips.com/kor/tourspot/3019080",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "황산면",
+    "line": "황산면은 해남공룡박물관이 있는 곳으로, 마당이나 논길에 세워 둔 차도 견인차가 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-04",
+     "items": [
+      {
+       "name": "해남공룡박물관",
+       "evidence": "[59007] 전남광주통합특별시 해남군 황산면 공룡박물관길 234",
+       "url": "https://www.ktriptips.com/kor/culture/250467",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "문내면",
+    "line": "우수영관광지가 있는 문내면도 차 있는 자리로 가서 확인하고 가져갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-04",
+     "items": [
+      {
+       "name": "우수영관광지",
+       "evidence": "[59004] 전남광주통합특별시 해남군 문내면 관광레저로 12",
+       "url": "https://www.ktriptips.com/kor/tourspot/126313",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "산이면",
+    "line": "산이정원 쪽 산이면 마을이라도 시동이 안 걸리는 차까지 기사가 직접 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-04",
+     "items": [
+      {
+       "name": "산이정원",
+       "evidence": "전남광주통합특별시 해남군 산이면 구성리 664 (우편번호: 59014)",
+       "url": "https://info.koreacharts.com/tour/3336621/contents.html",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "화원면",
+    "line": "목포구 등대가 있는 화원면 바닷가 마을에도 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-04",
+     "items": [
+      {
+       "name": "목포구 등대",
+       "evidence": "[59000] 전남광주통합특별시 해남군 화원면 매봉길 582",
+       "url": "https://www.ktriptips.com/kor/tourspot/129136",
+       "grade": "opened"
+      }
+     ]
+    }
+   }
+  ]
  },
  {
   "slug": "jeonnam-gangjin",
