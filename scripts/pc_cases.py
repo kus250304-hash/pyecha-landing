@@ -901,6 +901,37 @@ def folder_day(name: str, memo: dict):
     return case_story.parse_day((memo or {}).get("날짜", ""))
 
 
+DEAL_DAYS = 7  # 멈춘 차와 거래 기록부의 거래를 맞출 때 날짜 창(문의일·입고일 어느 쪽이든)
+DEAL_NOTES = {"open": "거래가 아직 진행 중", "ended": "거래가 안 된 차(기록부 '종료')"}
+
+
+def deal_state(memo: dict, day, records: list[dict]) -> str:
+    """멈춘 차의 거래가 끝났는지(2026-12-03): 차종이 맞고 지역 낱말이 하나 이상 겹치며 날짜가 DEAL_DAYS 안인 거래가 **하나뿐**일 때만
+    "done"(입고·말소 끝남) / "open"(진행 중) / "ended"(거래 안 됨), 못 정하면 "". 사례는 끝난 거래만 되므로, 진행 중·안 된 차는
+    병한님께 빈 칸을 묻지 않는다(끝나면 다음 날 저절로 다시 본다)."""
+    import ledger_read as L
+    car = car_key(memo.get("차종", ""))
+    if not car or not day or not records:
+        return ""
+    bases = [re.sub(r"(특별자치시|특별자치도|특별시|광역시|도|시|군|구|동|읍|면)$", "", t) or t for t in (memo.get("지역") or "").split()]
+    bases = [b for b in bases if len(b) >= 2]
+    hits = []
+    for r in records:
+        have = car_key(L.car_name(r.get("차종", "")))
+        if not have or not (car in have or have in car):
+            continue
+        ds = [date.fromisoformat(x) for x in (r.get("입고일"), r.get("날짜")) if L.is_day(x or "")]
+        if not ds or min(abs((d - day).days) for d in ds) > DEAL_DAYS:
+            continue
+        if bases and not any(b in (r.get("지역") or "") for b in bases):
+            continue
+        hits.append(r)
+    if len(hits) != 1:
+        return ""
+    r = hits[0]
+    return "done" if L.arrived(r) else "ended" if r.get("거래상태") == "종료" else "open"
+
+
 def stuck_rows(src: Path, days: int = STUCK_DAYS, today: date | None = None) -> list[dict]:
     """우선/ 폴더 중 scan 이 건너뛰는 최근 차. [{rel, day, seen, 지역, 차종, 연식, 시동, missing, why}]
     "최근"은 폴더 이름·메모의 날짜와 폴더가 만들어진(바뀐) 날 가운데 늦은 쪽으로 본다 — 옛 차 사진을 요즘 올려 생긴 폴더도 보이고,
@@ -909,6 +940,11 @@ def stuck_rows(src: Path, days: int = STUCK_DAYS, today: date | None = None) -> 
     rows_csv = load_csv_rows()
     fixes = load_fixes()
     score = load_score(src)
+    try:
+        import ledger_read as L
+        records = L.records(WIKI_DIR)
+    except Exception:
+        records = []
     out = []
     tier_dir = src / TIERS[0]
     for folder in case_folders(tier_dir) if tier_dir.exists() else []:
@@ -943,7 +979,8 @@ def stuck_rows(src: Path, days: int = STUCK_DAYS, today: date | None = None) -> 
                 why = why or "사진·영상 없음"
         out.append({"rel": rel.replace("\\", "/"), "day": day.isoformat() if day else "미상", "seen": seen.isoformat(),
                     **{k: memo.get(k, "") for k in ("지역", "차종", "연식", "시동")},
-                    "missing": missing, "why": ("·".join(missing) + " 없음") if missing else why})
+                    "missing": missing, "why": ("·".join(missing) + " 없음") if missing else why,
+                    "deal": deal_state(memo, day, records)})
     return sorted(out, key=lambda r: (r["seen"], r["rel"]), reverse=True)
 
 
@@ -956,6 +993,8 @@ def public_rel(rel: str) -> str:
 def write_stuck(rows: list[dict]) -> None:
     """인박스-확인-필요.md 맨 아래 "원본 폴더에서 멈춘 차" 칸만 다시 쓴다(위쪽 인박스 표는 inbox_cases report 몫)."""
     before = STUCK_MD.read_text(encoding="utf-8") if STUCK_MD.exists() else ""
+    waiting = [r for r in rows if r.get("deal") in DEAL_NOTES]   # 거래가 진행 중이거나 안 된 차: 묻지 않는다(2026-12-03)
+    rows = [r for r in rows if r.get("deal") not in DEAL_NOTES]
     if not rows and STUCK_MARK not in before:
         return  # 적을 것도 지울 칸도 없음
     text = (before or "# 인박스 확인 필요\n").split(STUCK_MARK)[0].rstrip() + "\n"
@@ -966,7 +1005,8 @@ def write_stuck(rows: list[dict]) -> None:
                  "| 날짜 | 지역 | 차종 | 모르는 것 | 폴더 |\n|---|---|---|---|---|\n"
                  + "\n".join(f"| {r['day']} | {r['지역'] or '-'} | {(r['차종'] + ' ' + r['연식']).strip() or '-'} | {r['why']} | {public_rel(r['rel'])} |"
                              for r in rows[:STUCK_SHOW]) + "\n"
-                 + (f"\n그 밖에 {len(rows) - STUCK_SHOW}대 더 있음(`python scripts/pc_cases.py stuck` 으로 봄)\n" if len(rows) > STUCK_SHOW else ""))
+                 + (f"\n그 밖에 {len(rows) - STUCK_SHOW}대 더 있음(`python scripts/pc_cases.py stuck` 으로 봄)\n" if len(rows) > STUCK_SHOW else "")
+                 + (f"\n거래가 아직 진행 중이거나 안 된 차 {len(waiting)}대는 여기에 적지 않습니다(거래가 끝나면 저절로 다시 봅니다).\n" if waiting else ""))
     if text == before:
         return
     STUCK_MD.parent.mkdir(parents=True, exist_ok=True)
@@ -980,7 +1020,8 @@ def cmd_stuck(args) -> None:
     rows = stuck_rows(src, args.days)
     print(f"멈춘 차: {len(rows)}대 (원본 우선/ 폴더, 최근 {args.days}일, scan 이 건너뛰는 것)")
     for i, r in enumerate(rows[:args.show], 1):
-        print(f"  s{i}: {r['rel']} · {r['day']} · {r['지역'] or '지역 ?'} · {r['차종'] or '차종 ?'} {r['연식']} · 시동 {r['시동'] or '?'} — {r['why']}")
+        print(f"  s{i}: {r['rel']} · {r['day']} · {r['지역'] or '지역 ?'} · {r['차종'] or '차종 ?'} {r['연식']} · 시동 {r['시동'] or '?'} — {r['why']}"
+              + (f" · {DEAL_NOTES[r['deal']]} — 채우지 않는다" if r.get("deal") in DEAL_NOTES else ""))
     if len(rows) > args.show:
         print(f"  … 그 밖에 {len(rows) - args.show}대(가까운 날부터 {args.show}대만 보임, 더 보려면 --show N)")
     if args.write:
@@ -1012,7 +1053,7 @@ def cmd_deals(args) -> None:
         # 지역 칸에 번지·동호수·전화가 섞여 있어도 보이지 않게: 숫자가 둘 이상 이어지거나 "3-2" 꼴인 낱말은 뺀다("종로5가"는 남음)
         area = " ".join([t for t in (r.get("지역") or "").split() if not re.search(r"\d{2,}|\d-\d", t)][:4])
         print(f"  날짜 {r.get('날짜') or '-'} | 입고 {r.get('입고일') or '-'} | 지역 {area or '-'} | 차종 {car or '-'} | 연식 {L.model_year(r.get('연식', '')) or '-'}"
-              f" | {start} · {drive} | {r.get('거래상태') or '-'}")
+              f" | {start} · {drive} | {r.get('거래상태') or '-'} · " + ("끝난 거래" if L.arrived(r) else "아직 안 끝남(사례로 쓰지 않음)"))
 
 
 def cmd_fix(args) -> None:

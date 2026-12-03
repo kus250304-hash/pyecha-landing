@@ -129,10 +129,11 @@ def photo_hash(path: Path, n: int = 16) -> int | None:
     key = str(path)
     if key not in _HASHES:
         try:
-            from PIL import Image
+            from PIL import Image, ImageOps
             with Image.open(path) as im:
                 im.draft("L", (n * 8, n * 8))
-                px = im.convert("L").resize((n + 1, n), Image.LANCZOS).tobytes()
+                # 휴대폰 원본은 "돌려서 보라"는 표시만 달고 있는 것이 많다. 사례 사진은 그 표시대로 돌려 저장하므로(save_photo) 같은 방향으로 맞춘다
+                px = ImageOps.exif_transpose(im).convert("L").resize((n + 1, n), Image.LANCZOS).tobytes()
             bits = 0
             for y in range(n):
                 row = y * (n + 1)
@@ -154,19 +155,25 @@ def dup_photos(case: dict, photos: list[Path]) -> set[int]:
     return {i for i, p in enumerate(photos) if any(same_photo(photo_hash(p), h) for h in have)}
 
 
-def same_photo_case(photos: list[Path], index: list[dict]) -> tuple[dict | None, set[int], list[str]]:
-    """새로 들어온 사진과 같은 사진이 이미 붙어 있는 사례를 찾는다(같은 사진 = 같은 차, 날짜·지역이 달라도).
-    (사례 하나 | None, 겹치는 새 사진 번호들, 둘 이상의 사례와 겹치면 그 slug 목록)."""
+def photo_hits(photos: list[Path], index: list[dict]) -> dict[str, set[int]]:
+    """photos 가운데 이미 사례에 붙어 있는 사진과 같은 사진: {사례 slug: 겹치는 사진 번호들(0부터)}. 없으면 {}."""
     new = [photo_hash(p) for p in photos]
-    if not any(h is not None for h in new):
-        return None, set(), []
     hits: dict[str, set[int]] = {}
+    if not any(h is not None for h in new):
+        return hits
     for c in index:
         for name in c.get("photos") or []:
             h = photo_hash(IMAGES_DIR / name)
             for i, hn in enumerate(new):
                 if same_photo(hn, h):
                     hits.setdefault(c["slug"], set()).add(i)
+    return hits
+
+
+def same_photo_case(photos: list[Path], index: list[dict]) -> tuple[dict | None, set[int], list[str]]:
+    """새로 들어온 사진과 같은 사진이 이미 붙어 있는 사례를 찾는다(같은 사진 = 같은 차, 날짜·지역이 달라도).
+    (사례 하나 | None, 겹치는 새 사진 번호들, 둘 이상의 사례와 겹치면 그 slug 목록)."""
+    hits = photo_hits(photos, index)
     if len(hits) == 1:
         slug, idx = next(iter(hits.items()))
         return next(c for c in index if c["slug"] == slug), idx, []

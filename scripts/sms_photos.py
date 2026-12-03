@@ -18,6 +18,10 @@
   · 삼성 채팅+(RCS) 글은 <sms s_chat="1"> 로 적힌다(앱 10.15.002 부터, https://www.synctech.com.au/faqs/rcs-messages/). 채팅+ 로 온 "사진"이
     어떻게 적히는지는 공식 설명에 없어서, 이 도구가 직접 센다.
   · 사진 알맹이는 <part ct="image/jpeg" data="…"> 의 data 칸이고, "media backup" 을 꺼 두면 data 칸이 없다.
+- 2026-12-03 첫 결과: 최근 14일에 사진 달린 문자 0통 · 채팅+ 글 0통(s_chat 칸 자체가 없음). 앱을 만든 곳은 "10.15.002 부터 삼성 메시지의
+  채팅 글을 보통 문자·사진 문자로 백업한다"고 적어 두었으므로(https://www.synctech.com.au/faqs/advanced-messages/), 까닭을 가르려고
+  ① 백업 파일 맨 위에 적힌 앱 판(app_version) ② 전체 기간의 사진 달린 문자·알맹이·채팅+ 글 수와 마지막 날짜(all)를 더 센다.
+  앱 판이 낮으면 앱 업데이트 한 번, 판이 높은데 채팅+ 글이 전체 기간 0이면 이 휴대폰의 채팅+ 는 백업 앱이 못 읽는 것이다.
 """
 import argparse
 import json
@@ -42,6 +46,17 @@ RCS_ADDR = "rcs.google.com"  # 구글 메시지 채팅의 주소 끝(있다/없�
 FLAG_VALUE_RE = re.compile(r"[\w\-]{0,4}")  # 아주 짧은 표시 값만 센다(0·1·null 같은 것 — 번호·글이 들어갈 수 없는 길이)
 COUNT_ATTRS = ("msg_box", "m_type", "text_only", "type")  # 값이 몇 가지뿐인 칸
 DAY0 = {"받은 사진 문자": 0, "받은 사진 장수": 0, "보낸 사진 문자": 0, "받은 영상": 0, "채팅+ 빈 글·파일 꼴": 0}
+VERSION_RE = re.compile(rb"SMS Backup (?:&amp;|&|and) Restore v?\s*(\d+(?:\.\d+){1,3})")  # 백업 파일 맨 위 설명 줄의 앱 판(숫자와 점만)
+
+
+def app_version(path: Path) -> str:
+    """백업 파일 맨 위 4KB 에서 만든 앱의 판(예: 10.19.021)만 읽는다. 없으면 빈 글."""
+    try:
+        with open(path, "rb") as f:
+            m = VERSION_RE.search(f.read(4096))
+    except OSError:
+        return ""
+    return m.group(1).decode("ascii") if m else ""
 
 
 def newest(dirs) -> Path | None:
@@ -86,6 +101,9 @@ def probe(path: Path, days: int = DAYS, today: datetime | None = None) -> dict:
            "chat": 0, "chat_in": 0, "chat_out": 0, "chat_empty_body": 0, "chat_file_like": 0, "file_like": 0, "rcs_addr": 0}
     mms = {"total": 0, "recent": 0, "recent_in": 0, "recent_out": 0, "recent_with_image": 0, "recent_with_video": 0,
            "image_parts": 0, "video_parts": 0, "parts_with_data": 0, "rcs_addr": 0}
+    # 전체 기간(최근 며칠이 아니라 백업 전부): 사진을 싣는 설정인지, 채팅+ 글을 읽는 앱 판인지 가르려는 숫자(개수·날짜만)
+    whole = {"chat_sms": 0, "chat_last_day": "", "image_mms": 0, "image_parts": 0, "video_parts": 0, "parts_with_data": 0,
+             "image_last_day": "", "image_mms_by_year": {}}
     sms_flags, mms_flags, part_types = Counter(), Counter(), Counter()
     sms_names, mms_names, part_names = set(), set(), set()
     by_day: dict[str, dict] = {}
@@ -97,11 +115,14 @@ def probe(path: Path, days: int = DAYS, today: datetime | None = None) -> dict:
             if tag == "smses":
                 root_info = {k: el.attrib.get(k, "") for k in ("count", "type", "backup_date") if k in el.attrib}
             elif tag == "mms":
-                cur = {"day": day_of(el.attrib.get("date", "")), "box": el.attrib.get("msg_box", ""), "img": 0, "vid": 0,
+                cur = {"day": day_of(el.attrib.get("date", "")), "box": el.attrib.get("msg_box", ""), "img": 0, "vid": 0, "img_all": 0,
                        "rcs": (el.attrib.get("address") or "").strip().lower().endswith(RCS_ADDR)}
             continue
         if tag == "sms":
             sms["total"] += 1
+            if el.attrib.get("s_chat") == "1":
+                whole["chat_sms"] += 1
+                whole["chat_last_day"] = max(whole["chat_last_day"], day_of(el.attrib.get("date", "")))
             if day_of(el.attrib.get("date", "")) >= since:
                 a = el.attrib
                 sms["recent"] += 1
@@ -123,9 +144,16 @@ def probe(path: Path, days: int = DAYS, today: datetime | None = None) -> dict:
                 flag_counts(sms_flags, a)
             el.clear()
         elif tag == "part" and cur is not None:
+            ct = (el.attrib.get("ct") or "").lower()
+            kind = ct.split("/")[0] if "/" in ct else ct
+            if kind == "image":
+                cur["img_all"] += 1
+                whole["image_parts"] += 1
+            elif kind == "video":
+                whole["video_parts"] += 1
+            if kind in ("image", "video") and len(el.attrib.get("data") or "") > 100:
+                whole["parts_with_data"] += 1
             if cur["day"] >= since:
-                ct = (el.attrib.get("ct") or "").lower()
-                kind = ct.split("/")[0] if "/" in ct else ct
                 part_names.update(el.attrib)
                 part_types[ct if kind in ("image", "video", "audio") or ct in ("text/plain", "application/smil") else "기타"] += 1
                 if kind == "image":
@@ -139,6 +167,11 @@ def probe(path: Path, days: int = DAYS, today: datetime | None = None) -> dict:
             el.clear()
         elif tag == "mms":
             mms["total"] += 1
+            if cur and cur["img_all"]:
+                whole["image_mms"] += 1
+                whole["image_last_day"] = max(whole["image_last_day"], cur["day"])
+                year = cur["day"][:4] or "?"
+                whole["image_mms_by_year"][year] = whole["image_mms_by_year"].get(year, 0) + 1
             if cur and cur["day"] >= since:
                 mms["recent"] += 1
                 mms["rcs_addr"] += cur["rcs"]
@@ -165,10 +198,12 @@ def probe(path: Path, days: int = DAYS, today: datetime | None = None) -> dict:
         "written": today.strftime("%Y-%m-%dT%H:%M+09:00"),
         "backup_time": f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]} {stamp[8:10]}:{stamp[10:12]}" if stamp else "",
         "size_mb": round(path.stat().st_size / 1e6, 1),
+        "app_version": app_version(path),
         "root": root_info,
         "days": days,
         "sms": sms,
         "mms": mms,
+        "all": {**whole, "image_mms_by_year": dict(sorted(whole["image_mms_by_year"].items()))},
         "by_day": dict(sorted(by_day.items())),
         "part_types": dict(part_types.most_common()),
         "flags": {"sms": dict(sms_flags.most_common(30)), "mms": dict(mms_flags.most_common(30))},
@@ -193,6 +228,12 @@ def lines(data: dict) -> list[str]:
     out.append(f"  - 채팅+ 글 문자 {s['chat']}통(받음 {s['chat_in']} · 보냄 {s['chat_out']}) · 그중 글이 빈 것 {s['chat_empty_body']} · 파일 이름 꼴이 든 것 {s['chat_file_like']}"
                f" · 주소가 채팅 꼴인 것 {s['rcs_addr'] + m['rcs_addr']}")
     out.append("  - 채팅+ 표시로 보이는 칸: " + (", ".join(f"{k}({v})" for k, v in list(chat.items())[:8]) if chat else "못 찾음"))
+    w = data.get("all") or {}
+    if w:
+        out.append(f"  - 백업 앱 판 {data.get('app_version') or '못 읽음'} · 전체 기간: 사진 달린 문자 {w['image_mms']}통"
+                   + (f"(마지막 {w['image_last_day']})" if w["image_last_day"] else "")
+                   + f" · 사진·영상 알맹이 {w['parts_with_data']}개 · 채팅+ 글 {w['chat_sms']}통"
+                   + (f"(마지막 {w['chat_last_day']})" if w["chat_last_day"] else ""))
     return out
 
 

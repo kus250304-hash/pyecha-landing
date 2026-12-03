@@ -458,6 +458,24 @@ def folder_draft(folder: Path, files: list[Path], rows: list[dict], names: set[s
     return None, info
 
 
+def site_photos(files: list[Path], index: list[dict]) -> tuple[dict[str, set[int]], int]:
+    """묶음의 사진 가운데 이미 사이트 사례에 붙어 있는 사진(2026-12-03, case_merge.photo_hits — 같은 사진 지문).
+    ({사례 slug: 겹친 사진 번호들}, 사진 장수). 사진이 없거나 세지 못하면 ({}, 장수) — 그때는 지금까지처럼 진행한다."""
+    photos = [p for p in files if kind_of(p) == "image"]
+    if not photos:
+        return {}, 0
+    try:
+        import case_merge
+        return case_merge.photo_hits(photos, index), len(photos)
+    except Exception:
+        return {}, len(photos)
+
+
+def case_label(c: dict) -> str:
+    """보고에 적는 사례 이름: 시·군·구 동 차종(사이트에 이미 나와 있는 것만)."""
+    return " ".join(x for x in (c.get("sigungu") or c.get("sido") or "", c.get("dong") or "", case_car(c)) if x)
+
+
 def duplicate_of(p: Path, names: set[str]) -> str:
     """'사진(1).jpg' 가 같은 묶음의 '사진.jpg' 와 내용이 똑같으면 그 원본 이름"""
     m = re.match(r"(.+?)\s*\(\d+\)(\.[^.]+)$", p.name)
@@ -675,11 +693,44 @@ def cmd_scan(args) -> None:
         (d / "말.txt").write_text("\n".join(speech) + "\n", encoding="utf-8")
         plan["groups"][gid] = {"files": items, "speech": speech, "gps": gps,
                                "gps_usable": partners_ready(), "status": "scanned"}
+        # 이미 사이트에 있는 사진(2026-12-03): 사례에 붙어 있는 사진을 다시 올린 묶음은 새 차가 아니다(11/19 금천 엑센트 사진이 12/3 에
+        # 다시 올라와 그날 날짜의 새 사례가 될 뻔함). 병한님 알림 묶음과 메모가 든 차 폴더는 지금처럼 둔다(적어 주신 사연을 살려야 하므로
+        # — 그런 차가 같은 차면 build_cases 가 사례를 만들 때 합친다).
+        hits, nimg, site_hold, by_slug = {}, 0, "", {}
+        if not (car and not car.get("_folder")) and not (car and car.get("_folder") and folder_memo(car["_folder"])):
+            hits, nimg = site_photos(files, index)
+        if hits:
+            by_slug = {c["slug"]: c for c in index}
+            dup = set().union(*hits.values())
+            full = all(len(by_slug[x].get("photos") or []) >= MAX_PHOTOS for x in hits)
+            labels = " · ".join(case_label(by_slug[x]) for x in sorted(hits))
+            plan["groups"][gid]["site_photos"] = {"cases": sorted(hits), "labels": labels, "dup": len(dup), "of": nimg, "full": full}
+            if len(dup) == nimg and all(i["kind"] == "image" for i in items):   # 사진뿐이고 모두 이미 붙어 있는 사진
+                site_hold = f"확인 필요: 이미 사이트 사례({labels})에 붙어 있는 사진을 다시 올린 것 — 지우셔도 됩니다"
+                plan["groups"][gid].update(site_done=True, hold=site_hold, car=labels)
         if car and car.get("_folder"):
             folder = car["_folder"]
             plan["groups"][gid]["dir"] = folder.relative_to(inbox).as_posix()  # 파일은 인박스 안 이 폴더에 있음(옛사진/… 도)
             draft, info = folder_draft(folder, files, rows, names_all, index, old_dir=folder.parent == inbox / OLD_DIR)
             plan["groups"][gid].update(info)
+            if site_hold:      # 폴더 이름은 보고에 남기고, 초안은 쓰지 않는다
+                draft = None
+                plan["groups"][gid].update(hold=site_hold.replace("지우셔도 됩니다", "이 폴더는 지우셔도 됩니다"))
+                plan["groups"][gid].pop("attach", None)
+            elif len(hits) == 1 and info.get("attach") != next(iter(hits)):
+                # 폴더 이름으로는 못 맞췄지만 사진이 한 사례를 가리킨다: 차 폴더 = 한 대이므로 그 사례에 남은 사진만 붙인다
+                c = by_slug[next(iter(hits))]
+                for k in ("hold", "ledger", "attach"):
+                    plan["groups"][gid].pop(k, None)
+                if len(c.get("photos") or []) >= MAX_PHOTOS:
+                    draft = None
+                    plan["groups"][gid]["hold"] = (f"확인 필요: 이 차({case_label(c)})는 이미 사이트 사례에 사진 {MAX_PHOTOS}장이 다 붙어 있어 "
+                                                   "더 붙일 자리가 없음 — 이 폴더는 지우셔도 됩니다")
+                else:
+                    plan["groups"][gid]["attach"] = c["slug"]
+                    draft = {"시동": "", "운행": "", "상황": "", "처리": "", "차번호": "", "압류": "", "등록증": [], "조회": [], "보류": "",
+                             "지역": " ".join(x for x in (c["sido"], c["sigungu"], c["dong"]) if x), "지역근거": "사례",
+                             "차종": case_car(c), "연식": case_year(c), "붙일사례": c["slug"]}
             if draft:
                 (d / "answer.json").write_text(json.dumps(draft, ensure_ascii=False, indent=1), encoding="utf-8")
         elif car:
@@ -691,6 +742,8 @@ def cmd_scan(args) -> None:
             # 병한님이 채팅으로 말한 사연(걱정·확인·고른쪽·이유 등, 2026-11-17)이 알림에 있으면 초안에 그대로 옮긴다
             draft.update({k: car[k] for k in MEMO_KEYS[10:] if str(car.get(k) or "").strip()})
             (d / "answer.json").write_text(json.dumps(draft, ensure_ascii=False, indent=1), encoding="utf-8")
+        elif hits:
+            pass  # 이미 사이트에 있는 사진이 든 시간 묶음: 기록부로 새 차 초안을 쓰지 않는다(지시문 3-4 "이미 사이트에 있는 사진"대로 정함)
         elif files:
             # 사진 ↔ 입고 날짜(2026-11-05): 촬영 날짜(EXIF, 없으면 올린 날) = 기록부 입고일인 거래가 하나뿐이면 그 거래로 초안,
             # 둘 이상이면 붙이지 않고 캘린더 [기록부 확인] 부탁(병한님 알림이 있는 차는 위에서 알림이 먼저)
@@ -718,6 +771,13 @@ def cmd_scan(args) -> None:
               + (f" · 똑같은 사본 {dups}개(옮기지 않고 지움)" if (dups := sum(1 for i in g["files"] if i.get("dup"))) else "")
               + (f" — 병한님 알림 '{g['notice'].get('이름', '')}'(answer.json 초안 씀)" if g.get("notice") else "")
               + (f" — 폴더 '{g['folder']}'" if g.get("folder") else ""))
+        if sp := g.get("site_photos"):
+            if g.get("site_done"):
+                print(f"     이미 사이트에 있는 사진: 사진 {sp['of']}장이 모두 사례 {', '.join(sp['cases'])}({sp['labels']}) 에 붙어 있음 "
+                      "→ 새 차가 아님. answer.json 을 쓰지 않는다(\"지우셔도 됩니다\"로 보고됨)")
+            else:
+                print(f"     이미 사이트에 있는 사진: 사진 {sp['of']}장 가운데 {sp['dup']}장이 사례 {', '.join(sp['cases'])}({sp['labels']}) 에 붙어 있음"
+                      + (f" — 그 사례는 사진 {MAX_PHOTOS}장이 다 참" if sp["full"] else "") + " → 새 차로 만들지 않는다(지시문 3-4 \"이미 사이트에 있는 사진\")")
         if g.get("attach"):
             print(f"     이미 만든 사례 {g['attach']} 에 사진만 붙임(answer.json 초안 씀, 붙일사례)")
         elif g.get("folder") and not g.get("hold"):
@@ -794,6 +854,15 @@ def cmd_apply(args) -> None:
     hold = (ans.get("보류") or "").strip()
     src_kind = ans.get("지역근거", "")
     region, why = (None, "")
+    sp = g.get("site_photos")
+    if sp and not hold:   # 이미 사이트에 있는 사진이 든 묶음(2026-12-03): 새 차로는 만들지 않는다
+        if g.get("site_done"):
+            hold = g.get("hold") or "확인 필요: 이미 사이트 사례에 붙어 있는 사진을 다시 올린 것 — 지우셔도 됩니다"
+        elif not ans.get("붙일사례"):
+            hold = (f"확인 필요: 이 묶음 사진 {sp['of']}장 가운데 {sp['dup']}장이 이미 사이트 사례({sp['labels']})에 붙어 있음 — 새 차로 만들지 않음"
+                    "(같은 차의 다른 사진이면 붙일사례로, 다른 차가 섞였으면 그 차 사진만 따로 올려 주세요)")
+        elif ans["붙일사례"] not in sp["cases"]:
+            hold = f"확인 필요: 붙일사례 {ans['붙일사례']} 가 사진이 가리키는 사례({', '.join(sp['cases'])})와 다름"
     if not hold:
         if src_kind not in REGION_SOURCES:
             hold = "확인 필요: 지역근거가 말·등록증·GPS·병한님·기록부·통화표·캘린더 중 하나가 아님"
