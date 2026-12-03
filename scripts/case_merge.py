@@ -31,6 +31,10 @@ INDEX_PATH = ROOT / "cases" / "index.json"
 IMAGES_DIR = ROOT / "cases" / "images"
 SAME_DAYS = 3    # 이 날 수 안이면(연식·동이 안 어긋날 때) 같은 차로 보고 새로 만들지 않는다
 NEAR_DAYS = 14   # 이 날 수 안인데 SAME 조건이 아니면 "같은 차일 수도" 줄만
+# 같은 사진(2026-12-03): 사진 모양 지문 256칸 가운데 이만큼까지 다르면 같은 사진으로 본다.
+# 잰 값: 가린 자리만 다른 같은 사진 2·10, 서로 다른 사진은 가장 가까워도 90 안팎(사례 사진 1,062장, 금천 엑센트로 잼)
+PHOTO_SAME = 24
+_HASHES: dict[str, int | None] = {}
 KST = timezone(timedelta(hours=9))
 BRANDS = re.compile(r"현대|기아|르노삼성|르노코리아|르노|쉐보레|한국지엠|GM대우|대우|쌍용|KG모빌리티|KGM")
 YEAR_RE = re.compile(r"((?:19|20)\d{2})\s*년식")
@@ -117,6 +121,56 @@ def same_car_case(new: dict, index: list[dict]) -> tuple[dict | None, list[dict]
     same = [c for c in index if compare(new, c) == "same"]
     near = [c for c in index if compare(new, c) == "near"]
     return (same[0] if len(same) == 1 else None), near + (same if len(same) > 1 else [])
+
+
+def photo_hash(path: Path, n: int = 16) -> int | None:
+    """사진 한 장의 모양 지문(이웃한 칸의 밝기 차 n×n 칸). 크기·압축·가린 자리가 조금 달라도 같은 사진이면 거의 같다.
+    못 여는 파일은 None. 같은 파일은 한 번만 센다."""
+    key = str(path)
+    if key not in _HASHES:
+        try:
+            from PIL import Image
+            with Image.open(path) as im:
+                im.draft("L", (n * 8, n * 8))
+                px = im.convert("L").resize((n + 1, n), Image.LANCZOS).tobytes()
+            bits = 0
+            for y in range(n):
+                row = y * (n + 1)
+                for x in range(n):
+                    bits = (bits << 1) | (px[row + x] > px[row + x + 1])
+            _HASHES[key] = bits
+        except Exception:
+            _HASHES[key] = None
+    return _HASHES[key]
+
+
+def same_photo(a: int | None, b: int | None) -> bool:
+    return a is not None and b is not None and bin(a ^ b).count("1") <= PHOTO_SAME
+
+
+def dup_photos(case: dict, photos: list[Path]) -> set[int]:
+    """photos 가운데 그 사례에 이미 붙어 있는 사진과 같은 사진의 번호(0부터)."""
+    have = [photo_hash(IMAGES_DIR / n) for n in case.get("photos") or []]
+    return {i for i, p in enumerate(photos) if any(same_photo(photo_hash(p), h) for h in have)}
+
+
+def same_photo_case(photos: list[Path], index: list[dict]) -> tuple[dict | None, set[int], list[str]]:
+    """새로 들어온 사진과 같은 사진이 이미 붙어 있는 사례를 찾는다(같은 사진 = 같은 차, 날짜·지역이 달라도).
+    (사례 하나 | None, 겹치는 새 사진 번호들, 둘 이상의 사례와 겹치면 그 slug 목록)."""
+    new = [photo_hash(p) for p in photos]
+    if not any(h is not None for h in new):
+        return None, set(), []
+    hits: dict[str, set[int]] = {}
+    for c in index:
+        for name in c.get("photos") or []:
+            h = photo_hash(IMAGES_DIR / name)
+            for i, hn in enumerate(new):
+                if same_photo(hn, h):
+                    hits.setdefault(c["slug"], set()).add(i)
+    if len(hits) == 1:
+        slug, idx = next(iter(hits.items()))
+        return next(c for c in index if c["slug"] == slug), idx, []
+    return None, set(), sorted(hits)
 
 
 def fill_story(keep: dict, extra_story: dict) -> list[str]:

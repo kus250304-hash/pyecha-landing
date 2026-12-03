@@ -503,20 +503,29 @@ def attach_slug(folder: Path) -> str:
 
 def merge_new_into(case: dict, info: dict) -> str:
     """새로 만들려던 폴더(check_folder 결과)를 같은 차인 이미 만든 사례에 합친다(2026-12-02, case_merge.same_car_case).
-    사진은 6장까지 이어 붙이고(가리고 줄인 새 파일), 사례에 없는 사연 칸·영상에서 한 말·유튜브만 채운다. 한 줄 요약."""
+    사진은 6장까지 이어 붙이고(가리고 줄인 새 파일), 사례에 없는 사연 칸·영상에서 한 말·유튜브만 채운다. 한 줄 요약.
+    2026-12-03: 그 사례에 이미 붙은 사진과 같은 사진은 다시 붙이지 않고, 고른 쪽(폐차·수출)이 서로 다르면 사연 칸은 채우지 않는다
+    (같은 차의 기록이 서로 어긋난 것이라 사람이 확인해야 함 — 사진만 붙임)."""
     import case_merge
     slug = case["slug"]
     have = list(case.get("photos") or [])
     room = MAX_PHOTOS - len(have)
     names: list[str] = []
-    if room > 0 and info["photos"]:
+    dup = case_merge.dup_photos(case, info["photos"])
+    fresh = [p for i, p in enumerate(info["photos"]) if i not in dup]
+    if room > 0 and fresh:
         used = [int(m.group(1)) for n in have if (m := re.match(rf"{re.escape(slug)}-(\d+)\.jpg$", n))]
         start = max(used, default=0) + 1
         IMAGES_DIR.mkdir(parents=True, exist_ok=True)
-        names = [save_photo(p, IMAGES_DIR / f"{slug}-{start + i}") for i, p in enumerate(info["photos"][:room])]
+        names = [save_photo(p, IMAGES_DIR / f"{slug}-{start + i}") for i, p in enumerate(fresh[:room])]
         case["photos"] = have + names
         case["thumb"] = case.get("thumb") or names[0]
         case["photos_added"] = datetime.now(KST).strftime("%Y-%m-%d")
+    side_old, side_new = (case.get("story") or {}).get("고른쪽"), (info["body"]["story"] or {}).get("고른쪽")
+    if side_old and side_new and side_old != side_new:
+        case_story.finalize(case)
+        return (f"사진 {len(names)}장 붙임(지금 {len(case.get('photos') or [])}장, 같은 사진 {len(dup)}장은 뺌) — "
+                f"확인 필요: 고른 쪽이 서로 다름(사례 '{side_old}' ↔ 새 메모 '{side_new}'), 사연 칸은 그대로 둠")
     filled = case_merge.fill_story(case, info["body"]["story"])
     if not case.get("spoken") and info.get("spoken"):
         case["spoken"] = info["spoken"]
@@ -527,7 +536,11 @@ def merge_new_into(case: dict, info: dict) -> str:
             case.setdefault("videos", []).append(v)
             filled.append("유튜브")
     case_story.finalize(case)
-    return f"사진 {len(names)}장 붙임(지금 {len(case.get('photos') or [])}장)" + (f", 채운 칸 {', '.join(filled)}" if filled else "")
+    return (f"사진 {len(names)}장 붙임(지금 {len(case.get('photos') or [])}장" + (f", 같은 사진 {len(dup)}장은 뺌" if dup else "") + ")"
+            + (f", 채운 칸 {', '.join(filled)}" if filled else ""))
+
+
+ALL_DUP = "붙일 사진이 모두 그 사례에 이미 붙어 있는 사진입니다"
 
 
 def check_attach(folder: Path, index: list[dict] | None = None) -> tuple[dict | None, list[Path], str]:
@@ -542,6 +555,11 @@ def check_attach(folder: Path, index: list[dict] | None = None) -> tuple[dict | 
                     key=lambda p: (int(p.stem) if p.stem.isdigit() else 999, p.name))
     if not photos:
         return None, [], "붙일 사진이 없습니다"
+    import case_merge
+    dup = case_merge.dup_photos(case, photos)  # 같은 사진을 다시 올린 것은 붙이지 않는다(2026-12-03)
+    photos = [p for i, p in enumerate(photos) if i not in dup]
+    if not photos:
+        return None, [], ALL_DUP
     room = MAX_PHOTOS - len(case.get("photos") or [])
     if room <= 0:
         return None, [], f"사례 {slug} 에 사진이 이미 {MAX_PHOTOS}장입니다"
@@ -885,6 +903,11 @@ def main() -> None:
             shutil.move(str(folder), str(DONE_DIR / folder.name))
             print(f"붙일 자리 없음: {folder.name} → cases/{target['slug']}.html 은 이미 사진 {MAX_PHOTOS}장이라 붙이지 않고 끝냄")
             continue
+        if target and check_attach(folder, index)[2] == ALL_DUP:
+            DONE_DIR.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(folder), str(DONE_DIR / folder.name))
+            print(f"같은 사진: {folder.name} → cases/{target['slug']}.html 에 이미 붙어 있는 사진이라 붙이지 않고 끝냄")
+            continue
         c = attach_photos(folder, index)
         if not c:
             skipped += 1
@@ -909,6 +932,20 @@ def main() -> None:
             import case_merge
             r = info["region"]
             new = {"sido": r["sido"], "sigungu": r["sigungu"], "dong": r["dong"], "car": info["body"]["car"], "date": info["date"]}
+            # 같은 사진 막기(2026-12-03): 이미 사례에 붙은 사진을 다시 올리면 날짜가 달라도 같은 차다(금천 엑센트 — 11/19 사례의 사진이
+            # 12/3 에 다시 올라와 12/3 날짜의 새 사례가 될 뻔함). 사진 한 장이라도 같으면 그 사례에 합친다.
+            by_photo, _, many = case_merge.same_photo_case(info["photos"], index) if info["photos"] else (None, set(), [])
+            if many:
+                waiting.append(folder.name)
+                print(f"확인 필요 {folder.name}: 같은 사진이 사례 여러 곳에 붙어 있어({', '.join(many)}) 새로 만들지 않고 cases/input 에 둡니다")
+                continue
+            if by_photo:
+                note = merge_new_into(by_photo, info)
+                DONE_DIR.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(folder), str(DONE_DIR / folder.name))
+                attached.append(by_photo)
+                print(f"같은 사진이라 새로 만들지 않음: {folder.name} → cases/{by_photo['slug']}.html ({note})")
+                continue
             same, near = case_merge.same_car_case(new, index)
             if same:
                 note = merge_new_into(same, info)
