@@ -1,18 +1,19 @@
 {
- "written": "2026-12-03T13:45+09:00",
- "backup_time": "2026-12-03 13:00",
+ "written": "2026-12-04T13:43+09:00",
+ "backup_time": "2026-12-04 13:00",
  "size_mb": 7.3,
+ "app_version": "10.30.009",
  "root": {
-  "count": "9156",
+  "count": "9210",
   "type": "full",
-  "backup_date": "1796270431970"
+  "backup_date": "1796356801601"
  },
  "days": 14,
  "sms": {
-  "total": 7604,
-  "recent": 298,
-  "recent_in": 191,
-  "recent_out": 107,
+  "total": 7654,
+  "recent": 303,
+  "recent_in": 195,
+  "recent_out": 108,
   "chat": 0,
   "chat_in": 0,
   "chat_out": 0,
@@ -22,10 +23,10 @@
   "rcs_addr": 0
  },
  "mms": {
-  "total": 1552,
-  "recent": 53,
-  "recent_in": 36,
-  "recent_out": 17,
+  "total": 1556,
+  "recent": 50,
+  "recent_in": 37,
+  "recent_out": 13,
   "recent_with_image": 0,
   "recent_with_video": 0,
   "image_parts": 0,
@@ -33,29 +34,39 @@
   "parts_with_data": 0,
   "rcs_addr": 0
  },
+ "all": {
+  "chat_sms": 0,
+  "chat_last_day": "",
+  "image_mms": 0,
+  "image_parts": 0,
+  "video_parts": 0,
+  "parts_with_data": 0,
+  "image_last_day": "",
+  "image_mms_by_year": {}
+ },
  "by_day": {},
  "part_types": {
-  "text/plain": 53,
-  "application/smil": 23
+  "text/plain": 50,
+  "application/smil": 19
  },
  "flags": {
   "sms": {
-   "type=1": 191,
-   "type=2": 107
+   "type=1": 195,
+   "type=2": 108
   },
   "mms": {
-   "spam_report=0": 53,
-   "spam_type=0": 53,
-   "reserved=0": 53,
-   "using_mode=0": 53,
-   "text_only=1": 53,
-   "sim_slot=0": 53,
-   "sim_imsi=null": 53,
-   "safe_message=0": 52,
-   "msg_box=1": 36,
-   "m_type=132": 36,
-   "msg_box=2": 17,
-   "m_type=128": 17,
+   "spam_report=0": 50,
+   "spam_type=0": 50,
+   "reserved=0": 50,
+   "using_mode=0": 50,
+   "text_only=1": 50,
+   "sim_slot=0": 50,
+   "sim_imsi=null": 50,
+   "safe_message=0": 49,
+   "msg_box=1": 37,
+   "m_type=132": 37,
+   "msg_box=2": 13,
+   "m_type=128": 13,
    "safe_message=1": 1
   }
  },
