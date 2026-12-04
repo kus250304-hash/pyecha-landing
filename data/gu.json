@@ -976,6 +976,21 @@
       }
      ]
     }
+   },
+   {
+    "dong": "미장동",
+    "line": "군산미장초등학교 근처 미장동 아파트 단지도 주차된 자리로 기사가 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-05",
+     "items": [
+      {
+       "name": "군산미장초등학교",
+       "evidence": "학교 정보 사이트(학교알리미 가공) 검색 결과: 군산미장초등학교 주소 전북 군산시 미장안길 14, 위치 전북 군산시 미장동",
+       "url": "https://academy.prompie.com/schools/elementary-school/detail/9tvhzzv/",
+       "grade": "summary_with_address"
+      }
+     ]
+    }
    }
   ]
  },

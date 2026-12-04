@@ -2,6 +2,12 @@
  "rule": "data/ga4_daily.json 최근 30일 quote_submit 또는 call_click 1 이상인 동 페이지(scripts/proof_blocks.py boost)",
  "pages": [
   {
+   "slug": "incheon-yeonsu-songdo",
+   "quote_submit": 1,
+   "call_click": 2,
+   "last": "2026-12-03"
+  },
+  {
    "slug": "gyeonggi-anyang-dongan-pyeongchon",
    "quote_submit": 2,
    "call_click": 0,
@@ -12,12 +18,6 @@
    "quote_submit": 0,
    "call_click": 2,
    "last": "2026-11-18"
-  },
-  {
-   "slug": "incheon-yeonsu-songdo",
-   "quote_submit": 0,
-   "call_click": 2,
-   "last": "2026-12-02"
   },
   {
    "slug": "incheon-yeonsu-yeonsu",
@@ -44,16 +44,16 @@
    "last": "2026-11-07"
   },
   {
-   "slug": "gangwon-chuncheon-hyoja",
-   "quote_submit": 1,
-   "call_click": 0,
-   "last": "2026-11-03"
-  },
-  {
    "slug": "gyeongbuk-cheongdo-hwayang",
    "quote_submit": 0,
    "call_click": 1,
    "last": "2026-11-21"
+  },
+  {
+   "slug": "gyeonggi-anyang-dongan-gwanyang",
+   "quote_submit": 0,
+   "call_click": 1,
+   "last": "2026-12-03"
   },
   {
    "slug": "gyeonggi-goyang-ilsanseo-ilsan",
@@ -90,12 +90,6 @@
    "quote_submit": 0,
    "call_click": 1,
    "last": "2026-11-06"
-  },
-  {
-   "slug": "seoul-nowon-sanggye",
-   "quote_submit": 0,
-   "call_click": 1,
-   "last": "2026-11-03"
   }
  ]
 }
