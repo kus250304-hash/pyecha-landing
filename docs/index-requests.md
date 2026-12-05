@@ -1725,3 +1725,12 @@
 - https://pyecha119.com/gu/%EA%B3%A0%EC%96%91%EC%8B%9C-%EC%9D%BC%EC%82%B0%EB%8F%99%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/고양시-일산동구-폐차장.html (바뀜: 2026-12-04 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EA%B3%A0%EC%96%91%EC%8B%9C-%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/고양시-일산서구-폐차장.html (바뀜: 2026-12-04 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EA%B3%BC%EC%B2%9C%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/과천시-폐차장.html (바뀜: 2026-12-04 본문 바뀜(구·시군))
+
+## 2026-12-06 네이버
+
+- https://pyecha119.com/gu/%ED%8F%AC%ED%95%AD%EC%8B%9C-%EB%82%A8%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/포항시-남구-폐차장.html (반응: 최근 7일 폼 2)
+- https://pyecha119.com/gu/%EC%97%AC%EC%88%98%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/여수시-폐차장.html (반응: 최근 7일 전화 1)
+- https://pyecha119.com/gu/%EA%B5%B0%EC%82%B0%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/군산시-폐차장.html (바뀜: 2026-12-05 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EC%95%88%EC%96%91%EC%8B%9C-%EB%8F%99%EC%95%88%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/안양시-동안구-폐차장.html (바뀜: 2026-12-06 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EC%B2%A0%EC%9B%90%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/철원군-폐차장.html (바뀜: 2026-12-05 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EC%B6%98%EC%B2%9C%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/춘천시-폐차장.html (바뀜: 2026-12-06 본문 바뀜(구·시군))

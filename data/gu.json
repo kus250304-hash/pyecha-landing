@@ -6262,6 +6262,28 @@
     "asked": "2026-11",
     "source": "통화표"
    }
+  ],
+  "deep": {
+   "since": "2026-12-05",
+   "inquiries": 3,
+   "window": "2026-11-06~2026-12-05"
+  },
+  "area_notes": [
+   {
+    "dong": "호계동",
+    "line": "범계역이 있는 호계동도 아파트 단지든 상가 골목이든 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-06",
+     "items": [
+      {
+       "name": "범계역",
+       "evidence": "소재지 경기도 안양시 동안구 동안로 지하130 (호계동 1039-2)",
+       "url": "https://itwiki.kr/w/%EB%B2%94%EA%B3%84%EC%97%AD",
+       "grade": "summary_with_address"
+      }
+     ]
+    }
+   }
   ]
  },
  {
