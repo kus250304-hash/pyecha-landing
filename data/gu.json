@@ -9182,7 +9182,89 @@
    "진천군의 2026년 조기폐차 지원사업 공고·보도를 검색으로 찾지 못해(2022년 공고만 확인) 조기폐차 줄은 넣지 않았습니다.",
    "다른 기관 자료에는 진천군 담당 부서가 '경제과'로 적힌 표도 있었으나, 진천군청 누리집에 적힌 도로교통과 차량등록팀을 썼습니다."
   ],
-  "checked_on": "2026-10-15"
+  "checked_on": "2026-10-15",
+  "deep": {
+   "since": "2026-12-05",
+   "inquiries": 2,
+   "window": "2026-11-06~2026-12-05"
+  },
+  "area_notes": [
+   {
+    "dong": "광혜원면",
+    "line": "광혜원장이 서는 광혜원면도 기사가 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-07",
+     "items": [
+      {
+       "name": "광혜원장",
+       "evidence": "관광 안내(한국관광공사 자료를 옮긴 곳)에 주소 충청북도 진천군 광혜원면 장기1안길 16",
+       "url": "https://www.ktriptips.com/kor/shopping/132022",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "이월면",
+    "line": "진천 신헌 고가가 있는 이월면은 마을 안쪽 길에 세운 차도 견인차가 들어갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-07",
+     "items": [
+      {
+       "name": "진천 신헌 고가",
+       "evidence": "문화유산 안내에 주소 충청북도 진천군 이월면 논실안길 58-1 (이월면)",
+       "url": "https://xn--ok0b236bp0a.com/place/8889",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "문백면",
+    "line": "문백면은 진천 농다리가 있는 곳으로, 차를 세워 둔 자리까지 기사가 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-07",
+     "items": [
+      {
+       "name": "진천 농다리",
+       "evidence": "문화유산 안내에 주소 충청북도 진천군 문백면 구곡리",
+       "url": "https://xn--ok0b236bp0a.com/place/7172",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "초평면",
+    "line": "한반도지형전망공원이 있는 초평면도 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-07",
+     "items": [
+      {
+       "name": "한반도지형전망공원",
+       "evidence": "관광 안내(한국관광공사 자료를 옮긴 곳)에 주소 충북 진천군 초평면 화산리 산51-9",
+       "url": "https://www.ktriptips.com/kor/tourspot/2721941",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "백곡면",
+    "line": "물안뜰마을이 있는 백곡면, 마당에 오래 세워 둔 차도 견인차가 직접 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-07",
+     "items": [
+      {
+       "name": "물안뜰마을",
+       "evidence": "여행 안내에 주소 충청북도 진천군 백곡면 백곡로 964",
+       "url": "https://mom-mom.net/travel/places/6acedff4175673cd69d6b7f4",
+       "grade": "opened"
+      }
+     ]
+    }
+   }
+  ]
  },
  {
   "slug": "gyeongbuk-yecheon",
