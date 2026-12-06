@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-12-05T12:25+09:00",
+ "updated": "2026-12-06T12:24+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -6824,12 +6824,12 @@
     "구글": 0,
     "유튜브": 0,
     "직접": 0,
-    "기타": 1
+    "기타": 0
    },
    "events": {
     "네이버": {
      "quote_submit": 2,
-     "call_click": 0,
+     "call_click": 1,
      "sms_click": 1,
      "estimate_sms_click": 0,
      "thanks_sms_click": 0,
@@ -6869,7 +6869,7 @@
     },
     "기타": {
      "quote_submit": 0,
-     "call_click": 1,
+     "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
      "thanks_sms_click": 0,
@@ -6879,7 +6879,7 @@
     }
    },
    "totals": {
-    "sessions": 13,
+    "sessions": 12,
     "quote_submit": 2,
     "call_click": 1,
     "sms_click": 1,
@@ -6897,10 +6897,6 @@
     {
      "source": "naver / organic",
      "sessions": 3
-    },
-    {
-     "source": "(not set) / (not set)",
-     "sessions": 1
     }
    ],
    "pages": [
@@ -6916,11 +6912,6 @@
     }
    ],
    "landing": [
-    {
-     "page": "(not set)",
-     "bucket": "기타",
-     "sessions": 1
-    },
     {
      "page": "/",
      "bucket": "네이버",
@@ -6979,6 +6970,220 @@
     {
      "page": "/pages/jeonnam-mokpo-yeonsan.html",
      "bucket": "네이버",
+     "sessions": 1
+    }
+   ]
+  },
+  "2026-12-05": {
+   "sessions": {
+    "네이버": 16,
+    "구글": 0,
+    "유튜브": 0,
+    "직접": 0,
+    "기타": 2
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 2,
+     "call_click": 3,
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 1,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "유튜브": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "기타": {
+     "quote_submit": 2,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    }
+   },
+   "totals": {
+    "sessions": 18,
+    "quote_submit": 4,
+    "call_click": 3,
+    "sms_click": 1,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 1,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 13
+    },
+    {
+     "source": "(not set) / (not set)",
+     "sessions": 2
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 2
+    },
+    {
+     "source": "m.blog.naver.com / referral",
+     "sessions": 1
+    }
+   ],
+   "pages": [
+    {
+     "page": "/gu/당진시-폐차장.html",
+     "quote_submit": 2,
+     "call_click": 0
+    },
+    {
+     "page": "/gu/대전-서구-폐차장.html",
+     "quote_submit": 2,
+     "call_click": 0
+    },
+    {
+     "page": "/gu/진천군-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    },
+    {
+     "page": "/pages/ulsan-ulju-eonyang.html",
+     "quote_submit": 0,
+     "call_click": 1
+    },
+    {
+     "page": "/si/전남광주-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    }
+   ],
+   "landing": [
+    {
+     "page": "(not set)",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "(not set)",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/cases/case-20261124-gyeongnam-yangsan.html",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/당진시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/대전-서구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/서해구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/여수시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/용인시-처인구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/의정부시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/이천시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/진천군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/합천군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/화성시-동탄구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/압류-있는-차-폐차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/차령초과-폐차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/incheon-junggu-unseo.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/ulsan-ulju-eonyang.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/si/전남광주-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/thanks.html",
+     "bucket": "기타",
      "sessions": 1
     }
    ]
