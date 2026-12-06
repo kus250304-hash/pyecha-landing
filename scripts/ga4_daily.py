@@ -22,6 +22,11 @@ GA4 로 "어디서 왔나"를 매일 센다(2026-11-04 병한님). 폼 문의가
            (나) 날짜 × 페이지 경로별 quote_submit·call_click 수(날짜마다 상위 20).
            (다) 날짜 × 들어온 페이지(landingPage, 세션이 시작된 페이지. 안 되면 landingPagePlusQueryString 에서 ? 뒤를 뗌)
                 × 출처 묶음별 세션 수(날짜마다 세션 많은 50개, 2026-11-13) → 날짜마다 "landing"(페이지 경로·묶음·세션 수만).
+           (라) 블로그 글에서 온 방문(2026-12-06, 블로그 발행 조사 뒤 — "블로그 글이 문의를 늘렸나"를 12/17 판단에서 세려고):
+                날짜마다 "blog" = {"ref": 출처가 blog.naver.com·m.blog.naver.com 인 세션과 누름,
+                "link": 들어온 주소에 src=blog 가 붙은 세션과 누름(글 끝 링크, 출처가 무엇이든. 이 칸을 못 받으면 null),
+                "all": 둘을 겹치지 않게 합친 것}. (가)~(다)와 따로 받고, 실패해도 (가)~(다) 저장·보고는 그대로 간다.
+                옛 날짜에 이 칸이 없으면 다음 실행 때 한 번 그날부터(120일 안) 채운다. 블로그를 보고 바로 건 전화는 여기에 안 잡힌다.
 - 속성 시간대(응답 metadata.timeZone)를 json 맨 위 "property_timezone" 에 남긴다(Asia/Seoul 이 아니면 알리기만, 고치지 않음).
 - report 안전장치(2026-11-13): "네이버 휴대폰 검색 방문 7일 평균" = 보고 기준일(자료가 있는 마지막 날, 어제까지)까지 7일 sources 의
   "m.search.naver.com / referral" 세션 합 ÷ 7(2026-11-18: 세션 0·출처 빈 GA4 자료 구멍 날은 빼고 나눔, 구멍이 3일 넘으면 줄 안 냄). 8 미만이면 "⚠ … (8 아래 — 클로드 채팅에 알리기)". 7일치가 다 없으면 줄을 내지 않는다.
@@ -69,6 +74,11 @@ NAVER_MOBILE_ALERT = 8  # 7일 평균이 이 아래면 ⚠
 SOURCE_TOP = 15
 DOC_DAYS = 60
 STALE_DAYS = 3  # report: 마지막 날이 이보다 오래되면 "자료 없음"
+# (라) 블로그 글에서 온 방문(2026-12-06)
+BLOG_HOST = "blog.naver.com"  # 출처 이름에 이 글자가 있으면 블로그에서 넘어온 세션(m.blog.naver.com 포함)
+BLOG_TAG = "src=blog"         # 블로그 글 끝 링크에 붙이는 표시(docs/blog-draft-rules.md 2절)
+BLOG_EVENTS = BASE_EVENTS + EXIT_EVENTS
+BLOG_BACKFILL_DAYS = 120      # 이 칸이 없는 옛 날짜를 한 번에 채우는 가장 긴 폭
 
 
 def kst_today() -> date:
@@ -183,6 +193,126 @@ def fetch(token: str, pid: str, start: str, end: str, meta: dict | None = None) 
     return days
 
 
+# ── (라) 블로그 글에서 온 방문(2026-12-06) ──
+def is_blog(source: str) -> bool:
+    return BLOG_HOST in (source or "").lower()
+
+
+def blog_blank() -> dict:
+    return {"sessions": 0, **{e: 0 for e in BLOG_EVENTS}}
+
+
+def fetch_blog(token: str, pid: str, start: str, end: str) -> dict[str, dict]:
+    """날짜 → {"ref": 출처가 블로그인 세션·누름, "link": 주소에 src=blog 가 붙은 세션·누름(못 받으면 None), "all": 겹치지 않게 합친 것}."""
+    span = [{"startDate": start, "endDate": end}]
+    out: dict[str, dict] = {}
+    d = date.fromisoformat(start)
+    while d <= date.fromisoformat(end):
+        out[d.isoformat()] = {"ref": blog_blank(), "link": None, "all": blog_blank()}
+        d += timedelta(days=1)
+    # ① 출처가 블로그인 세션과 누름
+    for dt, src, n in run_report(token, pid, {"dateRanges": span, "metrics": [{"name": "sessions"}],
+                                              "dimensions": [{"name": "date"}, {"name": "sessionSource"}]}):
+        if iso(dt) in out and is_blog(src):
+            out[iso(dt)]["ref"]["sessions"] += int(n)
+    for dt, src, ev, n in run_report(token, pid, {"dateRanges": span, "metrics": [{"name": "eventCount"}],
+                                                  "dimensions": [{"name": "date"}, {"name": "sessionSource"}, {"name": "eventName"}],
+                                                  "dimensionFilter": event_filter(BLOG_EVENTS)}):
+        if iso(dt) in out and ev in BLOG_EVENTS and is_blog(src):
+            out[iso(dt)]["ref"][ev] += int(n)
+    # ② 들어온 주소에 src=blog 가 붙은 세션과 누름(출처가 무엇이든). 이 차원 묶음을 GA4 가 받지 않으면(400) ①만 쓴다
+    tag = {"filter": {"fieldName": "landingPagePlusQueryString", "stringFilter": {"matchType": "CONTAINS", "value": BLOG_TAG}}}
+    link = {k: blog_blank() for k in out}
+    other = {k: blog_blank() for k in out}  # link 가운데 출처가 블로그가 아닌 것(①과 안 겹치는 몫)
+    try:
+        for dt, _, src, n in run_report(token, pid, {"dateRanges": span, "metrics": [{"name": "sessions"}],
+                                                     "dimensions": [{"name": "date"}, {"name": "landingPagePlusQueryString"},
+                                                                    {"name": "sessionSource"}],
+                                                     "dimensionFilter": tag}):
+            if iso(dt) in out:
+                link[iso(dt)]["sessions"] += int(n)
+                if not is_blog(src):
+                    other[iso(dt)]["sessions"] += int(n)
+        for dt, _, src, ev, n in run_report(token, pid, {"dateRanges": span, "metrics": [{"name": "eventCount"}],
+                                                         "dimensions": [{"name": "date"}, {"name": "landingPagePlusQueryString"},
+                                                                        {"name": "sessionSource"}, {"name": "eventName"}],
+                                                         "dimensionFilter": {"andGroup": {"expressions": [tag, event_filter(BLOG_EVENTS)]}}}):
+            if iso(dt) in out and ev in BLOG_EVENTS:
+                link[iso(dt)][ev] += int(n)
+                if not is_blog(src):
+                    other[iso(dt)][ev] += int(n)
+    except urllib.error.HTTPError as e:
+        if e.code != 400:
+            raise
+        link = None
+    for k, day in out.items():
+        day["link"] = link[k] if link is not None else None
+        day["all"] = {f: day["ref"][f] + (other[k][f] if link is not None else 0) for f in day["ref"]}
+    return out
+
+
+def add_blog(data: dict, token: str, pid: str, start: str, end: str) -> str:
+    """이번에 받은 날과, 이 칸이 아직 없는 옛 날짜(120일 안, 한 번)에 "blog" 칸을 채운다. 돌려주는 말은 화면에 보일 한 줄."""
+    floor = (date.fromisoformat(end) - timedelta(days=BLOG_BACKFILL_DAYS - 1)).isoformat()
+    lacking = [k for k, day in data["days"].items() if floor <= k <= end and "blog" not in day]
+    first = min(lacking + [start])
+    got = fetch_blog(token, pid, first, end)
+    filled = 0
+    for k, v in got.items():
+        if k in data["days"]:
+            data["days"][k]["blog"] = v
+            filled += 1
+    t = Counter()
+    for v in got.values():
+        t.update(v["all"])
+    how = "" if any(v["link"] is not None for v in got.values()) else " · src=blog 칸은 못 받아 출처만으로 셈"
+    return (f"블로그 글에서 온 방문: {day_name(first)}~{day_name(end)} {filled}일 채움 · 세션 {t['sessions']} · 폼 전송 {t['quote_submit']}"
+            f" · 전화 클릭 {t['call_click']} · 문자 클릭 {t['sms_click']}{how}")
+
+
+def blog_sum(data: dict, last: date, n: int) -> dict | None:
+    """last 까지 n 일의 블로그 칸("all") 합. 그 기간에 칸이 있는 날이 하나도 없으면 None."""
+    tot, seen = Counter(), 0
+    for i in range(n):
+        b = (data["days"].get((last - timedelta(days=i)).isoformat()) or {}).get("blog")
+        if b:
+            seen += 1
+            tot.update({f: int(v or 0) for f, v in (b.get("all") or {}).items()})
+    return dict(tot) if seen else None
+
+
+def blog_cells(t: dict) -> str:
+    return f"세션 {t.get('sessions', 0)} · 폼 {t.get('quote_submit', 0)} · 전화 {t.get('call_click', 0)} · 문자 {t.get('sms_click', 0)}"
+
+
+def blog_line(data: dict, last: date) -> str:
+    """보고 한 줄: 블로그 글에서 온 방문 최근 7일·28일. 칸이 아직 없으면 빈 글."""
+    week, month = blog_sum(data, last, 7), blog_sum(data, last, 28)
+    if week is None or month is None:
+        return ""
+    return f"  - 블로그 글에서 온 방문: 최근 7일 {blog_cells(week)} / 최근 28일 {blog_cells(month)}"
+
+
+def blog_doc(data: dict) -> list[str]:
+    """docs/ga4-sources.md 맨 아래 칸. 블로그 칸이 든 날이 없으면 아무것도 안 그린다."""
+    days = [(k, d["blog"]) for k, d in sorted(data["days"].items(), reverse=True) if d.get("blog")]
+    if not days:
+        return []
+    last, first = date.fromisoformat(days[0][0]), date.fromisoformat(days[-1][0])
+    lines = ["", "## 블로그 글에서 온 방문", "",
+             "출처가 네이버 블로그인 방문과, 글 끝 링크(주소에 `src=blog`)로 들어온 방문을 겹치지 않게 합친 수입니다. "
+             "블로그를 보고 바로 건 전화는 여기에 잡히지 않습니다.", "",
+             "| 기간 | 방문 세션 | 폼 전송 | 전화 클릭 | 문자 클릭 |", "|---|---|---|---|---|"]
+    for label, n in (("최근 7일", 7), ("최근 28일", 28), (f"{day_name(first.isoformat())}부터 전부", (last - first).days + 1)):
+        t = blog_sum(data, last, n) or {}
+        lines.append(f"| {label} | {t.get('sessions', 0)} | {t.get('quote_submit', 0)} | {t.get('call_click', 0)} | {t.get('sms_click', 0)} |")
+    hit = [(k, b.get("all") or {}) for k, b in days[:DOC_DAYS]]
+    hit = [(k, a) for k, a in hit if any(a.get(f) for f in ("sessions", *BASE_EVENTS))]
+    if hit:
+        lines += ["", "방문이나 누름이 있던 날: " + ", ".join(f"{day_name(k)} {blog_cells(a)}" for k, a in hit)]
+    return lines
+
+
 # ── 저장·문서 ──
 def load() -> dict:
     return json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"updated": "", "days": {}}
@@ -227,6 +357,10 @@ def write_doc(data: dict) -> None:
             lines += [f"| {p} | {c['quote_submit']} | {c['call_click']} |" for p, c in top]
         else:
             lines.append("(이 기간 폼 전송·전화 클릭 없음)")
+        try:  # (라) 블로그 칸(2026-12-06). 이 칸 때문에 문서 전체가 안 써지는 일은 없게
+            lines += blog_doc(data)
+        except Exception:  # noqa: BLE001
+            pass
     DOC.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -255,6 +389,12 @@ def report(today: date) -> None:
     top = [p for p in day["pages"] if p["quote_submit"] or p["call_click"]][:5]
     if top:
         print("  - 많이 누른 페이지: " + ", ".join(f"{p['page']} 폼 {p['quote_submit']}·전화 {p['call_click']}" for p in top))
+    try:  # (라) 블로그 글에서 온 방문(2026-12-06, 칸이 아직 없으면 줄을 내지 않는다)
+        bl = blog_line(data, date.fromisoformat(k))
+    except Exception:  # noqa: BLE001
+        bl = ""
+    if bl:
+        print(bl)
     tz = data.get("property_timezone")
     if tz and tz != "Asia/Seoul":
         print(f"  - 참고: GA4 속성 시간대가 {tz} (Asia/Seoul 아님 — 날짜 경계가 한국 날짜와 다를 수 있음)")
@@ -371,6 +511,10 @@ def main() -> None:
         sys.exit(1)
     data = load()
     data["days"].update(days)
+    try:  # (라) 블로그 글에서 온 방문(2026-12-06). 실패해도 위에서 받은 (가)~(다)는 그대로 저장·보고한다
+        blog_note = add_blog(data, token, pid, start, end)
+    except Exception as e:  # noqa: BLE001
+        blog_note = f"블로그 글에서 온 방문: 이번에는 못 받음({type(e).__name__}) — 다음 실행 때 다시"
     data["updated"] = datetime.now(KST).isoformat(timespec="minutes")
     if meta.get("timeZone"):
         data.pop("property_timezone", None)
@@ -382,6 +526,7 @@ def main() -> None:
     summary = f"{start}~{end} sessions {t['sessions']}, quote_submit {t['quote_submit']}"
     print(f"성공: {day_name(start)}~{day_name(end)} {len(days)}일 · 세션 {t['sessions']} · 폼 전송 {t['quote_submit']}"
           f" · 전화 클릭 {t['call_click']} · 문자 클릭 {t['sms_click']}")
+    print(blog_note)
     report(kst_today())
     # 반응 온 동 페이지 목록(2026-11-05, scripts/proof_blocks.py): 그 동 페이지에 시·군의 최근 진행한 차·후기 칸을 보인다
     # 2026-11-19: data/dong_boost.json 은 여기서 쓰지 않는다. 낮에 이 파일만 바뀌면 동 페이지가 다시 만들어지지 않은 채 main 에 올라가
