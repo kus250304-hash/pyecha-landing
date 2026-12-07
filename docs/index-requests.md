@@ -1753,3 +1753,16 @@
 - https://pyecha119.com/gu/%EB%B6%80%EC%95%88%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/부안군-폐차장.html (바뀜: 2026-12-07 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EC%88%9C%EC%B0%BD%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/순창군-폐차장.html (바뀜: 2026-12-07 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EC%95%88%EC%84%B1%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/안성시-폐차장.html (바뀜: 2026-12-07 본문 바뀜(구·시군))
+
+## 2026-12-08 네이버
+
+- https://pyecha119.com/gu/%EB%8B%B9%EC%A7%84%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/당진시-폐차장.html (반응: 최근 7일 폼 2)
+- https://pyecha119.com/guide/%EC%95%95%EB%A5%98-%EC%9E%88%EB%8A%94-%EC%B0%A8-%ED%8F%90%EC%B0%A8.html — guide/압류-있는-차-폐차.html (바뀜: 2026-12-08 본문 바뀜(안내))
+- https://pyecha119.com/gu/%EC%98%81%EC%A3%BC%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/영주시-폐차장.html (바뀜: 2026-12-08 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EC%99%84%EC%A3%BC%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/완주군-폐차장.html (바뀜: 2026-12-07 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EC%9D%B5%EC%82%B0%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/익산시-폐차장.html (바뀜: 2026-12-07 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EC%9E%84%EC%8B%A4%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/임실군-폐차장.html (바뀜: 2026-12-07 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EC%9E%A5%EC%88%98%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/장수군-폐차장.html (바뀜: 2026-12-07 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EC%A0%84%EC%A3%BC%EC%8B%9C-%EB%8D%95%EC%A7%84%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/전주시-덕진구-폐차장.html (바뀜: 2026-12-07 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EC%A0%84%EC%A3%BC%EC%8B%9C-%EC%99%84%EC%82%B0%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/전주시-완산구-폐차장.html (바뀜: 2026-12-07 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EC%A0%95%EC%9D%8D%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/정읍시-폐차장.html (바뀜: 2026-12-07 본문 바뀜(구·시군))

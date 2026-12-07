@@ -5785,6 +5785,58 @@
     "asked": "2026-12",
     "source": "통화표"
    }
+  ],
+  "deep": {
+   "since": "2026-12-07",
+   "inquiries": 2,
+   "window": "2026-11-08~2026-12-07"
+  },
+  "area_notes": [
+   {
+    "dong": "가흥동",
+    "line": "영주세무서가 있는 가흥동 아파트 단지에서도 차를 세워 둔 자리까지 기사가 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-08",
+     "items": [
+      {
+       "name": "영주세무서",
+       "evidence": "국세청 영주세무서 기본사항 페이지: 경북 영주시 중앙로 15(가흥동)",
+       "url": "https://www.nts.go.kr/yeongju/ad/tsm/bassInfo.do?mi=5235",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "풍기읍",
+    "line": "풍기중앙시장 골목이 있는 풍기읍도 기사가 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-08",
+     "items": [
+      {
+       "name": "풍기중앙시장",
+       "evidence": "관광 안내(풍기장 3, 8일) 페이지: 풍기중앙시장, 경상북도 영주시 풍기읍 기주로76번길 12",
+       "url": "https://www.ktriptips.com/kor/shopping/132118",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "부석면",
+    "line": "부석사 가는 길목 마을 마당에 세워 둔 차라도, 부석면 그 자리까지 견인차가 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-08",
+     "items": [
+      {
+       "name": "부석사",
+       "evidence": "관광 안내 페이지: [36001] 경상북도 영주시 부석면 부석사로 345",
+       "url": "https://www.ktriptips.com/kor/tourspot/127669",
+       "grade": "opened"
+      }
+     ]
+    }
+   }
   ]
  },
  {
