@@ -5850,6 +5850,21 @@
       }
      ]
     }
+   },
+   {
+    "dong": "안정면",
+    "line": "안정초등학교 둘레 마을처럼 집 마당이나 밭 옆에 세워 둔 차라도, 안정면 그 자리까지 기사가 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-09",
+     "items": [
+      {
+       "name": "안정초등학교",
+       "evidence": "학교 정보 페이지: 경북 영주시 안정면 용주로 1414",
+       "url": "https://academy.prompie.com/schools/elementary-school/detail/oqlqeoh/안정초등학교/",
+       "grade": "opened"
+      }
+     ]
+    }
    }
   ]
  },

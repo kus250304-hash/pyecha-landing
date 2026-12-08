@@ -38,12 +38,6 @@
    "last": "2026-11-13"
   },
   {
-   "slug": "gangwon-cheolwon-cheolwon",
-   "quote_submit": 0,
-   "call_click": 1,
-   "last": "2026-11-07"
-  },
-  {
    "slug": "gyeongbuk-cheongdo-hwayang",
    "quote_submit": 0,
    "call_click": 1,
@@ -84,6 +78,12 @@
    "quote_submit": 0,
    "call_click": 1,
    "last": "2026-12-02"
+  },
+  {
+   "slug": "jeonnam-muan-illo",
+   "quote_submit": 0,
+   "call_click": 1,
+   "last": "2026-12-07"
   },
   {
    "slug": "ulsan-ulju-eonyang",
