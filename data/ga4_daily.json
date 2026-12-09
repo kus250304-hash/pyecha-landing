@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-12-08T12:25+09:00",
+ "updated": "2026-12-09T12:25+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -8592,7 +8592,7 @@
     "구글": 0,
     "유튜브": 0,
     "직접": 6,
-    "기타": 3
+    "기타": 0
    },
    "events": {
     "네이버": {
@@ -8647,7 +8647,7 @@
     }
    },
    "totals": {
-    "sessions": 40,
+    "sessions": 37,
     "quote_submit": 1,
     "call_click": 3,
     "sms_click": 1,
@@ -8669,10 +8669,6 @@
     {
      "source": "(direct) / (none)",
      "sessions": 6
-    },
-    {
-     "source": "(not set) / (not set)",
-     "sessions": 3
     }
    ],
    "pages": [
@@ -8712,11 +8708,6 @@
      "page": "/gu/하남시-폐차장.html",
      "bucket": "네이버",
      "sessions": 3
-    },
-    {
-     "page": "(not set)",
-     "bucket": "기타",
-     "sessions": 2
     },
     {
      "page": "/gu/영주시-폐차장.html",
@@ -8809,11 +8800,6 @@
      "sessions": 1
     },
     {
-     "page": "/gu/영주시-폐차장.html",
-     "bucket": "기타",
-     "sessions": 1
-    },
-    {
      "page": "/gu/울산-북구-폐차장.html",
      "bucket": "네이버",
      "sessions": 1
@@ -8868,6 +8854,260 @@
     },
     "all": {
      "sessions": 0,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    }
+   }
+  },
+  "2026-12-08": {
+   "sessions": {
+    "네이버": 23,
+    "구글": 0,
+    "유튜브": 0,
+    "직접": 4,
+    "기타": 3
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 3,
+     "call_click": 0,
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "유튜브": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "기타": {
+     "quote_submit": 0,
+     "call_click": 1,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    }
+   },
+   "totals": {
+    "sessions": 30,
+    "quote_submit": 3,
+    "call_click": 1,
+    "sms_click": 1,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 14
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 8
+    },
+    {
+     "source": "(direct) / (none)",
+     "sessions": 4
+    },
+    {
+     "source": "(not set) / (not set)",
+     "sessions": 3
+    },
+    {
+     "source": "m.blog.naver.com / referral",
+     "sessions": 1
+    }
+   ],
+   "pages": [
+    {
+     "page": "/pages/gyeonggi-yongin-suji-jukjeon.html",
+     "quote_submit": 2,
+     "call_click": 0
+    },
+    {
+     "page": "/si/인천-폐차장.html",
+     "quote_submit": 1,
+     "call_click": 0
+    },
+    {
+     "page": "/guide/압류-있는-차-폐차.html",
+     "quote_submit": 0,
+     "call_click": 1
+    }
+   ],
+   "landing": [
+    {
+     "page": "/gu/진천군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 3
+    },
+    {
+     "page": "/",
+     "bucket": "직접",
+     "sessions": 2
+    },
+    {
+     "page": "/gu/여수시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/gu/창원시-마산합포구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/guide/조기폐차-지원-안내.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/guide/조기폐차-지원-안내.html",
+     "bucket": "직접",
+     "sessions": 2
+    },
+    {
+     "page": "(not set)",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/cases/case-20260911-gyeongbuk-yeongcheon-geumho.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/cases/case-20261008-chungnam-cheonan-seobuk.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/안산시-상록구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/용인시-수지구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/울주군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/전주시-완산구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/평창군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/포항시-남구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/압류-있는-차-폐차.html",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/폐차-수출-비교.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeonggi-yongin-suji-jukjeon.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeongnam-gimhae-dongsang.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeongnam-haman-chilwon.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/si/인천-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/si/제주-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    }
+   ],
+   "blog": {
+    "ref": {
+     "sessions": 1,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "link": {
+     "sessions": 1,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "all": {
+     "sessions": 1,
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
