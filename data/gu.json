@@ -3089,7 +3089,7 @@
     "value": "의정부시 자동차 등록과 말소 업무는 의정부시 자동차관리과(차량등록사업소)가 맡습니다. 위치는 의정부시 체육로 90(종합운동장 안)입니다.",
     "source": "의정부시 자동차관리과 누리집",
     "url": "https://www.ui4u.go.kr/car/main.do",
-    "grade": "summary"
+    "grade": "opened"
    },
    {
     "label": "노후차 조기폐차 지원(2026년)",
@@ -5634,7 +5634,12 @@
    "김포시 2026년 조기폐차 2차 모집 일정은 찾지 못해 넣지 않았습니다.",
    "조기폐차 줄은 김포시 공식 공고가 아니라 보도 기사로 확인해 summary 로 두었습니다."
   ],
-  "checked_on": "2026-10-09"
+  "checked_on": "2026-10-09",
+  "deep": {
+   "since": "2026-12-07",
+   "inquiries": 2,
+   "window": "2026-11-08~2026-12-07"
+  }
  },
  {
   "slug": "gyeonggi-dongducheon",
@@ -5875,6 +5880,21 @@
        "name": "안정초등학교",
        "evidence": "학교 정보 페이지: 경북 영주시 안정면 용주로 1414",
        "url": "https://academy.prompie.com/schools/elementary-school/detail/oqlqeoh/안정초등학교/",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "하망동",
+    "line": "동산고등학교가 있는 하망동 주택가라면, 집 앞에 세워 둔 차도 기사가 그 자리로 찾아갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-10",
+     "items": [
+      {
+       "name": "동산고등학교",
+       "evidence": "하망동 건물 정보 페이지: 동산고등학교, 동산여자중학교 — 경상북도 영주시 영봉로 49 (영주시 하망동 항목)",
+       "url": "https://safehomes.kr/risk-map/경상북도/영주시/하망동/기타/building/동산고등학교,동산여자중학교/123313768",
        "grade": "opened"
       }
      ]
