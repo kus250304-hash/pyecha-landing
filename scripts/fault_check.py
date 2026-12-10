@@ -11,10 +11,12 @@
   python3 scripts/fault_check.py                      지금 시각(한국) 기준 고장 목록
   python3 scripts/fault_check.py --now 2026-12-01T17:12   시각을 정해서(시험용)
   python3 scripts/fault_check.py --json               결과를 json 한 덩어리로
-  python3 scripts/fault_check.py --no-deploy          배포 확인(gh api)을 건너뜀(시험용)
+  python3 scripts/fault_check.py --no-deploy          배포 확인(실제 사이트 견주기)을 건너뜀(시험용)
 
 볼 것(순서 = 중요한 순서, 11/24 병한님 "본질은 문의·전환, 노출 조심")
-  1. 사이트 배포   main 최신 커밋의 GitHub Pages 배포(check-runs 의 deploy)가 실패면 고장. 진행 중은 정상
+  1. 사이트 배포   사이트 파일을 바꾼 최신 커밋의 파일을 실제 주소(pyecha119.com)에서 받아 견줘 다르면 고장
+                   (반영 30분 안은 "배포 기다리는 중"으로 정상). gh 가 되면 check-runs 의 deploy 실패도 고장.
+                   2026-12-11: 클라우드 예약 작업에는 저장소 GitHub 접근이 없어 gh api 만으로는 늘 "못 읽음"이었음
   2. 네이버 방문   data/ga4_daily.json 의 네이버 휴대폰 검색(m.search.naver.com) 방문 7일 하루 평균이
                    8 아래거나 그 앞 7일의 60% 아래면 고장(구멍 날은 빼고 나눔 — ga4_daily.naver_mobile_avg 와 같은 규칙)
   3. 구글 색인     커밋 제목 "GSC index check (날짜): … indexed A/B" 의 A 가 7일 전보다 10 넘게 줄면 고장,
@@ -84,8 +86,78 @@ def first(rows, pred):
     return next(((w, s) for w, s in rows if pred(s)), None)
 
 
-def check_deploy() -> tuple[str, str]:
-    """(상태, 설명). 상태: ok | fault | unknown."""
+SITE = "https://pyecha119.com"
+# 실제 사이트에 그대로 올라가는 것들(바뀌면 배포가 일어나는 곳). .md 는 GitHub Pages 가 html 로 바꿔 내므로 견주지 않는다.
+SERVED = ["index.html", "thanks.html", "privacy.html", "rss.xml", "robots.txt", "sitemap.xml", "sitemap-*.xml",
+          "pages", "gu", "si", "guide", "cases", "og", "blog-img", ":(exclude)cases/input"]
+DEPLOY_GRACE_MIN = 30    # 최신 반영 뒤 이 분 수 안에는 사이트가 옛 판이어도 "배포 기다리는 중"으로 본다
+LIVE_MAX_BYTES = 3_000_000
+
+
+def _git(*args: str, binary: bool = False, timeout: int = 60):
+    out = subprocess.run(["git", "-C", str(ROOT), "-c", "core.quotepath=off", *args], capture_output=True, timeout=timeout)
+    if out.returncode != 0:
+        raise RuntimeError((out.stderr or b"").decode("utf-8", "replace").strip()[:200])
+    return out.stdout if binary else out.stdout.decode("utf-8", "replace")
+
+
+def check_live(now: datetime) -> tuple[str, str]:
+    """실제 사이트(pyecha119.com)가 저장소의 최신 반영과 같은지 본다. (상태, 설명). 상태: ok | wait | fault | unknown.
+
+    2026-12-11: 고장 점검 예약 작업(클라우드)에는 이 저장소의 GitHub 접근이 붙어 있지 않아 gh api 가 늘 막혔다
+    ("GitHub access to this repository is not enabled for this session", 12/1 2차 판부터). 그래서 GitHub API 없이,
+    사이트에 올라가는 파일을 바꾼 가장 최신 커밋의 파일 하나를 실제 주소에서 받아(캐시를 피하려고 ?v= 꼬리) 바이트로 견준다.
+    """
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+    try:
+        line = _git("log", "-1", "--format=%H%x09%ct", "--", *SERVED).strip()
+        if not line:
+            return "unknown", "사이트 파일을 바꾼 커밋을 못 찾음"
+        sha, ct = line.split("\t")
+        when = datetime.fromtimestamp(int(ct), KST)
+        names = _git("diff-tree", "-z", "--no-commit-id", "-r", "-m", "--first-parent", "--name-only", "--diff-filter=AM",
+                     sha, "--", *SERVED).split("\0")
+    except Exception as e:
+        return "unknown", f"저장소에서 최신 반영을 못 읽음({type(e).__name__})"
+    names = [n.strip() for n in names if n.strip()]
+    rank = lambda n: (0 if n == "rss.xml" else 1 if n.startswith("sitemap") else 2 if n.endswith((".html", ".xml")) else 3)  # noqa: E731
+    names.sort(key=rank)
+    age_min = (now - when).total_seconds() / 60
+    stamp = f"{when.month}/{when.day} {when:%H:%M}"
+    tried = 0
+    for name in names[:5]:
+        try:
+            want = _git("show", f"{sha}:{name}", binary=True)
+        except Exception:
+            continue
+        if len(want) > LIVE_MAX_BYTES:
+            continue
+        url = f"{SITE}/{urllib.parse.quote(name)}?v={sha[:10]}"
+        req = urllib.request.Request(url, headers={"User-Agent": "pyecha119-fault-check", "Cache-Control": "no-cache"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                got = r.read()
+        except urllib.error.HTTPError as e:
+            got = None
+            err = f"HTTP {e.code}"
+        except Exception as e:
+            return "unknown", f"실제 사이트를 못 받음({type(e).__name__}: {str(e)[:80]})"
+        tried += 1
+        if got == want:
+            return "ok", f"실제 사이트 = 최신 반영 {stamp}"
+        if age_min < DEPLOY_GRACE_MIN:
+            return "wait", f"최신 반영 {stamp} 배포 기다리는 중"
+        why = err if got is None else "내용 다름"
+        return "fault", f"실제 사이트가 최신 반영 {stamp} 과 다름({name} {why})"
+    if not tried:
+        return "unknown", f"최신 반영 {stamp} 에서 견줄 파일을 못 고름"
+    return "unknown", "견주기 실패"
+
+
+def check_runs_gh() -> tuple[str, str]:
+    """GitHub check-runs 의 deploy(gh 가 로그인돼 있고 저장소 접근이 있을 때만 됨 — 클라우드 예약 작업에서는 막힘)."""
     try:
         sha = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True,
                              timeout=20).stdout.strip()
@@ -93,10 +165,10 @@ def check_deploy() -> tuple[str, str]:
                               "--jq", '[.check_runs[] | select(.name=="deploy") | {status, conclusion, completed_at}]'],
                              capture_output=True, text=True, timeout=60)
         if out.returncode != 0:
-            return "unknown", "배포 상태를 못 읽음(gh api)"
+            return "unknown", "gh api 막힘"
         runs = json.loads(out.stdout or "[]")
     except Exception as e:  # gh 가 없거나 시간 초과
-        return "unknown", f"배포 상태를 못 읽음({type(e).__name__})"
+        return "unknown", f"gh 없음({type(e).__name__})"
     if not runs:
         return "ok", "최신 반영의 배포가 아직 시작 전"
     r = runs[0]
@@ -109,6 +181,23 @@ def check_deploy() -> tuple[str, str]:
     if r.get("conclusion") == "success":
         return "ok", f"배포 성공 {when}"
     return "fault", f"최신 반영의 사이트 배포가 실패({r.get('conclusion')}, {when})"
+
+
+def check_deploy(now: datetime) -> tuple[str, str]:
+    """(상태, 설명). 상태: ok | fault | unknown. 실제 사이트 견주기가 먼저, gh 는 덧붙임."""
+    st, msg = check_live(now)
+    if st == "ok":
+        return "ok", msg
+    gst, gmsg = check_runs_gh()
+    if gst == "fault":
+        return "fault", gmsg
+    if st == "wait":
+        return "ok", msg
+    if st == "fault":
+        return "fault", msg
+    if gst == "ok":
+        return "ok", gmsg
+    return "unknown", f"배포 상태를 못 읽음 — {msg} · {gmsg}"
 
 
 def naver_avg(days: dict, last: date, n: int = 7):
@@ -140,7 +229,7 @@ def run(now: datetime, deploy: bool = True) -> dict:
 
     # 1. 사이트 배포
     if deploy:
-        st, msg = check_deploy()
+        st, msg = check_deploy(now)
         if st == "fault":
             fault("사이트 배포 실패", msg, "클로드가 볼게요")
         elif st == "unknown":
