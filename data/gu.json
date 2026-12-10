@@ -5647,7 +5647,84 @@
    "since": "2026-12-07",
    "inquiries": 2,
    "window": "2026-11-08~2026-12-07"
-  }
+  },
+  "area_notes": [
+   {
+    "dong": "장기동",
+    "line": "장기중학교가 있는 장기동은 아파트 지하주차장이든 상가 앞이든 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-11",
+     "items": [
+      {
+       "name": "장기중학교",
+       "evidence": "건물 정보(safehomes)에 장기중학교 경기도 김포시 청송로 5, 지역 분류 김포시 장기동",
+       "url": "https://safehomes.kr/risk-map/경기도/김포시/장기동/기타/building/장기중학교/112317423",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "풍무동",
+    "line": "풍무동은 중앙승가대학교가 있는 동네로, 차를 세워 둔 곳까지 견인차가 찾아갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-11",
+     "items": [
+      {
+       "name": "중앙승가대학교",
+       "evidence": "건물 정보(safehomes)에 중앙승가대학교 경기도 김포시 승가로 123, 지역 분류 김포시 풍무동",
+       "url": "https://safehomes.kr/risk-map/경기도/김포시/풍무동/기타/building/중앙승가대학교/112312484",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "고촌읍",
+    "line": "현대프리미엄아울렛 김포점이 있는 고촌읍도 기사가 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-11",
+     "items": [
+      {
+       "name": "현대프리미엄아울렛 김포점",
+       "evidence": "관광 안내(한국관광공사 자료를 옮긴 곳)에 주소 경기도 김포시 고촌읍 아라육로152번길 100 (우편번호 10135)",
+       "url": "https://www.ktriptips.com/kor/shopping/1990459",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "운양동",
+    "line": "청수초등학교가 있는 운양동에서도 전화 한 통이면 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-11",
+     "items": [
+      {
+       "name": "청수초등학교",
+       "evidence": "건물 정보(safehomes)에 청수초등학교 경기도 김포시 김포한강11로 256, 지역 분류 김포시 운양동",
+       "url": "https://safehomes.kr/risk-map/경기도/김포시/운양동/기타/building/청수초등학교/11231100298670",
+       "grade": "opened"
+      }
+     ]
+    }
+   },
+   {
+    "dong": "마산동",
+    "line": "마산동은 은여울중학교 둘레 아파트가 많은 곳으로, 단지 주차장에 선 차도 기사가 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-11",
+     "items": [
+      {
+       "name": "은여울중학교",
+       "evidence": "부동산 정보(zippoom) 학교 페이지 경로 '경기-김포시-마산동-은여울중학교', 주소 경기 김포시 김포한강8로 173-48",
+       "url": "https://zippoom.com/학교/경기-김포시-마산동-은여울중학교/cwexlw",
+       "grade": "opened"
+      }
+     ]
+    }
+   }
+  ]
  },
  {
   "slug": "gyeonggi-dongducheon",
