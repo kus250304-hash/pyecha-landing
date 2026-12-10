@@ -1310,6 +1310,112 @@
     "게시판목록주소": "https://www.yeonsu.go.kr/main/community/notify/gosi.asp",
     "확인일": "2026-12-11"
    }
+  ],
+  "gyeonggi-hwaseong-dongtan": [
+   {
+    "종류": "A",
+    "날짜": "2026-12-10",
+    "제목": "무단방치자동차 강제처리(폐차) 및 권리행사 공고",
+    "기간또는대수": "공고기간 2026-12-10~2026-12-30",
+    "낸부서": "화성시 차량등록과",
+    "글주소": "https://www.hscity.go.kr/www/gosi/BD_selectGosiDetail.do?q_notAncmtSeCode=04&q_notAncmtMgtNo=153077",
+    "게시판목록주소": "https://www.hscity.go.kr/www/gosi/BD_selectGosiList.do",
+    "확인일": "2026-12-11"
+   },
+   {
+    "종류": "C",
+    "날짜": "2026-08-03",
+    "제목": "2026년 노후차량 조기폐차 지원사업 마감 공고",
+    "기간또는대수": "공고기간 2026-08-03~2027-01-31",
+    "낸부서": "화성시 기후환경정책과",
+    "글주소": "https://www.hscity.go.kr/www/gosi/BD_selectGosiDetail.do?q_notAncmtSeCode=04&q_notAncmtMgtNo=148560",
+    "게시판목록주소": "https://www.hscity.go.kr/www/gosi/BD_selectGosiList.do",
+    "확인일": "2026-12-11"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-08",
+    "제목": "차령초과 자동차 말소등록 예고통지 반송분 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-08~2026-12-22",
+    "낸부서": "화성시 차량등록과",
+    "글주소": "https://www.hscity.go.kr/www/gosi/BD_selectGosiDetail.do?q_notAncmtSeCode=04&q_notAncmtMgtNo=153062",
+    "게시판목록주소": "https://www.hscity.go.kr/www/gosi/BD_selectGosiList.do",
+    "확인일": "2026-12-11"
+   }
+  ],
+  "gyeonggi-pocheon": [
+   {
+    "종류": "A",
+    "날짜": "2026-11-23",
+    "제목": "무단방치 자동차 자진처리 및 강제견인 안내문 공시송달 공고",
+    "기간또는대수": "공고기간 2026-11-23~2026-12-22",
+    "낸부서": "포천시 차량관리과",
+    "글주소": "https://www.pocheon.go.kr/www/selectEminwonView.do?key=3712&notAncmtMgtNo=68919&notAncmtSeCode=01",
+    "게시판목록주소": "https://www.pocheon.go.kr/www/selectEminwonList.do?key=3712&notAncmtSeCode=01",
+    "확인일": "2026-12-11"
+   },
+   {
+    "종류": "B",
+    "날짜": "2026-08-03",
+    "제목": "세외수입 체납 자동차 번호판 영치예고 통지서 관련 개인정보 제3자 제공사항 공고",
+    "기간또는대수": "공고기간 2026-08-03~2026-08-18",
+    "낸부서": "포천시 징수과",
+    "글주소": "https://www.pocheon.go.kr/www/selectEminwonView.do?key=3712&notAncmtMgtNo=67496&notAncmtSeCode=01",
+    "게시판목록주소": "https://www.pocheon.go.kr/www/selectEminwonList.do?key=3712&notAncmtSeCode=01",
+    "확인일": "2026-12-11"
+   },
+   {
+    "종류": "C",
+    "날짜": "2026-11-23",
+    "제목": "제8차 미세먼지 계절관리제 배출가스 5등급 차량 운행제한 시행계획 공고",
+    "기간또는대수": "시행기간 2026-12-01~2027-03-31",
+    "낸부서": "포천시 기후에너지과",
+    "글주소": "https://www.pocheon.go.kr/www/selectEminwonView.do?key=3712&notAncmtMgtNo=68917&notAncmtSeCode=01",
+    "게시판목록주소": "https://www.pocheon.go.kr/www/selectEminwonList.do?key=3712&notAncmtSeCode=01",
+    "확인일": "2026-12-11"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-09",
+    "제목": "운행정지명령 위반 등 자동차 직권말소 등록 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-09~2026-12-23",
+    "낸부서": "포천시 차량관리과",
+    "글주소": "https://www.pocheon.go.kr/www/selectEminwonView.do?key=3712&notAncmtMgtNo=69188&notAncmtSeCode=01",
+    "게시판목록주소": "https://www.pocheon.go.kr/www/selectEminwonList.do?key=3712&notAncmtSeCode=01",
+    "확인일": "2026-12-11"
+   }
+  ],
+  "gyeonggi-goyang-ilsandong": [
+   {
+    "종류": "A",
+    "날짜": "2026-12-10",
+    "제목": "자동차 직권말소(무단방치 자동차 강제처리) 등록 안내문 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-10~2026-12-28",
+    "낸부서": "고양시 도로건설사업소 차량등록과",
+    "글주소": "https://eminwon.goyang.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=151523&homepage_pbs_yn=Y&subCheck=Y",
+    "게시판목록주소": "https://www.goyang.go.kr/www/link/BD_notice.do?se=04,05",
+    "확인일": "2026-12-11"
+   },
+   {
+    "종류": "C",
+    "날짜": "2026-11-16",
+    "제목": "제8차 미세먼지 계절관리제 배출가스 5등급 차량 운행제한 시행계획 공고",
+    "기간또는대수": "",
+    "낸부서": "고양시 기후에너지과",
+    "글주소": "https://eminwon.goyang.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=150774&homepage_pbs_yn=Y&subCheck=Y",
+    "게시판목록주소": "https://www.goyang.go.kr/www/link/BD_notice.do?se=04,05",
+    "확인일": "2026-12-11"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-01",
+    "제목": "공동소유자(상속인) 자동차 말소 신청에 따른 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-01~2026-12-16",
+    "낸부서": "고양시 도로건설사업소 차량등록과",
+    "글주소": "https://eminwon.goyang.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&not_ancmt_mgt_no=151203&homepage_pbs_yn=Y&subCheck=Y",
+    "게시판목록주소": "https://www.goyang.go.kr/www/link/BD_notice.do?se=04,05",
+    "확인일": "2026-12-11"
+   }
   ]
  },
  "게시판": {
@@ -1606,6 +1712,92 @@
     "검색주소": "https://www.incheon.go.kr/IC010307?srchTitle={검색어}",
     "본날": "2026-12-11"
    }
+  ],
+  "gyeonggi-hwaseong-dongtan": [
+   {
+    "이름": "화성시 고시/공고(일반공고, 동탄구 공고 포함)",
+    "주소": "https://www.hscity.go.kr/www/gosi/BD_selectGosiList.do",
+    "검색주소": "https://www.hscity.go.kr/www/gosi/BD_selectGosiList.do?q_notAncmtSeCode=04&q_sc=notAncmtSj&q_sv={검색어}",
+    "본날": "2026-12-11"
+   }
+  ],
+  "gyeonggi-osan": [
+   {
+    "이름": "오산시 고시/공고",
+    "주소": "https://www.osan.go.kr/portal/saeol/gosi/list.do?mId=0302010000",
+    "검색주소": "",
+    "본날": "2026-12-11"
+   }
+  ],
+  "seoul-gangseo": [
+   {
+    "이름": "서울특별시 고시공고",
+    "주소": "https://www.seoul.go.kr/news/news_notice.do",
+    "검색주소": "https://www.seoul.go.kr/news/news_notice.do?srchKey=sj&srchText={검색어}",
+    "본날": "2026-12-11"
+   }
+  ],
+  "daegu-dalseong": [
+   {
+    "이름": "대구광역시 고시공고",
+    "주소": "https://www.daegu.go.kr/index.do?menu_id=00940170",
+    "검색주소": "",
+    "본날": "2026-12-11"
+   }
+  ],
+  "gangwon-jeongseon": [
+   {
+    "이름": "정선군 공고/고시",
+    "주소": "https://www.jeongseon.go.kr/portal/openadmin/adminnews/notification",
+    "검색주소": "",
+    "본날": "2026-12-11"
+   },
+   {
+    "이름": "강원특별자치도 고시/공고",
+    "주소": "https://state.gwd.go.kr/portal/bulletin/notification",
+    "검색주소": "",
+    "본날": "2026-12-11"
+   }
+  ],
+  "seoul-nowon": [
+   {
+    "이름": "서울특별시 고시·공고",
+    "주소": "https://www.seoul.go.kr/news/news_notice.do",
+    "검색주소": "https://www.seoul.go.kr/news/news_notice.do?srchKey=sj&srchText={검색어}",
+    "본날": "2026-12-11"
+   }
+  ],
+  "jeonnam-mokpo": [
+   {
+    "이름": "목포시 고시/공고",
+    "주소": "https://www.mokpo.go.kr/www/mokpo_news/notification/public_notice",
+    "검색주소": "",
+    "본날": "2026-12-11"
+   }
+  ],
+  "gyeonggi-pocheon": [
+   {
+    "이름": "포천시 고시공고",
+    "주소": "https://www.pocheon.go.kr/www/selectEminwonList.do?key=3712&notAncmtSeCode=01",
+    "검색주소": "https://www.pocheon.go.kr/www/selectEminwonList.do?key=3712&notAncmtSeCode=01&searchCnd=notAncmtSj&searchKrwd={검색어}",
+    "본날": "2026-12-11"
+   }
+  ],
+  "busan-gijang": [
+   {
+    "이름": "기장군 고시/공고",
+    "주소": "https://www.gijang.go.kr/index.gijang?menuCd=DOM_000000101001002000",
+    "검색주소": "",
+    "본날": "2026-12-11"
+   }
+  ],
+  "gyeonggi-goyang-ilsandong": [
+   {
+    "이름": "고양시 공고(새올, 일산동구·차량등록과 공고 포함)",
+    "주소": "https://www.goyang.go.kr/www/link/BD_notice.do?se=04,05",
+    "검색주소": "https://eminwon.goyang.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectListOfrNotAncmt&methodnm=selectListOfrNotAncmtHomepage&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01,02,03,04,05&initValue=Y&countYn=Y&epcCheck=Y&ofr_pageSize=50&yyyymmdd=20250101&not_ancmt_sj={검색어}",
+    "본날": "2026-12-11"
+   }
   ]
  },
  "못 찾음": {
@@ -1728,6 +1920,42 @@
   "incheon-yeonsu": {
    "확인일": "2026-12-11",
    "내용": "A: 2025 이후 연수구 '자동차' 무단방치 공고는 없고 이륜차 1건만 / B: 연수구 고시공고·공지사항·보도자료, 인천시 고시공고 '영치' 2025~ 0건(연수구 공지 최근 것 2020년) / C: 인천시 고시공고 '조기폐차' 제목 검색은 2024년 공고가 마지막(2026년 조기폐차 공고는 이 게시판에서 못 찾음) / 참고: 연수구 새올 목록은 2,406건뿐이고 2026-04~11월 자동차 글이 비어 있음(지난 공시송달 글이 내려간 것으로 보임) / 무단방치 이륜차 강제처리 공고(2026-12-09)는 이륜차라 뺌"
+  },
+  "gyeonggi-hwaseong-dongtan": {
+   "확인일": "2026-12-11",
+   "내용": "B(번호판 영치) 못 찾음: 화성시 고시공고에서 '영치'·'번호판'·'체납차량' 제목 검색 결과 0건. '운행제한'·'5등급'도 0건(C는 조기폐차 공고로 채움)."
+  },
+  "gyeonggi-osan": {
+   "확인일": "2026-12-11",
+   "내용": "오산시 고시/공고 목록에서 차 관련 공시송달 글(2026-12-01 무단방치 이륜차 자진처리 명령서, 2026-12-07 자동차관리법 위반 원상복구 명령)을 봤으나 제목 링크가 자바스크립트라 글 주소를 얻지 못해 적지 않음. 검색도 GET 주소로 안 됨. B·C는 앞 100줄에 없음."
+  },
+  "seoul-gangseo": {
+   "확인일": "2026-12-11",
+   "내용": "구청 누리집이 .go.kr 이 아니라 장부 검사 허용 목록 밖(www.gangseo.seoul.kr). 서울시 고시공고에서 '강서'(제목)·'강서구'(전체) 검색: 강서구 이름이 든 자동차 공고(A~D) 없음. 서울시 공고는 서울 전체 대상이라 넣지 않음."
+  },
+  "daegu-dalseong": {
+   "확인일": "2026-12-11",
+   "내용": "군청 누리집이 .go.kr 이 아니라 장부 검사 허용 목록 밖(www.dalseong.daegu.kr). 대구시 고시공고는 목록 첫 화면만 열어 봄 — 달성군 이름이 든 자동차 공고 없음. 검색이 GET 주소로 안 되고 글 링크가 자바스크립트라 더 찾지 못함."
+  },
+  "gangwon-jeongseon": {
+   "확인일": "2026-12-11",
+   "내용": "A·B·C·D 모두 못 찾음. 정선군 공고/고시 게시판은 열렸으나 목록이 화면에 안 나옴, 새올(eminwon.jeongseon.go.kr) 503 — 열기 막힘. 강원특별자치도 고시/공고 게시판은 글 링크가 #nolink 이고 검색어가 적용되지 않아 정선 글을 고를 수 없었음"
+  },
+  "seoul-nowon": {
+   "확인일": "2026-12-11",
+   "내용": "A·B·C·D 모두 못 찾음. 구청 누리집이 .go.kr 이 아니라 장부 검사 허용 목록 밖(www.nowon.kr). 서울시 고시·공고 게시판 제목 '노원' 검색(28건 중 1쪽 10건 확인) — 노원 이름이 든 자동차 공고 없음"
+  },
+  "jeonnam-mokpo": {
+   "확인일": "2026-12-11",
+   "내용": "A·B·C·D 모두 못 찾음. 목포시 고시/공고 게시판이 열면 503 — 열기 막힘. 통합 시·도청 고시·공고 게시판 주소는 찾지 못함"
+  },
+  "busan-gijang": {
+   "확인일": "2026-12-11",
+   "내용": "A·B·C·D 모두 못 찾음. 기장군 고시/공고 게시판을 열면 목록이 나오지 않고 검색 칸만 보임, 새올 목록 주소는 장애 안내만 나옴 — 열기 막힘. 부산시청 차량등록사업소 공지·고시공고 첫 쪽에 기장 이름이 든 자동차 공고 없음."
+  },
+  "gyeonggi-goyang-ilsandong": {
+   "확인일": "2026-12-11",
+   "내용": "B(번호판 영치) 못 찾음: 새올 공고 게시판에서 '영치'·'번호판'·'체납' 제목 검색, 2025-01-01 뒤 해당 글 없음. C 공고의 시행 기간은 첨부파일에만 있어 비워 둠."
   }
  }
 }
