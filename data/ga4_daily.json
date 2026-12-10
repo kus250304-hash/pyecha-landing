@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-12-09T12:25+09:00",
+ "updated": "2026-12-10T12:24+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -8868,12 +8868,12 @@
     "구글": 0,
     "유튜브": 0,
     "직접": 4,
-    "기타": 3
+    "기타": 0
    },
    "events": {
     "네이버": {
      "quote_submit": 3,
-     "call_click": 0,
+     "call_click": 1,
      "sms_click": 1,
      "estimate_sms_click": 0,
      "thanks_sms_click": 0,
@@ -8913,7 +8913,7 @@
     },
     "기타": {
      "quote_submit": 0,
-     "call_click": 1,
+     "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
      "thanks_sms_click": 0,
@@ -8923,7 +8923,7 @@
     }
    },
    "totals": {
-    "sessions": 30,
+    "sessions": 27,
     "quote_submit": 3,
     "call_click": 1,
     "sms_click": 1,
@@ -8945,10 +8945,6 @@
     {
      "source": "(direct) / (none)",
      "sessions": 4
-    },
-    {
-     "source": "(not set) / (not set)",
-     "sessions": 3
     },
     {
      "source": "m.blog.naver.com / referral",
@@ -9004,16 +9000,6 @@
      "sessions": 2
     },
     {
-     "page": "(not set)",
-     "bucket": "기타",
-     "sessions": 1
-    },
-    {
-     "page": "/",
-     "bucket": "기타",
-     "sessions": 1
-    },
-    {
      "page": "/cases/case-20260911-gyeongbuk-yeongcheon-geumho.html",
      "bucket": "네이버",
      "sessions": 1
@@ -9051,11 +9037,6 @@
     {
      "page": "/gu/포항시-남구-폐차장.html",
      "bucket": "네이버",
-     "sessions": 1
-    },
-    {
-     "page": "/guide/압류-있는-차-폐차.html",
-     "bucket": "기타",
      "sessions": 1
     },
     {
@@ -9108,6 +9089,236 @@
     },
     "all": {
      "sessions": 1,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    }
+   }
+  },
+  "2026-12-09": {
+   "sessions": {
+    "네이버": 20,
+    "구글": 0,
+    "유튜브": 0,
+    "직접": 6,
+    "기타": 3
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 0,
+     "call_click": 2,
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "유튜브": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "기타": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    }
+   },
+   "totals": {
+    "sessions": 29,
+    "quote_submit": 0,
+    "call_click": 2,
+    "sms_click": 1,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 18
+    },
+    {
+     "source": "(direct) / (none)",
+     "sessions": 6
+    },
+    {
+     "source": "(not set) / (not set)",
+     "sessions": 3
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 2
+    }
+   ],
+   "pages": [
+    {
+     "page": "/gu/대구-동구-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    },
+    {
+     "page": "/pages/seoul-nowon-sanggye.html",
+     "quote_submit": 0,
+     "call_click": 1
+    }
+   ],
+   "landing": [
+    {
+     "page": "/",
+     "bucket": "직접",
+     "sessions": 6
+    },
+    {
+     "page": "/guide/차령초과-폐차.html",
+     "bucket": "네이버",
+     "sessions": 3
+    },
+    {
+     "page": "/guide/압류-있는-차-폐차.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/pages/seoul-nowon-sanggye.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "(not set)",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/달성군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/대구-동구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/음성군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/익산시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/진천군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/평창군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/저당만-있는-차.html",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/조기폐차-지원-안내.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/폐차-수출-비교.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/폐차-필요-서류.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gangwon-cheolwon-cheolwon.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeonggi-pyeongtaek-pyeongtaek.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/incheon-junggu-unseo.html",
+     "bucket": "네이버",
+     "sessions": 1
+    }
+   ],
+   "blog": {
+    "ref": {
+     "sessions": 0,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "link": {
+     "sessions": 0,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "all": {
+     "sessions": 0,
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
