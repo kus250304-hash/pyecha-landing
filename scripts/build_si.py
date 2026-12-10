@@ -34,8 +34,9 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_gu import BAN_RE, INFO_GRADES, info_value
+from build_gu import BAN_RE, INFO_GRADES, faq_item_html, info_value
 import og_image
+import proof_blocks
 import analytics
 from first_screen import hero_top_html, why_block_html
 from build_guide import guide_links_html
@@ -220,7 +221,14 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], cases: list[
         es_notice = early_scrap.notice_for(sido)
         if es_notice:
             faqs = faqs[:1] + early_scrap.faqs(es_notice) + faqs[1:]
-        faq_html = "\n      ".join(f"<details><summary>{esc(q)}</summary><p>{tel_text(esc(a))}</p></details>" for q, a in faqs)
+        # 관청 소식(2026-12-11, scripts/region_news.py, 시·도 페이지는 "si:시·도" 키): 최근 방치·영치 소식으로 FAQ 하나
+        import region_news
+        es_urls = {x.get("url") for x in (es_notice or {}).get("sources", [])}
+        news_key = "si:" + sido
+        if (nf := region_news.news_faq(news_key, si, es_urls)) and nf[0] not in {q for q, _ in faqs}:
+            n_own = 1 + len(s["faqs"]) + (len(early_scrap.faqs(es_notice)) if es_notice else 0)
+            faqs = faqs[:n_own] + [nf] + faqs[n_own:]
+        faq_html = "\n      ".join(faq_item_html(q, tel_text(esc(a)), esc) for q, a in faqs)
         info_rows = "\n        ".join(
             f'<tr><th>{esc(row["label"])}</th><td>{esc(info_value(row))}'
             f'<small>출처: <a href="{esc(row["url"])}" target="_blank" rel="noopener noreferrer">{esc(row["source"])}</a></small></td></tr>'
@@ -249,9 +257,12 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], cases: list[
             "WHY_BLOCK": why_block_html(f"{sido} 폐차 상담 · 당일 접수", f"{sido} 어디든 전화 한 통이면 기사가 차 있는 곳으로 갑니다.", cfg, si),
             "SI": esc(si), "SI_FULL": esc(f"{sido} — {old}" if old else sido), "SI_JOSA": josa(sido, "은", "는"),
             "GU_LIST_HTML": gu_list, "DONG_LIST_HTML": dong_list, "FAQ_HTML": faq_html, "INFO_ROWS": info_rows,
+            "REGION_NEWS_HTML": region_news.section_html(news_key, si, esc, es_urls),
             "EARLY_SCRAP_HTML": early_scrap.section_html(es_notice, si, cfg, esc, tel_text),
             "CHECKED_ON": esc(s.get("checked_on", "")), "UPDATED_ON": UPDATED_MARK,
             "CASES_SUB": esc(cases_sub), "CASES_HTML": case_cards_html(my_cases[:MAX_CASES]), "CASE_PHOTOS_HTML": "",
+            # "○○에서 최근 받은 문의"(2026-12-11): 이 시·도의 구 페이지로 온 최근 90일 문의, 차 종류·상황 묶음만
+            "RECENT_ASKS_HTML": proof_blocks.asks_html({gu_file(g["sido"], g["sigungu"]) for g in gu_data if g["sido"] == sido}, si),
             "CONSULT_TEXT": tel_text(esc(V.fill(V.GU_CONSULT[i % V.N], phone=phone_disp))),
             "CLOSING_H2": esc(V.fill(V.GU_CLOSING[(i + 2) % V.N], gu=si)).replace("&lt;br&gt;", "<br>"),
             "PHONE_TEL": phone_tel, "PHONE_DISPLAY": phone_disp,

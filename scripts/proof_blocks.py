@@ -198,3 +198,45 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+# ---------- "○○에서 최근 받은 문의" 한 줄(2026-12-11 병한님 덧붙임 3번) ----------
+INQUIRIES = ROOT / "data" / "form_inquiries.json"
+ASK_DAYS = 90      # 최근 이 날 수 안의 문의만
+ASK_MAX = 4        # 줄에 보일 묶음 수
+
+
+@lru_cache(maxsize=1)
+def _inquiry_rows() -> tuple:
+    return tuple(r for r in _load(INQUIRIES, {}).get("rows", []) if r.get("page") and r.get("date"))
+
+
+def ask_phrase(r: dict) -> str:
+    """문의 한 건 → 차 종류·상황 묶음("15년 넘은 아반떼", "시동 안 걸리는 차"). 날짜·번호·이름은 없다. 모르면 빈 글자."""
+    car = (r.get("car") or "").strip()
+    if car and (_bad(car) or re.search(r"\d{2,3}\s?[가-힣]\s?\d{4}|\d{3,}-", car)):
+        car = ""
+    age = ""
+    if r.get("year") and car:
+        n = int(r["date"][:4]) - int(r["year"])
+        age = "20년 넘은 " if n > 20 else "15년 넘은 " if n > 15 else "10년 넘은 " if n > 10 else ""
+    if r.get("start") == "불가":
+        return f"시동 안 걸리는 {age}{car or '차'}"
+    return f"{age}{car}" if car else ""
+
+
+def asks_html(pages: set, place: str, today: date | None = None) -> str:
+    """pages(구 페이지 파일 이름들)로 최근 ASK_DAYS 일 안에 온 문의를 차 종류·상황 묶음으로 한 줄. 문의 0건이거나
+    묶을 재료(차종·시동)가 하나도 없으면 빈 글자(지어내지 않음)."""
+    cut = ((today or date.today()) - timedelta(days=ASK_DAYS)).isoformat()
+    rows = sorted((r for r in _inquiry_rows() if r["page"] in pages and r["date"] >= cut),
+                  key=lambda r: r["date"], reverse=True)
+    phrases = []
+    for r in rows:
+        p = ask_phrase(r)
+        if p and p not in phrases:
+            phrases.append(p)
+    if not phrases:
+        return ""
+    return (f'<p class="note recent-asks" style="margin:0 0 12px">{_esc(place)}에서 최근 받은 문의: '
+            f'{_esc(" · ".join(phrases[:ASK_MAX]))}</p>')

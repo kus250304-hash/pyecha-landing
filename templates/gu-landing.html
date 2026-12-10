@@ -41,6 +41,13 @@
   .info td small { display: block; margin-top: 4px; color: #5E6E70; font-size: 12px; }
   .info td small a { color: inherit; }
   @media (max-width: 560px) { .info th, .info td { display: block; width: auto; } .info th { border-bottom: 0; padding-bottom: 4px; } }
+  .faq summary h3.faq-q { font: inherit; margin: 0; padding: 0; color: inherit; }
+  .news-title { margin: 26px 0 6px; font-size: 18px; }
+  .region-news { list-style: none; margin: 8px 0 0; padding: 0; }
+  .region-news li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; }
+  .region-news li p { margin: 0 0 4px; }
+  .region-news li a { font-weight: 700; color: inherit; }
+  .region-news li small { display: block; margin-top: 4px; color: #5E6E70; font-size: 12px; }
 </style>
 </head>
 <body>
@@ -98,7 +105,7 @@
     </div>
   </section>
 
-{{EARLY_SCRAP_HTML}}  <section id="faq" class="faq">
+<!--NEWS_FIRST-->{{EARLY_SCRAP_HTML}}  <section id="faq" class="faq">
     <div class="wrap">
       <h2 class="sec-title display">{{GU}}에서 자주 묻는 질문</h2>
       <p class="sec-sub">{{GU}} 손님들이 많이 물어보시는 것들입니다</p>
@@ -108,8 +115,9 @@
 
   <section id="cases" style="background:#fff">
     <div class="wrap">
-      <h2 class="sec-title display">{{GU}} 폐차 사례</h2>
+      <h2 class="sec-title display">{{CASES_TITLE}}</h2>
       <p class="sec-sub">{{CASES_SUB}}</p>
+      {{RECENT_ASKS_HTML}}
       <div class="cases-wrap"><div>{{CASES_HTML}}</div><div class="cases-side" data-nosnippet>{{CASE_PHOTOS_HTML}}{{OG_IMG_HTML}}</div></div>
       {{NEARBY_CASES_HTML}}{{PROOF_HTML}}
       <div class="ext">
@@ -136,6 +144,7 @@
         {{INFO_ROWS}}
       </table>
       <p class="note">확인일 {{CHECKED_ON}}. 기관 사정에 따라 바뀔 수 있습니다.</p>
+      {{REGION_NEWS_HTML}}
     </div>
   </section>
 

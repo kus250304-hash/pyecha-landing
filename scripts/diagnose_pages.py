@@ -40,7 +40,7 @@ REVIEW_RE = re.compile(
     r'<div class="review-card">\s*<div class="rating">(.*?)</div>\s*<p>(.*?)</p>\s*<div class="reviewer">(.*?)</div>',
     re.S,
 )
-FAQ_RE = re.compile(r"<summary>(.*?)</summary>\s*<p>(.*?)</p>", re.S)
+FAQ_RE = re.compile(r"<summary>(?:<h3[^>]*>)?(.*?)(?:</h3>)?</summary>\s*<p>(.*?)</p>", re.S)  # 구·시 FAQ 질문은 h3(2026-12-11)
 HREF_RE = re.compile(r'href="([^"]+)"')
 TAG_RE = re.compile(r"<[^>]+>")
 STYLE_RE = re.compile(r"<style>.*?</style>", re.S)

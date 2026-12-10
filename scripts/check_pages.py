@@ -123,7 +123,7 @@ def core_problems(html: str) -> list[str]:
         out.append("전화 버튼 아래 안심 한 줄('○○ 어디든 기사가 직접 방문 — 입금 확인 후 차를 가져갑니다')이 없음")
     elif not (call < visit < h.find('<form class="quote-form"')):
         out.append("안심 한 줄이 전화 버튼 바로 아래(폼 위)가 아님")
-    first_q = re.search(r"<details><summary>([^<]*)</summary>", html[hero.end():])
+    first_q = re.search(r'<details><summary>(?:<h3 class="faq-q">)?([^<]*)(?:</h3>)?</summary>', html[hero.end():])
     if not first_q or first_q.group(1) != "폐차장이 멀면 어떻게 하나요?":
         out.append("FAQ 맨 위가 '폐차장이 멀면 어떻게 하나요?' 가 아님")
     if m := re.search(r"지점(이|을|에)?\s*(있|운영|둔|두고)", re.sub(r"<[^>]+>", " ", html)):
@@ -297,6 +297,59 @@ def check_faq_first_sentence() -> list[str]:
             p = V.faq_answer_problem(q, a)
             if p:
                 problems.append(f"{where}: FAQ '{q}' — {p}")
+    return problems
+
+
+def check_region_news_and_faq_shape() -> list[str]:
+    """관청 소식(2026-12-11, scripts/region_news.py)과 구·시 FAQ 모양.
+    - 장부(data/region_news.json) 검사: 공식 사이트(.go.kr)·2025년 뒤 날짜·차량번호·전화·금액 없음
+    - 소식이 있는 구·시 페이지에 "관청 소식" 칸이 있고, 칸 안 링크가 모두 .go.kr, 칸 글에 차량번호·금액 꼴이 없음
+    - 구·시 페이지 FAQ 질문은 모두 소제목(<summary><h3 class="faq-q">)"""
+    import region_news
+    from build_site import gu_file
+    from build_si import si_rel
+    problems = [f"관청 소식 장부: {x}" for x in region_news.problems()]
+    gu = json.loads((ROOT / "data" / "gu.json").read_text(encoding="utf-8"))
+    si = json.loads((ROOT / "data" / "si.json").read_text(encoding="utf-8"))
+    import early_scrap
+    pages = [(g["slug"], ROOT / "gu" / gu_file(g["sido"], g["sigungu"]), early_scrap.notice_for(g["sido"], g["sigungu"])) for g in gu]
+    pages += [("si:" + x["sido"], ROOT / si_rel(x["sido"]), early_scrap.notice_for(x["sido"])) for x in si]
+    for key, f, es in pages:
+        if not f.exists():
+            continue
+        html = f.read_text(encoding="utf-8")
+        tag = f.relative_to(ROOT).as_posix()
+        faq = re.search(r'<section id="faq".*?</section>', html, re.S)
+        if faq:
+            plain = re.findall(r"<details><summary>(?!<h3 class=\"faq-q\">)", faq.group(0))
+            if plain:
+                problems.append(f"{tag}: FAQ 질문 {len(plain)}개가 소제목(h3) 모양이 아님 (build_site.py 실행 필요)")
+        want = region_news.shown_items(key, {x.get("url") for x in (es or {}).get("sources", [])})  # 조기폐차 칸에 나온 공고는 뺌
+        sec = re.search(r'<h3 class="news-title">.*?</ul>', html, re.S)
+        if want and not sec:
+            problems.append(f"{tag}: 관청 소식 칸이 없음 (build_site.py 실행 필요)")
+        if sec:
+            for u in re.findall(r'href="([^"]+)"', sec.group(0)):
+                if not region_news.official(html_lib.unescape(u)):
+                    problems.append(f"{tag}: 관청 소식 링크가 공식 사이트가 아님 {u[:60]}")
+            text = re.sub(r"<[^>]+>", " ", sec.group(0))
+            if region_news.PLATE_RE.search(text) or region_news.MONEY_RE.search(text) or region_news.PHONE_RE.search(text):
+                problems.append(f"{tag}: 관청 소식 칸에 차량번호·전화·금액 꼴")
+        # 2026-12-11 덧붙임: 거리를 드러내는 말·"사례는 아직 없어" 문장 금지, "최근 받은 문의" 줄에 날짜·번호 없음,
+        # 그 구 사례가 0건이면 공공 정보(관청 소식)·FAQ 가 사례 칸보다 앞
+        body = html.split("<body", 1)[-1]
+        if re.search(r"가까운 지역 사례|사례는 아직 없어", body):
+            problems.append(f"{tag}: '가까운 지역 사례'·'사례는 아직 없어' 문구가 남음")
+        for ask in re.findall(r'<p class="note recent-asks"[^>]*>(.*?)</p>', html, re.S):
+            if re.search(r"\d{4}[-./]\d{1,2}|\d{1,2}월|\d{1,2}일|\d{2,3}\s?[가-힣]\s?\d{4}|\d{2,4}-\d{3,4}-\d{4}", ask) \
+                    or region_news.MONEY_RE.search(ask):
+                problems.append(f"{tag}: '최근 받은 문의' 줄에 날짜·번호·금액 꼴")
+        if not key.startswith("si:") and '<a class="case" href=' not in html and "<!--NEWS_FIRST-->" not in html:
+            i_info, i_faq, i_cases = html.find('id="public-info"'), html.find('id="faq"'), html.find('id="cases"')
+            if min(i_info, i_faq, i_cases) >= 0 and not (i_info < i_faq < i_cases):
+                problems.append(f"{tag}: 사례 0건 페이지인데 칸 순서가 공공 정보·FAQ → 사례가 아님 (build_site.py 실행 필요)")
+        if "<!--NEWS_FIRST-->" in html:
+            problems.append(f"{tag}: 칸 순서 표시(<!--NEWS_FIRST-->)가 남음")
     return problems
 
 
@@ -480,7 +533,8 @@ def check_gu_pages(cfg: dict, sitemap: str, all_sidos: set[str]) -> list[str]:
                     or html_lib.escape(str(n.get("line", ""))) not in html):
                 problems.append(f"{tag}: 읍·면·동 한 줄 '{n.get('dong')}' 이 페이지에 없음 (build_site.py 실행 필요)")
         for q, _ in local_faqs(g):
-            if f"<summary>{html_lib.escape(q)}</summary>" not in html:
+            if (f"<summary>{html_lib.escape(q)}</summary>" not in html
+                    and f'<summary><h3 class="faq-q">{html_lib.escape(q)}</h3></summary>' not in html):
                 problems.append(f"{tag}: 지역에서 받은 질문 '{q[:20]}' 이 페이지에 없음 (build_site.py 실행 필요)")
         if PLACEHOLDER_RE.search(html):
             problems.append(f"{tag}: 템플릿 자리 잔여 {PLACEHOLDER_RE.findall(html)[:3]}")
@@ -1343,6 +1397,7 @@ def main() -> None:
         errors.extend(check_faq_first_sentence())
         import early_scrap  # 조기폐차 칸 금지 표현·FAQ 첫 문장·출처(2026-11-12)
         errors.extend(early_scrap.problems())
+        errors.extend(check_region_news_and_faq_shape())  # 관청 소식 칸·구·시 FAQ 소제목 모양(2026-12-11)
         # 눈가리개 감사(2026-10-22): 시·도 링크 통일(3번), 본문 대표번호 tel: 링크(10번), 동 페이지 문장·FAQ 경고(2·11번)
         errors.extend(check_sido_links())
         errors.extend(check_phone_links(site_cfg))

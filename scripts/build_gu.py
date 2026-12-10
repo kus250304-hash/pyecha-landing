@@ -43,6 +43,7 @@ import og_image
 import analytics
 import proof_blocks
 import early_scrap
+import region_news
 from first_screen import hero_top_html, why_block_html
 from build_guide import guide_links_html
 from vehicle_stats import registration_row, with_registration
@@ -314,6 +315,12 @@ def local_faqs(g: dict) -> list[tuple[str, str]]:
     return [(f["q"].strip(), f["a"].strip()) for f in faqs[:LOCAL_FAQ_MAX]]
 
 
+def faq_item_html(q: str, a_html: str, esc) -> str:
+    """구·시 페이지 FAQ 한 칸(2026-12-11 "AI 답 모양"): 질문은 소제목(h3), 바로 아래 문단 첫 문장이 답.
+    접는 모양(details)은 그대로라 화면은 같고, 질문이 문서 구조에서 소제목으로 읽힌다."""
+    return f'<details><summary><h3 class="faq-q">{esc(q)}</h3></summary><p>{a_html}</p></details>'
+
+
 def worry_line(c: dict) -> str:
     """가까운 지역 사례 목록에 붙이는 걱정 한 줄(깊은 사례만, 사례 카드 둘째 줄과 같은 글). 금지 표현이 섞이면 비운다."""
     import case_story
@@ -430,11 +437,17 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], groups: dict
         others = [o for o in other_dongs(sido, sigungu, dongs) if o not in noted]
         other_html = (f'<p class="note other-dongs">{esc(gu)}의 그 밖의 읍·면·동: {esc(" · ".join(others))}</p>'
                       if others else "")
-        # 그 구 사례가 3건보다 적으면 같은 시·도의 다른 시군구 사례 최신 3건을 "가까운 지역 사례"로 뒤에 붙인다(2026-10-20)
+        # 그 구 사례가 3건보다 적으면 같은 시·도의 다른 시군구 사례 최신 3건을 뒤에 붙인다(2026-10-20).
+        # 2026-12-11 병한님 덧붙임: 거리를 드러내는 말("가까운 지역 사례", 2026-10-09 규칙)과 "사례는 아직 없어" 문장을 빼고,
+        # 그 구 사례가 0건이면 칸 제목을 "{시·도} 지역 최근 폐차 사례"로(사례마다 실제 지역 이름은 그대로)
         nearby = nearby_cases(g["slug"], sido, cases, deep=deep) if len(my_cases) < 3 else []
+        sido_area = f"{SIDO_SHORT[sido]} 지역 최근 폐차 사례"
+        cases_title = f"{gu} 폐차 사례"
         if not my_cases and nearby:
-            cases_sub = f"{gu} 사례는 아직 없어 같은 {SIDO_SHORT[sido]} 안 가까운 지역 사례를 보여 드립니다"
-        nearby_html = ('<h3 class="nearby-title">가까운 지역 사례</h3><ul class="nearby-cases">' + "".join(
+            cases_title = sido_area
+            cases_sub = f"{SIDO_SHORT[sido]}에서 진행한 실제 사례입니다. 사례마다 실제 지역을 적었습니다"
+        nearby_head = "" if not my_cases else f'<h3 class="nearby-title">{esc(sido_area)}</h3>'
+        nearby_html = (nearby_head + '<ul class="nearby-cases">' + "".join(
             f'<li><a href="../cases/{esc(c["slug"])}.html">{esc(c["title"])}</a>'
             + (f'<em style="display:block;font-style:normal;font-size:14px;margin-top:2px">“{esc(worry_line(c))}”</em>'
                if deep and worry_line(c) else "")  # 깊은 구: 깊은 사례의 걱정 한 줄
@@ -458,7 +471,12 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], groups: dict
                 + [qa for qa in V.call_faqs("gu:" + g["slug"], 4) if qa[0] not in asked])  # 맨 위 안심 FAQ(2026-10-16)
         if es_notice:
             faqs = faqs[:1] + early_scrap.faqs(es_notice) + faqs[1:]
-        faq_html = "\n      ".join(f"<details><summary>{esc(q)}</summary><p>{tel_text(esc(a))}</p></details>" for q, a in faqs)
+        # 관청 소식(2026-12-11, scripts/region_news.py): 조기폐차 칸에 이미 나온 공고는 빼고, 최근 방치·영치 소식으로 FAQ 하나
+        es_urls = {x.get("url") for x in (es_notice or {}).get("sources", [])}
+        if (nf := region_news.news_faq(g["slug"], gu, es_urls)) and nf[0] not in {q for q, _ in faqs}:
+            n_own = 1 + len(mine_q) + len(g["faqs"]) + (len(early_scrap.faqs(es_notice)) if es_notice else 0)
+            faqs = faqs[:n_own] + [nf] + faqs[n_own:]  # 구 질문 뒤, 통화 FAQ 앞
+        faq_html = "\n      ".join(faq_item_html(q, tel_text(esc(a)), esc) for q, a in faqs)
         info_rows = "\n        ".join(
             f'<tr><th>{esc(row["label"])}</th><td>{esc(info_value(row))}'
             f'<small>출처: <a href="{esc(row["url"])}" target="_blank" rel="noopener noreferrer">{esc(row["source"])}</a></small></td></tr>'
@@ -511,9 +529,13 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], groups: dict
             "FAQ_HTML": faq_html,
             "EARLY_SCRAP_HTML": early_scrap.section_html(es_notice, gu, cfg, esc, tel_text),
             "INFO_ROWS": info_rows,
+            "REGION_NEWS_HTML": region_news.section_html(g["slug"], gu, esc, es_urls),
             "CHECKED_ON": esc(g.get("checked_on", "")),
             "UPDATED_ON": UPDATED_MARK,
             "CASES_SUB": esc(cases_sub),
+            "CASES_TITLE": esc(cases_title),
+            # "○○에서 최근 받은 문의"(2026-12-11, 최근 90일 문의의 차 종류·상황 묶음만, 0건이면 빈칸)
+            "RECENT_ASKS_HTML": proof_blocks.asks_html({gu_file(sido, sigungu)}, gu),
             "CASES_HTML": case_cards_html(my_cases[:MAX_CASES]),
             "CASE_PHOTOS_HTML": region_photos_html(region_photos(cases, sido, sigungu, shown=my_cases[:MAX_CASES])),
             "CONSULT_TEXT": tel_text(esc(V.fill(v_consult, phone=phone_disp))),
@@ -535,6 +557,12 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], groups: dict
             return values[m.group(1)]
 
         html_text = re.sub(r"\{\{(\w+)\}\}", sub, cleaned)
+        # 그 구 사례가 0건이면 순서를 "관청 소식(공공 정보)·자주 묻는 질문 → 지역 사례"로(2026-12-11 덧붙임 4번)
+        if not my_cases:
+            info_sec = re.search(r'  <section id="public-info">.*?</section>\n', html_text, flags=re.DOTALL)
+            if info_sec:
+                html_text = html_text.replace(info_sec.group(0), "", 1).replace("<!--NEWS_FIRST-->", info_sec.group(0) + "\n", 1)
+        html_text = html_text.replace("<!--NEWS_FIRST-->", "")
         # 하단 바 칸 비율은 동 페이지 스타일의 {{BAR_COLS}} 자리를 그대로 채운다
         html_text = html_text.replace("{{BAR_COLS}}", contact_parts(cfg, gu)["BAR_COLS"])
         out = OUT / gu_file(sido, sigungu)

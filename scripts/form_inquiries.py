@@ -33,6 +33,8 @@
   보고의 "어디서:" 줄은 시트 줄만 센다(기록부 줄에는 이 칸이 없음).
 - 이 지역 강화 후보: 최근 7일 같은 페이지(첫 화면 홈 빼고)에서 2건 이상.
 - 전화·차번호·이름·금액은 읽어도 어디에도 쓰지 않는다. json·보고에는 날짜·페이지 이름·종류·유입만(시트에도 없음).
+  2026-12-11부터 기록부 줄에 차종(car, 연식 글자 뺌)·연식(year)·시동(start 가능/불가)을 더한다. 구·시 페이지
+  "○○에서 최근 받은 문의" 줄(proof_blocks.asks_html)이 이것을 차 종류·상황 묶음으로만 쓴다(날짜·번호·이름 없음).
 """
 import argparse
 import json
@@ -90,6 +92,26 @@ def via_of(text: str, route: str) -> str:
     return "기록 없음"
 
 
+REGION_WORD_RE = re.compile(r"[가-힣]+(?:시|군|구|동|읍|면|리)")
+NOT_CAR_RE = re.compile(r"페이지|압류|문의|확인|미상|모름|폐차|수출|견적|지역")
+
+
+def car_fields(text: str) -> dict:
+    """구·시 페이지 "최근 받은 문의" 줄 재료(2026-12-11 병한님): 차종(연식 글자 뺌)·연식·시동(가능/불가)만.
+    차번호·전화·금액이 섞인 차종 칸은 ledger_read.car_name 이 비운다. 모르는 칸은 넣지 않는다."""
+    import ledger_read as L  # noqa: E402
+    from inquiry_log import field  # noqa: E402
+    car_raw = L.car_name(field(text, "차종"))
+    year = L.model_year(field(text, "연식")) or L.model_year(car_raw)
+    car = re.sub(r"\s+", " ", re.sub(r"((?:19[89]|20[0-4])\d)\s*년식?\s*", "", car_raw)).strip()
+    # 기록부 차종 칸에 지역("강릉시", "대덕구 신탄진동")이나 다른 글("페이지 압류")이 들어간 거래가 있다(2026-12-11 확인)
+    car = " ".join(w for w in car.split() if not REGION_WORD_RE.fullmatch(w))
+    if NOT_CAR_RE.search(car):
+        car = ""
+    start = L.start_state(field(text, "차상태"))
+    return {k: v for k, v in (("car", car), ("year", year), ("start", start)) if v}
+
+
 def collect(folder: Path) -> tuple[list[dict], dict[str, int]]:
     from build_site import GU_DATA, gu_file, load_json  # noqa: E402
     from inquiry_log import field, find_gu  # noqa: E402
@@ -113,8 +135,10 @@ def collect(folder: Path) -> tuple[list[dict], dict[str, int]]:
             page, label, kind = name, name.removesuffix("-폐차장.html").replace("-", " "), kind_of(*place)
         else:
             page, label, kind = "", "지역 미상", "지역 미상"
-        rows.append({"date": inquiry_date(text, recorded), "page": page, "label": label, "kind": kind, "via": via_of(text, route),
-                     "type": LEDGER_TYPE, "from": "ledger"})
+        row = {"date": inquiry_date(text, recorded), "page": page, "label": label, "kind": kind, "via": via_of(text, route),
+               "type": LEDGER_TYPE, "from": "ledger"}
+        row.update(car_fields(text))
+        rows.append(row)
 
     # docs/index-requests.md "문의가 온 페이지" 칸에 손으로 "폼"이라 적은 줄(기록부에는 폼 표시가 없는 거래)
     from build_site import CONFIG, REGIONS  # noqa: E402

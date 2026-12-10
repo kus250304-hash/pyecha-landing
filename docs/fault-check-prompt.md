@@ -31,7 +31,7 @@ rm -rf /tmp/pl && git clone --quiet --filter=blob:none --sparse https://github.c
 [1. 계산 — 스크립트가 한다]
 Bash 로 아래 한 줄을 돌린다.
 rm -rf /tmp/pl && git clone --quiet --filter=blob:none --sparse https://github.com/kus250304-hash/pyecha-landing.git /tmp/pl && git -C /tmp/pl sparse-checkout set scripts data docs && python3 /tmp/pl/scripts/fault_check.py
-- 맨 위 줄에 "아침 판"(정오 전) 또는 "저녁 판"(정오 뒤)과 고장 건수가 나온다. "- " 로 시작하는 줄 하나가 고장 하나다(사이트 배포 → 네이버 휴대폰 검색 방문 → 구글 색인 → 랜딩 생성 → 낮 12시 PC 작업 → 낮 1시 40분 PC 작업 → PC 상태 기록 순). 마지막 "정상으로 본 것:" 줄은 고장이 아니다.
+- 맨 위 줄에 "아침 판"(정오 전) 또는 "저녁 판"(정오 뒤)과 고장 건수가 나온다. "- " 로 시작하는 줄 하나가 고장 하나다(사이트 배포 → 네이버 휴대폰 검색 방문 → 구글 색인 → 랜딩 생성 → 낮 12시 PC 작업 → 낮 1시 40분 PC 작업 → PC 상태 기록 → 관청 소식 장부 순). 마지막 "정상으로 본 것:" 줄은 고장이 아니다.
 - clone 이 실패하면 30초 뒤 한 번 더 한다. 그래도 안 되면 고장 1건: "확인 못 함: 저장소를 못 받음 — 클로드가 볼게요".
 - 스크립트가 오류로 끝나면(Traceback) 고장 1건: "확인 못 함: 점검 스크립트 오류(오류 마지막 줄을 짧게) — 클로드가 볼게요".
 

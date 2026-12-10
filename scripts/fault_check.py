@@ -26,7 +26,9 @@
   6. 낮 1시 40분 PC 오후 2시 30분이 지났으면 오늘, 아니면 어제 날짜의 "Log landing inquiries (날짜)" 커밋이 없으면 고장
   7. PC 상태 기록  data/pc_health.json 의 written 이 오늘·어제가 아니면 고장. mode 가 "alert" 일 때만 problems 줄도 고장
                    (mode "observe" 동안은 기준이 실제 PC 와 맞는지 보는 기간이라 세지 않음 — pc_health.py 맨 위)
-  예약 작업 실패(8번)는 예약 작업 쪽(list_triggers)이 본다.
+  8. 관청 소식 장부 data/region_news.json 의 "갱신" 날짜가 7일 넘게 안 바뀌면 고장(매일 루틴 8-4 가 날마다 채우고 갱신을 고침,
+                   2026-12-11 병한님 상자). 파일이 아직 없으면 넘어감
+  예약 작업 실패는 예약 작업 쪽(list_triggers)이 본다.
 
 - 읽기만 한다. 파일을 쓰지 않는다. 손님 이름·전화·차번호·금액은 읽지도 쓰지도 않는다.
 - 저장소 목록(git log)은 이 스크립트가 있는 저장소에서 읽는다. 예약 작업은 매번 새로 받은 저장소에서 돌린다
@@ -53,6 +55,7 @@ NAVER_DROP = 0.6         # 그 앞 7일의 이 비율 아래면 고장
 GSC_DROP = 10            # 색인 수가 7일 전보다 이만큼 넘게 줄면 고장
 GSC_STALE_DAYS = 3       # 색인 확인 커밋이 이 날 수보다 오래 없으면 고장
 GA4_STALE_DAYS = 3       # GA4 자료의 마지막 날이 이보다 오래되면 네이버 방문은 "확인 못 함"(5번이 같이 뜸)
+NEWS_STALE_DAYS = 7      # 관청 소식 장부 "갱신"이 이보다 오래되면 고장(2026-12-11)
 
 GSC_RE = re.compile(r"GSC index check \((\d{4}-\d{2}-\d{2})\).*?indexed (\d+)/(\d+)")
 
@@ -328,6 +331,19 @@ def run(now: datetime, deploy: bool = True) -> dict:
             seen.append(note)
     except Exception as e:
         fault("확인 못 함: PC 상태 기록", f"data/pc_health.json 을 못 읽음({type(e).__name__})", "클로드가 볼게요")
+
+    # 8. 관청 소식 장부(2026-12-11): 매일 루틴 8-4 가 채우며 "갱신"을 고침
+    news = ROOT / "data" / "region_news.json"
+    if news.exists():
+        try:
+            up = json.loads(news.read_text(encoding="utf-8")).get("갱신") or ""
+            last = date.fromisoformat(up) if up else None
+            if not last or (today - last).days > NEWS_STALE_DAYS:
+                fault("관청 소식 장부가 멈춤", f"마지막 갱신 {mmdd(last) if last else '없음'}", "클로드가 볼게요(매일 아침 루틴 8-4)")
+            else:
+                seen.append(f"관청 소식 장부({mmdd(last)})")
+        except Exception as e:
+            fault("확인 못 함: 관청 소식 장부", f"data/region_news.json 을 못 읽음({type(e).__name__})", "클로드가 볼게요")
 
     return {"now": now.strftime("%Y-%m-%d %H:%M"), "edition": "아침 판" if morning else "저녁 판",
             "faults": faults, "seen": seen}

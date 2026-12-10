@@ -31,6 +31,7 @@ ALLOWED_PREFIXES = (
     "data/gu_held.json",  # 보류한 구 (2026-10-01 추가, 매일 같은 구를 다시 뽑지 않게)
     "si/", "data/si.json", "data/si_held.json",  # 시·도 페이지(2026-10-02 추가)
     "data/shorts_matches.json",  # 쇼츠↔사례 짝 목록(2026-10-16 추가, scripts/shorts.py match)
+    "data/region_news.json",  # 관청 소식 장부(2026-12-11, 루틴 8-4~8-6 이 채움, scripts/region_news.py)
     "data/dong_boost.json",  # 반응 온 동 페이지(2026-11-19부터 루틴 3-0b 가 빌드 전에 씀, scripts/proof_blocks.py boost)
     "docs/index-requests.md",  # 구글·네이버 색인 요청 기록(2026-10-18, 2026-10-29 둘로 나눔, scripts/pick_index_requests.py --write 만 덧붙임)
     "docs/audit/",  # 매달 1일 사이트 점검 표(2026-10-20, scripts/site_audit.py)
