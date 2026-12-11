@@ -1,5 +1,172 @@
 [
  {
+  "slug": "case-20261211-gyeonggi-seongnam-sujeong",
+  "date": "2026-12-11",
+  "sido": "경기도",
+  "sigungu": "성남시 수정구",
+  "dong": "",
+  "region_slug": null,
+  "car": "2009년식 르노삼성 SM5 뉴임프레션",
+  "title": "성남시 수정구 2009년식 르노삼성 SM5 뉴임프레션 폐차·수출 비교 상담 사례",
+  "summary": "2009년식 르노삼성 SM5 뉴임프레션 차량으로, 시동은 걸리는 상태였습니다.",
+  "facts": [
+   [
+    "차종",
+    "르노삼성 SM5 뉴임프레션"
+   ],
+   [
+    "연식",
+    "2009년식"
+   ],
+   [
+    "시동",
+    "걸림"
+   ],
+   [
+    "운행",
+    "가능"
+   ]
+  ],
+  "situation": "2009년식 르노삼성 SM5 뉴임프레션 차량으로, 시동은 걸리는 상태였습니다. 운행은 가능한 상태였습니다.",
+  "method": "",
+  "result": "",
+  "quote": "",
+  "thumb": "case-20261211-gyeonggi-seongnam-sujeong-1.jpg",
+  "photos": [
+   "case-20261211-gyeonggi-seongnam-sujeong-1.jpg",
+   "case-20261211-gyeonggi-seongnam-sujeong-2.jpg",
+   "case-20261211-gyeonggi-seongnam-sujeong-3.jpg",
+   "case-20261211-gyeonggi-seongnam-sujeong-4.jpg",
+   "case-20261211-gyeonggi-seongnam-sujeong-5.jpg"
+  ],
+  "videos": [],
+  "spoken": "",
+  "story": {
+   "걱정": "폐차하면서 따로 드는 비용이 있는지 물으셨습니다",
+   "확인": [
+    "원부를 조회해 보니 압류·저당 없이 깨끗했습니다",
+    "시동 잘 걸리고 운행되는 차",
+    "아파트 지하주차장에 세워 둔 차"
+   ],
+   "고른쪽": "폐차",
+   "이유": "수출 쪽도 같이 알아봤지만 맞는 곳이 없어 폐차로 진행했습니다",
+   "문의일": "2026-12-10",
+   "인수일": "2026-12-11",
+   "끝한줄": "예약한 날 정한 시간에 기사님이 가서 차를 가져갔습니다",
+   "제목꼬리": "예약한 날 그대로 진행"
+  },
+  "depth": [
+   "걱정",
+   "확인",
+   "고른쪽",
+   "걸린 날",
+   "끝한줄"
+  ],
+  "thin": false,
+  "card_line": "폐차하면서 따로 드는 비용이 있는지 물으셨습니다",
+  "added": "2026-12-12"
+ },
+ {
+  "slug": "case-20261128-gyeonggi-yeoju",
+  "date": "2026-11-28",
+  "sido": "경기도",
+  "sigungu": "여주시",
+  "dong": "",
+  "region_slug": null,
+  "car": "2013년식 아반떼MD",
+  "title": "여주시 2013년식 아반떼MD 폐차·수출 비교 상담 사례",
+  "summary": "2013년식 아반떼MD 차량입니다.",
+  "facts": [
+   [
+    "차종",
+    "2013년식 아반떼MD"
+   ],
+   [
+    "문의 내용",
+    "시동이 걸리는 차였습니다."
+   ]
+  ],
+  "situation": "2013년식 아반떼MD 차량입니다.",
+  "method": "폐차 쪽과 수출 쪽을 같이 알아본 뒤 차를 가져갔고, 말소가 끝난 뒤 말소증을 받아 손님께 문자로 보내 드렸습니다.",
+  "result": "",
+  "quote": "",
+  "thumb": null,
+  "photos": [],
+  "videos": [],
+  "spoken": "",
+  "story": {
+   "걱정": "나중에 따로 드는 비용은 없는지, 폐차 처리가 확실하게 끝나는지 물으셨습니다",
+   "고른쪽": "비교중",
+   "문의일": "2026-11-28",
+   "끝한줄": "말소가 끝나 말소증까지 받으셨습니다"
+  },
+  "depth": [
+   "걱정",
+   "고른쪽",
+   "끝한줄"
+  ],
+  "thin": false,
+  "card_line": "나중에 따로 드는 비용은 없는지, 폐차 처리가 확실하게 끝나는지 물으셨습니다",
+  "added": "2026-12-12"
+ },
+ {
+  "slug": "case-20230823-chungnam-seocheon",
+  "date": "2023-08-23",
+  "sido": "충청남도",
+  "sigungu": "서천군",
+  "dong": "",
+  "region_slug": null,
+  "car": "2006년식 현대 NF 쏘나타",
+  "title": "서천군 2006년식 현대 NF 쏘나타 폐차·수출 비교 상담 사례",
+  "summary": "2006년식 현대 NF 쏘나타 차량으로, 시동은 걸리는 상태였습니다.",
+  "facts": [
+   [
+    "차종",
+    "현대 NF 쏘나타"
+   ],
+   [
+    "연식",
+    "2006년식"
+   ],
+   [
+    "시동",
+    "걸림"
+   ],
+   [
+    "운행",
+    "가능"
+   ]
+  ],
+  "situation": "2006년식 현대 NF 쏘나타 차량으로, 시동은 걸리는 상태였습니다. 운행은 가능한 상태였습니다.",
+  "method": "",
+  "result": "",
+  "quote": "",
+  "thumb": "case-20230823-chungnam-seocheon-1.jpg",
+  "photos": [
+   "case-20230823-chungnam-seocheon-1.jpg",
+   "case-20230823-chungnam-seocheon-2.jpg",
+   "case-20230823-chungnam-seocheon-3.jpg",
+   "case-20230823-chungnam-seocheon-4.jpg",
+   "case-20230823-chungnam-seocheon-5.jpg"
+  ],
+  "videos": [],
+  "spoken": "",
+  "story": {
+   "확인": [
+    "외관 상태가 좋지 않음(뒷문·뒤 펜더 쪽 찌그러짐)"
+   ],
+   "고른쪽": "폐차",
+   "이유": "외관 상태가 좋지 않아 폐차로 진행"
+  },
+  "depth": [
+   "확인",
+   "고른쪽"
+  ],
+  "thin": false,
+  "card_line": "2006년식 현대 NF 쏘나타 차량으로, 시동은 걸리는 상태였습니다.",
+  "added": "2026-12-12"
+ },
+ {
   "slug": "case-20261210-gyeongnam-jinju-geumsan",
   "date": "2026-12-10",
   "sido": "경상남도",
@@ -3287,10 +3454,19 @@
   "videos": [],
   "spoken": "",
   "story": {
+   "확인": [
+    "압류가 많은 차",
+    "운행되는 것 확인"
+   ],
+   "고른쪽": "폐차",
+   "이유": "압류가 많아 폐차로 진행",
    "인수일": "2023-09-12"
   },
-  "depth": [],
-  "thin": true,
+  "depth": [
+   "확인",
+   "고른쪽"
+  ],
+  "thin": false,
   "card_line": "2008년식 오피러스 차량으로, 시동은 걸리는 상태였습니다.",
   "added": "2026-11-09"
  },
@@ -8074,10 +8250,19 @@
   "videos": [],
   "spoken": "",
   "story": {
+   "확인": [
+    "오래 방치돼 풀숲에 서 있던 차",
+    "운행이 안 돼 견인으로 옮김"
+   ],
+   "고른쪽": "폐차",
+   "이유": "오래 방치돼 운행이 안 되는 차라 견인해서 폐차로 진행",
    "인수일": "2023-08-21"
   },
-  "depth": [],
-  "thin": true,
+  "depth": [
+   "확인",
+   "고른쪽"
+  ],
+  "thin": false,
   "card_line": "2014년식 코란도 투리스모 차량으로, 시동은 걸리는 상태였습니다.",
   "added": "2026-10-29"
  },
@@ -8797,7 +8982,8 @@
   "photos": [
    "case-20230826-jeonnam-suncheon-yeonhyang-1.jpg",
    "case-20230826-jeonnam-suncheon-yeonhyang-2.jpg",
-   "case-20230826-jeonnam-suncheon-yeonhyang-3.jpg"
+   "case-20230826-jeonnam-suncheon-yeonhyang-3.jpg",
+   "case-20230826-jeonnam-suncheon-yeonhyang-4.jpg"
   ],
   "videos": [],
   "spoken": "",
@@ -8821,7 +9007,8 @@
   ],
   "thin": false,
   "card_line": "연식도 오래되고 23만km 넘게 타서 잔고장이 계속 나요.",
-  "added": "2026-10-28"
+  "added": "2026-10-28",
+  "photos_added": "2026-12-12"
  },
  {
   "slug": "case-20230516-gangwon-gangneung-gyeonso",
@@ -10013,11 +10200,20 @@
   ],
   "videos": [],
   "spoken": "",
-  "depth": [],
-  "thin": true,
+  "depth": [
+   "확인",
+   "고른쪽"
+  ],
+  "thin": false,
   "card_line": "2011년식 쏘렌토R 차량으로, 시동은 걸리는 상태였습니다.",
   "photos_added": "2026-12-02",
   "story": {
+   "확인": [
+    "아무 문제 없는 차",
+    "조기폐차로 진행"
+   ],
+   "고른쪽": "폐차",
+   "이유": "조기폐차로 진행해 절차까지 정상적으로 마무리",
    "인수일": "2023-09-12"
   }
  },
@@ -10155,7 +10351,8 @@
   "videos": [],
   "depth": [
    "걱정",
-   "확인"
+   "확인",
+   "고른쪽"
   ],
   "thin": false,
   "card_line": "월요일엔 제가 멀리 가야 해서요.",
@@ -10164,7 +10361,9 @@
    "확인": [
     "탁송 기사 사진으로 확인한 주행거리 9만 km대",
     "손님 일정에 맞춰 일요일에 인수"
-   ]
+   ],
+   "고른쪽": "폐차",
+   "이유": "압류가 많아 폐차로 진행"
   }
  },
  {
