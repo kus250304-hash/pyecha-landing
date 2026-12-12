@@ -17,6 +17,10 @@
   1. 사이트 배포   사이트 파일을 바꾼 최신 커밋의 파일을 실제 주소(pyecha119.com)에서 받아 견줘 다르면 고장
                    (반영 30분 안은 "배포 기다리는 중"으로 정상). gh 가 되면 check-runs 의 deploy 실패도 고장.
                    2026-12-11: 클라우드 예약 작업에는 저장소 GitHub 접근이 없어 gh api 만으로는 늘 "못 읽음"이었음
+                   2026-12-13(병한님 "2"): 클라우드는 pyecha119.com 도 프록시에서 막혀(이 세션의 네트워크 설정) 위 둘 다 못 봄.
+                   그때는 PC 낮 작업(pc_health.py, "폐차 사례 가져오기" 2-5)이 같은 방법으로 견줘 data/pc_health.json 의
+                   "deploy" 칸에 적은 결과를 쓴다(오늘·어제 것만 — 아침 점검은 어제 낮 기준, 그 뒤 반영은 다음 PC 낮 작업이 봄).
+                   PC 기록 자체가 오래됐으면 7번 "PC 상태 기록이 안 옴"이 알리므로 배포 줄은 따로 세지 않는다
   2. 네이버 방문   data/ga4_daily.json 의 네이버 휴대폰 검색(m.search.naver.com) 방문 7일 하루 평균이
                    8 아래거나 그 앞 7일의 60% 아래면 고장(구멍 날은 빼고 나눔 — ga4_daily.naver_mobile_avg 와 같은 규칙)
   3. 구글 색인     커밋 제목 "GSC index check (날짜): … indexed A/B" 의 A 가 7일 전보다 10 넘게 줄면 고장,
@@ -104,22 +108,31 @@ def _git(*args: str, binary: bool = False, timeout: int = 60):
     return out.stdout if binary else out.stdout.decode("utf-8", "replace")
 
 
-def check_live(now: datetime) -> tuple[str, str]:
+def latest_served(ref: str = "HEAD") -> tuple[str, datetime] | None:
+    """사이트에 올라가는 파일을 바꾼 가장 최신 커밋 (sha, 한국 시각). 없으면 None."""
+    line = _git("log", "-1", "--format=%H%x09%ct", ref, "--", *SERVED).strip()
+    if not line:
+        return None
+    sha, ct = line.split("\t")
+    return sha, datetime.fromtimestamp(int(ct), KST)
+
+
+def check_live(now: datetime, ref: str = "HEAD") -> tuple[str, str]:
     """실제 사이트(pyecha119.com)가 저장소의 최신 반영과 같은지 본다. (상태, 설명). 상태: ok | wait | fault | unknown.
 
     2026-12-11: 고장 점검 예약 작업(클라우드)에는 이 저장소의 GitHub 접근이 붙어 있지 않아 gh api 가 늘 막혔다
     ("GitHub access to this repository is not enabled for this session", 12/1 2차 판부터). 그래서 GitHub API 없이,
     사이트에 올라가는 파일을 바꾼 가장 최신 커밋의 파일 하나를 실제 주소에서 받아(캐시를 피하려고 ?v= 꼬리) 바이트로 견준다.
+    2026-12-13: 클라우드에서는 이 주소도 막혀 있어, PC 낮 작업(pc_health.py)이 같은 함수를 ref="origin/main" 으로 부른다.
     """
     import urllib.error
     import urllib.parse
     import urllib.request
     try:
-        line = _git("log", "-1", "--format=%H%x09%ct", "--", *SERVED).strip()
-        if not line:
+        hit = latest_served(ref)
+        if not hit:
             return "unknown", "사이트 파일을 바꾼 커밋을 못 찾음"
-        sha, ct = line.split("\t")
-        when = datetime.fromtimestamp(int(ct), KST)
+        sha, when = hit
         names = _git("diff-tree", "-z", "--no-commit-id", "-r", "-m", "--first-parent", "--name-only", "--diff-filter=AM",
                      sha, "--", *SERVED).split("\0")
     except Exception as e:
@@ -186,8 +199,36 @@ def check_runs_gh() -> tuple[str, str]:
     return "fault", f"최신 반영의 사이트 배포가 실패({r.get('conclusion')}, {when})"
 
 
+PC_DEPLOY_DAYS = 1   # PC 기록의 배포 확인은 오늘·어제 것만 쓴다(7번 PC 상태 기록과 같은 기준)
+
+
+def pc_deploy(rec: dict | None, latest: tuple[str, datetime] | None, now: datetime) -> tuple[str, str]:
+    """PC 낮 작업이 data/pc_health.json "deploy" 칸에 적은 배포 확인으로 판단한다(2026-12-13 병한님 "2").
+    (상태, 설명). 상태: ok | fault | unknown | stale(PC 기록이 오래됨 — 7번이 알림)."""
+    if not rec or not rec.get("checked"):
+        return "unknown", "PC 기록에 배포 확인 칸이 아직 없음(PC 낮 작업이 새 판으로 한 번 돌면 생김)"
+    try:
+        t = datetime.fromisoformat(rec["checked"]).astimezone(KST)
+    except (TypeError, ValueError):
+        return "unknown", "PC 배포 확인 시각을 못 읽음"
+    stamp = f"{t.month}/{t.day} {t:%H:%M}"
+    if t.date() < now.date() - timedelta(days=PC_DEPLOY_DAYS):
+        return "stale", f"PC 배포 확인이 {stamp} 것뿐"
+    newer = ""
+    c = rec.get("commit") or ""
+    if latest and c and latest[0][:len(c)] != c and latest[1] > t:
+        w = latest[1]   # PC 가 본 뒤에 사이트 파일이 또 바뀜 — 그 반영은 다음 PC 낮 작업이 본다
+        newer = f" · 그 뒤 반영 {w.month}/{w.day} {w:%H:%M} 은 다음 PC 낮 작업이 봄"
+    st, msg = rec.get("state"), rec.get("msg") or ""
+    if st in ("ok", "wait"):
+        return "ok", f"PC 확인 {stamp}: {msg}{newer}"
+    if st == "fault":
+        return "fault", f"PC 확인 {stamp}: {msg}" + (" — 그 뒤 반영으로 풀렸을 수 있음" if newer else "")
+    return "unknown", f"PC 확인 {stamp}: {msg or '못 봄'}"
+
+
 def check_deploy(now: datetime) -> tuple[str, str]:
-    """(상태, 설명). 상태: ok | fault | unknown. 실제 사이트 견주기가 먼저, gh 는 덧붙임."""
+    """(상태, 설명). 상태: ok | fault | unknown | stale. 실제 사이트 견주기가 먼저, gh 는 덧붙임, 둘 다 못 보면 PC 기록."""
     st, msg = check_live(now)
     if st == "ok":
         return "ok", msg
@@ -200,7 +241,19 @@ def check_deploy(now: datetime) -> tuple[str, str]:
         return "fault", msg
     if gst == "ok":
         return "ok", gmsg
-    return "unknown", f"배포 상태를 못 읽음 — {msg} · {gmsg}"
+    # 2026-12-13: 클라우드 예약 작업은 사이트 주소도 GitHub 기록도 막혀 있다 → PC 낮 작업이 본 결과
+    try:
+        rec = json.loads((ROOT / "data" / "pc_health.json").read_text(encoding="utf-8")).get("deploy")
+    except Exception:
+        rec = None
+    try:
+        latest = latest_served()
+    except Exception:
+        latest = None
+    pst, pmsg = pc_deploy(rec, latest, now)
+    if pst in ("ok", "fault", "stale"):
+        return pst, pmsg
+    return "unknown", f"배포 상태를 못 읽음 — {msg} · {gmsg} · {pmsg}"
 
 
 def naver_avg(days: dict, last: date, n: int = 7):
@@ -237,6 +290,8 @@ def run(now: datetime, deploy: bool = True) -> dict:
             fault("사이트 배포 실패", msg, "클로드가 볼게요")
         elif st == "unknown":
             fault("확인 못 함: 사이트 배포", msg, "클로드가 볼게요")
+        elif st == "stale":   # PC 기록이 오래됨 — 7번 "PC 상태 기록이 안 옴"이 알리므로 두 번 세지 않는다
+            seen.append(f"사이트 배포(클라우드에서는 못 봄, {msg} — PC 상태 기록 줄로 알림)")
         else:
             seen.append(f"사이트 배포({msg})")
 

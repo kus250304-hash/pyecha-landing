@@ -23,6 +23,10 @@ PC가 꺼져 있거나 낮 작업이 안 돌면 이 기록이 안 와서, 그게
     블로그 공개      (PC 폴더가 아니라) 블로그 공개 목록(RSS)의 마지막 공개 날짜·최근 7일·28일 편수 + 저장소 초안 가운데 아직 안 나간 것
                      (2026-11-24 병한님 "쌓인 초안 더 자주": 클라우드는 공개 목록을 못 읽어 초안이 나가는지 알 수 없었음.
                       공개된 글의 날짜와 저장소 초안 이름만 적는다. 예약만 걸린 글은 '안 나감'에 들어간다. 못 읽으면 판단 안 함)
+- 사이트 배포(2026-12-13 병한님 "2", json 의 "deploy" 칸 — items 와 따로): 클라우드 고장 점검은 pyecha119.com 도 GitHub 기록도
+  못 열어 날마다 "배포 확인 못 함" 가짜 경보가 떴다. 그래서 PC 가 origin/main 에서 사이트 파일을 바꾼 최신 커밋의 파일 하나를
+  실제 주소에서 받아 견준 결과(scripts/fault_check.py check_live 와 같은 함수)를 적고, 점검은 스스로 못 볼 때 이 칸을 읽는다.
+  적는 것은 확인 시각·상태(ok/wait/fault/unknown)·커밋 앞 10자리·그 커밋 시각·한 줄 설명뿐이다(모두 공개 사이트에 있는 것).
 - 기준(LIMITS)을 넘으면 problems 에 한 줄씩("무엇 — 마지막 시각 — 할 일"). 통화 인박스가 멈춰 있으면 통화 녹음·문자 백업은
   판단하지 않는다(인박스가 처리한 기록으로 보는 값이라, 인박스가 멈추면 같이 멈춘 것처럼 보임).
 - MODE: "observe" 인 동안 고장 점검은 problems 를 고장으로 세지 않는다(기준이 실제 PC 와 맞는지 먼저 보는 기간).
@@ -182,6 +186,29 @@ def blog_item(day: datetime) -> dict:
         return {"ok": None, "why": f"확인 못 함({type(e).__name__})"}
 
 
+DEPLOY_WORD = {"ok": "정상", "wait": "배포 기다리는 중", "fault": "⚠ 실제 사이트가 저장소와 다름", "unknown": "못 봄"}
+
+
+def deploy_item(day: datetime) -> dict:
+    """실제 사이트 배포 확인(2026-12-13). 못 보면 state "unknown" — 이 칸 때문에 다른 칸 기록이 멈추면 안 된다."""
+    rec = {"checked": iso(day), "state": "unknown", "commit": "", "commit_time": None, "msg": ""}
+    try:
+        if str(ROOT / "scripts") not in sys.path:
+            sys.path.insert(0, str(ROOT / "scripts"))
+        import fault_check as fc
+        ref = "HEAD"   # 올라가지 못한 PC 커밋과 견주지 않게, 받을 수 있으면 origin/main 과 견준다
+        if git("fetch", "-q", "origin", "main").returncode == 0 and \
+                git("rev-parse", "--verify", "-q", "origin/main").returncode == 0:
+            ref = "origin/main"
+        hit = fc.latest_served(ref)
+        if hit:
+            rec["commit"], rec["commit_time"] = hit[0][:10], iso(hit[1])
+        rec["state"], rec["msg"] = fc.check_live(day, ref)
+    except Exception as e:
+        rec["msg"] = f"배포 확인 실패({type(e).__name__})"
+    return rec
+
+
 def collect(day: datetime | None = None) -> dict:
     day = day or now()
     items: dict[str, dict] = {}
@@ -245,7 +272,8 @@ def collect(day: datetime | None = None) -> dict:
         elif it["ok"] is False:
             last = datetime.fromisoformat(it["last"]) if it["last"] else None
             problems.append(f"{name} — 마지막 {short(last)}({it['why']}) — {TODO[name]}")
-    return {"written": iso(day), "mode": MODE, "version": 1, "items": items, "problems": problems,
+    return {"written": iso(day), "mode": MODE, "version": 2, "items": items, "problems": problems,
+            "deploy": deploy_item(day),
             "note": "시각·참거짓·건수·고정 문구만 적는다. scripts/pc_health.py 가 쓰고 손으로 고치지 않는다."}
 
 
@@ -258,6 +286,9 @@ def first_line(data: dict, tail_msg: str = "") -> str:
     if b.get("ok") is not None:   # 보고에 한 줄 더: 블로그가 실제로 나가고 있는지
         line += (f"\n  블로그: 최근 7일 공개 {b['count_7d']}편 · 마지막 공개 {b.get('last') or '없음'}"
                  f" · 안 나간 초안 {b['stock']}편(한도 {b['stock_cap']}편)")
+    d = data.get("deploy") or {}
+    if d:   # 고장 점검(클라우드)이 이 칸으로 배포를 본다(2026-12-13)
+        line += f"\n  배포: {DEPLOY_WORD.get(d.get('state'), '못 봄')} — {d.get('msg') or '설명 없음'}"
     return line
 
 
@@ -299,7 +330,9 @@ def recent_same(data: dict) -> str:
     except (OSError, ValueError, KeyError, TypeError):
         return ""
     new = datetime.fromisoformat(data["written"])
-    same = old.get("problems") == data["problems"] and old.get("mode") == data["mode"]
+    od, nd = old.get("deploy") or {}, data.get("deploy") or {}
+    same = (old.get("problems") == data["problems"] and old.get("mode") == data["mode"]
+            and od.get("state") == nd.get("state") and od.get("commit") == nd.get("commit"))
     return f"{t:%H:%M}" if same and timedelta(0) <= new - t <= timedelta(hours=SKIP_HOURS) else ""
 
 
