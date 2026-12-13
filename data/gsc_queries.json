@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-12-13",
  "site": "sc-domain:pyecha119.com",
- "start": "2026-11-01",
- "end": "2026-11-28",
+ "start": "2026-11-15",
+ "end": "2026-12-12",
  "totals": {
   "clicks": 1,
-  "impressions": 123,
-  "position": 13.7
+  "impressions": 80,
+  "position": 11.6
  },
  "dropped_private": 0,
  "rows": [
@@ -16,13 +16,6 @@
    "clicks": 0,
    "impressions": 2,
    "position": 9
-  },
-  {
-   "query": "가까운 폐차장",
-   "page": "https://pyecha119.com/gu/%EC%9A%A9%EC%9D%B8%EC%8B%9C-%EA%B8%B0%ED%9D%A5%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html",
-   "clicks": 0,
-   "impressions": 1,
-   "position": 4
   },
   {
    "query": "가까운 폐차장",
@@ -39,18 +32,11 @@
    "position": 20
   },
   {
-   "query": "대양동",
-   "page": "https://pyecha119.com/gu/%EB%AA%A9%ED%8F%AC%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html",
+   "query": "대구폐차장",
+   "page": "https://pyecha119.com/si/%EB%8C%80%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html",
    "clicks": 0,
    "impressions": 1,
-   "position": 6
-  },
-  {
-   "query": "대양동",
-   "page": "https://pyecha119.com/pages/jeonnam-mokpo-daeyang.html",
-   "clicks": 1,
-   "impressions": 1,
-   "position": 2
+   "position": 18
   },
   {
    "query": "부산 폐차장",
@@ -58,6 +44,13 @@
    "clicks": 0,
    "impressions": 1,
    "position": 47
+  },
+  {
+   "query": "이거 왜이러는거야",
+   "page": "http://pyecha119.com/",
+   "clicks": 0,
+   "impressions": 1,
+   "position": 1
   },
   {
    "query": "인천폐차사업소",
