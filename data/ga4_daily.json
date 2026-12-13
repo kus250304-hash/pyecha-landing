@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-12-12T12:25+09:00",
+ "updated": "2026-12-13T12:46+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -9623,12 +9623,12 @@
     "구글": 0,
     "유튜브": 0,
     "직접": 12,
-    "기타": 4
+    "기타": 0
    },
    "events": {
     "네이버": {
      "quote_submit": 3,
-     "call_click": 0,
+     "call_click": 1,
      "sms_click": 0,
      "estimate_sms_click": 0,
      "thanks_sms_click": 0,
@@ -9668,7 +9668,7 @@
     },
     "기타": {
      "quote_submit": 0,
-     "call_click": 1,
+     "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
      "thanks_sms_click": 0,
@@ -9678,7 +9678,7 @@
     }
    },
    "totals": {
-    "sessions": 36,
+    "sessions": 32,
     "quote_submit": 3,
     "call_click": 1,
     "sms_click": 0,
@@ -9700,10 +9700,6 @@
     {
      "source": "naver / organic",
      "sessions": 6
-    },
-    {
-     "source": "(not set) / (not set)",
-     "sessions": 4
     },
     {
      "source": "blog.naver.com / referral",
@@ -9739,11 +9735,6 @@
      "sessions": 3
     },
     {
-     "page": "(not set)",
-     "bucket": "기타",
-     "sessions": 2
-    },
-    {
      "page": "/gu/남원시-폐차장.html",
      "bucket": "네이버",
      "sessions": 2
@@ -9751,11 +9742,6 @@
     {
      "page": "/",
      "bucket": "네이버",
-     "sessions": 1
-    },
-    {
-     "page": "/cases/case-20230125-gyeonggi-siheung.html",
-     "bucket": "기타",
      "sessions": 1
     },
     {
@@ -9819,11 +9805,6 @@
      "sessions": 1
     },
     {
-     "page": "/index.html",
-     "bucket": "기타",
-     "sessions": 1
-    },
-    {
      "page": "/pages/daejeon-daedeok-sintanjin.html",
      "bucket": "네이버",
      "sessions": 1
@@ -9863,6 +9844,256 @@
     },
     "all": {
      "sessions": 2,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    }
+   }
+  },
+  "2026-12-12": {
+   "sessions": {
+    "네이버": 15,
+    "구글": 0,
+    "유튜브": 0,
+    "직접": 9,
+    "기타": 5
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 0,
+     "call_click": 2,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "유튜브": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "기타": {
+     "quote_submit": 0,
+     "call_click": 2,
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    }
+   },
+   "totals": {
+    "sessions": 29,
+    "quote_submit": 0,
+    "call_click": 4,
+    "sms_click": 1,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 11
+    },
+    {
+     "source": "(direct) / (none)",
+     "sessions": 9
+    },
+    {
+     "source": "(not set) / (not set)",
+     "sessions": 5
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 4
+    }
+   ],
+   "pages": [
+    {
+     "page": "/gu/울진군-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 3
+    },
+    {
+     "page": "/gu/제물포구-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    }
+   ],
+   "landing": [
+    {
+     "page": "/",
+     "bucket": "직접",
+     "sessions": 3
+    },
+    {
+     "page": "/cases/case-20261026-gyeonggi-seongnam-bundang.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/gu/울진군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/guide/폐차-수출-비교.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "(not set)",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/cases/case-20260610-gyeongbuk-gyeongsan-sa.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/거제시-폐차장.html",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/대구-중구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/삼척시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/안산시-상록구-폐차장.html",
+     "bucket": "직접",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/영등포구-폐차장.html",
+     "bucket": "직접",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/제물포구-폐차장.html",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/제물포구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/종로구-폐차장.html",
+     "bucket": "직접",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/창원시-마산합포구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/천안시-서북구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/방치차-오래-세워둔-차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/저당만-있는-차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/폐차-절차.html",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/chungnam-cheonan-seobuk-buldang.html",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeonggi-yongin-giheung-bora.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/seoul-jongno-jongno1ga.html",
+     "bucket": "직접",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/seoul-nowon-sanggye.html",
+     "bucket": "직접",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/seoul-yeongdeungpo-yeongdeungpo4ga.html",
+     "bucket": "직접",
+     "sessions": 1
+    }
+   ],
+   "blog": {
+    "ref": {
+     "sessions": 0,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "link": {
+     "sessions": 0,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "all": {
+     "sessions": 0,
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
