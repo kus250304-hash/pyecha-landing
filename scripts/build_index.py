@@ -189,6 +189,34 @@ def apply_home_canonical(text: str, cfg: dict) -> str:
     return text
 
 
+JSONLD_START, JSONLD_END = "<!-- org-jsonld:start -->", "<!-- org-jsonld:end -->"
+JSONLD_RE = re.compile(r"[ \t]*" + re.escape(JSONLD_START) + r".*?" + re.escape(JSONLD_END) + r"\n?", re.DOTALL)
+
+
+def home_jsonld(cfg: dict) -> dict:
+    """첫 화면 이름표(2026-12-15 링크 상자 1): 사이트 이름 "폐차119"·대표번호와 바깥 채널(유튜브·블로그·카카오 채널·인스타그램)을
+    한 묶음으로 잇는 Organization + WebSite. sameAs 는 site_config.json 의 same_as 그대로. 지역 페이지에는 넣지 않는다."""
+    base = cfg["site_base_url"].rstrip("/")
+    org = {"@type": "Organization", "@id": f"{base}/#org", "name": cfg["site_name"], "url": f"{base}/",
+           "telephone": "+82-" + cfg["phone_display"]}
+    if cfg.get("same_as"):
+        org["sameAs"] = list(cfg["same_as"])
+    site = {"@type": "WebSite", "@id": f"{base}/#website", "name": cfg["site_name"], "url": f"{base}/",
+            "inLanguage": "ko-KR", "publisher": {"@id": f"{base}/#org"}}
+    return {"@context": "https://schema.org", "@graph": [org, site]}
+
+
+def apply_home_jsonld(text: str, cfg: dict) -> str:
+    """home_jsonld 를 canonical 태그 바로 아래에 하나 둔다. 실행할 때마다 다시 넣으므로 손으로 고치지 않는다.
+    <script> 안이라 본문 해시(sitemap_lib.content_hash) 밖 — 넣거나 바꿔도 첫 화면 날짜는 그대로."""
+    block = (f"{JSONLD_START}\n<script type=\"application/ld+json\">"
+             f"{json.dumps(home_jsonld(cfg), ensure_ascii=False)}</script>\n{JSONLD_END}\n")
+    text, n = re.subn(r'(<link rel="canonical"[^>]*>\n)', lambda m: m.group(1) + block, JSONLD_RE.sub("", text), count=1)
+    if n != 1:
+        raise ValueError("index.html 에서 canonical 태그를 찾지 못했습니다")
+    return text
+
+
 HOME_OG_RE = re.compile(r"[ \t]*<!-- og:start -->.*?<!-- og:end -->\n?", re.DOTALL)
 
 
@@ -382,6 +410,7 @@ def main() -> None:
     text = apply_home_hero(text, json.loads(CONFIG_PATH.read_text(encoding="utf-8")))
     text = apply_home_og(text, json.loads(CONFIG_PATH.read_text(encoding="utf-8")))
     text = apply_home_canonical(text, json.loads(CONFIG_PATH.read_text(encoding="utf-8")))
+    text = apply_home_jsonld(text, json.loads(CONFIG_PATH.read_text(encoding="utf-8")))
     INDEX_PATH.write_text(text, encoding="utf-8")
 
     cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))

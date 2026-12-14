@@ -1464,6 +1464,21 @@ def main() -> None:
         if index_html.count("naver-site-verification") != len(naver):
             errors.append("index.html: 네이버 소유확인 태그 수가 site_config.json 과 다름 (build_index.py 실행 필요)")
 
+    # 첫 화면 이름표(2026-12-15 링크 상자 1): <head> 안 Organization·WebSite 한 묶음, sameAs = site_config.json 의 same_as
+    if site_cfg.get("same_as") and (ROOT / "index.html").exists():
+        head = (ROOT / "index.html").read_text(encoding="utf-8").split("</head>", 1)[0]
+        blocks = re.findall(r"<!-- org-jsonld:start -->\s*<script type=\"application/ld\+json\">(.*?)</script>", head, re.S)
+        if len(blocks) != 1:
+            errors.append(f"index.html: <head> 안 이름표 구조화 데이터가 {len(blocks)}개 (1개여야 함, build_index.py 실행 필요)")
+        else:
+            try:
+                graph = {g.get("@type"): g for g in json.loads(blocks[0]).get("@graph", [])}
+            except ValueError:
+                graph = {}
+            org = graph.get("Organization") or {}
+            if org.get("sameAs") != site_cfg["same_as"] or org.get("name") != site_cfg["site_name"] or "WebSite" not in graph:
+                errors.append("index.html: 이름표 구조화 데이터의 이름·sameAs 가 site_config.json 과 다름 (build_index.py 실행 필요)")
+
     for w in warnings:
         print("경고:", w)
     for e in errors:
