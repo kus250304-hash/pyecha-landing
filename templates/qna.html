@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--
+  폐차 질문 사전 템플릿 (/qna/<질문>.html 와 목록 /qna/index.html, 2026-12-15). scripts/qna.py 가 채운다.
+  templates/guide.html 계열: 글꼴·색·아이콘·폼 스크립트는 동 페이지 템플릿(region-landing-v2.html)에서 그대로 가져온다.
+  첫 화면은 scripts/first_screen.py 의 hero_top_html(사이트 공통) 그대로. 규칙은 docs/qna-rules.md.
+  {{ }} 자리는 빌더가 전부 치환하며, 남는 자리가 있으면 빌더가 실패한다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ANALYTICS}}
+<title>{{META_TITLE}}</title>
+<meta name="description" content="{{META_DESC}}">
+<link rel="canonical" href="{{CANONICAL}}">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{{SITE_NAME}}">
+<meta property="og:title" content="{{META_TITLE}}">
+<meta property="og:description" content="{{META_DESC}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:locale" content="ko_KR">
+{{OG_META}}
+<meta name="theme-color" content="#0E5E63">
+<script type="application/ld+json">{{JSONLD}}</script>
+<script type="application/ld+json">{{PAGE_JSONLD}}</script>
+{{STYLE}}
+<style>
+  .topnav a[aria-current="page"] { background: rgba(255,255,255,.16); }
+  .qna-answer p:first-child { font-size: 17px; }
+  .qna-detail { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .qna-detail li { background: var(--card); border-radius: 12px; padding: 14px 16px; font-size: 15px; box-shadow: 0 2px 10px rgba(23,40,43,.06); }
+  .qna-detail .basis { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 800; color: var(--coral-deep); }
+  .qna-detail .basis.official { color: var(--teal-deep); }
+  .qna-detail a { color: var(--teal-deep); }
+  .qna-asked, .qna-checked { margin: 14px 0 0; font-size: 14px; color: #5E6E70; }
+  .qna-self { margin-top: 18px; background: var(--card); border: 2px solid var(--teal); border-radius: 14px; padding: 14px 16px; }
+  .qna-self h3 { font-size: 16px; margin: 0 0 6px; color: var(--teal-deep); }
+  .qna-self ul { margin: 0; padding-left: 18px; font-size: 15px; }
+  .qna-links h2 { font-size: 18px; margin: 18px 0 8px; }
+  .qna-links ul { margin: 0; padding-left: 18px; }
+  .qna-links li { margin: 4px 0; }
+  .qna-links a { color: var(--teal-deep); font-weight: 700; }
+  .qna-group { margin-top: 18px; }
+  .qna-group h2 { font-size: 20px; margin: 0 0 8px; }
+  .qna-group ul { margin: 0; padding-left: 18px; }
+  .qna-group li { margin: 6px 0; font-size: 16px; }
+  .qna-group a { color: var(--teal-deep); font-weight: 700; }
+  .final .quote-card { color: var(--ink); }
+</style>
+</head>
+<body>
+{{SPRITE}}
+
+<nav class="topnav" aria-label="폐차 질문 사전 메뉴"><div class="wrap">{{TOP_NAV}}</div></nav>
+
+<header class="hero hero-v3">
+{{HERO_TOP}}
+</header>
+
+<main>
+{{SECTIONS_HTML}}
+
+  <section id="final" class="final">
+    <div class="wrap">
+      <h2 class="display">궁금한 것부터 물어보세요.<br>상담만 받으셔도 됩니다</h2>
+      <a class="btn btn-call" href="tel:{{PHONE_TEL}}"><svg><use href="#i-phone"/></svg>{{PHONE_DISPLAY}} 지금 전화하기</a>
+{{BOTTOM_FORM}}
+    </div>
+  </section>
+</main>
+
+{{AREA_LINKS}}
+
+<p class="fine-print">{{NOTICE}}</p>
+
+<footer>
+  대표번호 <a href="tel:{{PHONE_TEL}}">{{PHONE_DISPLAY}}</a> · <a href="../privacy.html">개인정보처리방침</a> · <a href="../index.html">전체 지역 보기</a><br>
+  <a href="{{BLOG_URL}}" target="_blank" rel="noopener noreferrer">폐차119 블로그</a> · <a href="{{YOUTUBE_URL}}" target="_blank" rel="noopener noreferrer">유튜브</a>
+</footer>
+
+<nav class="bar" aria-label="빠른 문의">
+  <a class="btn btn-call" href="tel:{{PHONE_TEL}}"><svg><use href="#i-phone"/></svg>{{PHONE_DISPLAY}} 전화</a>
+  {{BAR_SECOND}}
+</nav>
+
+{{SCRIPT}}
+{{ANALYTICS_BODY}}
+</body>
+</html>

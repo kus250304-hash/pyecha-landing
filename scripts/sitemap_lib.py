@@ -2,7 +2,7 @@
 사이트맵 만들기(2026-10-20 병한님 결정: 인덱스 방식 + 정직한 lastmod).
 
   sitemap.xml          사이트맵 인덱스(sitemapindex). robots.txt 의 Sitemap 줄은 이것 하나
-  sitemap-core.xml     첫 화면 + 구·시군(/gu/) + 시·도(/si/) + 안내·주제(/guide/)
+  sitemap-core.xml     첫 화면 + 구·시군(/gu/) + 시·도(/si/) + 안내·주제(/guide/) + 질문 사전(/qna/, 2026-12-15)
   sitemap-cases.xml    사례(/cases/)
   sitemap-dong-N.xml   동 페이지(/pages/)를 법정동코드(시·도 코드) 순으로 나눔. 파일 수 = max(2, ⌈개수/500⌉),
                        고르게 나눠 파일당 500개 안팎(1,000개를 넘으면 -3 이 저절로 생김, 남는 옛 파일은 지움)
@@ -39,7 +39,7 @@ SITE_BASE_URL = json.loads((ROOT / "data" / "site_config.json").read_text(encodi
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 HASHES = ROOT / "data" / "page_hashes.json"
 INDEX_NAME = "sitemap.xml"
-CORE_DIRS = ("gu", "si", "guide")
+CORE_DIRS = ("gu", "si", "guide", "qna")  # qna: 폐차 질문 사전(2026-12-15)
 DONG_PER_FILE = 500
 KST = timezone(timedelta(hours=9))
 RSS_NAME = "rss.xml"
@@ -82,6 +82,15 @@ def content_hash(page_html: str) -> str:
     return hashlib.sha256(content_text(page_html).encode("utf-8")).hexdigest()[:20]
 
 
+def loc_for(rel: str) -> str:
+    """저장소 안 경로 → 사이트 주소. 맨 위 index.html 은 /, 폴더의 index.html(qna/index.html, 2026-12-15)은 /qna/."""
+    if rel == "index.html":
+        return f"{SITE_BASE_URL}/"
+    if rel.endswith("/index.html"):
+        return f"{SITE_BASE_URL}/{quote(rel[:-len('index.html')])}"
+    return f"{SITE_BASE_URL}/{quote(rel)}"
+
+
 def listed_pages(root: Path = ROOT) -> list[tuple[str, str, str]]:
     """사이트맵에 넣을 페이지 [(종류, 저장소 안 경로, 주소)]. 종류는 core·cases·dong."""
     out = []
@@ -97,8 +106,7 @@ def listed_pages(root: Path = ROOT) -> list[tuple[str, str, str]]:
         if REDIRECT_RE.search(text) or NOINDEX_RE.search(text):
             continue
         rel = p.relative_to(root).as_posix()
-        loc = f"{SITE_BASE_URL}/" if rel == "index.html" else f"{SITE_BASE_URL}/{quote(rel)}"
-        out.append((kind, rel, loc))
+        out.append((kind, rel, loc_for(rel)))
     return out
 
 

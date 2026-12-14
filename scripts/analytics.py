@@ -11,7 +11,7 @@ site_config.json
 2026-11-19(전환 변경 #3): data-exit="이름" 이 붙은 전화·문자 링크는 그 이름의 이벤트를 한 번 더 보낸다
 (estimate_sms_click = "견적서 사진만 문자로" 출구 줄, thanks_sms_click = 접수 화면의 사진 문자 버튼). sms_click 에도 그대로 들어가므로
 문의 행동으로 볼 문자 누름 = sms_click − thanks_sms_click 이다.
-매개변수: page_type(dong/gu/si/guide/case/home/thanks/privacy), region(페이지 지역 이름, 손님 정보 아님),
+매개변수: page_type(dong/gu/si/guide/case/home/thanks/privacy/qna), region(페이지 지역 이름, 손님 정보 아님),
 position(top = 첫 화면, sticky = 하단 고정 바, bottom = 그 밖의 본문).
 quote_submit 은 Web3Forms 가 성공을 돌려준 뒤에만 보낸다(templates/region-landing-v2.html 의 폼 스크립트가
 window.pyechaTrack 을 부름). 폼에 적은 전화번호·차량번호는 GA 로 보내지 않는다.
@@ -25,7 +25,7 @@ import json
 
 START = "<!-- analytics:start -->"
 END = "<!-- analytics:end -->"
-PAGE_TYPES = ("dong", "gu", "si", "guide", "case", "home", "thanks", "privacy")
+PAGE_TYPES = ("dong", "gu", "si", "guide", "case", "home", "thanks", "privacy", "qna")  # qna: 폐차 질문 사전(2026-12-15)
 
 
 def _js(v) -> str:

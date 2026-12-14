@@ -111,9 +111,10 @@ def changed_urls(base: str, rev: str, kinds: str = "AM", all_diff: bool = False)
             print(f"IndexNow: 본문이 그대로인(공통 틀·메타 태그만 바뀐) 페이지 {len(paths) - len(kept)}개는 뺌 (보내려면 --all-diff)")
         paths = kept
     listed = {unquote(u): u for u in sitemap_urls()}
+    import sitemap_lib  # 폴더의 index.html(qna/index.html → /qna/, 2026-12-15)도 사이트맵과 같은 주소로
     urls = []
     for p in paths:
-        plain = f"{base}/" if p == "index.html" else f"{base}/{p}"
+        plain = unquote(sitemap_lib.loc_for(p))
         if plain in listed:
             urls.append(listed[plain])
     return urls

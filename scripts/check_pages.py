@@ -291,6 +291,8 @@ def check_faq_first_sentence() -> list[str]:
             sources += [(f"{name}.json {x.get('slug') or x.get('sido')}", x.get("faqs") or []) for x in json.loads(f.read_text(encoding="utf-8"))]
     sources += [(f"variants.DONG_FAQ[{i}]", list(zip(V.COMMON_FAQ_QUESTIONS, v))) for i, v in enumerate(V.DONG_FAQ)]
     sources += [("variants.CALL_FAQ", V.CALL_FAQ)] + [(f"안내 {g['file']}", g["faqs"]) for g in GUIDES]
+    import qna  # 폐차 질문 사전(2026-12-15): 첫 문단 = 답
+    sources += [(f"질문 사전 {x['slug']}", [(x["q"], x["answer"])]) for x in qna.items() if x.get("answer")]
     problems = []
     for where, faqs in sources:
         for q, a in faqs:
@@ -361,7 +363,7 @@ def check_analytics(cfg: dict) -> list[str]:
     ga, naver = (cfg.get("ga4_id") or "").strip(), (cfg.get("naver_analytics_id") or "").strip()
     ahrefs = (cfg.get("ahrefs_site_verification") or "").strip()
     files = [ROOT / "index.html", ROOT / "thanks.html", ROOT / "privacy.html"]
-    for d in ("pages", "gu", "si", "guide", "cases"):
+    for d in ("pages", "gu", "si", "guide", "cases", "qna"):
         files += sorted((ROOT / d).glob("*.html"))
     problems = []
     for f in files:
@@ -390,7 +392,7 @@ def check_breadcrumbs(base: str) -> list[str]:
     """탐색경로 구조화 데이터(BreadcrumbList, 2026-10-20 구글 "'item' 입력란 누락" 오류): 모든 칸에 item(주소)이 있고,
     position 이 1부터 차례대로이며, 주소가 실제 페이지(자동 이동 페이지 아님)이고, 마지막 칸은 그 페이지 canonical."""
     files = [ROOT / "index.html"]
-    for d in ("si", "gu", "pages", "guide", "cases"):
+    for d in ("si", "gu", "pages", "guide", "cases", "qna"):
         files += sorted((ROOT / d).glob("*.html"))
     problems = []
     for f in files:
@@ -419,6 +421,8 @@ def check_breadcrumbs(base: str) -> list[str]:
                         problems.append(f"{rel}: 탐색경로 {i}번째 칸({it.get('name')})에 item(주소)이 없음")
                         continue
                     target = ROOT / (unquote(url[len(base) + 1:]) or "index.html") if url.startswith(base + "/") else None
+                    if target is not None and target.is_dir():  # 폴더 주소(/qna/, 2026-12-15)는 그 폴더의 index.html
+                        target = target / "index.html"
                     if target is None or not target.is_file() or 'http-equiv="refresh"' in target.read_text(encoding="utf-8"):
                         problems.append(f"{rel}: 탐색경로 {i}번째 칸 주소 {unquote(url)} 가 실제 페이지가 아님")
                 if items and canon and items[-1].get("item") != canon.group(1):
@@ -433,7 +437,8 @@ def check_links(base: str) -> list[str]:
     """사이트 안 링크가 깨졌는지와 옛 주소가 남았는지 본다. 외부 사이트 링크는 확인하지 않는다."""
     problems = []
     files = ([p for p in ROOT.glob("*.html")] + list(PAGES_DIR.glob("*.html")) + list((ROOT / "cases").glob("*.html"))
-             + list((ROOT / "gu").glob("*.html")) + list((ROOT / "guide").glob("*.html")) + list((ROOT / "si").glob("*.html")))
+             + list((ROOT / "gu").glob("*.html")) + list((ROOT / "guide").glob("*.html")) + list((ROOT / "si").glob("*.html"))
+             + list((ROOT / "qna").glob("*.html")))
     for extra in ["robots.txt"] + sorted(p.name for p in ROOT.glob("sitemap*.xml")):
         if (ROOT / extra).exists():
             files.append(ROOT / extra)
@@ -717,7 +722,116 @@ def check_guide_pages(cfg: dict, sitemap: str) -> list[str]:
     return problems
 
 
-HOWTO_PAGES = ("폐차-절차.html", "폐차-수출-비교.html")  # HowTo 구조화 데이터가 있어야 하는 안내 페이지(2026-10-22)
+def check_qna_pages(cfg: dict, sitemap: str) -> list[str]:
+    """폐차 질문 사전(qna/, 2026-12-15, docs/qna-rules.md): 자료 검사(qna.problems) + 공개한 쪽·목록 쪽마다
+    파일·첫 화면 순서·H1 = 질문·첫 문단 = 답·폼 2개(숨은 칸·동의 안내)·FAQPage(질문 1개, 목록 쪽은 없음)·BreadcrumbList·
+    대표 이미지·고지 줄("등록 폐차장과 함께 진행합니다", 전국 없이)·바닥글·사이트맵·금지 낱말·금액.
+    공개하지 않은 쪽의 파일이 남아 있거나, 공개한 쪽이 있는데 안내 글 맨 아래에 목록 링크가 없으면 오류."""
+    import qna
+    problems = [f"질문 사전 자료: {p}" for p in qna.problems()]
+    pub = qna.published()
+    by_file = {qna.page_file(x): x for x in pub}
+    want = set(by_file) | ({qna.LIST_FILE} if pub else set())
+    d = ROOT / "qna"
+    have = {p.name for p in d.glob("*.html")} if d.exists() else set()
+    problems += [f"qna/{n}: 공개하지 않은 사전 쪽 파일이 남아 있음 (python3 scripts/qna.py build)" for n in sorted(have - want)]
+    problems += [f"qna/{n}: 파일 없음 (python3 scripts/qna.py build)" for n in sorted(want - have)]
+    link = '<a href="../qna/index.html">폐차 질문 사전</a>'
+    for g in sorted((ROOT / "guide").glob("*.html")):
+        has = link in g.read_text(encoding="utf-8")
+        if pub and not has:
+            problems.append(f"guide/{g.name}: 맨 아래 '폐차 안내' 줄에 질문 사전 목록 링크가 없음 (build_site.py)")
+        elif not pub and has:
+            problems.append(f"guide/{g.name}: 공개한 사전 쪽이 없는데 질문 사전 링크가 있음 (build_site.py)")
+    base = cfg["site_base_url"].rstrip("/")
+    contact_bits = ('name="Page"', "Page 칸"), ('name="PageTitle"', "PageTitle 칸"), ('name="Source"', "Source 칸"), \
+        ('name="Referrer"', "Referrer 칸"), (f'name="redirect" value="{base}/thanks.html"', "thanks.html 이동"), (CONSENT_TEXT, "개인정보처리방침 동의 안내")
+    for name in sorted(want & have):
+        tag = f"qna/{name}"
+        html = (d / name).read_text(encoding="utf-8")
+        it = by_file.get(name)
+        if PLACEHOLDER_RE.search(html):
+            problems.append(f"{tag}: 템플릿 자리 잔여 {PLACEHOLDER_RE.findall(html)[:3]}")
+        for needle, label in (('href="tel:', "전화 링크"), ('class="bar"', "하단 고정 바"), ('rel="canonical"', "canonical"),
+                              (f'<p class="fine-print">{html_lib.escape(qna.NOTICE)}</p>', "고지 줄(등록 폐차장과 함께 진행합니다)"),
+                              ('"BreadcrumbList"', "탐색경로 구조화 데이터"), ('class="topnav"', "상단 메뉴"), ('id="area-links"', "맨 아래 지역 링크 목록"),
+                              ('"dateModified": "', "수정 날짜(dateModified)"), ("function formatPhone", "견적 폼 전송 스크립트"), (link, "질문 사전 목록 링크")):
+            if needle not in html:
+                problems.append(f"{tag}: {label} 없음")
+        if "전국 등록 폐차장" in html:
+            problems.append(f"{tag}: 업체 소개에 '전국'이 붙음(사전 쪽은 '등록 폐차장과 함께 진행합니다')")
+        if not UPDATED_LINE_RE.search(html):
+            problems.append(f"{tag}: '최종 업데이트: YYYY년 M월 D일' 줄 없음")
+        if NO_SMS_RE.search(html):
+            problems.append(f"{tag}: 문자 버튼이 대표번호(1600-6011)로 감 — 문자 수신이 안 되는 번호")
+        problems += [f"{tag}: {x}" for x in footer_problems(html, cfg)]
+        canon = re.search(r'<link rel="canonical" href="([^"]+)"', html)
+        want_canon = f"{base}/qna/" if it is None else f"{base}/qna/{quote(name)}"
+        if not canon or canon.group(1) != want_canon:
+            problems.append(f"{tag}: canonical 이 {want_canon} 가 아님")
+        if f"<loc>{want_canon}</loc>" not in sitemap:
+            problems.append(f"{tag}: 사이트맵에 없음")
+        hero = re.search(r'<header class="hero hero-v3">.*?</header>', html, flags=re.DOTALL)
+        if not hero:
+            problems.append(f"{tag}: 첫 화면(hero-v3) 없음")
+            continue
+        h = hero.group(0)
+        order = ['<div class="hero-meta">', '<h1 class="display">', '<p class="hero-lead">', 'class="btn btn-call hero-call" href="tel:',
+                 '<form class="quote-form"', '<p class="hero-sms">']
+        pos = [h.find(x) for x in order]
+        if -1 in pos or pos != sorted(pos):
+            problems.append(f"{tag}: 첫 화면 순서가 '길 안내·날짜 → 제목 → 한 문장 → 전화 버튼 → 폼 → 문자 한 줄' 이 아님")
+        h1 = "폐차 질문 사전" if it is None else it["q"]
+        from first_screen import nowrap
+        if f'<h1 class="display">{nowrap(html_lib.escape(h1))}</h1>' not in h or html.count("<h1") != 1:
+            problems.append(f"{tag}: 제목(H1)이 '{h1}' 하나가 아님")
+        visible = re.sub(r"<[^>]+>", " ", re.sub(r'<input type="hidden"[^>]*>', "", h)).replace(h1, "")
+        if m := HERO_BAN_RE.search(visible):
+            problems.append(f"{tag}: 첫 화면에 '{m.group(0)}' 같은 어려운 말이 있음")
+        forms = re.findall(r"<form\b[^>]*>.*?</form>", html, flags=re.DOTALL)
+        if len(forms) != 2:
+            problems.append(f"{tag}: 견적 폼이 {len(forms)}개 (첫 화면 + 하단, 2개여야 함)")
+        for i, fm in enumerate(forms, 1):
+            missing = [label for needle, label in contact_bits if needle not in fm]
+            if missing:
+                problems.append(f"{tag}: 견적 폼 {i}번에 {', '.join(missing)} 없음")
+        if f'<meta property="og:image" content="{base}/og/{qna.OG_STEM}.png?v={og_image.VERSION}">' not in html:
+            problems.append(f"{tag}: 대표 이미지(og:image) 태그 없음")
+        if not (ROOT / "og" / f"{qna.OG_STEM}.png").exists():
+            problems.append(f"{tag}: og/{qna.OG_STEM}.png 파일 없음")
+        ld = []
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, flags=re.DOTALL):
+            data = json.loads(block)
+            ld += data if isinstance(data, list) else [data]
+        faqs = [x for x in ld if x.get("@type") == "FAQPage"]
+        if [x.get("@type") for x in ld if x.get("@type") == "QAPage"]:
+            problems.append(f"{tag}: QAPage 는 쓰지 않음")
+        if it is None:
+            if faqs:
+                problems.append(f"{tag}: 목록 쪽에는 FAQPage 를 넣지 않음(같은 질문이 두 쪽에 표시됨)")
+        else:
+            qs = [e.get("name") for x in faqs for e in x.get("mainEntity", [])]
+            if len(faqs) != 1 or qs != [it["q"]]:
+                problems.append(f"{tag}: FAQPage 가 하나이고 질문이 이 쪽 질문 하나여야 함 (지금 {qs})")
+            ans = re.search(r'<div class="local qna-answer">(.*?)</div>', html, re.S)
+            plain = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", "", ans.group(1)))).strip() if ans else ""
+            if plain != it["answer"]:
+                problems.append(f"{tag}: 첫 문단이 자료의 답(answer)과 다름")
+            if not ans or html.find('<div class="local qna-answer">') < hero.end():
+                problems.append(f"{tag}: 첫 문단(답)이 첫 화면 바로 아래에 없음")
+            sec = re.search(r'<section id="answer".*?</section>', html, re.S)
+            text = html_lib.unescape(re.sub(r"<[^>]+>", " ", sec.group(0))) if sec else ""
+            for m in qna.BAN_RE.finditer(text):
+                problems.append(f"{tag}: 쓰지 않는 말 '{m.group(0)}' → …{text[max(0, m.start() - 15):m.end() + 15]}…")
+        body = re.sub(r"<style>.*?</style>|<script[^>]*>.*?</script>", "", html, flags=re.DOTALL)
+        for m in GUIDE_BAN_RE.finditer(body):
+            problems.append(f"{tag}: 단정 표현 '{m.group(0)}'")
+        for m in AMOUNT_RE.finditer(body):
+            problems.append(f"{tag}: 금액 표현 '{m.group(0)}' → …{body[max(0, m.start()-15):m.end()+15]}…")
+    return problems
+
+
+HOWTO_PAGES =("폐차-절차.html", "폐차-수출-비교.html")  # HowTo 구조화 데이터가 있어야 하는 안내 페이지(2026-10-22)
 
 
 def howto_problems(g: dict, html: str) -> list[str]:
@@ -830,7 +944,7 @@ CONSULT_MAX = 2  # "상담 후 확인" 은 페이지 본문에 2번까지(금액
 
 def page_files() -> list[Path]:
     out = [ROOT / n for n in ("index.html", "thanks.html", "privacy.html") if (ROOT / n).exists()]
-    for d in ("pages", "gu", "si", "guide", "cases"):
+    for d in ("pages", "gu", "si", "guide", "cases", "qna"):
         out += sorted((ROOT / d).glob("*.html")) if (ROOT / d).exists() else []
     return out
 
@@ -875,7 +989,7 @@ def check_icon_and_alt() -> list[str]:
     problems = [] if (ROOT / "favicon.ico").exists() else ["favicon.ico 가 맨 위 폴더에 없음"]
     # 검색엔진 소유확인 파일(google….html, naver….html)은 한 줄짜리 확인용이라 뺀다
     files = [p for p in ROOT.glob("*.html") if not p.name.startswith(("google", "naver"))]
-    for d in ("pages", "gu", "si", "guide", "cases"):
+    for d in ("pages", "gu", "si", "guide", "cases", "qna"):
         files += sorted((ROOT / d).glob("*.html")) if (ROOT / d).exists() else []
     for f in files:
         text = f.read_text(encoding="utf-8")
@@ -930,7 +1044,7 @@ PUB_RE = re.compile(r'"datePublished": "(\d{4}-\d{2}-\d{2})", "dateModified": "(
 
 def check_published() -> list[str]:
     problems = []
-    for d in ("pages", "gu", "si", "guide"):
+    for d in ("pages", "gu", "si", "guide", "qna"):
         for f in sorted((ROOT / d).glob("*.html")) if (ROOT / d).exists() else []:
             text = f.read_text(encoding="utf-8")
             if 'http-equiv="refresh"' in text:
@@ -949,7 +1063,7 @@ def check_video_embeds() -> list[str]:
     from build_guide import TOPICS, TOPIC_SHORTS_MAX  # 주제 페이지는 "영상으로 보기" 칸에 2개까지(2026-10-19)
     topic_files = {t["file"] for t in TOPICS}
     problems = []
-    for d in ("pages", "gu", "si", "guide", "cases"):
+    for d in ("pages", "gu", "si", "guide", "cases", "qna"):
         for f in sorted((ROOT / d).glob("*.html")) if (ROOT / d).exists() else []:
             text = f.read_text(encoding="utf-8")
             if "<iframe" in text:
@@ -973,7 +1087,7 @@ def check_site_name(cfg: dict) -> list[str]:
     og:title 이 있으면 그 바로 위. 첫 화면 <title> 은 사이트 이름으로 시작."""
     tag = f'<meta property="og:site_name" content="{html_lib.escape(cfg["site_name"], quote=True)}">'
     files = [ROOT / n for n in ("index.html", "thanks.html", "privacy.html")]
-    for d in ("pages", "gu", "si", "guide", "cases"):
+    for d in ("pages", "gu", "si", "guide", "cases", "qna"):
         files += sorted((ROOT / d).glob("*.html")) if (ROOT / d).exists() else []
     problems = []
     for f in files:
@@ -995,7 +1109,7 @@ def check_site_name(cfg: dict) -> list[str]:
 def html_files() -> list[Path]:
     """검사할 모든 사이트 페이지(자동 이동 페이지 빼고)."""
     files = [ROOT / n for n in ("index.html", "thanks.html", "privacy.html")]
-    for d in ("pages", "gu", "si", "guide", "cases"):
+    for d in ("pages", "gu", "si", "guide", "cases", "qna"):
         files += sorted((ROOT / d).glob("*.html")) if (ROOT / d).exists() else []
     return [f for f in files if f.exists() and 'http-equiv="refresh"' not in f.read_text(encoding="utf-8")]
 
@@ -1178,12 +1292,19 @@ def check_case_story() -> tuple[list[str], list[str]]:
     return errors, warns
 
 
+# 폐차 질문 사전(/qna/, 2026-12-15 병한님 12/14 낱말 기준): 이 쪽 종류에서만 견인비 답의 이 한 문장을 허용한다(다른 쪽 종류는 그대로)
+QNA_TOW_OK = "무료견인 — 견인비는 따로 받지 않습니다"
+
+
 def check_tow_wording() -> list[str]:
-    """동·구·시·안내·사례 페이지(제목·설명·본문·구조화 데이터 전부)에서 견인비 단정 표현을 찾는다."""
+    """동·구·시·안내·사례·질문 사전 페이지(제목·설명·본문·구조화 데이터 전부)에서 견인비 단정 표현을 찾는다.
+    질문 사전(qna/)만 QNA_TOW_OK 한 문장을 빼고 본다."""
     problems = []
-    for d in ("pages", "gu", "si", "guide", "cases"):
+    for d in ("pages", "gu", "si", "guide", "cases", "qna"):
         for f in sorted((ROOT / d).glob("*.html")) if (ROOT / d).exists() else []:
             text = re.sub(r"<style>.*?</style>", "", f.read_text(encoding="utf-8"), flags=re.DOTALL)
+            if d == "qna":
+                text = text.replace(QNA_TOW_OK, " ")
             for m in TOW_BAN_RE.finditer(text):
                 problems.append(f"{d}/{f.name}: 견인비 단정 표현 '{m.group(0)}' → …{text[max(0, m.start()-20):m.end()+20]}…")
     return problems
@@ -1383,6 +1504,7 @@ def main() -> None:
         errors.extend(check_site_pages(site_cfg))
         errors.extend(check_gu_pages(site_cfg, sitemap, all_sidos))
         errors.extend(check_guide_pages(site_cfg, sitemap))
+        errors.extend(check_qna_pages(site_cfg, sitemap))  # 폐차 질문 사전(2026-12-15, scripts/qna.py)
         errors.extend(check_si_pages(site_cfg, sitemap, all_sidos))
         errors.extend(check_tow_wording())
         errors.extend(check_video_embeds())

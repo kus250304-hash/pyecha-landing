@@ -399,7 +399,7 @@ def first_added() -> dict[str, str]:
         try:
             out = subprocess.run(
                 ["git", "-c", "core.quotepath=false", "log", "--no-renames", "--diff-filter=A",
-                 "--format=@%ad", "--date=short", "--name-only", "--", "pages", "gu", "si", "guide"],
+                 "--format=@%ad", "--date=short", "--name-only", "--", "pages", "gu", "si", "guide", "qna"],
                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True).stdout
         except (OSError, subprocess.CalledProcessError):
             out = ""
@@ -486,10 +486,12 @@ def sido_href(sido: str, prefix: str = "../") -> str:
 
 
 def area_links_html(regions: list[dict], gu_data: list[dict], prefix: str = "../",
-                    here_dong: dict | None = None, here_gu: dict | None = None, here_si: str | None = None) -> str:
+                    here_dong: dict | None = None, here_gu: dict | None = None, here_si: str | None = None,
+                    qna_link: bool = False) -> str:
     """모든 페이지 맨 아래 지역 링크 목록(2026-10-01).
     동 페이지: 같은 구의 다른 동 + 그 구·시·도 페이지(시·도 16개 목록은 넣지 않음, 2026-10-10). 구 페이지: 그 시·도 페이지 + 같은 시·도의 다른 구 페이지.
-    모든 페이지: 폐차 안내 5장, 동 페이지 빼고 시·도 16개(sido_href: 시·도 페이지, 세종은 구 페이지)."""
+    모든 페이지: 폐차 안내 5장, 동 페이지 빼고 시·도 16개(sido_href: 시·도 페이지, 세종은 구 페이지).
+    qna_link(2026-12-15): 안내 글·질문 사전 쪽에서만 "폐차 안내" 줄 끝에 질문 사전 목록 링크 하나(scripts/qna.py)."""
     from build_guide import ALL_GUIDES as GUIDES  # 안내 5장 + 주제 5장(2026-10-14)
     from build_index import SIDO_ORDER
     gu_keys = {(g["sido"], g["sigungu"]) for g in gu_data}
@@ -521,7 +523,8 @@ def area_links_html(regions: list[dict], gu_data: list[dict], prefix: str = "../
             links.insert(0, (si_href, f"{SIDO_SHORT[g['sido']]} 전체 폐차 상담"))
         if links:
             blocks.append(block(f"{SIDO_SHORT[g['sido']]} 다른 시·군·구 폐차 상담", links))
-    blocks.append(block("폐차 안내", [(f"{prefix}guide/{x['file']}", x["nav"]) for x in GUIDES]))
+    blocks.append(block("폐차 안내", [(f"{prefix}guide/{x['file']}", x["nav"]) for x in GUIDES]
+                        + ([(f"{prefix}qna/index.html", "폐차 질문 사전")] if qna_link else [])))
     if not here_dong:  # 동 페이지는 시·도 목록 없이 바닥글의 "전체 지역 보기" 하나로(2026-10-10)
         blocks.append(block("시·도별 폐차 상담", [(sido_href(s, prefix), SIDO_SHORT[s]) for s in SIDO_ORDER]))
     return ('<nav class="area-links" id="area-links" aria-label="지역·안내 바로가기"><div class="wrap">'
@@ -755,6 +758,10 @@ def main() -> None:
     # 공통 안내 페이지(/guide/, 2026-10-01)
     from build_guide import render_all as render_guides
     guide_changed = render_guides(regions, cfg, gu_data, keep_dates=args.keep_dates)
+
+    # 폐차 질문 사전(/qna/, 2026-12-15): 공개한 쪽과 목록 쪽(scripts/qna.py, 규칙 docs/qna-rules.md)
+    from qna import render_all as render_qna
+    guide_changed += render_qna(regions, cfg, gu_data, keep_dates=args.keep_dates)
 
     # 사례 페이지(/cases/)도 동·구 페이지 목록에 따라 "○○동 상담 페이지"·"○○구 상담 페이지" 버튼이 달라지므로 함께 다시 만든다
     from build_cases import render_all_cases

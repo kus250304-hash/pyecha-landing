@@ -809,7 +809,8 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], keep_dates: 
 
     sms_btn, bar_second = sms_parts()
     bar_cols = ("2fr 1fr 1fr" if kakao else "2fr 1fr") if text_tel else "3fr 2fr"
-    area = area_links_html(regions, gu_data)
+    import qna  # 맨 아래 "폐차 안내" 줄 끝 질문 사전 목록 링크(2026-12-15, 안내 글에만)
+    area = area_links_html(regions, gu_data, qna_link=qna.has_published())
     cases = load_json(CASES_INDEX, default=[])
     # 주제 페이지 맨 아래 "최근 문의 지역"(2026-10-20, 2026-10-22 이름 바꿈·본문 해시에서 뺌): 첫 화면과 같은 구·시군 10곳(pick_index_requests.popular_gu)
     from build_site import SIDO_SHORT, gu_file
