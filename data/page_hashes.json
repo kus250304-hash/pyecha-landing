@@ -656,8 +656,8 @@
 "lastmod": "2026-12-11"
 },
 "gu/성북구-폐차장.html": {
-"hash": "4e95d3f030f9df921e73",
-"lastmod": "2026-12-11"
+"hash": "d3a1beca23eedf570906",
+"lastmod": "2026-12-15"
 },
 "gu/성주군-폐차장.html": {
 "hash": "3262e959fd85a1d5341c",
@@ -1168,36 +1168,36 @@
 "lastmod": "2026-12-11"
 },
 "guide/고쳐-탈까-폐차할까.html": {
-"hash": "9fd1b3375ae5a3e29c3a",
-"lastmod": "2026-12-08"
+"hash": "d18cb20ee8e534a2e21c",
+"lastmod": "2026-12-15"
 },
 "guide/방치차-오래-세워둔-차.html": {
-"hash": "0bb3afa2cb52251e2d4b",
-"lastmod": "2026-12-12"
+"hash": "7c14ce684435671f617a",
+"lastmod": "2026-12-15"
 },
 "guide/상속차-법인차-서류.html": {
-"hash": "e032d5a6fb7315bf83cd",
-"lastmod": "2026-12-08"
+"hash": "65d31bbad2ae5dde1afe",
+"lastmod": "2026-12-15"
 },
 "guide/시동-안-걸리는-차.html": {
-"hash": "cc60d16e30079fe9292f",
-"lastmod": "2026-12-13"
+"hash": "2f060df2fa389e0c98d5",
+"lastmod": "2026-12-15"
 },
 "guide/압류-있는-차-폐차.html": {
-"hash": "692678e6f1a7e68c73a8",
-"lastmod": "2026-12-13"
+"hash": "e5430ad3c88f2fdd06e3",
+"lastmod": "2026-12-15"
 },
 "guide/저당만-있는-차.html": {
-"hash": "f0015c0763f9179265a0",
-"lastmod": "2026-12-12"
+"hash": "dd929540e9a72444aebe",
+"lastmod": "2026-12-15"
 },
 "guide/조기폐차-지원-안내.html": {
 "hash": "3913f2bceb3458363372",
 "lastmod": "2026-12-06"
 },
 "guide/차령초과-폐차.html": {
-"hash": "7bf5243ce81d34c1f194",
-"lastmod": "2026-12-13"
+"hash": "f0e87c83c025947e57f2",
+"lastmod": "2026-12-15"
 },
 "guide/폐차-금액-정하는-방법.html": {
 "hash": "54f5b1a6b87a398e2119",
@@ -4635,6 +4635,22 @@
 "hash": "14047736161542de26ff",
 "lastmod": "2026-11-02"
 },
+"qna/index.html": {
+"hash": "cb27fa36de2104e5281a",
+"lastmod": "2026-12-15"
+},
+"qna/견인비-탁송비-따로-내요.html": {
+"hash": "515ddf7f2da88618834f",
+"lastmod": "2026-12-15"
+},
+"qna/돈은-언제-입금돼요.html": {
+"hash": "c5745bec859dbf96af06",
+"lastmod": "2026-12-15"
+},
+"qna/말소증-언제-받아요.html": {
+"hash": "69e3fde9f22aa128b31a",
+"lastmod": "2026-12-15"
+},
 "si/강원-폐차장.html": {
 "hash": "8b051382ff23358a91d7",
 "lastmod": "2026-12-11"
@@ -4664,8 +4680,8 @@
 "lastmod": "2026-12-11"
 },
 "si/서울-폐차장.html": {
-"hash": "8a30ca4f56035e802367",
-"lastmod": "2026-12-11"
+"hash": "75c6ce50f4a78f71d86c",
+"lastmod": "2026-12-15"
 },
 "si/울산-폐차장.html": {
 "hash": "fdeac31a59681dba936c",
