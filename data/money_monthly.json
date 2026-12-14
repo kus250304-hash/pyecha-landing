@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-14",
  "source": "병한-업무위키 거래 기록부(scripts/money_monthly.py), 칸 설명 docs/money-monthly.md",
  "months": {
   "2026-07": {
@@ -67,11 +67,15 @@
   },
   "2026-12": {
    "deals": 5,
-   "lost": 3,
+   "lost": 4,
    "lost_reasons": [
     [
      "기타",
      3
+    ],
+    [
+     "다른 데서 먼저",
+     1
     ]
    ],
    "avg_band": "기록 없음",
