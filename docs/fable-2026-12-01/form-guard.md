@@ -34,12 +34,14 @@
 
 1. 12/15 뒤라면 먼저 `docs/changelog.md` 전환 변경 표의 #3 "2주 뒤 결과" 칸을 채웁니다(앞 변경의 결과를 적기 전에는 다음 것을 넣지 않는 규칙).
 2. `data/site_config.json` 의 `"form_guard": false` → `true`.
-3. `python3 scripts/build_site.py --keep-dates` → `python3 scripts/build_index.py` (날짜는 그대로, 폼 있는 모든 페이지와 접수 화면에 스크립트 한 줄이 들어감).
+3. `python3 scripts/build_site.py` → `python3 scripts/build_index.py` (스크립트는 본문 해시 밖이라 날짜는 그대로, 폼 있는 모든 페이지와 접수 화면에 스크립트 한 줄이 들어감). 2026-12-15 고침: 처음 적은 `--keep-dates` 는 쓰지 않음 — 그날 낮 PC 작업이 `data/gu.json` 만 바꿔 둔 페이지(12/15 사하구 "지역에서 받은 질문")가 있으면 그 페이지의 새 날짜까지 묻힘.
 4. `python3 scripts/check_pages.py` 오류 0건(`check_form_guard` 가 모든 페이지에 정확히 1개인지 봄).
 5. main 에 올리고 배포 성공을 확인합니다.
 6. `docs/changelog.md` 전환 변경 표에 #4 한 줄: 기준 기간 숫자(세션·폼 전송·전화·문자), 기대 효과 "가짜·되풀이 문의는 걸러지고 진짜 문의는 그대로", 2주 뒤 볼 것.
 
 끄는 순서: `false` 로 바꾸고 3~5 를 그대로 합니다.
+
+**2026-12-15 켬**(오후 2시 30분 무렵, 12/1 에 잡아 둔 확인 작업): 1~6 그대로. 반영 전 브라우저 시험(휴대폰 폭, 바깥 요청은 막고, 사하구 구 페이지·첫 화면 홈) — 열자마자 누름·연락처 "1234" 는 막히고 전송 0, 바른 번호는 캘린더 알림·폼 기록·Web3Forms 로 보냄, 스크립트 오류 0. 2주 결과는 12/29 changelog #4 줄.
 
 ## 켠 뒤 2주 동안 볼 것
 

@@ -238,11 +238,11 @@ def check_site_pages(cfg: dict) -> list[str]:
         if 'http-equiv="refresh"' in text:  # 합쳐진 사례의 옛 주소(자동 이동 페이지, data/case_merges.json 2026-12-02)
             continue
         problems += [f"{f.relative_to(ROOT)}: {p} (build_index.py 또는 템플릿 확인)" for p in footer_problems(text, cfg)]
-    # 접수 화면 출구(2026-11-19 전환 변경 #3): "견적서 사진 문자로 보내기" 버튼이 문자 번호(sms_number)로 가고 측정 표시가 있는지
+    # 접수 화면 출구(2026-11-19 전환 변경 #3, 2026-12-15 문구 고침): "더 하실 말·사진 문자로 보내기" 버튼이 문자 번호(sms_number)로 가고 측정 표시가 있는지
     thanks = (ROOT / "thanks.html").read_text(encoding="utf-8") if (ROOT / "thanks.html").exists() else ""
     if cfg.get("sms_number") and not re.search(
             rf'<a class="btn btn-sms" href="sms:{re.escape(cfg["sms_number"])}\?&amp;body=[^"]+" data-exit="thanks_sms_click">', thanks):
-        problems.append("thanks.html: '견적서 사진 문자로 보내기' 버튼(문자 번호·data-exit=\"thanks_sms_click\")이 없음")
+        problems.append("thanks.html: 접수 화면 문자 버튼(문자 번호·data-exit=\"thanks_sms_click\")이 없음")
     privacy = (ROOT / "privacy.html").read_text(encoding="utf-8") if (ROOT / "privacy.html").exists() else ""
     for needle in PRIVACY_REQUIRED + [cfg["phone_display"]]:
         if needle not in privacy:
