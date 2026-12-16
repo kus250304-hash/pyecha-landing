@@ -1,5 +1,5 @@
 {
- "갱신": "2026-12-16",
+ "갱신": "2026-12-17",
  "지역": {
   "gyeongbuk-pohang-namgu": [
    {
@@ -2104,6 +2104,200 @@
     "게시판목록주소": "https://m.gimpo.go.kr/portal/ntfcPblancList.do?key=1004&pageUnit=10&searchCnd=40900000000&rep=1&cate_cd=1&pageIndex=1",
     "확인일": "2026-12-16"
    }
+  ],
+  "incheon-bupyeong": [
+   {
+    "종류": "C",
+    "날짜": "2026-08-24",
+    "제목": "2026년 조기폐차 보조금 지원사업 추가 접수 공고",
+    "기간또는대수": "신청기간 2026-09-01~2026-09-30, 대상 약 400대",
+    "낸부서": "인천광역시 대기보전과",
+    "글주소": "https://www.incheon.go.kr/IC010307/view?gosigbn=A&sno=67519",
+    "게시판목록주소": "https://www.incheon.go.kr/IC010307",
+    "확인일": "2026-12-17"
+   }
+  ],
+  "jeonbuk-jeonju-deokjin": [
+   {
+    "종류": "A",
+    "날짜": "2026-11-13",
+    "제목": "무단방치 자동차 강저처리(폐차) 공고 및 이해관계인 권리행사 통보",
+    "기간또는대수": "공고기간 2026-11-13~2026-12-07, 대상 10대",
+    "낸부서": "전주시 덕진구 산업교통과",
+    "글주소": "https://www.jeonju.go.kr/planweb/board/view.9is?dataUid=f38400ad984749e1af103dbf6e87c820&contentUid=ff8080818990c349018acafdf413297f&boardUid=9be517a7914528ce01930aa3ddc26cf0",
+    "게시판목록주소": "https://www.jeonju.go.kr/deokjingu/index.9is?contentUid=ff8080818990c349018acafdf413297f",
+    "확인일": "2026-12-17"
+   },
+   {
+    "종류": "C",
+    "날짜": "2026-02-25",
+    "제목": "2026년 노후차 조기폐차 보조금 지원사업 시행공고",
+    "기간또는대수": "신청기간 2026-03-04~2026-03-24, 대상 605대",
+    "낸부서": "전주시 기후변화대응과",
+    "글주소": "https://www.jeonju.go.kr/planweb/board/view.9is?dataUid=62d3690193674f0c95231b68c3687ce8&contentUid=ff8080818990c349018acafdf413297f&boardUid=9be517a7914528ce01930aa3ddc26cf0",
+    "게시판목록주소": "https://www.jeonju.go.kr/deokjingu/index.9is?contentUid=ff8080818990c349018acafdf413297f",
+    "확인일": "2026-12-17"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-03",
+    "제목": "무단방치 자동차 직권말소 사실 알림 우편물 반송분 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-03~2026-12-17",
+    "낸부서": "전주시 차량등록과",
+    "글주소": "https://www.jeonju.go.kr/planweb/board/view.9is?dataUid=4e94c16c1f814716968f01a105642c04&contentUid=ff8080818990c349018acafdf413297f&boardUid=9be517a7914528ce01930aa3ddc26cf0",
+    "게시판목록주소": "https://www.jeonju.go.kr/deokjingu/index.9is?contentUid=ff8080818990c349018acafdf413297f",
+    "확인일": "2026-12-17"
+   }
+  ],
+  "gyeonggi-pyeongtaek": [
+   {
+    "종류": "A",
+    "날짜": "2026-12-10",
+    "제목": "평택시 공영주차장 내 장기방치 견인차량 자진처리 명령서 공시송달 및 매각 및 폐차 처리 예고 공고",
+    "기간또는대수": "공고기간 2026-12-10~2027-01-09",
+    "낸부서": "평택시 교통주차과",
+    "글주소": "https://www.pyeongtaek.go.kr/pyeongtaek/saeol/gosi/view.do?notAncmtMgtNo=124393&mid=0401020100",
+    "게시판목록주소": "https://www.pyeongtaek.go.kr/pyeongtaek/saeol/gosi/list.do?mid=0401020100",
+    "확인일": "2026-12-17"
+   },
+   {
+    "종류": "C",
+    "날짜": "2026-11-25",
+    "제목": "제8차 미세먼지 계절관리제 배출가스 5등급 차량 운행제한 시행 알림",
+    "기간또는대수": "운행제한 2026-12-01~2027-03-31",
+    "낸부서": "평택시 환경정책과",
+    "글주소": "https://www.pyeongtaek.go.kr/pyeongtaek/saeol/gosi/view.do?notAncmtMgtNo=123801&mid=0401020100",
+    "게시판목록주소": "https://www.pyeongtaek.go.kr/pyeongtaek/saeol/gosi/list.do?mid=0401020100",
+    "확인일": "2026-12-17"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-11",
+    "제목": "자동차 멸실말소등록 이해관계인 예고통지 우편물 반송자 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-11~2026-12-25",
+    "낸부서": "평택시 차량등록사업소",
+    "글주소": "https://www.pyeongtaek.go.kr/pyeongtaek/saeol/gosi/view.do?notAncmtMgtNo=124454&mid=0401020100",
+    "게시판목록주소": "https://www.pyeongtaek.go.kr/pyeongtaek/saeol/gosi/list.do?mid=0401020100",
+    "확인일": "2026-12-17"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-09",
+    "제목": "운행정지명령 위반 자동차 등록번호판 영치사실 알림 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-09~2026-12-24",
+    "낸부서": "평택시 차량등록사업소",
+    "글주소": "https://www.pyeongtaek.go.kr/pyeongtaek/saeol/gosi/view.do?notAncmtMgtNo=124359&mid=0401020100",
+    "게시판목록주소": "https://www.pyeongtaek.go.kr/pyeongtaek/saeol/gosi/list.do?mid=0401020100",
+    "확인일": "2026-12-17"
+   }
+  ],
+  "gyeongbuk-gyeongju": [
+   {
+    "종류": "A",
+    "날짜": "2026-12-14",
+    "제목": "무단방치차량 강제처리에 따른 공고",
+    "기간또는대수": "공고기간 2026-12-14~2026-12-29",
+    "낸부서": "경주시 지역개발과(안강읍)",
+    "글주소": "https://www.gyeongju.go.kr/open_content/ko/page.do?step=258&parm_bod_uid=343539&mnu_uid=423",
+    "게시판목록주소": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=423",
+    "확인일": "2026-12-17"
+   },
+   {
+    "종류": "C",
+    "날짜": "2026-09-16",
+    "제목": "2026년 운행경유차 조기폐차(5등급) 지원사업 추가 공고",
+    "기간또는대수": "접수기간 2026-09-17~2026-10-08, 약 100대",
+    "낸부서": "경주시 환경정책과",
+    "글주소": "https://www.gyeongju.go.kr/open_content/ko/page.do?step=258&parm_bod_uid=332739&mnu_uid=423",
+    "게시판목록주소": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=423",
+    "확인일": "2026-12-17"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-16",
+    "제목": "자동차관리법 위반에 따른 운행정지명령 공고",
+    "기간또는대수": "공고기간 2026-12-16~2026-12-30",
+    "낸부서": "경주시 차량등록사업소",
+    "글주소": "https://www.gyeongju.go.kr/open_content/ko/page.do?step=258&parm_bod_uid=343682&mnu_uid=423",
+    "게시판목록주소": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=423",
+    "확인일": "2026-12-17"
+   }
+  ],
+  "gyeonggi-icheon": [
+   {
+    "종류": "A",
+    "날짜": "2026-11-16",
+    "제목": "무단방치차량 강제처리(폐차) 공고 및 이해관계인 권리행사 통보",
+    "기간또는대수": "공고기간 2026-11-16~2026-12-15, 대상 24대",
+    "낸부서": "이천시 차량등록과",
+    "글주소": "https://www.icheon.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=71881&mid=0402010000",
+    "게시판목록주소": "https://www.icheon.go.kr/portal/saeol/gosi/list.do?mid=0402010000",
+    "확인일": "2026-12-17"
+   },
+   {
+    "종류": "C",
+    "날짜": "2026-09-01",
+    "제목": "2026년 조기폐차 보조금 지원사업 접수 공고(3차)",
+    "기간또는대수": "접수기간 2026-09-07~2026-10-08",
+    "낸부서": "이천시 환경보호과",
+    "글주소": "https://www.icheon.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=70786&mid=0402010000",
+    "게시판목록주소": "https://www.icheon.go.kr/portal/saeol/gosi/list.do?mid=0402010000",
+    "확인일": "2026-12-17"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-08",
+    "제목": "차령초과 자동차 말소등록 예고 공시송달",
+    "기간또는대수": "",
+    "낸부서": "이천시 차량등록과",
+    "글주소": "https://www.icheon.go.kr/portal/saeol/gosi/view.do?notAncmtMgtNo=72389&mid=0402010000",
+    "게시판목록주소": "https://www.icheon.go.kr/portal/saeol/gosi/list.do?mid=0402010000",
+    "확인일": "2026-12-17"
+   }
+  ],
+  "jeju-seogwipo": [
+   {
+    "종류": "C",
+    "날짜": "2025-12-11",
+    "제목": "2026년 미세먼지 비상저감조치 발령시 배출가스 5등급 차량 운행제한 시행계획 공고",
+    "기간또는대수": "",
+    "낸부서": "제주특별자치도 기후환경국 탄소중립정책과",
+    "글주소": "https://www.jeju.go.kr/news/news/law/jeju2.htm#A_63969",
+    "게시판목록주소": "https://www.jeju.go.kr/news/news/law/jeju2.htm",
+    "확인일": "2026-12-17"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-09",
+    "제목": "지방세 체납자 압류 자동차 재공매 공고",
+    "기간또는대수": "입찰기간 2026-12-17~2026-12-28, 대상 2대",
+    "낸부서": "제주특별자치도 기획조정실 세정담당관",
+    "글주소": "https://www.jeju.go.kr/news/news/law/jeju2.htm#A_68695",
+    "게시판목록주소": "https://www.jeju.go.kr/news/news/law/jeju2.htm",
+    "확인일": "2026-12-17"
+   }
+  ],
+  "gyeonggi-bucheon-sosa": [
+   {
+    "종류": "A",
+    "날짜": "2026-12-17",
+    "제목": "무단방치차량 이동요청 안내문 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-17~2026-12-31",
+    "낸부서": "부천시 차량등록과",
+    "글주소": "https://bucheon.go.kr/site/program/gosi/view?menuid=148002003001&ancmt_mgt_no=108798",
+    "게시판목록주소": "https://bucheon.go.kr/site/program/gosi/list?menuid=148002003001",
+    "확인일": "2026-12-17"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-14",
+    "제목": "자동차 의무보험 미가입 과태료 고지서 등 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-14~2026-12-28",
+    "낸부서": "부천시 차량등록과",
+    "글주소": "https://bucheon.go.kr/site/program/gosi/view?menuid=148002003001&ancmt_mgt_no=108676",
+    "게시판목록주소": "https://bucheon.go.kr/site/program/gosi/list?menuid=148002003001",
+    "확인일": "2026-12-17"
+   }
   ]
  },
  "게시판": {
@@ -2730,6 +2924,70 @@
     "검색주소": "",
     "본날": "2026-12-16"
    }
+  ],
+  "jeonbuk-jangsu": [
+   {
+    "이름": "장수군 고시·공고·예고(새올 전자민원)",
+    "주소": "https://www.jangsu.go.kr/index.jangsu?menuCd=DOM_000000102001005000",
+    "검색주소": "",
+    "본날": "2026-12-17"
+   }
+  ],
+  "incheon-bupyeong": [
+   {
+    "이름": "인천광역시 고시공고",
+    "주소": "https://www.incheon.go.kr/IC010307",
+    "검색주소": "",
+    "본날": "2026-12-17"
+   }
+  ],
+  "jeonbuk-jeonju-deokjin": [
+   {
+    "이름": "전주시 덕진구 고시/공고(전주시 통합 게시판)",
+    "주소": "https://www.jeonju.go.kr/deokjingu/index.9is?contentUid=ff8080818990c349018acafdf413297f",
+    "검색주소": "https://www.jeonju.go.kr/deokjingu/planweb/board/list.9is?contentUid=ff8080818990c349018acafdf413297f&boardUid=9be517a7914528ce01930aa3ddc26cf0&subPath=/deokjingu&searchType=dataTitle&keyword={검색어}",
+    "본날": "2026-12-17"
+   }
+  ],
+  "gyeonggi-pyeongtaek": [
+   {
+    "이름": "평택시 고시공고",
+    "주소": "https://www.pyeongtaek.go.kr/pyeongtaek/saeol/gosi/list.do?mid=0401020100",
+    "검색주소": "https://www.pyeongtaek.go.kr/pyeongtaek/saeol/gosi/list.do?mid=0401020100&searchType=tit&searchTxt={검색어}",
+    "본날": "2026-12-17"
+   }
+  ],
+  "gyeongbuk-gyeongju": [
+   {
+    "이름": "경주시 고시/공고",
+    "주소": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=423",
+    "검색주소": "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=423&step=1&srchColumn=bod_title&srchKeyword={검색어}",
+    "본날": "2026-12-17"
+   }
+  ],
+  "gyeonggi-icheon": [
+   {
+    "이름": "이천시 고시/공고",
+    "주소": "https://www.icheon.go.kr/portal/saeol/gosi/list.do?mid=0402010000",
+    "검색주소": "https://www.icheon.go.kr/portal/saeol/gosi/list.do?mid=0402010000&searchType=tit&searchTxt={검색어}",
+    "본날": "2026-12-17"
+   }
+  ],
+  "jeju-seogwipo": [
+   {
+    "이름": "제주특별자치도 공고",
+    "주소": "https://www.jeju.go.kr/news/news/law/jeju2.htm",
+    "검색주소": "",
+    "본날": "2026-12-17"
+   }
+  ],
+  "gyeonggi-bucheon-sosa": [
+   {
+    "이름": "부천시 고시·공고·입법예고",
+    "주소": "https://bucheon.go.kr/site/program/gosi/list?menuid=148002003001",
+    "검색주소": "https://bucheon.go.kr/site/program/gosi/list?menuid=148002003001&ancmt_se_code=&searchselect=ancmt_sj&searchword={검색어}",
+    "본날": "2026-12-17"
+   }
   ]
  },
  "못 찾음": {
@@ -3060,6 +3318,18 @@
   "gyeonggi-gimpo": {
    "확인일": "2026-12-16",
    "내용": "B: 번호판 영치 공고 글 없음 / C: 조기폐차는 보도자료뿐(공고 글 못 찾음)"
+  },
+  "jeonbuk-jangsu": {
+   "확인일": "2026-12-17",
+   "내용": "장수군 새올 게시판 제목 검색은 열렸지만 글 페이지를 직접 열지 못함(스크립트로만 열림·접속 끊김). 목록에서만 본 것: 2026-02-25 조기폐차 보조금 지원사업 공고(환경과). '방치' 검색에 2025년 이후 자동차 글 없음, 번호판 영치 공고 못 찾음"
+  },
+  "gyeongnam-sancheong": {
+   "확인일": "2026-12-17",
+   "내용": "산청군·경남도 누리집 503. 새올 목록 '자동차' 검색은 한 번 열렸으나 글 페이지는 직접 열지 못함. 목록에서만 본 것: 2026-08-20 무단방치 자동차 자진처리명령서 반송분 공시송달 공고(건설교통과). 조기폐차·영치 공고 못 찾음"
+  },
+  "gyeonggi-ansan-danwon": {
+   "확인일": "2026-12-17",
+   "내용": "안산시·단원구 누리집 글 페이지를 열지 못함(접속 끊김·503, 목록 글 링크가 자바스크립트). 목록 제목만 본 단서: 2026-12-10 단원구 무단방치자동차 자진처리명령 공시송달 공고, 2026-11-24 방치 자동차 강제처리(폐차) 이해관계인 권리행사 통보(가로정비과) — 글을 열지 못해 넣지 않음"
   }
  }
 }
