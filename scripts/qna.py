@@ -4,11 +4,11 @@
 질문 하나에 쪽 하나. 실제로 받은 질문, 확인된 답만 올린다(편수를 채우는 일이 아님). 자료는 data/qna.json.
 
 사용법
-  python3 scripts/qna.py add <파일.json>        # 새 쪽(하나 또는 목록) 검사 → 통과하면 넣음(상태 "통과" 또는 법·세금이면 "읽기 대기")
+  python3 scripts/qna.py add <파일.json>        # 새 쪽(하나 또는 목록) 검사 → 통과하면 넣음(상태 "통과", 법·세금이거나 read_first 가 있으면 "읽기 대기")
   python3 scripts/qna.py check                  # 자료 전체 검사(check_pages.py 도 부름)
   python3 scripts/qna.py next [--apply] [--n 2] # "통과" 가운데 오늘 공개할 것(하루 2쪽까지). --apply 면 "공개"로
   python3 scripts/qna.py build [--keep-dates]   # 공개한 쪽 + 목록 쪽 만들기, 사이트맵 다시 쓰기(build_site.py 도 매번 부름)
-  python3 scripts/qna.py approve <slug>         # 병한님이 읽은 법·세금 답 → "통과"
+  python3 scripts/qna.py approve <slug>         # 병한님이 읽은 법·세금 답·돈 약속 답 → "통과"
   python3 scripts/qna.py hold <slug> <까닭>     # 보류
   python3 scripts/qna.py wait [--write]         # 읽기 대기 목록(--write: docs/qna-read-wait.md, 없으면 파일을 지움)
   python3 scripts/qna.py show                   # 상태별 수와 목록
@@ -73,6 +73,7 @@ CORE = [
     ("견적", r"견적|더 준다|더 주"), ("금액", r"얼마|금액|시세"), ("일정", r"오늘|주말|몇 시|며칠|날짜"), ("짐", r"짐"),
     ("위치", r"주차장|위치"), ("신고", r"구청|신고"), ("대리", r"가족|대신|대리"), ("건설기계", r"건설기계|굴삭기"),
     ("처음", r"처음|뭐부터"), ("업체", r"업체|폐차장이 멀|멀리"), ("정식", r"정식|문제 안"),
+    ("입회", r"사람이 없|차주가 없|안 계셔|자리에 없"), ("엔진", r"엔진"),  # 2026-12-16 병한님 답 2·6번
     ("차령", r"차령|\d+년 넘은|오래된|몇 년 된"), ("방치", r"방치|세워 ?둔"), ("수리", r"수리|고쳐"), ("절차", r"절차|순서"),
 ]
 # 안내·주제 12장의 제목 주제 낱말(이 주제와 같은 질문은 안내 글이 정본). 안내 글을 새로 만들면 여기도 더한다(check 가 확인)
@@ -125,6 +126,11 @@ def is_law(it: dict) -> bool:
         if d.get("basis") == "공식" and ("law.go.kr" in (d.get("url") or "") or LAW_RE.search(d.get("text", ""))):
             return True
     return False
+
+
+def needs_read(it: dict) -> bool:
+    """병한님이 읽은 뒤에만 공개하는 답: 법·세금 답, 또는 read_first(까닭)가 있는 답(2026-12-16 — 돈 약속이 든 답)."""
+    return is_law(it) or bool(it.get("read_first"))
 
 
 def month_text(months: list[str]) -> str:
@@ -233,11 +239,11 @@ def item_problems(it: dict, all_items: list[dict]) -> list[str]:
         out.append("질문에 손님 정보(전화·차번호·주소) 꼴이 있음")
     if st not in SHOWN:
         return out
-    law = is_law(it)
+    law = needs_read(it)
     if st == "읽기 대기" and not law:
-        out.append("읽기 대기인데 법·세금 답이 아님(통과로)")
+        out.append("읽기 대기인데 법·세금 답도 아니고 read_first(까닭)도 없음(통과로)")
     if st in ("통과", "공개") and law and not it.get("read_ok"):
-        out.append("법·세금 답은 병한님이 읽은 뒤에만 통과·공개(qna.py approve)")
+        out.append("법·세금 답·돈 약속 답(read_first)은 병한님이 읽은 뒤에만 통과·공개(qna.py approve)")
     if st == "공개" and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", it.get("published") or ""):
         out.append("공개인데 공개한 날(published)이 없음")
     # 첫 문단
@@ -530,7 +536,7 @@ def cmd_add(path: str) -> int:
     for it in new:
         it.setdefault("added", today())
         it.setdefault("checked", today())
-        it["status"] = "읽기 대기" if is_law(it) and not it.get("read_ok") else "통과"
+        it["status"] = "읽기 대기" if needs_read(it) and not it.get("read_ok") else "통과"
         if it.get("slug") in have:
             errs.append(f"{it.get('slug')}: 이미 있는 slug")
         errs += [f"{it.get('slug')}: {p}" for p in item_problems(it, data["items"] + new)]
@@ -586,9 +592,9 @@ def cmd_set(slug: str, status: str, reason: str = "") -> int:
 def cmd_wait(write: bool) -> int:
     rows = [x for x in items() if x.get("status") == "읽기 대기"]
     lines = ["# 질문 사전 — 병한님 읽기 대기", "",
-             "법·세금 답이 든 사전 쪽은 병한님이 읽은 뒤에만 공개합니다(docs/qna-rules.md). 읽고 괜찮으면 클로드에게 \"사전 통과: <slug>\"라고 주세요.", ""]
+             "법·세금 답이나 돈 약속이 든 사전 쪽은 병한님이 읽은 뒤에만 공개합니다(docs/qna-rules.md). 읽고 괜찮으면 클로드에게 \"사전 통과: <slug>\"라고 주세요.", ""]
     for x in rows:
-        lines += [f"## {x['slug']}", "", f"**{x['q']}**", "", x["answer"], ""]
+        lines += [f"## {x['slug']}", "", f"**{x['q']}**"] + ([f"(읽을 까닭: {x['read_first']})"] if x.get("read_first") else []) + ["", x["answer"], ""]
         lines += [f"- ({BASIS_LABEL[d['basis']]}) {d['text']}" + (f" — {d['label']} {d['url']}" if d["basis"] == "공식" else "")
                   for d in x["details"]]
         lines.append("")
