@@ -1,5 +1,62 @@
 [
  {
+  "slug": "case-20261217-chungnam-dangjin-sunseong",
+  "date": "2026-12-17",
+  "sido": "충청남도",
+  "sigungu": "당진시",
+  "dong": "순성면",
+  "region_slug": null,
+  "car": "2010년식 BMW 7시리즈",
+  "title": "순성면 2010년식 BMW 7시리즈 폐차·수출 비교 상담 사례",
+  "summary": "2010년식 BMW 7시리즈 차량으로, 시동은 걸리는 상태였습니다.",
+  "facts": [
+   [
+    "차종",
+    "BMW 7시리즈"
+   ],
+   [
+    "연식",
+    "2010년식"
+   ],
+   [
+    "시동",
+    "걸림"
+   ]
+  ],
+  "situation": "2010년식 BMW 7시리즈 차량으로, 시동은 걸리는 상태였습니다.",
+  "method": "",
+  "result": "",
+  "quote": "",
+  "thumb": "case-20261217-chungnam-dangjin-sunseong-1.jpg",
+  "photos": [
+   "case-20261217-chungnam-dangjin-sunseong-1.jpg",
+   "case-20261217-chungnam-dangjin-sunseong-2.jpg",
+   "case-20261217-chungnam-dangjin-sunseong-3.jpg",
+   "case-20261217-chungnam-dangjin-sunseong-4.jpg"
+  ],
+  "videos": [],
+  "spoken": "",
+  "story": {
+   "확인": [
+    "운행된다고 들은 차",
+    "탁송 출발 뒤 화면에 '구동 출력 제한' 경고",
+    "그 자리에서 무리하지 않고 원위치 후 견인으로 바꿈"
+   ],
+   "고른쪽": "폐차",
+   "이유": "엔진 쪽 이상으로 출력이 나오지 않아 수리보다 폐차로 진행(차령초과 말소)",
+   "끝한줄": "탁송 중 경고가 떠서 무리하지 않고 견인으로 바꿔 안전하게 보냈습니다",
+   "제목꼬리": "출력경고 뜬 7시리즈"
+  },
+  "depth": [
+   "확인",
+   "고른쪽",
+   "끝한줄"
+  ],
+  "thin": false,
+  "card_line": "출력경고 뜬 7시리즈",
+  "added": "2026-12-18"
+ },
+ {
   "slug": "case-20261216-jeonbuk-jeonju-wansan",
   "date": "2026-12-16",
   "sido": "전북특별자치도",
@@ -34,7 +91,10 @@
   "thumb": "case-20261216-jeonbuk-jeonju-wansan-1.jpg",
   "photos": [
    "case-20261216-jeonbuk-jeonju-wansan-1.jpg",
-   "case-20261216-jeonbuk-jeonju-wansan-2.jpg"
+   "case-20261216-jeonbuk-jeonju-wansan-2.jpg",
+   "case-20261216-jeonbuk-jeonju-wansan-3.jpg",
+   "case-20261216-jeonbuk-jeonju-wansan-4.jpg",
+   "case-20261216-jeonbuk-jeonju-wansan-5.jpg"
   ],
   "videos": [],
   "spoken": "",
@@ -58,7 +118,8 @@
   ],
   "thin": false,
   "card_line": "한동안 세워 둔 사이 배터리가 방전돼 차를 어떻게 보내야 할지, 따로 드는 돈 없이 말소까지 되는지",
-  "added": "2026-12-17"
+  "added": "2026-12-17",
+  "photos_added": "2026-12-18"
  },
  {
   "slug": "case-20261216-gyeongbuk-gumi",

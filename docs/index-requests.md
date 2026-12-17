@@ -1872,3 +1872,16 @@
 - https://pyecha119.com/gu/%EA%B0%95%EC%9B%90-%EA%B3%A0%EC%84%B1%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/강원-고성군-폐차장.html (바뀜: 2026-12-16 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EA%B0%95%EC%A7%84%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/강진군-폐차장.html (바뀜: 2026-12-16 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EA%B1%B0%EC%A0%9C%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/거제시-폐차장.html (바뀜: 2026-12-16 본문 바뀜(구·시군))
+
+## 2026-12-18 네이버
+
+- https://pyecha119.com/gu/%EB%8B%B9%EC%A7%84%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/당진시-폐차장.html (바뀜: 2026-12-18 사례가 새로 붙음(당진시))
+- https://pyecha119.com/guide/%EC%B0%A8%EB%A0%B9%EC%B4%88%EA%B3%BC-%ED%8F%90%EC%B0%A8.html — guide/차령초과-폐차.html (바뀜: 2026-12-18 본문 바뀜(안내))
+- https://pyecha119.com/gu/%EA%B1%B0%EC%B0%BD%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/거창군-폐차장.html (바뀜: 2026-12-18 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B2%BD%EB%82%A8-%EA%B3%A0%EC%84%B1%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/경남-고성군-폐차장.html (바뀜: 2026-12-18 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B2%BD%EC%82%B0%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/경산시-폐차장.html (바뀜: 2026-12-18 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B2%BD%EC%A3%BC%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/경주시-폐차장.html (바뀜: 2026-12-18 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B3%84%EB%A3%A1%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/계룡시-폐차장.html (바뀜: 2026-12-18 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B3%84%EC%96%91%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/계양구-폐차장.html (바뀜: 2026-12-18 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B3%A0%EB%A0%B9%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/고령군-폐차장.html (바뀜: 2026-12-18 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B3%A0%EC%B0%BD%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/고창군-폐차장.html (바뀜: 2026-12-18 본문 바뀜(구·시군))

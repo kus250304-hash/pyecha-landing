@@ -1,5 +1,5 @@
 {
- "갱신": "2026-12-17",
+ "갱신": "2026-12-18",
  "지역": {
   "gyeongbuk-pohang-namgu": [
    {
@@ -2298,6 +2298,166 @@
     "게시판목록주소": "https://bucheon.go.kr/site/program/gosi/list?menuid=148002003001",
     "확인일": "2026-12-17"
    }
+  ],
+  "gyeongnam-geoje": [
+   {
+    "종류": "A",
+    "날짜": "2026-12-17",
+    "제목": "무단방치 자동차 자진처리안내문 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-17~2027-01-04",
+    "낸부서": "거제시 민원과",
+    "글주소": "http://eminwon.geoje.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01,02,03,04,05,06&not_ancmt_mgt_no=71821",
+    "게시판목록주소": "http://eminwon.geoje.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?not_ancmt_se_code=01,02,03,04,05,06",
+    "확인일": "2026-12-18"
+   },
+   {
+    "종류": "A",
+    "날짜": "2026-12-03",
+    "제목": "무단방치 자동차 강제처리(폐차) 및 이해관계인 권리행사 공고",
+    "기간또는대수": "공고기간 2026-12-03~2027-01-03",
+    "낸부서": "거제시 민원과",
+    "글주소": "http://eminwon.geoje.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01,02,03,04,05,06&not_ancmt_mgt_no=71507",
+    "게시판목록주소": "http://eminwon.geoje.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?not_ancmt_se_code=01,02,03,04,05,06",
+    "확인일": "2026-12-18"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-18",
+    "제목": "자동차 상속이전등록 안내 공시송달 공고(2026년 9월 사망자 수신자료)",
+    "기간또는대수": "공고기간 2026-12-18~2027-01-04",
+    "낸부서": "거제시 민원과",
+    "글주소": "http://eminwon.geoje.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01,02,03,04,05,06&not_ancmt_mgt_no=71872",
+    "게시판목록주소": "http://eminwon.geoje.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?not_ancmt_se_code=01,02,03,04,05,06",
+    "확인일": "2026-12-18"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-07",
+    "제목": "「자동차관리법」에 의한 운행정지명령 등록 공고",
+    "기간또는대수": "공고기간 2026-12-07~2026-12-28",
+    "낸부서": "거제시 민원과",
+    "글주소": "http://eminwon.geoje.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01,02,03,04,05,06&not_ancmt_mgt_no=71533",
+    "게시판목록주소": "http://eminwon.geoje.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?not_ancmt_se_code=01,02,03,04,05,06",
+    "확인일": "2026-12-18"
+   }
+  ],
+  "chungnam-boryeong": [
+   {
+    "종류": "D",
+    "날짜": "2026-12-04",
+    "제목": "자동차검사 장기 미이행차량 운행정지 명령 공고",
+    "기간또는대수": "공고기간 2026-12-04~2026-12-21",
+    "낸부서": "보령시 열린민원과",
+    "글주소": "https://eminwon.brcn.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01,02,03,04,05,06&not_ancmt_mgt_no=58007",
+    "게시판목록주소": "https://eminwon.brcn.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?not_ancmt_se_code=01,02,03,04,05,06",
+    "확인일": "2026-12-18"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-03",
+    "제목": "11월 자동차종합검사 및 검사과태료 고지서 등 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-03~2026-12-18",
+    "낸부서": "보령시 열린민원과",
+    "글주소": "https://eminwon.brcn.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&homepage_pbs_yn=Y&subCheck=Y&not_ancmt_se_code=01,02,03,04,05,06&not_ancmt_mgt_no=57967",
+    "게시판목록주소": "https://eminwon.brcn.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?not_ancmt_se_code=01,02,03,04,05,06",
+    "확인일": "2026-12-18"
+   }
+  ],
+  "seoul-yangcheon": [
+   {
+    "종류": "D",
+    "날짜": "2026-12-10",
+    "제목": "자동차정기(종합)검사 명령서 반송분 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-10~2026-12-24",
+    "낸부서": "양천구 교통과",
+    "글주소": "https://www.yangcheon.go.kr/site/yangcheon/ex/seol/seolContentDeailView.do?not_ancmt_mgt_no=48901",
+    "게시판목록주소": "https://www.yangcheon.go.kr/site/yangcheon/ex/seol/seolCollectList.do",
+    "확인일": "2026-12-18"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-03",
+    "제목": "자동차관리법 위반 과태료 독촉고지서 반송내역 공시송달",
+    "기간또는대수": "공고기간 2026-12-03~2026-12-18",
+    "낸부서": "양천구 교통과",
+    "글주소": "https://www.yangcheon.go.kr/site/yangcheon/ex/seol/seolContentDeailView.do?not_ancmt_mgt_no=48844",
+    "게시판목록주소": "https://www.yangcheon.go.kr/site/yangcheon/ex/seol/seolCollectList.do",
+    "확인일": "2026-12-18"
+   }
+  ],
+  "gyeonggi-anseong": [
+   {
+    "종류": "A",
+    "날짜": "2026-12-15",
+    "제목": "무단방치 차량 자진처리 사전예고 안내 및 강제 처리 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-15~2026-12-30",
+    "낸부서": "안성시 교통정책과",
+    "글주소": "https://www.anseong.go.kr/portal/saeol/gosiView.do?notAncmtMgtNo=75688&mId=0501040000",
+    "게시판목록주소": "https://www.anseong.go.kr/portal/saeol/gosiList.do?mId=0501040000",
+    "확인일": "2026-12-18"
+   },
+   {
+    "종류": "C",
+    "날짜": "2026-02-26",
+    "제목": "2026년 안성시 노후 자동차 조기폐차 보조사업 공고(1차)",
+    "기간또는대수": "신청기간 2026-02-27~2026-03-27",
+    "낸부서": "안성시 환경과",
+    "글주소": "https://www.anseong.go.kr/portal/saeol/gosiView.do?notAncmtMgtNo=71158&mId=0501040000",
+    "게시판목록주소": "https://www.anseong.go.kr/portal/saeol/gosiList.do?mId=0501040000",
+    "확인일": "2026-12-18"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-16",
+    "제목": "자동차 의무보험 과태료부과처분 반송분 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-16~2026-12-31",
+    "낸부서": "안성시 교통정책과",
+    "글주소": "https://www.anseong.go.kr/portal/saeol/gosiView.do?notAncmtMgtNo=75693&mId=0501040000",
+    "게시판목록주소": "https://www.anseong.go.kr/portal/saeol/gosiList.do?mId=0501040000",
+    "확인일": "2026-12-18"
+   }
+  ],
+  "seoul-jongno": [
+   {
+    "종류": "D",
+    "날짜": "2026-12-15",
+    "제목": "자동차관리법 위반 과태료부과 사전통지서 반송분 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-16~2026-12-30",
+    "낸부서": "종로구 교통행정과",
+    "글주소": "https://www.jongno.go.kr/portal/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000271&menuNo=1756&menuId=1756&nttId=259091",
+    "게시판목록주소": "https://www.jongno.go.kr/portal/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000271&menuId=1756&menuNo=1756",
+    "확인일": "2026-12-18"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-14",
+    "제목": "자동차(이륜차) 의무보험 미가입 과태료 사전통지서(신고분) 반송분 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-14~2026-12-28",
+    "낸부서": "종로구 교통행정과",
+    "글주소": "https://www.jongno.go.kr/portal/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000271&menuNo=1756&menuId=1756&nttId=259079",
+    "게시판목록주소": "https://www.jongno.go.kr/portal/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000271&menuId=1756&menuNo=1756",
+    "확인일": "2026-12-18"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-10",
+    "제목": "장기미반환차량 공매입찰 공고",
+    "기간또는대수": "공고기간 2026-12-10~2026-12-24",
+    "낸부서": "종로구 주차관리과",
+    "글주소": "https://www.jongno.go.kr/portal/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000271&menuNo=1756&menuId=1756&nttId=259064",
+    "게시판목록주소": "https://www.jongno.go.kr/portal/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000271&menuId=1756&menuNo=1756",
+    "확인일": "2026-12-18"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-04",
+    "제목": "완전출국 외국인 명의 차량 운행정지 명령 공고",
+    "기간또는대수": "공고기간 2026-12-04~2026-12-18",
+    "낸부서": "종로구 교통행정과",
+    "글주소": "https://www.jongno.go.kr/portal/bbs/selectBoardArticle.do?bbsId=BBSMSTR_000000000271&menuNo=1756&menuId=1756&nttId=259044",
+    "게시판목록주소": "https://www.jongno.go.kr/portal/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000271&menuId=1756&menuNo=1756",
+    "확인일": "2026-12-18"
+   }
   ]
  },
  "게시판": {
@@ -2988,6 +3148,78 @@
     "검색주소": "https://bucheon.go.kr/site/program/gosi/list?menuid=148002003001&ancmt_se_code=&searchselect=ancmt_sj&searchword={검색어}",
     "본날": "2026-12-17"
    }
+  ],
+  "gyeongnam-geoje": [
+   {
+    "이름": "거제시 고시공고(새올 전자민원 게시판, 거제시 누리집은 이 환경에서 접속 끊김)",
+    "주소": "http://eminwon.geoje.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?not_ancmt_se_code=01,02,03,04,05,06",
+    "검색주소": "",
+    "본날": "2026-12-18"
+   }
+  ],
+  "chungnam-boryeong": [
+   {
+    "이름": "보령시 고시공고(새올 전자민원 게시판, 보령시 누리집은 이 환경에서 접속 끊김)",
+    "주소": "https://eminwon.brcn.go.kr/emwp/jsp/ofr/OfrNotAncmtLSub.jsp?not_ancmt_se_code=01,02,03,04,05,06",
+    "검색주소": "",
+    "본날": "2026-12-18"
+   }
+  ],
+  "seoul-yangcheon": [
+   {
+    "이름": "양천구 고시/공고",
+    "주소": "https://www.yangcheon.go.kr/site/yangcheon/ex/seol/seolCollectList.do",
+    "검색주소": "",
+    "본날": "2026-12-18"
+   }
+  ],
+  "chungnam-nonsan": [
+   {
+    "이름": "논산시 공고/고시",
+    "주소": "https://www.nonsan.go.kr/kor/html/sub03/03010201.html",
+    "검색주소": "",
+    "본날": "2026-12-18"
+   }
+  ],
+  "gyeonggi-anseong": [
+   {
+    "이름": "안성시 고시/공고",
+    "주소": "https://www.anseong.go.kr/portal/saeol/gosiList.do?mId=0501040000",
+    "검색주소": "https://www.anseong.go.kr/portal/saeol/gosiList.do?mId=0501040000&searchType=not_ancmt_sj&searchTxt={검색어}",
+    "본날": "2026-12-18"
+   }
+  ],
+  "seoul-jongno": [
+   {
+    "이름": "종로구 고시공고",
+    "주소": "https://www.jongno.go.kr/portal/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000271&menuId=1756&menuNo=1756",
+    "검색주소": "https://www.jongno.go.kr/portal/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000271&menuNo=1756&menuId=1756&searchCnd=0&searchWrd={검색어}",
+    "본날": "2026-12-18"
+   }
+  ],
+  "gyeonggi-yangju": [
+   {
+    "이름": "양주시 고시공고",
+    "주소": "https://www.yangju.go.kr/www/selectEminwonList.do?key=4075",
+    "검색주소": "",
+    "본날": "2026-12-18"
+   }
+  ],
+  "gangwon-sokcho": [
+   {
+    "이름": "속초시 고시/공고",
+    "주소": "https://www.sokcho.go.kr/sc/portal/sokchonews/notification",
+    "검색주소": "",
+    "본날": "2026-12-18"
+   }
+  ],
+  "gyeongnam-changwon-masanhoewon": [
+   {
+    "이름": "창원시 고시공고(구청·차량등록사업소 공고 포함)",
+    "주소": "https://www.changwon.go.kr/cwportal/10310/10438/10439.web",
+    "검색주소": "",
+    "본날": "2026-12-18"
+   }
   ]
  },
  "못 찾음": {
@@ -3330,6 +3562,46 @@
   "gyeonggi-ansan-danwon": {
    "확인일": "2026-12-17",
    "내용": "안산시·단원구 누리집 글 페이지를 열지 못함(접속 끊김·503, 목록 글 링크가 자바스크립트). 목록 제목만 본 단서: 2026-12-10 단원구 무단방치자동차 자진처리명령 공시송달 공고, 2026-11-24 방치 자동차 강제처리(폐차) 이해관계인 권리행사 통보(가로정비과) — 글을 열지 못해 넣지 않음"
+  },
+  "chungnam-boryeong": {
+   "확인일": "2026-12-18",
+   "내용": "새올 고시공고 제목 검색(POST): '무단방치'·'강제처리' 2025~ 0건(2014년 것뿐) / '영치'·'운행제한' 0건 / '조기폐차' 2017년 1건뿐, '배출가스' 2019년 것뿐 / '5등급'·'방치' 검색은 접속 끊김으로 못 봄. 12-16 공동소유자(상속인) 자동차 말소 신청 공시송달 공고(58130)는 글을 못 열어 넣지 않음"
+  },
+  "gyeongnam-geoje": {
+   "확인일": "2026-12-18",
+   "내용": "새올 고시공고 제목 검색: B '영치' 0건 / C '조기폐차'·'5등급'·'운행제한' 0건(조기폐차는 다른 게시판일 수 있음, 거제시 누리집 www.geoje.go.kr 은 접속 끊김으로 못 봄). 이륜차 방치 공고(11-25·12-01)는 이륜차만이라 뺌. 12-14 공동소유자 말소등록(폐차) 신청 사실 공고(71753)는 글을 못 열어 넣지 않음"
+  },
+  "seoul-yangcheon": {
+   "확인일": "2026-12-18",
+   "내용": "양천구 고시/공고 게시판은 게재기간 중인 글(약 445건)만 보임. 제목 검색 '방치'(자전거만)·'영치'·'5등급'·'조기폐차'·'운행제한'·'의무보험' 0건 → A·B·C 없음. 서울시 누리집은 안 봄"
+  },
+  "chungnam-nonsan": {
+   "확인일": "2026-12-18",
+   "내용": "글 자체는 찾아 열어 봤으나 게시판이 .go.kr 이 아님(논산시 누리집 공고/고시 칸이 iframe 으로 eminwon.nonsan21.net 새올 게시판을 띄움) → 규칙상 넣지 않음. 연 글: A 2026-12-17 '방치자동차 강제처리 공고 및 이해관계인 권리행사 통보 및 공고' 교통과 공고기간 2026-12-17~2027-01-12(관리번호 53698, 같은 제목 12-10·11-25 재공고 있음) / D 2026-12-04 '멸실인정 자동차 말소등록예고 공시송달 공고' 민원과 공고기간 2026-12-04~2026-12-28(53563) / D 2026-12-07 '자동차 검사관련 검사안내, 검사명령 등 9월, 10월, 11월 반송분 공시 송달' 교통과(53572). 목록만 본 것: A 12-16·12-07 무단방치 자동차 자진처리명령서 송달불능 공시송달(교통과). '영치' 0건, '조기폐차' 2021년 것이 마지막. eminwon.nonsan21.net 을 OFFICIAL_HOSTS 에 넣을지 정하면 이 줄들을 옮길 수 있음"
+  },
+  "gyeongbuk-chilgok": {
+   "확인일": "2026-12-18",
+   "내용": "www.chilgok.go.kr 은 웹 방화벽이 막음(WebFetch '요청 차단' 화면, curl 접속 끊김), eminwon.chilgok.go.kr 도 접속 끊김. 웹 검색에도 칠곡군 공고 글이 안 잡힘 → 못 찾음. 한국 안 PC 에서 다시 볼 곳"
+  },
+  "gyeonggi-anseong": {
+   "확인일": "2026-12-18",
+   "내용": "B: 제목 '영치' 검색 0건. C 는 최신 2026-11-27 '노후경유차 조기폐차 지원사업 마감 공고'(제2026-3159호) 등 목록에서 보았으나 글 번호를 못 찾아 열어 본 1차 공고만 적음. 목록 글 링크가 '#'(자바스크립트)이라 글 번호를 번호 짐작으로 찾음, 사이트가 자주 503"
+  },
+  "seoul-jongno": {
+   "확인일": "2026-12-18",
+   "내용": "A·B·C: 종로구 고시공고 제목 검색 '방치'·'영치'·'번호판'·'5등급'·'조기폐차'·'배출가스'·'저공해' 0건(이 게시판은 공고기간 안의 글만 보임). 서울시 게시판은 보지 않음"
+  },
+  "gyeonggi-yangju": {
+   "확인일": "2026-12-18",
+   "내용": "양주시청 누리집(www·eminwon)이 이 환경에서 계속 503·연결 끊김으로 열리지 않아 글을 하나도 열지 못함. 검색 결과로 고시공고 목록·상세 주소 꼴(selectEminwonView.do?key=4075&not_ancmt_mgt_no=…)만 확인, 무단방치 담당은 차량관리과"
+  },
+  "gangwon-sokcho": {
+   "확인일": "2026-12-18",
+   "내용": "속초시청 누리집이 이 환경에서 계속 503 으로 열리지 않아 글을 하나도 열지 못함. 검색 결과에 2026-09-30 '자동차 의무보험 지연(미)가입 우편 반송분 공시송달 공고'가 목록에 보였다는 요약만 있음(열지 못해 적지 않음)"
+  },
+  "gyeongnam-changwon-masanhoewon": {
+   "확인일": "2026-12-18",
+   "내용": "창원시 고시공고(12만 건)는 열렸으나 제목 검색이 GET 주소로 되지 않고(여러 매개변수 시험, 결과 그대로) 자주 503 이라 자동차 공고를 찾지 못함. 검색 결과에 '무단방치 자동차 직권 말소등록 알림 반송분 공고'(마산차량등록과 공고 제2026-95호, 2026-07-15)가 목록에 있다는 요약만 봄(글 번호 몰라 열지 못함). 마산회원구청 별도 게시판은 못 봄"
   }
  }
 }
