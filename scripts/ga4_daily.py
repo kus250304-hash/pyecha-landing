@@ -69,6 +69,13 @@ WEEK = "월화수목금토일"
 PAGE_TOP = 20
 LANDING_TOP = 50
 FETCH_DAYS = 3  # --since 가 없을 때 받는 날 수(어제 포함, 2026-11-13)
+# 폼 전송 중복 빼기(2026-12-18 병한님 "두 번 세어지는 것 해결"): GA4 에 폼 전송(quote_submit)이 한 번 보낼 때 두 번 들어온 날이 많다
+# (11/19~12/16 하루·한 페이지 30칸 가운데 18칸이 2번 — 페이지 스크립트는 성공 뒤 한 번만 보내므로 받는 쪽에서 겹친 것으로 봄, 원인은 못 밝힘).
+# 그래서 이벤트 수 대신 "폼 전송이 있었던 방문(세션) 수"로 센다 — 같은 방문에서 겹쳐 잡힌 것도, 같은 손님이 두 번 보낸 것도 한 번.
+# 이벤트 수 원래 값은 totals 의 quote_submit_raw·pages 의 quote_submit_raw(다를 때만)에 남긴다. 날마다 "quote_dedup" 에 어떻게 셌는지 적는다:
+#   "sessions" = 세션 수로 셈, "sessions+raw" = 세션 수가 0 이거나 이벤트 수보다 커서 믿을 수 없는 칸은 이벤트 수 그대로, "raw" = 세션 수 조회가 안 돼 이벤트 수 그대로.
+DEDUP_FROM = "2026-11-02"   # 폼 전송을 재기 시작한 날. 이 날부터 "quote_dedup" 표시가 없는 옛 날짜는 다음 실행 때 한 번 다시 받는다
+DEDUP_BACKFILL_DAYS = 120
 NAVER_MOBILE = "m.search.naver.com / referral"
 NAVER_MOBILE_ALERT = 8  # 7일 평균이 이 아래면 ⚠
 SOURCE_TOP = 15
@@ -133,6 +140,64 @@ def landing_path(v: str) -> str:
     return unquote((v or "").split("?", 1)[0].split("#", 1)[0]) or "(not set)"
 
 
+def quote_sessions(token: str, pid: str, span: list) -> tuple[Counter, Counter]:
+    """폼 전송(quote_submit)이 있었던 세션 수. ({(날짜, 유입 묶음): n}, {(날짜, 페이지): n})."""
+    by_src: Counter = Counter()
+    by_page: Counter = Counter()
+    only = event_filter(["quote_submit"])
+    for dt, src, _ev, n in run_report(token, pid, {"dateRanges": span, "metrics": [{"name": "sessions"}],
+                                                   "dimensions": [{"name": "date"}, {"name": "sessionSource"}, {"name": "eventName"}],
+                                                   "dimensionFilter": only}):
+        by_src[(iso(dt), bucket(src))] += int(n)
+    for dt, path, _ev, n in run_report(token, pid, {"dateRanges": span, "metrics": [{"name": "sessions"}],
+                                                    "dimensions": [{"name": "date"}, {"name": "pagePath"}, {"name": "eventName"}],
+                                                    "dimensionFilter": only}):
+        by_page[(iso(dt), unquote(path))] += int(n)
+    return by_src, by_page
+
+
+def dedup_value(raw: int, sess: int) -> tuple[int, bool]:
+    """(쓸 값, 세션 수를 믿었나). 세션 수는 1 이상이고 이벤트 수를 넘지 않을 때만 믿는다."""
+    if raw <= 0:
+        return 0, True
+    return (sess, True) if 0 < sess <= raw else (raw, False)
+
+
+def apply_quote_dedup(days: dict, pages: dict, by_src: Counter | None, by_page: Counter | None) -> str:
+    """days·pages 의 quote_submit 을 세션 수로 바꾸고 한 줄 설명을 돌려준다. by_src 가 None 이면(조회 실패) 이벤트 수 그대로 두고 표시만 한다."""
+    raw_sum = new_sum = odd = 0
+    for k, day in days.items():
+        raw = day["totals"]["quote_submit"]
+        raw_sum += raw
+        if by_src is None:
+            day["quote_dedup"] = "raw"
+            new_sum += raw
+            continue
+        total, trusted = 0, True
+        for b in BUCKETS:
+            v, ok = dedup_value(day["events"][b]["quote_submit"], by_src.get((k, b), 0))
+            day["events"][b]["quote_submit"] = v
+            total += v
+            trusted = trusted and ok
+        day["totals"]["quote_submit_raw"] = raw
+        day["totals"]["quote_submit"] = total
+        for path, c in pages[k].items():
+            if c["quote_submit"] <= 0:
+                continue
+            v, ok = dedup_value(c["quote_submit"], (by_page or Counter()).get((k, path), 0))
+            if v != c["quote_submit"]:
+                c["quote_submit_raw"] = c["quote_submit"]
+                c["quote_submit"] = v
+            trusted = trusted and ok
+        day["quote_dedup"] = "sessions" if trusted else "sessions+raw"
+        odd += 0 if trusted else 1
+        new_sum += total
+    if by_src is None:
+        return f"폼 전송 중복 빼기: 세션 수 조회가 안 돼 이벤트 수 그대로({raw_sum}) — 다음 실행 때 다시 보지 않음(표시 raw)"
+    return (f"폼 전송 중복 빼기: 이벤트 수 {raw_sum} → 폼 전송이 있었던 방문 {new_sum}"
+            + (f" (믿을 수 없는 칸이 있어 이벤트 수를 그대로 쓴 날 {odd}일)" if odd else ""))
+
+
 def fetch_landing(token: str, pid: str, span: list) -> list[list[str]]:
     """(다) 날짜 × 들어온 페이지 × 소스 세션. landingPage 가 안 되면 landingPagePlusQueryString."""
     for dim in ("landingPage", "landingPagePlusQueryString"):
@@ -179,6 +244,16 @@ def fetch(token: str, pid: str, start: str, end: str, meta: dict | None = None) 
                                                    "dimensionFilter": event_filter(["quote_submit", "call_click"])}):
         if iso(dt) in days:
             pages[iso(dt)][unquote(path)][ev] += int(n)
+    # (마) 폼 전송 중복 빼기(2026-12-18). 이 조회가 안 돼도(HTTP 400 = 이 조합을 못 받음) 위에서 받은 것은 그대로 쓴다
+    try:
+        by_src, by_page = quote_sessions(token, pid, span)
+    except urllib.error.HTTPError as e:
+        if e.code != 400:
+            raise
+        by_src = by_page = None
+    note = apply_quote_dedup(days, pages, by_src, by_page)
+    if meta is not None:
+        meta["quote_dedup_note"] = note
     # (다) 들어온 페이지(2026-11-13)
     landing: dict[str, Counter] = defaultdict(Counter)
     for dt, path, src, n in fetch_landing(token, pid, span):
@@ -189,7 +264,8 @@ def fetch(token: str, pid: str, start: str, end: str, meta: dict | None = None) 
                           for (p, b), n in sorted(landing[k].items(), key=lambda x: (-x[1], x[0]))[:LANDING_TOP]]
         day["sources"] = [{"source": s, "sessions": n} for s, n in raw_src[k].most_common(SOURCE_TOP)]
         ranked = sorted(pages[k].items(), key=lambda x: (-x[1]["quote_submit"], -x[1]["call_click"], x[0]))[:PAGE_TOP]
-        day["pages"] = [{"page": p, "quote_submit": c["quote_submit"], "call_click": c["call_click"]} for p, c in ranked]
+        day["pages"] = [{"page": p, "quote_submit": c["quote_submit"], "call_click": c["call_click"],
+                         **({"quote_submit_raw": c["quote_submit_raw"]} if c.get("quote_submit_raw") else {})} for p, c in ranked]
     return days
 
 
@@ -335,6 +411,8 @@ def write_doc(data: dict) -> None:
              "칸의 숫자는 **방문 세션 수**이고 괄호 안은 그 세션의 **폼 전송(quote_submit) 수**입니다. "
              "네이버·구글·유튜브·직접(주소 직접 입력·앱·즐겨찾기 등) 밖은 기타(다음·카카오·인스타그램·다른 사이트 등).",
              "GA4 는 광고 차단·추적 거부 손님을 못 세므로 실제보다 적게 나옵니다(추세용). 폼 문의 실제 건수는 아침 보고 \"폼 문의\" 칸.",
+             "폼 전송은 2026-12-18부터 **폼 전송이 있었던 방문 수**로 셉니다 — GA4 에 한 번 보낸 폼이 두 번 들어온 날이 많아서입니다"
+             "(이벤트 수 원래 값은 `data/ga4_daily.json` 의 `quote_submit_raw`, 날마다 `quote_dedup` 표시가 없으면 아직 옛 방식 숫자).",
              f"마지막 갱신: {data.get('updated') or '-'}", ""]
     if not days:
         lines += ["(아직 자료 없음 — docs/ga4-setup.md 의 1회 작업 뒤 생깁니다)", ""]
@@ -489,6 +567,13 @@ def main() -> None:
         git("pull", "--rebase", "--autostash", "origin", "main")
     end = (kst_today() - timedelta(days=1)).isoformat()
     start = args.since or (date.fromisoformat(end) - timedelta(days=FETCH_DAYS - 1)).isoformat()
+    backfill_note = ""
+    if not args.since:  # 폼 전송 중복 빼기(2026-12-18): 표시가 없는 옛 날짜는 한 번만 다시 받는다(받고 나면 날마다 "quote_dedup" 표시가 생김)
+        floor = max(DEDUP_FROM, (date.fromisoformat(end) - timedelta(days=DEDUP_BACKFILL_DAYS - 1)).isoformat())
+        lacking = sorted(k for k, d in load()["days"].items() if floor <= k < start and "quote_dedup" not in d)
+        if lacking:
+            start = lacking[0]
+            backfill_note = f"폼 전송 중복 빼기: 표시 없는 옛 날짜 {len(lacking)}일을 {day_name(start)}부터 한 번 다시 받음"
     if start > end:
         print(f"받을 날짜 없음({start} > {end})")
         return
@@ -523,9 +608,13 @@ def main() -> None:
     t = Counter()
     for d in days.values():
         t.update(d["totals"])
-    summary = f"{start}~{end} sessions {t['sessions']}, quote_submit {t['quote_submit']}"
+    raw = f" (raw {t['quote_submit_raw']})" if t.get("quote_submit_raw", t["quote_submit"]) != t["quote_submit"] else ""
+    summary = f"{start}~{end} sessions {t['sessions']}, quote_submit {t['quote_submit']}{raw}"
     print(f"성공: {day_name(start)}~{day_name(end)} {len(days)}일 · 세션 {t['sessions']} · 폼 전송 {t['quote_submit']}"
           f" · 전화 클릭 {t['call_click']} · 문자 클릭 {t['sms_click']}")
+    for line in (backfill_note, meta.get("quote_dedup_note", "")):
+        if line:
+            print(line)
     print(blog_note)
     report(kst_today())
     # 반응 온 동 페이지 목록(2026-11-05, scripts/proof_blocks.py): 그 동 페이지에 시·군의 최근 진행한 차·후기 칸을 보인다
