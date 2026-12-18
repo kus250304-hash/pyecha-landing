@@ -28,7 +28,7 @@ ALLOWED_PREFIXES = (
     "rss.xml",  # 네이버 RSS 제출용(2026-10-22, scripts/sitemap_lib.write_rss)  # 나눈 사이트맵·본문 해시 기록(2026-10-20, scripts/sitemap_lib.py)
     "gu/", "data/gu.json",  # 구 페이지(2026-09-29 추가)
     "guide/",  # 공통 안내 페이지(2026-10-01 추가). 맨 아래 지역 링크가 바뀌면 다시 렌더링된다
-    "qna/", "data/qna.json",  # 폐차 질문 사전(2026-12-15, scripts/qna.py — 매일 루틴에는 아직 연결 안 함)
+    "qna/", "data/qna.json",  # 폐차 질문 사전(2026-12-15, scripts/qna.py — 2026-12-18부터 매일 루틴 3-0c 가 통과 쪽을 하루 2쪽까지 내놓음)
     "data/gu_held.json",  # 보류한 구 (2026-10-01 추가, 매일 같은 구를 다시 뽑지 않게)
     "si/", "data/si.json", "data/si_held.json",  # 시·도 페이지(2026-10-02 추가)
     "data/shorts_matches.json",  # 쇼츠↔사례 짝 목록(2026-10-16 추가, scripts/shorts.py match)

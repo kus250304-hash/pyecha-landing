@@ -262,8 +262,9 @@
    ],
    "checked": "2026-12-16",
    "added": "2026-12-15",
-   "status": "통과",
-   "review": "2026-12-16 따로 검사 반영(docs/changelog.md)"
+   "status": "공개",
+   "review": "2026-12-16 따로 검사 반영(docs/changelog.md)",
+   "published": "2026-12-18"
   },
   {
    "slug": "차-있는-곳에-사람이-없어도-돼요",
@@ -322,8 +323,9 @@
    ],
    "checked": "2026-12-16",
    "added": "2026-12-16",
-   "status": "통과",
-   "review": "2026-12-16 따로 검사 반영(docs/changelog.md)"
+   "status": "공개",
+   "review": "2026-12-16 따로 검사 반영(docs/changelog.md)",
+   "published": "2026-12-18"
   },
   {
    "slug": "차-안에-짐-다-비워야-해요",
