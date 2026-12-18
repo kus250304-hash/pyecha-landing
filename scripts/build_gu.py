@@ -57,11 +57,24 @@ CAPITAL_SIDOS = {"서울특별시", "경기도", "인천광역시"}
 METRO_SIDOS = {"부산광역시", "대구광역시", "대전광역시", "울산광역시"}
 
 
+# 동 3장을 채울 수 없는 곳(2026-12-18 병한님 "1" = 빠진 구 메우기): 있는 동 페이지만으로 구 페이지를 만든다.
+#   부산 연제구 = 법정동이 2개뿐(연산동·거제동). 화성 효행구·연천·양평·가평 = 남은 곳이 면(面, 동 페이지를 만들지 않음)이거나
+#   사람이 거의 살지 않는 동. 강화·옹진 = 광역시의 군인데 인천이 수도권이라 3장에 걸려 있던 곳(다른 광역시의 군처럼 0장).
+#   값은 그 곳에 필요한 동 페이지 수. 0 이 아닌 값은 "지방 시·군" 판단(min_dong_pages == 0)을 바꾸지 않는다.
+MIN_DONG_EXCEPTIONS = {
+    ("부산광역시", "연제구"): 2, ("경기도", "화성시 효행구"): 2, ("경기도", "연천군"): 2,
+    ("경기도", "양평군"): 1, ("경기도", "가평군"): 1,
+    ("인천광역시", "강화군"): 0, ("인천광역시", "옹진군"): 0,
+}
+
+
 def min_dong_pages(sido: str, sigungu: str) -> int:
     """구·시군 페이지에 필요한 동 페이지 수(2026-10-15 병한님 결정): 수도권(서울·경기·인천)과 광역시 자치구는 3개,
     그 밖의 지방 시·군(광역시의 군, 지방 시의 일반구, 세종·제주 포함)은 0개. 동 목록 칸은 있는 만큼만 보여 주고
-    없으면 "동별 안내 준비 중" 한 줄(render_all)."""
+    없으면 "동별 안내 준비 중" 한 줄(render_all). 3장을 채울 수 없는 곳은 MIN_DONG_EXCEPTIONS(2026-12-18)."""
     from pick_next_regions import GWANGJU_GU
+    if (sido, sigungu) in MIN_DONG_EXCEPTIONS:
+        return MIN_DONG_EXCEPTIONS[(sido, sigungu)]
     if sido in CAPITAL_SIDOS:
         return MIN_DONG_PAGES
     is_metro = sido in METRO_SIDOS or (sido == "전남광주통합특별시" and sigungu in GWANGJU_GU)

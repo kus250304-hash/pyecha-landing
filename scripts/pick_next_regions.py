@@ -9,7 +9,14 @@ data/legal_dong_list.csv 에서 아직 페이지가 없는 동을 골라 오늘 
 채워져 있고 landmark_name/landmark_desc/service_intro/faqs/meta 는 비어 있다. 이 빈 칸을
 채운 뒤 scripts/import_batch.py 로 넘긴다. 오늘 파일이 이미 있으면 새로 만들지 않는다.
 
-선택 규칙 (2026-10-20 병한님 결정, docs/roadmap.md 13절 — generation_config.json 의 dong_rule 이 "inquiry_rural" 일 때.
+선택 규칙 (2026-12-18 병한님 "1" = 빠진 구 메우기, docs/current-rules.md — generation_config.json 의 dong_rule 이 "gu_gap" 일 때.
+지금 쓰는 규칙이며 아래 모든 규칙보다 우선한다. 개수는 daily_count(3)가 상한)
+  구 페이지가 아직 없는 시·군·구 가운데 구 페이지 조건(build_gu.min_dong_pages = 수도권·광역시 자치구는 동 페이지 3장)을
+  못 채운 곳만 고른다. 그 조건을 채울 때까지만, 사람이 많이 사는 법정동부터(data/population_dong.json, 없으면 그 자리에서 받고
+  못 받으면 CSV 순서). 1장만 모자란 곳 → 인구 많은 구 순으로 한 곳씩 다 채우고 다음 곳으로 간다.
+  사람이 GU_GAP_MIN_PEOPLE 명보다 적은 동은 고르지 않는다. 후보가 모자라 조건을 못 채우는 곳은 고르지 않고 한 줄로 알린다.
+  다 채우면 그날부터 동을 만들지 않는다(동 0장으로 돌아감). 구 페이지가 이미 있는 곳의 동은 고르지 않는다.
+옛 선택 규칙 (2026-10-20 병한님 결정, docs/roadmap.md 13절 — generation_config.json 의 dong_rule 이 "inquiry_rural" 일 때.
 아래 "- 우선순위" 이하 옛 규칙보다 우선하며, 개수는 daily_count(3)가 상한이자 기본)
   ① docs/index-requests.md "문의가 온 페이지" 칸에 있는 시·군(일반구면 같은 시의 모든 구)의 동 중 동 페이지가 없는 법정동을
      인구 많은 순으로(scripts/population_stats.py 법정동별 인구, data/population_dong.json → 없으면 그 자리에서 받음,
@@ -155,6 +162,77 @@ def pick_small(candidates: list[dict], regions: list[dict], slots: int, limit: i
     return picked
 
 
+GU_GAP_MIN_PEOPLE = 1000  # 빠진 구 메우기에서 이보다 사람이 적은 동(산업단지·산지 등)은 고르지 않는다
+
+
+def gu_gap_targets(candidates: list[dict], regions: list[dict]) -> tuple[list[tuple], list[str], list[str]]:
+    """빠진 구 메우기 대상. ([(모자란 수, 구 인구, (시도, 시군구), 사람 많은 순 후보 동)], 후보가 모자란 곳, 동별 인구를 못 받은 곳)."""
+    from build_gu import min_dong_pages
+    from build_site import GU_DATA, load_json
+    done = {(g["sido"], g["sigungu"]) for g in load_json(GU_DATA, default=[])}
+    done |= {(g["sido"], g["sigungu"]) for g in load_json(ROOT / "data" / "gu_held.json", default=[])}
+    have: dict[tuple[str, str], int] = {}
+    for r in regions:
+        have[(r["sido"], r["sigungu"])] = have.get((r["sido"], r["sigungu"]), 0) + 1
+    by_key: dict[tuple[str, str], list[dict]] = {}
+    for c in candidates:
+        by_key.setdefault((c["시도"], c["시군구"]), []).append(c)
+    cache = population_stats.dong_load()
+    targets, stuck, no_pop = [], [], []
+    for key in sorted(set(by_key) | set(have)):
+        need = min_dong_pages(*key) - have.get(key, 0)
+        if key in done or need <= 0:
+            continue
+        cs = by_key.get(key, [])
+        name = " ".join(x for x in key if x)
+        code5 = next((c["법정동코드"][:5] for c in cs), None)
+        try:
+            pop = population_stats.dong_populations(*key, code5, cache) if code5 else {}
+        except Exception:  # noqa: BLE001 — 인구를 못 받아도 고르기는 이어 간다(CSV 순서)
+            pop = None
+        if pop is None:
+            no_pop.append(name)
+            pop = {}
+
+        def people(c: dict, pop: dict = pop) -> int | None:
+            ns = [pop.get(d) for d in (c.get("_parts") or [c["읍면동"]])]
+            return None if all(n is None for n in ns) else sum(n or 0 for n in ns)
+        if pop:  # 인구를 아는 곳만 거른다(모르는 동은 사람이 거의 없는 곳일 수 있어 맨 뒤로)
+            cs = [c for c in cs if people(c) is None or people(c) >= GU_GAP_MIN_PEOPLE]
+        cs = sorted(cs, key=lambda c: (people(c) is None, -(people(c) or 0)))
+        if len(cs) < need:
+            stuck.append(f"{name}(동 페이지 {have.get(key, 0)}장, 남은 후보 {len(cs)}곳)")
+            continue
+        targets.append((need, sum(n for n in pop.values() if isinstance(n, int)), key, cs))
+    targets.sort(key=lambda t: (t[0], -t[1], t[2]))  # 1장만 모자란 곳 → 인구 많은 구
+    return targets, stuck, no_pop
+
+
+def pick_gu_gap(candidates: list[dict], regions: list[dict], count: int) -> list[dict]:
+    """2026-12-18 규칙(병한님 "1"): 구 페이지가 없는 곳의 동 페이지를 구 페이지 조건까지만 채운다. 다 채웠으면 빈 목록."""
+    targets, stuck, no_pop = gu_gap_targets(candidates, regions)
+    picked: list[dict] = []
+    for need, _, _, cs in targets:
+        if len(picked) >= count:
+            break
+        picked += cs[:min(need, count - len(picked))]
+    names: dict[str, int] = {}
+    for c in picked:
+        nm = " ".join(x for x in (c["시도"], c["시군구"]) if x)
+        names[nm] = names.get(nm, 0) + 1
+    left = sum(t[0] for t in targets) - len(picked)
+    print(f"빠진 구 메우기 {len(picked)}개 (구 페이지가 없는 곳 {len(targets)}곳, 오늘 뒤 남는 동 {left}장): "
+          + (", ".join(f"{k} {n}" for k, n in names.items()) or "채울 동 없음")
+          + " — 사람 많은 동부터(data/population_dong.json)")
+    if no_pop:
+        print(f"  동별 인구를 못 받아 CSV 순서로 고른 곳: {', '.join(no_pop)} (보고에 알릴 것)")
+    if stuck:
+        print(f"  후보 동이 모자라 구 페이지 조건을 못 채우는 곳: {', '.join(stuck)} (보고에 알릴 것 — build_gu.MIN_DONG_EXCEPTIONS 를 볼 곳)")
+    if not picked:
+        print("오늘 만들 동 없음: 빠진 구 메우기가 끝났거나 채울 동이 없어 동 페이지를 만들지 않습니다(2026-12-18 규칙)")
+    return picked
+
+
 def pick_inquiry_rural(candidates: list[dict], regions: list[dict], count: int) -> list[dict]:
     """2026-10-20 규칙: ① 문의 온 시·군의 동(인구 많은 순) ② 점수표 지방 시·군 중 동 페이지 0~2장. 둘 다 없으면 빈 목록."""
     import pick_index_requests as pir
@@ -251,6 +329,8 @@ def pick(regions: list[dict], count: int, include_myeon: bool, small_count: int 
 
     csv_pos = {r["법정동코드"]: i for i, r in enumerate(rows)}
     candidates.sort(key=lambda c: csv_pos[c["법정동코드"]])
+    if rule == "gu_gap":
+        return pick_gu_gap(candidates, regions, count)
     if rule == "inquiry_rural":
         return pick_inquiry_rural(candidates, regions, count)
     basis, counts, meta = vehicle_stats.load()
@@ -343,7 +423,7 @@ def main() -> None:
                   int(cfg.get("small_si_gun_daily_count", 0)), int(cfg.get("gu_line_b_max_population", 300000)), rule)
     used_slugs = {r["slug"] for r in regions}
     if not picked:
-        if rule == "inquiry_rural":
+        if rule in ("gu_gap", "inquiry_rural"):
             print("배치 파일을 만들지 않음 → 동 단계(5~7번)를 건너뛰고 구 페이지 단계로")
         else:
             print("선택 가능한 동이 없습니다 (전체 완료됨)")
