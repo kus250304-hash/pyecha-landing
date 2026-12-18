@@ -1,0 +1,38 @@
+[
+ {
+  "code": "2817710300",
+  "slug": "incheon-michuhol-hakik",
+  "items": [
+   {
+    "name": "인천지방법원",
+    "evidence": "인천광역시 미추홀구 소성로163번길 17 (학익동), 대법원 법원 위치 안내",
+    "url": "https://www.scourt.go.kr/region/location/RegionLocationListAction.work?from=number",
+    "grade": "summary_with_address"
+   }
+  ]
+ },
+ {
+  "code": "1230011200",
+  "slug": "gwangju-bukgu-munheung",
+  "items": [
+   {
+    "name": "문화근린공원",
+    "evidence": "전남광주통합특별시 북구 대천로 86 (문흥동), 북구청 공원녹지과 관리",
+    "url": "https://info.koreacharts.com/tour/4067928/contents.html",
+    "grade": "summary_with_address"
+   }
+  ]
+ },
+ {
+  "code": "3020012000",
+  "slug": "daejeon-yuseong-jijok",
+  "items": [
+   {
+    "name": "노은역",
+    "evidence": "대전광역시 유성구 노은로 지하161(지족동), 노은역 문서 소재지 칸을 열어 확인",
+    "url": "https://itwiki.kr/w/%EB%85%B8%EC%9D%80%EC%97%AD",
+    "grade": "opened"
+   }
+  ]
+ }
+]

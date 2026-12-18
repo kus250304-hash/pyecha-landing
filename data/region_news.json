@@ -1,5 +1,5 @@
 {
- "갱신": "2026-12-18",
+ "갱신": "2026-12-19",
  "지역": {
   "gyeongbuk-pohang-namgu": [
    {
@@ -2458,6 +2458,314 @@
     "게시판목록주소": "https://www.jongno.go.kr/portal/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000271&menuId=1756&menuNo=1756",
     "확인일": "2026-12-18"
    }
+  ],
+  "chungbuk-cheongju-cheongwon": [
+   {
+    "종류": "A",
+    "날짜": "2026-12-18",
+    "제목": "무단방치 자동차 강제처리(폐차) 직권말소등록 통지 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-18~2027-01-01",
+    "낸부서": "청주시 차량등록사업소",
+    "글주소": "https://www.cheongju.go.kr/www/selectEminwonNoticeView.do?key=281&nowDongGn=&notAncmtSeCd=&notAncmtMgtNo=163307",
+    "게시판목록주소": "https://www.cheongju.go.kr/www/selectEminwonNoticeList.do?key=281",
+    "확인일": "2026-12-19"
+   }
+  ],
+  "jeonnam-gwangyang": [
+   {
+    "종류": "A",
+    "날짜": "2026-12-16",
+    "제목": "무단방치 차량 강제처리 처분사전통지서 반송분 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-16~2026-12-29, 대상 39명",
+    "낸부서": "광양시 교통과",
+    "글주소": "https://gwangyang.go.kr/saeol/gosi.es?mid=a10909020000&act=view&type_code=02,04&seq=63132",
+    "게시판목록주소": "https://gwangyang.go.kr/saeol/gosi.es?mid=a10909020000&type_code=02,04",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-04",
+    "제목": "2026년 11월 자동차 의무보험 미가입 가입촉구, 사전통지, 부과, 독촉 우편물 반송분 공시",
+    "기간또는대수": "공고기간 2026-12-04~2026-12-18",
+    "낸부서": "광양시 교통과",
+    "글주소": "https://gwangyang.go.kr/saeol/gosi.es?mid=a10909020000&act=view&type_code=02,04&seq=62956",
+    "게시판목록주소": "https://gwangyang.go.kr/saeol/gosi.es?mid=a10909020000&type_code=02,04",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-02",
+    "제목": "자동차 및 이륜자동차검사 명령서 등 우편물 반송분 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-02~2026-12-21",
+    "낸부서": "광양시 교통과",
+    "글주소": "https://gwangyang.go.kr/saeol/gosi.es?mid=a10909020000&act=view&type_code=02,04&seq=62936",
+    "게시판목록주소": "https://gwangyang.go.kr/saeol/gosi.es?mid=a10909020000&type_code=02,04",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "C",
+    "날짜": "2026-10-22",
+    "제목": "2026년 노후 경유차 조기폐차 지원사업 대상자 선정 결과 공고(3차)",
+    "기간또는대수": "선정 9대",
+    "낸부서": "광양시 환경과",
+    "글주소": "https://gwangyang.go.kr/saeol/gosi.es?mid=a10909020000&act=view&type_code=02,04&seq=62435",
+    "게시판목록주소": "https://gwangyang.go.kr/saeol/gosi.es?mid=a10909020000&type_code=02,04",
+    "확인일": "2026-12-19"
+   }
+  ],
+  "chungbuk-jecheon": [
+   {
+    "종류": "A",
+    "날짜": "2026-11-25",
+    "제목": "무단방치차량 강제처리 및 이해관계인 권리행사 공고",
+    "기간또는대수": "공고기간 2026-11-24~2026-12-18, 대상 4대",
+    "낸부서": "제천시 교통과",
+    "글주소": "https://www.jecheon.go.kr/www/selectBbsNttView.do?key=5233&bbsNo=18&nttNo=406825",
+    "게시판목록주소": "https://www.jecheon.go.kr/www/selectBbsNttList.do?bbsNo=18&key=5233",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "C",
+    "날짜": "2026-07-29",
+    "제목": "2026년 노후경유차 조기폐차 보급사업 변경공고",
+    "기간또는대수": "신청기간 2026-08-05~2026-11-30",
+    "낸부서": "제천시 자연환경과",
+    "글주소": "https://www.jecheon.go.kr/www/selectBbsNttView.do?key=5233&bbsNo=18&nttNo=402110",
+    "게시판목록주소": "https://www.jecheon.go.kr/www/selectBbsNttList.do?bbsNo=18&key=5233",
+    "확인일": "2026-12-19"
+   }
+  ],
+  "gyeonggi-suwon-yeongtong": [
+   {
+    "종류": "D",
+    "날짜": "2026-12-11",
+    "제목": "법규위반 견인 미 반환차량 강제처리(폐차) 공고 및 이해관계인 권리행사 통보",
+    "기간또는대수": "공고기간 2026-12-11~2026-12-31",
+    "낸부서": "수원시 도로교통관리사업소 자동차관리과",
+    "글주소": "https://www.suwon.go.kr/web/saeallOfr/BD_ofrView.do?notAncmtMgtNo=159385",
+    "게시판목록주소": "https://www.suwon.go.kr/web/saeallOfr/BD_ofrList.do",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "A",
+    "날짜": "2026-12-10",
+    "제목": "무단방치차량 강제처리(폐차) 공고 및 이해관계인 권리행사 통보",
+    "기간또는대수": "공고기간 2026-12-10~2026-12-30",
+    "낸부서": "수원시 도로교통관리사업소 자동차관리과",
+    "글주소": "https://www.suwon.go.kr/web/saeallOfr/BD_ofrView.do?notAncmtMgtNo=159342",
+    "게시판목록주소": "https://www.suwon.go.kr/web/saeallOfr/BD_ofrList.do",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-02",
+    "제목": "자동차 정기(종합)검사 장기미수검 자동차 운행정지명령 공고",
+    "기간또는대수": "공고기간 2026-12-02~2026-12-23, 대상 40대",
+    "낸부서": "수원시 도로교통관리사업소 자동차관리과",
+    "글주소": "https://www.suwon.go.kr/web/saeallOfr/BD_ofrView.do?notAncmtMgtNo=158886",
+    "게시판목록주소": "https://www.suwon.go.kr/web/saeallOfr/BD_ofrList.do",
+    "확인일": "2026-12-19"
+   }
+  ],
+  "gyeonggi-gwangmyeong": [
+   {
+    "종류": "D",
+    "날짜": "2026-12-08",
+    "제목": "직권말소등록 알림 공시송달공고",
+    "기간또는대수": "",
+    "낸부서": "광명시 차량관리과",
+    "글주소": "https://www.gm.go.kr/pt/user/nftcBbs/BD_selectNftcBbsDetail.do?q_nftcBbsCode=1001&q_nftcBbsMgtno=69259",
+    "게시판목록주소": "https://www.gm.go.kr/pt/user/nftcBbs/BD_selectNftcBbsList.do",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "B",
+    "날짜": "2026-12-02",
+    "제목": "자동차번호판 영치예고 안내문 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-02~2026-12-18",
+    "낸부서": "광명시 세정과",
+    "글주소": "https://www.gm.go.kr/pt/user/nftcBbs/BD_selectNftcBbsDetail.do?q_nftcBbsCode=1001&q_nftcBbsMgtno=69162",
+    "게시판목록주소": "https://www.gm.go.kr/pt/user/nftcBbs/BD_selectNftcBbsList.do",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "C",
+    "날짜": "2026-10-08",
+    "제목": "2026년 노후경유차 조기폐차 지원사업 3차 변경 공고",
+    "기간또는대수": "사업기간 2026-09-21~2026-10-18",
+    "낸부서": "광명시 환경관리과",
+    "글주소": "https://www.gm.go.kr/pt/user/nftcBbs/BD_selectNftcBbsDetail.do?q_nftcBbsCode=1001&q_nftcBbsMgtno=68377",
+    "게시판목록주소": "https://www.gm.go.kr/pt/user/nftcBbs/BD_selectNftcBbsList.do",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "A",
+    "날짜": "2026-09-01",
+    "제목": "방치자동차 강제처리(폐차) 및 이해관계인 권리행사 공고",
+    "기간또는대수": "공고기간 2026-09-01~2026-09-30",
+    "낸부서": "광명시 차량관리과",
+    "글주소": "https://www.gm.go.kr/pt/user/nftcBbs/BD_selectNftcBbsDetail.do?q_nftcBbsCode=1001&q_nftcBbsMgtno=67943",
+    "게시판목록주소": "https://www.gm.go.kr/pt/user/nftcBbs/BD_selectNftcBbsList.do",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-08",
+    "제목": "자동차 검사 장기 미수검에 따른 운행정지 예고 및 명령서 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-08~2026-12-23",
+    "낸부서": "광명시 차량관리과",
+    "글주소": "https://www.gm.go.kr/pt/user/nftcBbs/BD_selectNftcBbsDetail.do?q_nftcBbsCode=1001&q_nftcBbsMgtno=69267",
+    "게시판목록주소": "https://www.gm.go.kr/pt/user/nftcBbs/BD_selectNftcBbsList.do",
+    "확인일": "2026-12-19"
+   }
+  ],
+  "seoul-dongdaemun": [
+   {
+    "종류": "A",
+    "날짜": "2026-11-27",
+    "제목": "방치자동차 『자동차 처리 명령서』 우편반송 공시송달 공고",
+    "기간또는대수": "공고기간 2026-11-27~2026-12-11, 대상 10대",
+    "낸부서": "동대문구 교통행정과",
+    "글주소": "https://www.ddm.go.kr/www/selectEminwonWebView.do?key=3291&searchNotAncmtSeCode=01,02,04,05,06,07&notAncmtMgtNo=23043",
+    "게시판목록주소": "https://www.ddm.go.kr/www/selectEminwonWebList.do?key=3291&searchNotAncmtSeCode=01,02,04,05,06,07",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "B",
+    "날짜": "2026-10-19",
+    "제목": "장기 미반환 영치번호판 폐기 안내문 반송분 공시송달",
+    "기간또는대수": "공고기간 2026-10-19~2026-11-02",
+    "낸부서": "동대문구 세무과",
+    "글주소": "https://www.ddm.go.kr/www/selectEminwonWebView.do?key=3291&searchNotAncmtSeCode=01,02,04,05,06,07&notAncmtMgtNo=22774",
+    "게시판목록주소": "https://www.ddm.go.kr/www/selectEminwonWebList.do?key=3291&searchNotAncmtSeCode=01,02,04,05,06,07",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-07",
+    "제목": "자동차 종합(정기)검사 명령 장기 미이행 차량 운행정지 명령서 반송분 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-07~2026-12-21, 대상 1대",
+    "낸부서": "동대문구 교통행정과",
+    "글주소": "https://www.ddm.go.kr/www/selectEminwonWebView.do?key=3291&searchNotAncmtSeCode=01,02,04,05,06,07&notAncmtMgtNo=23102",
+    "게시판목록주소": "https://www.ddm.go.kr/www/selectEminwonWebList.do?key=3291&searchNotAncmtSeCode=01,02,04,05,06,07",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-11-26",
+    "제목": "2026.9월 1~3회분 자동차의무보험 가입명령서 반송분 공시송달",
+    "기간또는대수": "공고기간 2026-11-26~2026-12-11",
+    "낸부서": "동대문구 교통행정과",
+    "글주소": "https://www.ddm.go.kr/www/selectEminwonWebView.do?key=3291&searchNotAncmtSeCode=01,02,04,05,06,07&notAncmtMgtNo=23038",
+    "게시판목록주소": "https://www.ddm.go.kr/www/selectEminwonWebList.do?key=3291&searchNotAncmtSeCode=01,02,04,05,06,07",
+    "확인일": "2026-12-19"
+   }
+  ],
+  "gyeongnam-sacheon": [
+   {
+    "종류": "A",
+    "날짜": "2026-11-03",
+    "제목": "무단방치 자동차 강제처리(폐차) 및 이해관계인 권리행사 공고",
+    "기간또는대수": "공고기간 2026-11-05~2026-11-20, 대상 9대",
+    "낸부서": "사천시 교통행정과",
+    "글주소": "https://www.sacheon.go.kr/news/00009/00014.web?gcode=2017&idx=2110056&amode=view",
+    "게시판목록주소": "https://www.sacheon.go.kr/news/00009/00014.web",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "C",
+    "날짜": "2026-12-03",
+    "제목": "2026년 사천시 노후경유차 조기폐차 지원사업 대상자 선정 결과 공고(24차)",
+    "기간또는대수": "",
+    "낸부서": "사천시 환경보호과",
+    "글주소": "https://www.sacheon.go.kr/news/00009/00014.web?gcode=2017&idx=2111142&amode=view",
+    "게시판목록주소": "https://www.sacheon.go.kr/news/00009/00014.web",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-03",
+    "제목": "자동차 운행정지명령 공고",
+    "기간또는대수": "",
+    "낸부서": "사천시 교통행정과",
+    "글주소": "https://www.sacheon.go.kr/news/00009/00014.web?gcode=2017&idx=2111101&amode=view",
+    "게시판목록주소": "https://www.sacheon.go.kr/news/00009/00014.web",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-03-05",
+    "제목": "자동차 정기검사, 의무보험 안내 및 과태료 고지서, 압류통지서 반송분 공시송달 공고(2026년 2월)",
+    "기간또는대수": "",
+    "낸부서": "사천시 교통행정과",
+    "글주소": "https://www.sacheon.go.kr/news/00009/00014.web?gcode=2017&idx=2101348&amode=view",
+    "게시판목록주소": "https://www.sacheon.go.kr/news/00009/00014.web",
+    "확인일": "2026-12-19"
+   }
+  ],
+  "gyeongnam-tongyeong": [
+   {
+    "종류": "A",
+    "날짜": "2026-12-02",
+    "제목": "무단방치자동차 강제처리(폐차) 공고의뢰 및 이해관계인 권리행사 통보",
+    "기간또는대수": "공고기간 2026-12-02~2027-01-01",
+    "낸부서": "통영시 교통과",
+    "글주소": "https://www.tongyeong.go.kr/00852/00853/00858.web?amode=view&not_ancmt_mgt_no=52153",
+    "게시판목록주소": "https://www.tongyeong.go.kr/00852/00853/00858.web",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "C",
+    "날짜": "2026-04-01",
+    "제목": "2026년 조기폐차 지원사업 공고(2차)",
+    "기간또는대수": "공고기간 2026-04-01~2026-12-31",
+    "낸부서": "통영시 환경과",
+    "글주소": "https://www.tongyeong.go.kr/00852/00853/00858.web?amode=view&not_ancmt_mgt_no=50038",
+    "게시판목록주소": "https://www.tongyeong.go.kr/00852/00853/00858.web",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-18",
+    "제목": "상속이전 등록안내 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-18~2027-01-01",
+    "낸부서": "통영시 교통과",
+    "글주소": "https://www.tongyeong.go.kr/00852/00853/00858.web?amode=view&not_ancmt_mgt_no=52375",
+    "게시판목록주소": "https://www.tongyeong.go.kr/00852/00853/00858.web",
+    "확인일": "2026-12-19"
+   }
+  ],
+  "gyeongnam-milyang": [
+   {
+    "종류": "A",
+    "날짜": "2026-12-01",
+    "제목": "무단방치자동차 자진처리명령서 공시송달 공고",
+    "기간또는대수": "공고기간 2026-12-01~2026-12-16, 대상 13대",
+    "낸부서": "밀양시 교통행정과",
+    "글주소": "https://www.miryang.go.kr/web/eMiryangMinwonView.do?mnNo=20903000000&nmmIdx=61708",
+    "게시판목록주소": "https://www.miryang.go.kr/web/index.do?mnNo=20903000000",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "C",
+    "날짜": "2026-06-15",
+    "제목": "2026년 노후경유차 및 건설기계 조기폐차 지원사업 2차 공고",
+    "기간또는대수": "접수기간 2026-06-22~2026-07-10",
+    "낸부서": "밀양시 환경관리과",
+    "글주소": "https://www.miryang.go.kr/web/eMiryangMinwonView.do?mnNo=20903000000&nmmIdx=59879",
+    "게시판목록주소": "https://www.miryang.go.kr/web/index.do?mnNo=20903000000",
+    "확인일": "2026-12-19"
+   },
+   {
+    "종류": "D",
+    "날짜": "2026-12-16",
+    "제목": "자동차 정기검사 명령 미이행 운행정지 예고문 우편 반송분 공시송달(11월분)",
+    "기간또는대수": "공고기간 2026-12-16~2026-12-30",
+    "낸부서": "밀양시 교통행정과",
+    "글주소": "https://www.miryang.go.kr/web/eMiryangMinwonView.do?mnNo=20903000000&nmmIdx=62019",
+    "게시판목록주소": "https://www.miryang.go.kr/web/index.do?mnNo=20903000000",
+    "확인일": "2026-12-19"
+   }
   ]
  },
  "게시판": {
@@ -3220,6 +3528,78 @@
     "검색주소": "",
     "본날": "2026-12-18"
    }
+  ],
+  "chungbuk-cheongju-cheongwon": [
+   {
+    "이름": "청주시 고시공고",
+    "주소": "https://www.cheongju.go.kr/www/selectEminwonNoticeList.do?key=281",
+    "검색주소": "https://www.cheongju.go.kr/www/selectEminwonNoticeList.do?key=281&searchCnd=all&searchKrwd={검색어}&pageIndex=1",
+    "본날": "2026-12-19"
+   }
+  ],
+  "jeonnam-gwangyang": [
+   {
+    "이름": "광양시 고시/공고(공고)",
+    "주소": "https://gwangyang.go.kr/saeol/gosi.es?mid=a10909020000&type_code=02,04",
+    "검색주소": "https://gwangyang.go.kr/saeol/gosi.es?mid=a10909020000&act=list&type_code=02,04&keyField=T&keyWord={검색어}",
+    "본날": "2026-12-19"
+   }
+  ],
+  "chungbuk-jecheon": [
+   {
+    "이름": "제천시 고시공고",
+    "주소": "https://www.jecheon.go.kr/www/selectBbsNttList.do?bbsNo=18&key=5233",
+    "검색주소": "https://www.jecheon.go.kr/www/selectBbsNttList.do?bbsNo=18&key=5233&searchCnd=SJ&searchKrwd={검색어}&pageIndex=1",
+    "본날": "2026-12-19"
+   }
+  ],
+  "gyeonggi-suwon-yeongtong": [
+   {
+    "이름": "수원시 공고/고시/입법예고",
+    "주소": "https://www.suwon.go.kr/web/saeallOfr/BD_ofrList.do",
+    "검색주소": "https://www.suwon.go.kr/web/saeallOfr/BD_ofrList.do?q_searchKey=SJ&q_searchVal={검색어}&q_rowPerPage=40",
+    "본날": "2026-12-19"
+   }
+  ],
+  "gyeonggi-gwangmyeong": [
+   {
+    "이름": "광명시 고시공고",
+    "주소": "https://www.gm.go.kr/pt/user/nftcBbs/BD_selectNftcBbsList.do",
+    "검색주소": "https://www.gm.go.kr/pt/user/nftcBbs/BD_selectNftcBbsList.do?q_nftcBbsCode=1001&q_searchKeyTy=1001&q_searchVal={검색어}&q_rowPerPage=50",
+    "본날": "2026-12-19"
+   }
+  ],
+  "seoul-dongdaemun": [
+   {
+    "이름": "동대문구 고시공고",
+    "주소": "https://www.ddm.go.kr/www/selectEminwonWebList.do?key=3291&searchNotAncmtSeCode=01,02,04,05,06,07",
+    "검색주소": "https://www.ddm.go.kr/www/selectEminwonWebList.do?key=3291&searchNotAncmtSeCode=01,02,04,05,06,07&searchCnd=notAncmtSj&searchKrwd={검색어}",
+    "본날": "2026-12-19"
+   }
+  ],
+  "gyeongnam-sacheon": [
+   {
+    "이름": "사천시 공고/고시/시험",
+    "주소": "https://www.sacheon.go.kr/news/00009/00014.web",
+    "검색주소": "https://www.sacheon.go.kr/news/00009/00014.web?stype=title&sstring={검색어}",
+    "본날": "2026-12-19"
+   }
+  ],
+  "gyeongnam-tongyeong": [
+   {
+    "이름": "통영시 고시/공고",
+    "주소": "https://www.tongyeong.go.kr/00852/00853/00858.web",
+    "검색주소": "https://www.tongyeong.go.kr/00852/00853/00858.web?stype=title&sstring={검색어}",
+    "본날": "2026-12-19"
+   }
+  ],
+  "gyeongnam-milyang": [
+   {
+    "이름": "밀양시 고시공고",
+    "주소": "https://www.miryang.go.kr/web/index.do?mnNo=20903000000",
+    "검색주소": "https://www.miryang.go.kr/web/eMiryangMinwonList.do?mnNo=20903000000&searchCondition=0&searchKeyword={검색어}",
+    "본날": "2026-12-19"
+   }
   ]
  },
  "못 찾음": {
@@ -3602,6 +3982,10 @@
   "gyeongnam-changwon-masanhoewon": {
    "확인일": "2026-12-18",
    "내용": "창원시 고시공고(12만 건)는 열렸으나 제목 검색이 GET 주소로 되지 않고(여러 매개변수 시험, 결과 그대로) 자주 503 이라 자동차 공고를 찾지 못함. 검색 결과에 '무단방치 자동차 직권 말소등록 알림 반송분 공고'(마산차량등록과 공고 제2026-95호, 2026-07-15)가 목록에 있다는 요약만 봄(글 번호 몰라 열지 못함). 마산회원구청 별도 게시판은 못 봄"
+  },
+  "gyeonggi-guri": {
+   "확인일": "2026-12-19",
+   "내용": "구리시 누리집(guri.go.kr)이 웹 방화벽으로 막혀 공고를 열지 못함(열기 막힘). 웹 검색에서도 방치차·영치·조기폐차 공고 원문은 안 나옴"
   }
  }
 }
