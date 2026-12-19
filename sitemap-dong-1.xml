@@ -61,8 +61,12 @@
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
+    <loc>https://pyecha119.com/pages/seoul-yongsan-ichon.html</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
     <loc>https://pyecha119.com/pages/seoul-yongsan-itaewon.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://pyecha119.com/pages/seoul-yongsan-hannam.html</loc>
@@ -275,6 +279,10 @@
   <url>
     <loc>https://pyecha119.com/pages/seoul-dongjak-noryangjin.html</loc>
     <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://pyecha119.com/pages/seoul-dongjak-sangdo.html</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://pyecha119.com/pages/seoul-dongjak-sadang.html</loc>
@@ -542,7 +550,11 @@
   </url>
   <url>
     <loc>https://pyecha119.com/pages/gwangju-gwangsan-suwan.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://pyecha119.com/pages/gwangju-gwangsan-singa.html</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://pyecha119.com/pages/jeonnam-damyang-damyang.html</loc>
@@ -1706,14 +1718,6 @@
   </url>
   <url>
     <loc>https://pyecha119.com/pages/gyeonggi-ansan-sangnok-i.html</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-  <url>
-    <loc>https://pyecha119.com/pages/gyeonggi-ansan-sangnok-sa.html</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-  <url>
-    <loc>https://pyecha119.com/pages/gyeonggi-ansan-danwon-gojan.html</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>

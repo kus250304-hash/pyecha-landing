@@ -1886,3 +1886,16 @@
 - https://pyecha119.com/gu/%EA%B3%84%EC%96%91%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/계양구-폐차장.html (바뀜: 2026-12-18 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EA%B3%A0%EB%A0%B9%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/고령군-폐차장.html (바뀜: 2026-12-18 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EA%B3%A0%EC%B0%BD%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/고창군-폐차장.html (바뀜: 2026-12-18 본문 바뀜(구·시군))
+
+## 2026-12-20 네이버
+
+- https://pyecha119.com/gu/%EB%85%BC%EC%82%B0%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/논산시-폐차장.html (반응: 최근 7일 전화 1)
+- https://pyecha119.com/gu/%EC%88%98%EC%9B%90%EC%8B%9C-%EA%B6%8C%EC%84%A0%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/수원시-권선구-폐차장.html (반응: 최근 7일 폼 1)
+- https://pyecha119.com/gu/%EA%B0%80%ED%8F%89%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/가평군-폐차장.html (바뀜: 2026-12-19 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B0%95%ED%99%94%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/강화군-폐차장.html (바뀜: 2026-12-19 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B2%80%EB%8B%A8%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/검단구-폐차장.html (바뀜: 2026-12-19 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B3%A0%EC%96%91%EC%8B%9C-%EB%8D%95%EC%96%91%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/고양시-덕양구-폐차장.html (바뀜: 2026-12-19 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B3%A0%EC%96%91%EC%8B%9C-%EC%9D%BC%EC%82%B0%EB%8F%99%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/고양시-일산동구-폐차장.html (바뀜: 2026-12-19 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B3%A0%EC%96%91%EC%8B%9C-%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/고양시-일산서구-폐차장.html (바뀜: 2026-12-19 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B3%B5%EC%A3%BC%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/공주시-폐차장.html (바뀜: 2026-12-19 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B4%91%EB%AA%85%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/광명시-폐차장.html (바뀜: 2026-12-19 본문 바뀜(구·시군))

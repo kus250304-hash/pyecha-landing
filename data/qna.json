@@ -493,8 +493,9 @@
    "merged": [],
    "checked": "2026-12-16",
    "added": "2026-12-16",
-   "status": "통과",
-   "review": "2026-12-16 따로 검사 반영(docs/changelog.md)"
+   "status": "공개",
+   "review": "2026-12-16 따로 검사 반영(docs/changelog.md)",
+   "published": "2026-12-20"
   },
   {
    "slug": "정식으로-처리되는-거-맞죠",
@@ -548,8 +549,9 @@
    "merged": [],
    "checked": "2026-12-16",
    "added": "2026-12-15",
-   "status": "통과",
-   "review": "2026-12-16 따로 검사 반영(docs/changelog.md)"
+   "status": "공개",
+   "review": "2026-12-16 따로 검사 반영(docs/changelog.md)",
+   "published": "2026-12-20"
   },
   {
    "slug": "공영주차장-위치-알려-드리는-법",

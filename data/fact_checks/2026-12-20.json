@@ -1,0 +1,44 @@
+[
+ {
+  "code": "1159010200",
+  "slug": "seoul-dongjak-sangdo",
+  "items": [
+   {
+    "name": "숭실대학교",
+    "evidence": "서울특별시 동작구 상도로 369 (상도동), 채용 공고·위키 문서 주소",
+    "url": "https://www.itwiki.kr/w/%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90",
+    "grade": "summary_with_address"
+   },
+   {
+    "name": "상도로",
+    "evidence": "숭실대학교 주소 서울특별시 동작구 상도로 369 (상도동) — 상도로가 상도동을 지남",
+    "url": "https://www.itwiki.kr/w/%EC%88%AD%EC%8B%A4%EB%8C%80%ED%95%99%EA%B5%90",
+    "grade": "summary_with_address"
+   }
+  ]
+ },
+ {
+  "code": "1117012900",
+  "slug": "seoul-yongsan-ichon",
+  "items": [
+   {
+    "name": "이촌한강공원",
+    "evidence": "서울시 용산구 이촌로72길 62 (이촌동 302-17), 서울시 한강사업본부 공원 안내",
+    "url": "https://hangang.seoul.go.kr/www/contents/660.do?mid=438",
+    "grade": "summary_with_address"
+   }
+  ]
+ },
+ {
+  "code": "1233011900",
+  "slug": "gwangju-gwangsan-singa",
+  "items": [
+   {
+    "name": "풍영초등학교",
+    "evidence": "광주광역시 광산구 신가동 1021-2 (수등로258번길 53), 건축물대장 정보",
+    "url": "https://knowingasset.com/app/land/building/2920011900110210002",
+    "grade": "summary_with_address"
+   }
+  ]
+ }
+]
