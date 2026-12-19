@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-12-18T12:24+09:00",
+ "updated": "2026-12-19T12:26+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -1739,36 +1739,67 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 5,
+     "quote_submit": 3,
      "call_click": 1,
-     "sms_click": 2
+     "sms_click": 2,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 20,
-    "quote_submit": 5,
+    "quote_submit": 3,
     "call_click": 1,
-    "sms_click": 2
+    "sms_click": 2,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 5
    },
    "sources": [
     {
@@ -1787,18 +1818,20 @@
    "pages": [
     {
      "page": "/gu/순천시-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
-    },
-    {
-     "page": "/pages/gyeonggi-uijeongbu-jangam.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/gu/춘천시-폐차장.html",
      "quote_submit": 1,
      "call_click": 0
+    },
+    {
+     "page": "/pages/gyeonggi-uijeongbu-jangam.html",
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/pages/gyeonggi-goyang-ilsanseo-ilsan.html",
@@ -1903,6 +1936,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -1940,36 +1974,67 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 6,
+     "quote_submit": 4,
      "call_click": 2,
-     "sms_click": 1
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 1,
      "call_click": 0,
-     "sms_click": 1
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 1,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 29,
-    "quote_submit": 7,
+    "quote_submit": 5,
     "call_click": 3,
-    "sms_click": 2
+    "sms_click": 2,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 7
    },
    "sources": [
     {
@@ -1995,24 +2060,26 @@
    ],
    "pages": [
     {
-     "page": "/gu/강릉시-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
-    },
-    {
-     "page": "/gu/정선군-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
-    },
-    {
      "page": "/",
      "quote_submit": 1,
      "call_click": 0
     },
     {
+     "page": "/gu/강릉시-폐차장.html",
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
+    },
+    {
      "page": "/gu/영천시-폐차장.html",
      "quote_submit": 1,
      "call_click": 0
+    },
+    {
+     "page": "/gu/정선군-폐차장.html",
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/pages/gangwon-chuncheon-hyoja.html",
@@ -2162,6 +2229,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 1,
@@ -2199,36 +2267,67 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 2,
+     "quote_submit": 1,
      "call_click": 0,
-     "sms_click": 1
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 21,
-    "quote_submit": 2,
+    "quote_submit": 1,
     "call_click": 0,
-    "sms_click": 1
+    "sms_click": 1,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 2
    },
    "sources": [
     {
@@ -2247,8 +2346,9 @@
    "pages": [
     {
      "page": "/gu/문경시-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     }
    ],
    "landing": [
@@ -2338,6 +2438,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -2377,34 +2478,65 @@
     "네이버": {
      "quote_submit": 1,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 14,
     "quote_submit": 1,
     "call_click": 0,
-    "sms_click": 0
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 1
    },
    "sources": [
     {
@@ -2494,6 +2626,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -2533,34 +2666,65 @@
     "네이버": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 1
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 1,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 8,
     "quote_submit": 0,
     "call_click": 1,
-    "sms_click": 1
+    "sms_click": 1,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -2625,6 +2789,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -2664,34 +2829,65 @@
     "네이버": {
      "quote_submit": 0,
      "call_click": 2,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 25,
     "quote_submit": 0,
     "call_click": 2,
-    "sms_click": 0
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -2834,6 +3030,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 3,
@@ -2871,36 +3068,67 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 2,
+     "quote_submit": 1,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 19,
-    "quote_submit": 2,
+    "quote_submit": 1,
     "call_click": 0,
-    "sms_click": 0
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 2
    },
    "sources": [
     {
@@ -2923,8 +3151,9 @@
    "pages": [
     {
      "page": "/",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     }
    ],
    "landing": [
@@ -3014,6 +3243,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -3053,34 +3283,65 @@
     "네이버": {
      "quote_submit": 0,
      "call_click": 2,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 20,
     "quote_submit": 0,
     "call_click": 2,
-    "sms_click": 0
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -3180,6 +3441,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -3219,34 +3481,65 @@
     "네이버": {
      "quote_submit": 0,
      "call_click": 3,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 24,
     "quote_submit": 0,
     "call_click": 3,
-    "sms_click": 0
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -3381,6 +3674,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -3418,36 +3712,67 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 5,
+     "quote_submit": 3,
      "call_click": 0,
-     "sms_click": 3
+     "sms_click": 3,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 24,
-    "quote_submit": 5,
+    "quote_submit": 3,
     "call_click": 0,
-    "sms_click": 3
+    "sms_click": 3,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 5
    },
    "sources": [
     {
@@ -3470,13 +3795,15 @@
    "pages": [
     {
      "page": "/gu/양산시-폐차장.html",
-     "quote_submit": 3,
-     "call_click": 0
+     "quote_submit": 2,
+     "call_click": 0,
+     "quote_submit_raw": 3
     },
     {
      "page": "/gu/고양시-덕양구-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     }
    ],
    "landing": [
@@ -3581,6 +3908,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -3610,7 +3938,7 @@
   },
   "2026-11-12": {
    "sessions": {
-    "네이버": 0,
+    "네이버": 10,
     "구글": 0,
     "유튜브": 0,
     "직접": 0,
@@ -3618,40 +3946,143 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 0,
+     "quote_submit": 1,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
-    "sessions": 0,
-    "quote_submit": 0,
+    "sessions": 10,
+    "quote_submit": 1,
     "call_click": 0,
-    "sms_click": 0
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 2
    },
-   "sources": [],
-   "pages": [],
-   "landing": [],
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 5
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 4
+    },
+    {
+     "source": "blog.naver.com / referral",
+     "sessions": 1
+    }
+   ],
+   "pages": [
+    {
+     "page": "/gu/영종구-폐차장.html",
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
+    }
+   ],
+   "landing": [
+    {
+     "page": "/gu/경산시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/금천구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/아산시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/영종구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/평택시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/차령초과-폐차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/폐차-절차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/incheon-yeonsu-yeonsu.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/jeonbuk-iksan-jungang.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/jeonnam-mokpo-sanjeong.html",
+     "bucket": "네이버",
+     "sessions": 1
+    }
+   ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 1,
@@ -3689,36 +4120,67 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 3,
+     "quote_submit": 2,
      "call_click": 1,
-     "sms_click": 1
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 13,
-    "quote_submit": 3,
+    "quote_submit": 2,
     "call_click": 1,
-    "sms_click": 1
+    "sms_click": 1,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 3
    },
    "sources": [
     {
@@ -3732,14 +4194,15 @@
    ],
    "pages": [
     {
-     "page": "/guide/시동-안-걸리는-차.html",
-     "quote_submit": 2,
-     "call_click": 0
-    },
-    {
      "page": "/gu/안산시-상록구-폐차장.html",
      "quote_submit": 1,
      "call_click": 0
+    },
+    {
+     "page": "/guide/시동-안-걸리는-차.html",
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/pages/daejeon-daedeok-sintanjin.html",
@@ -3814,6 +4277,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -3851,36 +4315,67 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 4,
+     "quote_submit": 2,
      "call_click": 0,
-     "sms_click": 1
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 18,
-    "quote_submit": 4,
+    "quote_submit": 2,
     "call_click": 0,
-    "sms_click": 1
+    "sms_click": 1,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 4
    },
    "sources": [
     {
@@ -3899,13 +4394,15 @@
    "pages": [
     {
      "page": "/gu/구미시-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/gu/기장군-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     }
    ],
    "landing": [
@@ -3990,6 +4487,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 1,
@@ -4029,34 +4527,65 @@
     "네이버": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 11,
     "quote_submit": 0,
     "call_click": 0,
-    "sms_click": 0
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -4129,6 +4658,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 1,
@@ -4168,34 +4698,65 @@
     "네이버": {
      "quote_submit": 1,
      "call_click": 1,
-     "sms_click": 1
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 21,
     "quote_submit": 1,
     "call_click": 1,
-    "sms_click": 1
+    "sms_click": 1,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 1
    },
    "sources": [
     {
@@ -4320,6 +4881,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -4357,36 +4919,67 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 3,
+     "quote_submit": 2,
      "call_click": 1,
-     "sms_click": 2
+     "sms_click": 2,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 26,
-    "quote_submit": 3,
+    "quote_submit": 2,
     "call_click": 1,
-    "sms_click": 2
+    "sms_click": 2,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 3
    },
    "sources": [
     {
@@ -4412,14 +5005,15 @@
    ],
    "pages": [
     {
-     "page": "/gu/영천시-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
-    },
-    {
      "page": "/gu/강릉시-폐차장.html",
      "quote_submit": 1,
      "call_click": 0
+    },
+    {
+     "page": "/gu/영천시-폐차장.html",
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/guide/압류-있는-차-폐차.html",
@@ -4539,6 +5133,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 3,
@@ -4578,34 +5173,65 @@
     "네이버": {
      "quote_submit": 2,
      "call_click": 2,
-     "sms_click": 5
+     "sms_click": 5,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 19,
     "quote_submit": 2,
     "call_click": 2,
-    "sms_click": 5
+    "sms_click": 5,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 2
    },
    "sources": [
     {
@@ -4719,6 +5345,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -4758,34 +5385,65 @@
     "네이버": {
      "quote_submit": 0,
      "call_click": 3,
-     "sms_click": 1
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 17,
     "quote_submit": 0,
     "call_click": 3,
-    "sms_click": 1
+    "sms_click": 1,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -4885,6 +5543,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 1,
@@ -4922,36 +5581,67 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 2,
+     "quote_submit": 1,
      "call_click": 2,
-     "sms_click": 1
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 27,
-    "quote_submit": 2,
+    "quote_submit": 1,
     "call_click": 2,
-    "sms_click": 1
+    "sms_click": 1,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 2
    },
    "sources": [
     {
@@ -4970,8 +5660,9 @@
    "pages": [
     {
      "page": "/pages/gyeonggi-anyang-dongan-pyeongchon.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/gu/사상구-폐차장.html",
@@ -5111,6 +5802,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 1,
@@ -5150,34 +5842,65 @@
     "네이버": {
      "quote_submit": 0,
      "call_click": 2,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 15,
     "quote_submit": 0,
     "call_click": 2,
-    "sms_click": 0
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -5268,6 +5991,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -5307,34 +6031,65 @@
     "네이버": {
      "quote_submit": 1,
      "call_click": 1,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 17,
     "quote_submit": 1,
     "call_click": 1,
-    "sms_click": 0
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 1
    },
    "sources": [
     {
@@ -5434,6 +6189,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -5473,34 +6229,65 @@
     "네이버": {
      "quote_submit": 0,
      "call_click": 1,
-     "sms_click": 2
+     "sms_click": 2,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 24,
     "quote_submit": 0,
     "call_click": 1,
-    "sms_click": 2
+    "sms_click": 2,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -5638,6 +6425,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 1,
@@ -5677,34 +6465,65 @@
     "네이버": {
      "quote_submit": 0,
      "call_click": 3,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 24,
     "quote_submit": 0,
     "call_click": 3,
-    "sms_click": 0
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -5853,6 +6672,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -5892,34 +6712,65 @@
     "네이버": {
      "quote_submit": 1,
      "call_click": 3,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 31,
     "quote_submit": 1,
     "call_click": 3,
-    "sms_click": 0
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 1
    },
    "sources": [
     {
@@ -6094,6 +6945,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -6133,34 +6985,65 @@
     "네이버": {
      "quote_submit": 0,
      "call_click": 2,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 22,
     "quote_submit": 0,
     "call_click": 2,
-    "sms_click": 0
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -6299,6 +7182,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -6336,36 +7220,67 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 4,
+     "quote_submit": 2,
      "call_click": 5,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 1,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
-     "sms_click": 0
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
     "sessions": 25,
-    "quote_submit": 5,
+    "quote_submit": 3,
     "call_click": 5,
-    "sms_click": 0
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 5
    },
    "sources": [
     {
@@ -6383,19 +7298,21 @@
    ],
    "pages": [
     {
-     "page": "/gu/공주시-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
-    },
-    {
-     "page": "/gu/포항시-남구-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
-    },
-    {
      "page": "/gu/검단구-폐차장.html",
      "quote_submit": 1,
      "call_click": 0
+    },
+    {
+     "page": "/gu/공주시-폐차장.html",
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
+    },
+    {
+     "page": "/gu/포항시-남구-폐차장.html",
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/gu/양산시-폐차장.html",
@@ -6520,6 +7437,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -6561,35 +7479,50 @@
      "call_click": 0,
      "sms_click": 1,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "구글": {
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "유튜브": {
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "직접": {
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     },
     "기타": {
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
-     "thanks_sms_click": 0
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
     }
    },
    "totals": {
@@ -6598,7 +7531,11 @@
     "call_click": 0,
     "sms_click": 1,
     "estimate_sms_click": 0,
-    "thanks_sms_click": 0
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 1
    },
    "sources": [
     {
@@ -6707,6 +7644,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -6803,7 +7741,8 @@
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -6873,6 +7812,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -6910,7 +7850,7 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 2,
+     "quote_submit": 1,
      "call_click": 1,
      "sms_click": 0,
      "estimate_sms_click": 0,
@@ -6962,14 +7902,15 @@
    },
    "totals": {
     "sessions": 32,
-    "quote_submit": 2,
+    "quote_submit": 1,
     "call_click": 1,
     "sms_click": 0,
     "estimate_sms_click": 0,
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 2
    },
    "sources": [
     {
@@ -6988,8 +7929,9 @@
    "pages": [
     {
      "page": "/pages/incheon-yeonsu-yeonsu.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/gu/경산시-폐차장.html",
@@ -7139,6 +8081,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -7235,7 +8178,8 @@
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 1
    },
    "sources": [
     {
@@ -7401,6 +8345,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -7438,7 +8383,7 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 5,
+     "quote_submit": 3,
      "call_click": 8,
      "sms_click": 2,
      "estimate_sms_click": 0,
@@ -7490,14 +8435,15 @@
    },
    "totals": {
     "sessions": 33,
-    "quote_submit": 6,
+    "quote_submit": 4,
     "call_click": 8,
     "sms_click": 2,
     "estimate_sms_click": 0,
     "thanks_sms_click": 1,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 6
    },
    "sources": [
     {
@@ -7524,13 +8470,15 @@
    "pages": [
     {
      "page": "/",
-     "quote_submit": 4,
-     "call_click": 0
+     "quote_submit": 3,
+     "call_click": 0,
+     "quote_submit_raw": 4
     },
     {
      "page": "/gu/용인시-처인구-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/guide/고쳐-탈까-폐차할까.html",
@@ -7695,6 +8643,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 2,
@@ -7732,7 +8681,7 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 4,
+     "quote_submit": 3,
      "call_click": 2,
      "sms_click": 0,
      "estimate_sms_click": 0,
@@ -7784,14 +8733,15 @@
    },
    "totals": {
     "sessions": 28,
-    "quote_submit": 4,
+    "quote_submit": 3,
     "call_click": 2,
     "sms_click": 0,
     "estimate_sms_click": 0,
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 4
    },
    "sources": [
     {
@@ -7810,8 +8760,9 @@
    "pages": [
     {
      "page": "/gu/수성구-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/guide/차령초과-폐차.html",
@@ -7961,6 +8912,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -7998,7 +8950,7 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 2,
+     "quote_submit": 1,
      "call_click": 1,
      "sms_click": 1,
      "estimate_sms_click": 0,
@@ -8050,14 +9002,15 @@
    },
    "totals": {
     "sessions": 12,
-    "quote_submit": 2,
+    "quote_submit": 1,
     "call_click": 1,
     "sms_click": 1,
     "estimate_sms_click": 0,
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 2
    },
    "sources": [
     {
@@ -8072,8 +9025,9 @@
    "pages": [
     {
      "page": "/gu/포항시-남구-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/gu/여수시-폐차장.html",
@@ -8143,6 +9097,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -8180,7 +9135,7 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 4,
+     "quote_submit": 2,
      "call_click": 3,
      "sms_click": 1,
      "estimate_sms_click": 0,
@@ -8232,14 +9187,15 @@
    },
    "totals": {
     "sessions": 16,
-    "quote_submit": 4,
+    "quote_submit": 2,
     "call_click": 3,
     "sms_click": 1,
     "estimate_sms_click": 0,
     "thanks_sms_click": 1,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 4
    },
    "sources": [
     {
@@ -8258,13 +9214,15 @@
    "pages": [
     {
      "page": "/gu/당진시-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/gu/대전-서구-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/gu/진천군-폐차장.html",
@@ -8364,6 +9322,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 1,
@@ -8460,7 +9419,8 @@
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -8559,6 +9519,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -8655,7 +9616,8 @@
     "thanks_sms_click": 1,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 1
    },
    "sources": [
     {
@@ -8835,6 +9797,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -8872,7 +9835,7 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 3,
+     "quote_submit": 2,
      "call_click": 1,
      "sms_click": 1,
      "estimate_sms_click": 0,
@@ -8924,14 +9887,15 @@
    },
    "totals": {
     "sessions": 27,
-    "quote_submit": 3,
+    "quote_submit": 2,
     "call_click": 1,
     "sms_click": 1,
     "estimate_sms_click": 0,
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 3
    },
    "sources": [
     {
@@ -8954,8 +9918,9 @@
    "pages": [
     {
      "page": "/pages/gyeonggi-yongin-suji-jukjeon.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/si/인천-폐차장.html",
@@ -9070,6 +10035,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 1,
@@ -9166,7 +10132,8 @@
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -9281,6 +10248,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -9318,7 +10286,7 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 6,
+     "quote_submit": 3,
      "call_click": 3,
      "sms_click": 0,
      "estimate_sms_click": 0,
@@ -9370,14 +10338,15 @@
    },
    "totals": {
     "sessions": 54,
-    "quote_submit": 6,
+    "quote_submit": 3,
     "call_click": 3,
     "sms_click": 0,
     "estimate_sms_click": 0,
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 6
    },
    "sources": [
     {
@@ -9404,18 +10373,21 @@
    "pages": [
     {
      "page": "/gu/목포시-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/gu/제주시-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/pages/gyeonggi-seongnam-jungwon-seongnam.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/gu/하남시-폐차장.html",
@@ -9590,6 +10562,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 4,
@@ -9627,7 +10600,7 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 3,
+     "quote_submit": 2,
      "call_click": 1,
      "sms_click": 0,
      "estimate_sms_click": 0,
@@ -9679,14 +10652,15 @@
    },
    "totals": {
     "sessions": 32,
-    "quote_submit": 3,
+    "quote_submit": 2,
     "call_click": 1,
     "sms_click": 0,
     "estimate_sms_click": 0,
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 3
    },
    "sources": [
     {
@@ -9709,8 +10683,9 @@
    "pages": [
     {
      "page": "/gu/부안군-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/gu/순창군-폐차장.html",
@@ -9825,6 +10800,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 2,
@@ -9921,7 +10897,8 @@
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -10051,6 +11028,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -10088,7 +11066,7 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 2,
+     "quote_submit": 1,
      "call_click": 3,
      "sms_click": 1,
      "estimate_sms_click": 0,
@@ -10140,14 +11118,15 @@
    },
    "totals": {
     "sessions": 18,
-    "quote_submit": 2,
+    "quote_submit": 1,
     "call_click": 3,
     "sms_click": 2,
     "estimate_sms_click": 1,
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 2
    },
    "sources": [
     {
@@ -10174,8 +11153,9 @@
    "pages": [
     {
      "page": "/gu/사하구-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/gu/송파구-폐차장.html",
@@ -10270,6 +11250,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 1,
@@ -10307,7 +11288,7 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 4,
+     "quote_submit": 2,
      "call_click": 1,
      "sms_click": 0,
      "estimate_sms_click": 0,
@@ -10359,14 +11340,15 @@
    },
    "totals": {
     "sessions": 25,
-    "quote_submit": 4,
+    "quote_submit": 2,
     "call_click": 1,
     "sms_click": 0,
     "estimate_sms_click": 0,
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 4
    },
    "sources": [
     {
@@ -10389,13 +11371,15 @@
    "pages": [
     {
      "page": "/pages/gyeongnam-changwon-masanhappo-gapo.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/pages/ulsan-namgu-samsan.html",
-     "quote_submit": 2,
-     "call_click": 0
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/gu/김포시-폐차장.html",
@@ -10525,6 +11509,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -10562,7 +11547,7 @@
    },
    "events": {
     "네이버": {
-     "quote_submit": 2,
+     "quote_submit": 1,
      "call_click": 3,
      "sms_click": 1,
      "estimate_sms_click": 0,
@@ -10614,14 +11599,15 @@
    },
    "totals": {
     "sessions": 29,
-    "quote_submit": 3,
+    "quote_submit": 2,
     "call_click": 3,
     "sms_click": 1,
     "estimate_sms_click": 0,
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 3
    },
    "sources": [
     {
@@ -10647,14 +11633,15 @@
    ],
    "pages": [
     {
-     "page": "/gu/사상구-폐차장.html",
-     "quote_submit": 2,
-     "call_click": 0
-    },
-    {
      "page": "/si/인천-폐차장.html",
      "quote_submit": 1,
      "call_click": 1
+    },
+    {
+     "page": "/gu/사상구-폐차장.html",
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
     },
     {
      "page": "/guide/압류-있는-차-폐차.html",
@@ -10804,6 +11791,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 0,
@@ -10900,7 +11888,8 @@
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 0
    },
    "sources": [
     {
@@ -11074,6 +12063,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 1,
@@ -11170,7 +12160,8 @@
     "thanks_sms_click": 0,
     "guard_phone": 0,
     "guard_fast": 0,
-    "guard_many": 0
+    "guard_many": 0,
+    "quote_submit_raw": 1
    },
    "sources": [
     {
@@ -11329,6 +12320,7 @@
      "sessions": 1
     }
    ],
+   "quote_dedup": "sessions",
    "blog": {
     "ref": {
      "sessions": 1,
@@ -11349,6 +12341,267 @@
     "all": {
      "sessions": 1,
      "quote_submit": 1,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    }
+   }
+  },
+  "2026-12-18": {
+   "sessions": {
+    "네이버": 23,
+    "구글": 0,
+    "유튜브": 0,
+    "직접": 2,
+    "기타": 3
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 0,
+     "call_click": 1,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "유튜브": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "기타": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    }
+   },
+   "totals": {
+    "sessions": 28,
+    "quote_submit": 0,
+    "call_click": 1,
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 0
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 16
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 7
+    },
+    {
+     "source": "(direct) / (none)",
+     "sessions": 2
+    },
+    {
+     "source": "(not set) / (not set)",
+     "sessions": 2
+    },
+    {
+     "source": "bing / organic",
+     "sessions": 1
+    }
+   ],
+   "pages": [
+    {
+     "page": "/gu/남양주시-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    }
+   ],
+   "landing": [
+    {
+     "page": "(not set)",
+     "bucket": "기타",
+     "sessions": 2
+    },
+    {
+     "page": "/gu/울진군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "(not set)",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/",
+     "bucket": "직접",
+     "sessions": 1
+    },
+    {
+     "page": "/cases/case-20260306-gyeongbuk-andong-unan.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/경남-고성군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/남양주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/달서구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/양산시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/양주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/영등포구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/옥천군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/의정부시-폐차장.html",
+     "bucket": "직접",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/창원시-마산회원구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/파주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/포천시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/저당만-있는-차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/차령초과-폐차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/폐차-절차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/폐차-필요-서류.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeonggi-namyangju-hopyeong.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/incheon-michuhol-yonghyeon.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/incheon-yeonsu-songdo.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/jeju-jeju-hwabukil.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/jeju-jeju-idoi.html",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/jeonnam-mokpo-yeonsan.html",
+     "bucket": "네이버",
+     "sessions": 1
+    }
+   ],
+   "quote_dedup": "sessions",
+   "blog": {
+    "ref": {
+     "sessions": 0,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "link": {
+     "sessions": 0,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "all": {
+     "sessions": 0,
+     "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
