@@ -87,6 +87,7 @@
 - 2026-11-27, 랜딩 문의(상태: 진행) — https://pyecha119.com/gu/%EA%B9%80%ED%8F%AC%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html (김포시)
 - 2026-11-26, 랜딩 문의(상태: 거래 성사) — https://pyecha119.com/gu/%EB%AA%A9%ED%8F%AC%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html (목포시)
 - 2026-11-26, 랜딩 문의(상태: 진행) — https://pyecha119.com/gu/%EC%83%81%EC%A3%BC%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html (상주시)
+- 2026-11-26, 랜딩 문의(상태: 진행) — https://pyecha119.com/gu/%EC%97%B0%EC%B2%9C%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html (연천군)
 - 2026-11-25, 랜딩 문의(상태: 거래 성사) — https://pyecha119.com/gu/%EA%B5%B0%EC%82%B0%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html (군산시)
 - 2026-11-25, 랜딩 문의(상태: 진행) — https://pyecha119.com/gu/%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html (의정부시)
 - 2026-11-25, 랜딩 문의(상태: 진행) — https://pyecha119.com/gu/%ED%8F%AC%ED%95%AD%EC%8B%9C-%EB%82%A8%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html (포항시 남구)
