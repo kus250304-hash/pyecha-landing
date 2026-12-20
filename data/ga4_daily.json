@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-12-19T12:26+09:00",
+ "updated": "2026-12-20T12:26+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -12354,7 +12354,7 @@
     "구글": 0,
     "유튜브": 0,
     "직접": 2,
-    "기타": 3
+    "기타": 1
    },
    "events": {
     "네이버": {
@@ -12409,7 +12409,7 @@
     }
    },
    "totals": {
-    "sessions": 28,
+    "sessions": 26,
     "quote_submit": 0,
     "call_click": 1,
     "sms_click": 0,
@@ -12434,10 +12434,6 @@
      "sessions": 2
     },
     {
-     "source": "(not set) / (not set)",
-     "sessions": 2
-    },
-    {
      "source": "bing / organic",
      "sessions": 1
     }
@@ -12450,11 +12446,6 @@
     }
    ],
    "landing": [
-    {
-     "page": "(not set)",
-     "bucket": "기타",
-     "sessions": 2
-    },
     {
      "page": "/gu/울진군-폐차장.html",
      "bucket": "네이버",
@@ -12601,6 +12592,219 @@
     },
     "all": {
      "sessions": 0,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    }
+   }
+  },
+  "2026-12-19": {
+   "sessions": {
+    "네이버": 16,
+    "구글": 0,
+    "유튜브": 0,
+    "직접": 0,
+    "기타": 1
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 2,
+     "call_click": 1,
+     "sms_click": 1,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "유튜브": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "기타": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    }
+   },
+   "totals": {
+    "sessions": 17,
+    "quote_submit": 2,
+    "call_click": 1,
+    "sms_click": 1,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 2
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 15
+    },
+    {
+     "source": "daum / organic",
+     "sessions": 1
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 1
+    }
+   ],
+   "pages": [
+    {
+     "page": "/pages/jeonnam-mokpo-sanjeong.html",
+     "quote_submit": 1,
+     "call_click": 0
+    },
+    {
+     "page": "/pages/sejong-daepyeong.html",
+     "quote_submit": 1,
+     "call_click": 0
+    },
+    {
+     "page": "/gu/청주시-서원구-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    }
+   ],
+   "landing": [
+    {
+     "page": "/gu/전남광주-동구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/cases/case-20261026-gyeonggi-seongnam-bundang.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/강원-고성군-폐차장.html",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/경주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/서귀포시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/순천시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/예산군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/울진군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/원주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/청주시-서원구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/태안군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeonggi-ansan-sangnok-il.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeonggi-yongin-cheoin-nam.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/jeonnam-mokpo-sanjeong.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/sejong-daepyeong.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/seoul-nowon-sanggye.html",
+     "bucket": "네이버",
+     "sessions": 1
+    }
+   ],
+   "quote_dedup": "sessions",
+   "blog": {
+    "ref": {
+     "sessions": 0,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "link": {
+     "sessions": 1,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "all": {
+     "sessions": 1,
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
