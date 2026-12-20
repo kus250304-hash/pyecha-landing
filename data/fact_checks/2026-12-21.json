@@ -1,0 +1,38 @@
+[
+ {
+  "code": "1233011500",
+  "slug": "gwangju-gwangsan-wolgye",
+  "items": [
+   {
+    "name": "월계초등학교",
+    "evidence": "학교 정보 페이지 주소 표기 '광주 광산구 월계동'",
+    "url": "https://www.apartsearcher.ai/schools/F100000474-%EC%9B%94%EA%B3%84%EC%B4%88%EB%93%B1%ED%95%99%EA%B5%90",
+    "grade": "opened"
+   }
+  ]
+ },
+ {
+  "code": "1224011900",
+  "slug": "gwangju-seogu-hwajeong",
+  "items": [
+   {
+    "name": "화정역",
+    "evidence": "소재지 전남광주통합특별시 서구 상무대로 지하1041, '서구 화정동에 있는' 광주 도시철도 1호선 역",
+    "url": "https://itwiki.kr/w/%ED%99%94%EC%A0%95%EC%97%AD(%EA%B4%91%EC%A3%BC)",
+    "grade": "opened"
+   }
+  ]
+ },
+ {
+  "code": "1224011800",
+  "slug": "gwangju-seogu-ssangchon",
+  "items": [
+   {
+    "name": "쌍촌역",
+    "evidence": "소재지 전남광주통합특별시 서구 상무대로 지하983, '쌍촌동에 있는' 광주 도시철도 1호선 역",
+    "url": "https://itwiki.kr/w/%EC%8C%8D%EC%B4%8C%EC%97%AD",
+    "grade": "opened"
+   }
+  ]
+ }
+]

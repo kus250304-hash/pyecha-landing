@@ -1,5 +1,116 @@
 [
  {
+  "slug": "case-20261219-chungbuk-cheongju-seowon-sachang",
+  "date": "2026-12-19",
+  "sido": "충청북도",
+  "sigungu": "청주시 서원구",
+  "dong": "사창동",
+  "region_slug": "chungbuk-cheongju-seowon-sachang",
+  "car": "2003년식 르노삼성 SM5",
+  "title": "사창동 2003년식 르노삼성 SM5 폐차·수출 비교 상담 사례",
+  "summary": "2003년식 르노삼성 SM5 차량으로, 시동은 걸리는 상태였습니다.",
+  "facts": [
+   [
+    "차종",
+    "르노삼성 SM5"
+   ],
+   [
+    "연식",
+    "2003년식"
+   ],
+   [
+    "시동",
+    "걸림"
+   ],
+   [
+    "운행",
+    "가능"
+   ]
+  ],
+  "situation": "2003년식 르노삼성 SM5 차량으로, 시동은 걸리는 상태였습니다. 운행은 가능한 상태였습니다.",
+  "method": "",
+  "result": "",
+  "quote": "",
+  "thumb": "case-20261219-chungbuk-cheongju-seowon-sachang-1.jpg",
+  "photos": [
+   "case-20261219-chungbuk-cheongju-seowon-sachang-1.jpg",
+   "case-20261219-chungbuk-cheongju-seowon-sachang-2.jpg",
+   "case-20261219-chungbuk-cheongju-seowon-sachang-3.jpg",
+   "case-20261219-chungbuk-cheongju-seowon-sachang-4.jpg",
+   "case-20261219-chungbuk-cheongju-seowon-sachang-5.jpg"
+  ],
+  "videos": [],
+  "spoken": "",
+  "story": {
+   "걱정": "검사 때 부품 소리가 커서 고쳐 쓰라는 말을 들었는데, 수리비가 많이 나와 고칠지 폐차할지",
+   "확인": [
+    "시동은 걸리고 운행은 되는 차",
+    "아침에 시동이 안 걸린 적이 있어 언제 설지 모르는 상태",
+    "오래 탄 구형 SM5"
+   ],
+   "고른쪽": "폐차",
+   "이유": "수리비가 많이 나와 고쳐 타기보다 폐차로 진행",
+   "끝한줄": "손님은 키만 차에 두고 볼일을 보러 가셨고, 손님 없이 탁송까지 진행했습니다",
+   "제목꼬리": "수리비 많이 나온 SM5"
+  },
+  "depth": [
+   "걱정",
+   "확인",
+   "고른쪽",
+   "끝한줄"
+  ],
+  "thin": false,
+  "card_line": "검사 때 부품 소리가 커서 고쳐 쓰라는 말을 들었는데, 수리비가 많이 나와 고칠지 폐차할지",
+  "added": "2026-12-21"
+ },
+ {
+  "slug": "case-20230925-seoul-yongsan",
+  "date": "2023-09-25",
+  "sido": "서울특별시",
+  "sigungu": "용산구",
+  "dong": "",
+  "region_slug": null,
+  "car": "2009년식 마티즈",
+  "title": "용산구 2009년식 마티즈 폐차·수출 비교 상담 사례",
+  "summary": "2009년식 마티즈 차량으로, 시동은 걸리는 상태였습니다.",
+  "facts": [
+   [
+    "차종",
+    "마티즈"
+   ],
+   [
+    "연식",
+    "2009년식"
+   ],
+   [
+    "시동",
+    "걸림"
+   ]
+  ],
+  "situation": "2009년식 마티즈 차량으로, 시동은 걸리는 상태였습니다. 앞 휀다 살짝 찍힌 1세대 모닝",
+  "method": "",
+  "result": "",
+  "quote": "",
+  "thumb": "case-20230925-seoul-yongsan-1.jpg",
+  "photos": [
+   "case-20230925-seoul-yongsan-1.jpg",
+   "case-20230925-seoul-yongsan-2.jpg",
+   "case-20230925-seoul-yongsan-3.jpg",
+   "case-20230925-seoul-yongsan-4.jpg",
+   "case-20230925-seoul-yongsan-5.jpg",
+   "case-20230925-seoul-yongsan-6.jpg"
+  ],
+  "videos": [],
+  "spoken": "",
+  "story": {
+   "인수일": "2023-09-25"
+  },
+  "depth": [],
+  "thin": true,
+  "card_line": "2009년식 마티즈 차량으로, 시동은 걸리는 상태였습니다.",
+  "added": "2026-12-21"
+ },
+ {
   "slug": "case-20261217-chungnam-dangjin-sunseong",
   "date": "2026-12-17",
   "sido": "충청남도",
