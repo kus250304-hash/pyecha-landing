@@ -1,0 +1,38 @@
+[
+ {
+  "code": "3014011400",
+  "slug": "daejeon-junggu-taepyeong",
+  "items": [
+   {
+    "name": "태평전통시장",
+    "evidence": "경향신문 기사 '대전 중구 태평동 태평시장' (주소 대전광역시 중구 수침로55번길 56)",
+    "url": "https://www.khan.co.kr/article/201604042204195",
+    "grade": "opened"
+   }
+  ]
+ },
+ {
+  "code": "3014011600",
+  "slug": "daejeon-junggu-munhwa",
+  "items": [
+   {
+    "name": "한밭도서관",
+    "evidence": "대전광역시 중구 서문로 10, 문화동 소재 건물(검색 결과의 중구/문화동 건물 항목)",
+    "url": "https://safehomes.kr/risk-map/대전광역시/중구/문화동/기타/building/한밭도서관/1072135143",
+    "grade": "summary_with_address"
+   }
+  ]
+ },
+ {
+  "code": "1227010800",
+  "slug": "gwangju-namgu-jinwol",
+  "items": [
+   {
+    "name": "광주대학교",
+    "evidence": "한국민족문화대백과 소재지 '전남광주통합특별시 남구 효덕로 277(진월동)'",
+    "url": "https://encykorea.aks.ac.kr/Article/E0005238",
+    "grade": "opened"
+   }
+  ]
+ }
+]
