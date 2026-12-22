@@ -1,0 +1,38 @@
+[
+ {
+  "code": "1227010600",
+  "slug": "gwangju-namgu-juwol",
+  "items": [
+   {
+    "name": "무등시장",
+    "evidence": "한국학중앙연구원 광주 디지털 위키 주월동 항목: \"주월동에는 무등시장이 있다.\"",
+    "url": "https://dh.aks.ac.kr/~gwangju/wiki/index.php/%EC%A3%BC%EC%9B%94%EB%8F%99",
+    "grade": "opened"
+   }
+  ]
+ },
+ {
+  "code": "3117010100",
+  "slug": "ulsan-donggu-bangeo",
+  "items": [
+   {
+    "name": "슬도",
+    "evidence": "울산광역시 동구 방어동 산5-3 (관광 정보 사이트 주소)",
+    "url": "https://www.ktriptips.com/kor/tourspot/1395618",
+    "grade": "summary_with_address"
+   }
+  ]
+ },
+ {
+  "code": "3117010400",
+  "slug": "ulsan-donggu-jeonha",
+  "items": [
+   {
+    "name": "HD현대중공업",
+    "evidence": "울산광역시 동구 방어진순환도로 1000 (전하동) — 인크루트 기업정보",
+    "url": "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612110000023",
+    "grade": "summary_with_address"
+   }
+  ]
+ }
+]
