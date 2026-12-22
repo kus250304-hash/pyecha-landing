@@ -27,6 +27,12 @@ PC가 꺼져 있거나 낮 작업이 안 돌면 이 기록이 안 와서, 그게
   못 열어 날마다 "배포 확인 못 함" 가짜 경보가 떴다. 그래서 PC 가 origin/main 에서 사이트 파일을 바꾼 최신 커밋의 파일 하나를
   실제 주소에서 받아 견준 결과(scripts/fault_check.py check_live 와 같은 함수)를 적고, 점검은 스스로 못 볼 때 이 칸을 읽는다.
   적는 것은 확인 시각·상태(ok/wait/fault/unknown)·커밋 앞 10자리·그 커밋 시각·한 줄 설명뿐이다(모두 공개 사이트에 있는 것).
+- 경쟁 세 곳(2026-12-22 병한님 "1", json 의 "rivals" 칸 — items 와 따로, 고장으로 세지 않음): 클라우드 예약 작업
+  "경쟁 업체 주간 점검"(일요일 저녁)이 늘 보는 세 곳(RIVAL_HOSTS: 대량 페이지 새 사이트 + 지인 사이트 2곳)은 예약 실행이
+  열지 못한다(지시문 속 주소는 열기 전에 허락을 묻는데 답할 사람이 없어 5분씩 기다리다 거절 — 11/22~12/20 다섯 번 중 네 번).
+  그래서 PC 가 주 1회(일요일, 기록이 6.5일 넘으면 그날) 공개 첫 화면이 열리는지와 공개 사이트맵의 주소 수만 세어 적고,
+  점검은 이 칸을 옮겨 적는다. 다른 페이지·글은 받지 않고, 세 곳 합쳐 RIVAL_DEADLINE_S 안에 끝낸다(넘으면 지난 기록을 두고
+  다음 실행 때 다시). 셀 때가 아닌 날은 지난 기록을 그대로 넘긴다.
 - 기준(LIMITS)을 넘으면 problems 에 한 줄씩("무엇 — 마지막 시각 — 할 일"). 통화 인박스가 멈춰 있으면 통화 녹음·문자 백업은
   판단하지 않는다(인박스가 처리한 기록으로 보는 값이라, 인박스가 멈추면 같이 멈춘 것처럼 보임).
 - MODE: "observe" 인 동안 고장 점검은 problems 를 고장으로 세지 않는다(기준이 실제 PC 와 맞는지 먼저 보는 기간).
@@ -36,11 +42,18 @@ PC가 꺼져 있거나 낮 작업이 안 돌면 이 기록이 안 와서, 그게
 - 손으로 고치지 않는다.
 """
 import argparse
+import gzip
 import json
 import os
 import re
+import socket
+import ssl
 import subprocess
 import sys
+import threading
+import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -77,6 +90,17 @@ TODO = {
     "FAQ 월간 갱신": "클로드가 볼게요",
     "캘린더→기록부": "클로드가 볼게요",
 }
+# 경쟁 세 곳(2026-12-22) — 공개 첫 화면과 사이트맵만, 주 1회
+RIVAL_HOSTS = ["dongnescrap.com", "obosaga.com", "pecha.obosaga.com", "zerosauto.com"]
+RIVAL_EVERY_H = 156      # 6.5일보다 오래된 기록이면 그날 다시 셈
+RIVAL_SUNDAY_H = 48      # 일요일에는 이틀만 지나도 다시 셈(일요일 저녁 점검이 그날 숫자를 보게)
+RIVAL_DEADLINE_S = 40    # 세 곳 합쳐 이 안에(이 단계 전체가 PC 작업의 명령 시간 제한에 걸리지 않게)
+RIVAL_TIMEOUT_S = 8      # 요청 하나
+RIVAL_MAX_CHILD = 12     # 사이트맵 묶음(sitemapindex)에서 따라갈 파일 수
+RIVAL_MAX_BYTES = 8_000_000
+RIVAL_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+LOC_RE = re.compile(r"<loc>\s*(.*?)\s*</loc>", re.I | re.S)
+SITEMAP_LINE_RE = re.compile(r"^\s*sitemap\s*:\s*(\S+)", re.I | re.M)
 TS_RE = re.compile(r"^\D{0,3}(\d{4})[-./](\d{1,2})[-./](\d{1,2})[ T_](\d{1,2}):(\d{2})(?::(\d{2}))?")
 REC_RE = re.compile(r"_(\d{2})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?!\d)")
 SMS_RE = re.compile(r"sms-(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?!\d)")
@@ -209,6 +233,134 @@ def deploy_item(day: datetime) -> dict:
     return rec
 
 
+def _get(url: str) -> tuple[int, bytes]:
+    """(상태 코드, 본문). 연결이 안 되면 예외(시간 초과 등)."""
+    req = urllib.request.Request(url, headers={"User-Agent": RIVAL_UA, "Accept": "*/*"})
+    try:
+        with urllib.request.urlopen(req, timeout=RIVAL_TIMEOUT_S) as r:
+            return r.status, r.read(RIVAL_MAX_BYTES)
+    except urllib.error.HTTPError as e:
+        return e.code, b""
+
+
+def _text(body: bytes) -> str:
+    if body[:2] == b"\x1f\x8b":   # .xml.gz
+        try:
+            body = gzip.decompress(body)[:RIVAL_MAX_BYTES]
+        except (OSError, EOFError):
+            return ""
+    return body.decode("utf-8", errors="replace")
+
+
+def _why(e: Exception) -> str:
+    r = getattr(e, "reason", e)
+    if isinstance(r, TimeoutError):
+        return "시간 초과"
+    if isinstance(r, socket.gaierror):
+        return "주소 못 찾음"
+    if isinstance(r, ssl.SSLError):
+        return "보안 연결 오류"
+    if isinstance(r, ConnectionError):
+        return "연결 끊김"
+    return type(r).__name__
+
+
+def rival_site(host: str, deadline: float) -> dict:
+    """한 곳: 첫 화면이 열리는지 + 공개 사이트맵 주소 수(robots.txt 의 Sitemap 줄, 없으면 /sitemap.xml)."""
+    out: dict = {"home": "못 봄", "urls": None}
+    try:
+        code, _ = _get(f"https://{host}/")
+        out["home"] = "열림" if 200 <= code < 400 else f"안 열림(HTTP {code})"
+    except Exception as e:
+        out["home"] = f"안 열림({_why(e)})"
+    maps: list[str] = []
+    if time.monotonic() < deadline:
+        try:
+            code, body = _get(f"https://{host}/robots.txt")
+            if code == 200:
+                maps = [u for u in SITEMAP_LINE_RE.findall(_text(body)) if u.lower().startswith("http")][:3]
+        except Exception:
+            pass
+    queue = maps or [f"https://{host}/sitemap.xml"]
+    seen: set[str] = set()
+    urls: set[str] = set()
+    files, children, why = 0, 0, ""
+    while queue:
+        sm = queue.pop(0)
+        if sm in seen:
+            continue
+        seen.add(sm)
+        if time.monotonic() >= deadline:
+            why = "시간 초과"
+            break
+        try:
+            code, body = _get(sm)
+        except Exception as e:
+            why = f"사이트맵 못 받음({_why(e)})"
+            continue
+        if code != 200:
+            why = f"사이트맵 HTTP {code}"
+            continue
+        text = _text(body)
+        files += 1
+        locs = [v.replace("<![CDATA[", "").replace("]]>", "").strip() for v in LOC_RE.findall(text)]
+        if re.search(r"<sitemapindex", text, re.I):
+            for child in locs:
+                if children >= RIVAL_MAX_CHILD:
+                    why = f"사이트맵 묶음이 {RIVAL_MAX_CHILD}개 넘음(앞 {RIVAL_MAX_CHILD}개만 셈)"
+                    break
+                children += 1
+                queue.append(child)
+        else:
+            urls.update(v for v in locs if v)
+    if files:
+        out["urls"], out["sitemaps"] = len(urls), files
+    out["complete"] = bool(files) and not why
+    if why or not files:
+        out["why"] = why or "사이트맵 못 받음"
+    return out
+
+
+def rivals_item(day: datetime, old: dict | None) -> dict | None:
+    """경쟁 세 곳(주 1회). 셀 때가 아니면 지난 기록을 그대로, 시간 안에 못 끝내면 지난 기록 + 시도 표시(다음 실행 때 다시)."""
+    prev = dict(old or {})
+    try:
+        last = datetime.fromisoformat(prev["checked"]) if prev.get("checked") else None
+    except (TypeError, ValueError):
+        last = None
+    age_h = (day - last).total_seconds() / 3600 if last else None
+    due = age_h is None or age_h >= RIVAL_EVERY_H or (day.weekday() == 6 and age_h >= RIVAL_SUNDAY_H)
+    if not due or os.environ.get("PC_RIVALS") == "off":   # off: 시험용(받지 않음)
+        return prev or None
+    result: dict = {}
+
+    def work() -> None:
+        deadline = time.monotonic() + RIVAL_DEADLINE_S
+        sites = {}
+        for host in RIVAL_HOSTS:
+            if time.monotonic() >= deadline:
+                sites[host] = {"home": "못 봄", "urls": None, "complete": False, "why": "시간 초과"}
+            else:
+                sites[host] = rival_site(host, deadline)
+        result["sites"] = sites
+
+    th = threading.Thread(target=work, daemon=True)   # 이름 풀기(DNS)처럼 시간 제한이 안 먹는 곳에서 멈춰도 기다리지 않게
+    th.start()
+    th.join(RIVAL_DEADLINE_S + RIVAL_TIMEOUT_S + 5)
+    if "sites" not in result:
+        prev.update({"last_try": iso(day), "last_try_why": "시간 초과(다음 실행 때 다시)"})
+        return prev
+    return {"checked": iso(day), "sites": result["sites"], "every": "주 1회(일요일, 기록이 6.5일 넘으면 그날)",
+            "note": "공개 첫 화면이 열리는지와 공개 사이트맵의 주소 수만. 일요일 '경쟁 업체 주간 점검'이 옮겨 적는다."}
+
+
+def _old_record() -> dict:
+    try:
+        return json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def collect(day: datetime | None = None) -> dict:
     day = day or now()
     items: dict[str, dict] = {}
@@ -272,9 +424,16 @@ def collect(day: datetime | None = None) -> dict:
         elif it["ok"] is False:
             last = datetime.fromisoformat(it["last"]) if it["last"] else None
             problems.append(f"{name} — 마지막 {short(last)}({it['why']}) — {TODO[name]}")
-    return {"written": iso(day), "mode": MODE, "version": 2, "items": items, "problems": problems,
+    data = {"written": iso(day), "mode": MODE, "version": 2, "items": items, "problems": problems,
             "deploy": deploy_item(day),
             "note": "시각·참거짓·건수·고정 문구만 적는다. scripts/pc_health.py 가 쓰고 손으로 고치지 않는다."}
+    try:   # 경쟁 세 곳(2026-12-22) — 이 칸 때문에 다른 칸 기록이 멈추면 안 된다
+        rv = rivals_item(day, _old_record().get("rivals"))
+    except Exception:
+        rv = _old_record().get("rivals")
+    if rv:
+        data["rivals"] = rv
+    return data
 
 
 def first_line(data: dict, tail_msg: str = "") -> str:
@@ -289,6 +448,15 @@ def first_line(data: dict, tail_msg: str = "") -> str:
     d = data.get("deploy") or {}
     if d:   # 고장 점검(클라우드)이 이 칸으로 배포를 본다(2026-12-13)
         line += f"\n  배포: {DEPLOY_WORD.get(d.get('state'), '못 봄')} — {d.get('msg') or '설명 없음'}"
+    rv = data.get("rivals") or {}
+    if rv.get("checked") == data["written"] and rv.get("sites"):   # 센 날만 한 줄(2026-12-22)
+        parts = []
+        for host, s in rv["sites"].items():
+            n = f"{s['urls']:,}장" if s.get("urls") is not None else "장수 못 셈"
+            parts.append(f"{host} {n}·{s.get('home', '못 봄')}")
+        line += "\n  경쟁 세 곳(주 1회): " + " / ".join(parts)
+    elif rv.get("last_try") == data["written"]:
+        line += f"\n  경쟁 세 곳: 이번에는 못 셈 — {rv.get('last_try_why', '')}"
     return line
 
 
@@ -331,8 +499,10 @@ def recent_same(data: dict) -> str:
         return ""
     new = datetime.fromisoformat(data["written"])
     od, nd = old.get("deploy") or {}, data.get("deploy") or {}
+    orv, nrv = old.get("rivals") or {}, data.get("rivals") or {}   # 경쟁 세 곳을 새로 센 실행은 건너뛰지 않음
     same = (old.get("problems") == data["problems"] and old.get("mode") == data["mode"]
-            and od.get("state") == nd.get("state") and od.get("commit") == nd.get("commit"))
+            and od.get("state") == nd.get("state") and od.get("commit") == nd.get("commit")
+            and orv.get("checked") == nrv.get("checked") and orv.get("last_try") == nrv.get("last_try"))
     return f"{t:%H:%M}" if same and timedelta(0) <= new - t <= timedelta(hours=SKIP_HOURS) else ""
 
 
