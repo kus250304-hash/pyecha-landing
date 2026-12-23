@@ -73,6 +73,15 @@ def naver_rows(days: dict, keys: list[str]) -> tuple[Counter, dict[str, str]]:
     return c, seen
 
 
+def live_pages() -> set[str] | None:
+    """지금 있는 쪽 경로(/gu/…). 고장 점검은 scripts·data·docs 만 받은 저장소에서 돌아 gu/ 폴더가 없으므로
+    쪽 파일이 아니라 data/page_hashes.json(빌드가 쪽마다 적는 목록)으로 본다. 못 읽으면 None(거르지 않음)."""
+    try:
+        return {"/" + k for k in json.loads((ROOT / "data" / "page_hashes.json").read_text(encoding="utf-8"))}
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def watch(days: dict | None = None, last: date | None = None) -> dict | None:
     """끊긴 곳 목록. 자료가 모자라면 None."""
     if days is None:
@@ -89,9 +98,10 @@ def watch(days: dict | None = None, last: date | None = None) -> dict | None:
     cr, _ = naver_rows(days, rec)
     cp, seen = naver_rows(days, prev)
     c14, _ = naver_rows(days, prev[:RECENT_DAYS])          # 최근 창 바로 앞 2주(쪽 수 견주기)
+    live = live_pages()
     lost = []
     for p, n in cp.items():
-        if n < MIN_PREV or cr.get(p) or not (ROOT / p.lstrip("/")).exists():
+        if n < MIN_PREV or cr.get(p) or (live is not None and p not in live):
             continue
         gone = (last - date.fromisoformat(seen[p])).days
         lost.append({"path": p, "name": name(p), "prev": n, "last_seen": seen[p], "days": gone,
