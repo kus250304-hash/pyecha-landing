@@ -27,7 +27,8 @@
                    최근 2주 0 이 되고 막 끊긴(사흘 안) 곳이면 고장(2026-12-23, scripts/naver_page_watch.py — 이미 알린 곳은 ACK)
   3. 구글 색인     커밋 제목 "GSC index check (날짜): … indexed A/B" 의 A 가 7일 전보다 10 넘게 줄면 고장,
                    이 커밋이 3일 넘게 없으면 고장
-  4. 랜딩 생성     오늘 "Add N region pages (오늘)" 커밋이 없으면 고장("Add 0" 도 정상 — 동 0장은 11/11 결정)
+  4. 랜딩 생성     오늘 "Add N region pages (오늘)" 커밋이 없으면 고장("Add 0" 도 정상 — 동 0장은 11/11 결정).
+                   아침 7시 전에는 어제 것을 본다(2026-12-24, 딱지가 새벽에도 이 계산을 부름)
   5. 낮 12시 PC    오후 1시가 지났으면 오늘, 아니면 어제 날짜의 "GA4 sources (날짜)" 나 "GSC index check (날짜)" 커밋이 없으면 고장
   6. 낮 1시 40분 PC 오후 2시 30분이 지났으면 오늘, 아니면 어제 날짜의 "Log landing inquiries (날짜)" 커밋이 없으면 고장
   7. PC 상태 기록  data/pc_health.json 의 written 이 오늘·어제가 아니면 고장. mode 가 "alert" 일 때만 problems 줄도 고장
@@ -367,8 +368,9 @@ def run(now: datetime, deploy: bool = True) -> dict:
             else:
                 seen.append(f"구글 색인 {a0}/{b0}({mmdd(d0)})" + (f", 7일 전 {old[0][1]}" if old else ""))
 
-        # 4. 랜딩 생성(매일 아침 6시 2분)
-        t = today.isoformat()
+        # 4. 랜딩 생성(매일 아침 6시 2분). 2026-12-24: 아침 7시 전에는 어제 것을 본다 — PC 화면 딱지(todo.py)가 하루 종일
+        #    이 계산을 부르는데, 새벽에는 오늘 루틴이 아직 안 돌아 날마다 가짜 고장이 떴다(점검 예약은 7시 12분이라 그대로)
+        t = due_day(7, 0).isoformat()
         hit = first(rows, lambda s: re.match(rf"Add \d+ region pages \({t}\)", s))
         if hit:
             seen.append(f"랜딩 생성({hit[0][11:]})")
