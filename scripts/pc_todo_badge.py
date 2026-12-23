@@ -98,12 +98,20 @@ def python_exe(windowless: bool = False) -> str:
     return str(cand if cand.exists() else exe)
 
 
+def _dec(b: bytes) -> str:
+    """파이썬·git 은 utf-8, schtasks 같은 Windows 도구는 한글 코드페이지로 낸다."""
+    try:
+        return b.decode("utf-8")
+    except UnicodeDecodeError:
+        return b.decode("cp949", "replace")
+
+
 def run(cmd: list[str], timeout: int = 180, cwd: Path | None = None) -> tuple[int, str]:
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONUTF8="1", GIT_TERMINAL_PROMPT="0")
     try:
         r = subprocess.run(cmd, capture_output=True, timeout=timeout, cwd=str(cwd) if cwd else None,
                            env=env, creationflags=NO_WINDOW)
-        return r.returncode, (r.stdout.decode("utf-8", "replace") + r.stderr.decode("utf-8", "replace")).strip()
+        return r.returncode, (_dec(r.stdout) + _dec(r.stderr)).strip()
     except Exception as e:  # noqa: BLE001
         return 99, f"{type(e).__name__}: {e}"
 
@@ -557,10 +565,12 @@ def take_mutex() -> bool:
         return True
     try:
         import ctypes
-        k = ctypes.windll.kernel32
+        k = ctypes.WinDLL("kernel32", use_last_error=True)
         k.CreateMutexW.restype = ctypes.c_void_p
-        _mutex = k.CreateMutexW(None, False, MUTEX)
-        return k.GetLastError() != 183      # ERROR_ALREADY_EXISTS
+        k.CreateMutexW.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_wchar_p]
+        ctypes.set_last_error(0)
+        _mutex = k.CreateMutexW(None, 0, MUTEX)
+        return ctypes.get_last_error() != 183      # ERROR_ALREADY_EXISTS
     except Exception as e:  # noqa: BLE001
         log(f"mutex fail: {e}")
         return True
@@ -583,9 +593,10 @@ def running() -> bool:
         return False
     try:
         import ctypes
-        k = ctypes.windll.kernel32
+        k = ctypes.WinDLL("kernel32", use_last_error=True)
         k.OpenMutexW.restype = ctypes.c_void_p
-        h = k.OpenMutexW(0x00100000, False, MUTEX)      # SYNCHRONIZE
+        k.OpenMutexW.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_wchar_p]
+        h = k.OpenMutexW(0x00100000, 0, MUTEX)      # SYNCHRONIZE
         if h:
             k.CloseHandle(ctypes.c_void_p(h))
             return True
