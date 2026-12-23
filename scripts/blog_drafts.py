@@ -912,6 +912,24 @@ def check_photo(d: dict, c: dict | None, posts: list[dict]) -> tuple[list[str], 
     return err, warn
 
 
+ASK_ASOF_RE = re.compile(r"20\d\d년 \d{1,2}월(?: \d{1,2}일)?에 확인한 내용이에요")
+# 업체 소개 줄(2026-12-23 병한님 "앞으로는 다 '등록 폐차장에서 말소해요'로") — 그날부터 쓰는 글에만 검사
+INTRO_FROM = date(2026, 12, 23)
+INTRO_OLD_RE = re.compile(r"등록 폐차장과 함께 진행")
+INTRO_NEW = "등록 폐차장에서 말소"
+
+
+def check_intro(d: dict, c: dict | None) -> list[str]:
+    if not d.get("date") or d["date"] < INTRO_FROM:
+        return []
+    err = []
+    if INTRO_OLD_RE.search(d["body"]):
+        err.append('업체 소개 줄은 "등록 폐차장에서 말소해요."로 씀(5절) — "…등록 폐차장과 함께 진행해요"는 옛 문구')
+    if ((c or {}).get("story") or {}).get("고른쪽") == "수출" and INTRO_NEW in d["body"]:
+        err.append('수출로 끝난 거래의 글에는 "등록 폐차장에서 말소해요." 줄을 넣지 않음(5절)')
+    return err
+
+
 def check_ask(d: dict, others: list[dict]) -> tuple[list[str], list[str]]:
     """질문 글만의 검사(10절). 제목·링크·분량은 check_one 이 본다."""
     err, warn = [], []
@@ -939,6 +957,10 @@ def check_ask(d: dict, others: list[dict]) -> tuple[list[str], list[str]]:
             err.append(f"'○○에서는 이렇게' 칸은 질문 글에 넣지 않음: \"{h}\" (걱정 글·사진 글과 뼈대가 달라야 함)")
     if not 3 <= len(d["headings"]) <= 5:
         err.append(f"질문 글 소제목(■)은 3~5개 — 지금 {len(d['headings'])}개")
+    if not ASK_ASOF_RE.search(d["body"]):
+        err.append("링크 줄 앞에 '○○○○년 ○월에 확인한 내용이에요.' 줄이 없음(10-3 — 언제 확인한 글인지 보이게)")
+    if sum(1 for h in d["headings"] if h.rstrip().endswith("?")) < 2:
+        warn.append("질문 꼴 소제목(■ …?)이 2개보다 적음 — 이야기 칸·정리 칸을 뺀 소제목은 손님이 물을 법한 질문으로(10-3)")
     for o in others:
         if o["path"] == d["path"]:
             continue
@@ -998,6 +1020,7 @@ def check_one(d: dict, others: list[dict], by_slug: dict, posts: list[dict] | No
     ask = d.get("kind") == "ask"           # 질문 글: 제목이 손님 질문, 첫 문장이 답(10절)
     if not d["has_sep"]:
         err.append("'==========' 구분선이 없음")
+    err += check_intro(d, c)
     if not d["title"]:
         err.append("'제목 후보 1:' 줄이 없음")
     if not d["slug"]:

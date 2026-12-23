@@ -34,7 +34,7 @@ NAME_TAG = "폐차119 · pyecha119.com"
 CHECKED_RE = re.compile(r"20\d\d년 \d{1,2}월 \d{1,2}일에 확인한 내용이에요")
 ASKED_RE = re.compile(r"받은 질문이에요")
 # 업체 소개 줄의 "전국", 거리·다른 지역 얘기, 24시간(2026-12-14 낱말 기준 · 12-22 병한님 "차가 다른 지역으로 간다는 얘기는 절대 쓰지 않음")
-TS_BAN_RE = re.compile(r"전국|멀리|먼 거리|가까운|다른 지역|타 지역|타지역|육지|24시간|폐차장 이름으로")
+TS_BAN_RE = re.compile(r"전국|멀리|먼 거리|가까운|다른 지역|타 지역|타지역|육지|24시간|폐차장 이름으로|폐차장과 함께 진행")   # 끝 낱말: 옛 소개 줄(2026-12-23부터 "등록 폐차장에서 말소해요.")
 # 미소폐차 사이트 몫인 주제(쓰지 않음)
 TS_OTHER_RE = re.compile(r"공동명의|영치|폐업한|상속")
 TOW_OK = ("무료견인 — 견인비는 따로 받지 않아요", "무료견인 — 견인비는 따로 받지 않습니다", "견인비는 따로 없어요")
@@ -158,7 +158,7 @@ def check_one(d: dict, ts_others: list[dict], naver: list[dict], by_slug: dict) 
                           ("견인비 문장은 정해진 꼴만", check_pages.TOW_BAN_RE, tow_txt), ("협력업체·출장 방문 류", check_pages.BODY_BAN_RE, txt),
                           ("매매", case_story.SALE_RE, txt), ("보험 견인", case_story.INSURANCE_TOW_RE, txt),
                           ("개인 상담 사정(법인·서류 없이 등)", case_story.PRIVATE_RE, txt), ("차량번호·번지·동호수", bd.PLATE_ADDR_RE, txt),
-                          ("나이·성별", bd.AGE_SEX_RE, txt), ("전국·거리·다른 지역·24시간", TS_BAN_RE, txt)):
+                          ("나이·성별", bd.AGE_SEX_RE, txt), ("전국·거리·다른 지역·24시간·옛 소개 줄", TS_BAN_RE, txt)):
         m = rx.search(src)
         if m:
             err.append(f"금지 표현({name}): \"{m.group(0)}\"")
