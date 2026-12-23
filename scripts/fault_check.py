@@ -23,6 +23,8 @@
                    PC 기록 자체가 오래됐으면 7번 "PC 상태 기록이 안 옴"이 알리므로 배포 줄은 따로 세지 않는다
   2. 네이버 방문   data/ga4_daily.json 의 네이버 휴대폰 검색(m.search.naver.com) 방문 7일 하루 평균이
                    8 아래거나 그 앞 7일의 60% 아래면 고장(구멍 날은 빼고 나눔 — ga4_daily.naver_mobile_avg 와 같은 규칙)
+  2-1. 지역별 끊김 구·시군·시·도 쪽마다 네이버에서 들어온 방문(ga4_daily.json 의 landing)을 따로 봐서, 앞 4주 8번 이상이던 쪽이
+                   최근 2주 0 이 되고 막 끊긴(사흘 안) 곳이면 고장(2026-12-23, scripts/naver_page_watch.py — 이미 알린 곳은 ACK)
   3. 구글 색인     커밋 제목 "GSC index check (날짜): … indexed A/B" 의 A 가 7일 전보다 10 넘게 줄면 고장,
                    이 커밋이 3일 넘게 없으면 고장
   4. 랜딩 생성     오늘 "Add N region pages (오늘)" 커밋이 없으면 고장("Add 0" 도 정상 — 동 0장은 11/11 결정)
@@ -314,6 +316,29 @@ def run(now: datetime, deploy: bool = True) -> dict:
                 seen.append(f"네이버 휴대폰 방문 7일 하루 {a:.1f}" + (f"(그 앞 7일 {b:.1f})" if b else ""))
     except Exception as e:
         fault("확인 못 함: 네이버 방문", f"GA4 자료를 못 읽음({type(e).__name__})", "클로드가 볼게요")
+
+    # 2-1. 지역별 네이버 방문 끊김(2026-12-23 병한님 "우리 게 어디 있는지도 봐야지"): 전체 방문은 그대로인데 한 지역만
+    #      빠지는 일(12월 강릉시)을 잡는다. 뚜렷하고(앞 4주 8번 이상 → 최근 2주 0) 막 끊겼고 아직 안 알린 곳만 고장으로 센다.
+    #      새 검사라 못 읽었을 때는 고장으로 세지 않고 "정상으로 본 것"에 적는다(가짜 경보를 만들지 않으려고).
+    try:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import naver_page_watch as npw
+        d2 = json.loads((ROOT / "data" / "ga4_daily.json").read_text(encoding="utf-8"))["days"]
+        k2 = sorted(k for k in d2 if k < today.isoformat())
+        w = npw.watch(d2, date.fromisoformat(k2[-1])) if k2 else None
+        if w is None:
+            seen.append("지역별 네이버 방문(자료가 모자라 판단 안 함)")
+        else:
+            fresh = [x for x in w["lost"] if x["strong"] and x["new"] and not x["ack"]]
+            if fresh:
+                fault("네이버 방문이 끊긴 구·시군 쪽",
+                      " · ".join(f"{x['name']}(앞 4주 {x['prev']}번 → 최근 2주 0, 마지막 {mmdd(x['last_seen'])})" for x in fresh[:5]),
+                      "클로드 채팅에 이 줄을 붙여 주세요(휴대폰 검색·서치어드바이저로 같이 확인)")
+            else:
+                seen.append(f"지역별 네이버 방문(끊긴 곳 {len(w['lost'])}, 새로 끊긴 뚜렷한 곳 없음)")
+    except Exception as e:
+        seen.append(f"지역별 네이버 방문(못 봄: {type(e).__name__})")
 
     try:
         rows = git_log()

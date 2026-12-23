@@ -479,6 +479,12 @@ def report(today: date) -> None:
     line = naver_mobile_line(data, date.fromisoformat(k))
     if line:
         print(line)
+    try:  # 지역별 끊김(2026-12-23): 전체 방문은 그대로인데 한 지역만 빠지는 일(12월 강릉시)을 잡는다
+        import naver_page_watch as npw
+        for ln in npw.report_lines(npw.watch(data["days"], date.fromisoformat(k))):
+            print(ln)
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def naver_mobile(day: dict) -> int:

@@ -180,3 +180,9 @@
 - https://pyecha119.com/cases/case-20230823-chungnam-seocheon.html — cases/case-20230823-chungnam-seocheon.html (사례 쪽 — 네이버 방문 기록 없음)
 - https://pyecha119.com/cases/case-20230821-chungnam-cheonan-seobuk-ssangyong.html — cases/case-20230821-chungnam-cheonan-seobuk-ssangyong.html (사례 쪽 — 네이버 방문 기록 없음)
 - https://pyecha119.com/cases/case-20230620-gyeongbuk-gumi.html — cases/case-20230620-gyeongbuk-gumi.html (사례 쪽 — 네이버 방문 기록 없음)
+
+## 12/23 밤 — 2일차 맨 앞에 끼운 13곳 (네이버 방문이 끊긴 곳, `naver_page_watch.py`)
+
+처음 목록은 "네이버에서 들어온 적이 없는 쪽"만 골라, 들어오다가 끊긴 쪽은 빠져 있었다. 12/22 기준 끊긴 13곳을 2일차(12/24) 맨 앞에 끼웠다(1일차는 그대로, 모두 179개 · 4묶음: 50 · 50 · 50 · 29).
+
+강릉시 · 영종구 · 전남광주(시·도) · 부평구 · 영양군 · 철원군 · 김제시 · 나주시 · 담양군 · 성남시 중원구 · 성주군 · 이천시 · 해남군
