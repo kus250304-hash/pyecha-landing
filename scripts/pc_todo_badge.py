@@ -48,6 +48,8 @@ WIN = sys.platform == "win32"
 NO_WINDOW = 0x08000000 if WIN else 0
 
 REFRESH_MIN = 20         # 이 분마다 새로 받는다
+STACK_UP = 40            # 주 모니터에서는 이만큼(화면 배율 곱함) 위에 뜬다 — 같은 구석(시계 바로 위)에 다른 사업의 딱지가
+                         # 따로 뜨므로(2026-12-24) 겹치지 않게 한 칸 위. 끌어서 옮긴 자리는 그대로 둔다
 STALE_MIN = 180          # 마지막으로 받은 지 이만큼 지나면 회색 ? 를 같이 보인다(죽은 숫자를 믿지 않게)
 PANEL_CLOSE_SEC = 90     # 펼친 목록은 이만큼 뒤 저절로 닫힌다
 
@@ -148,6 +150,9 @@ def file_sig() -> tuple:
 
 # ---------------------------------------------------------------- 화면
 
+PRIMARY: list[tuple[int, int, int, int]] = []     # 주 모니터의 작업 영역(monitors 가 채움)
+
+
 def monitors(root) -> list[tuple[int, int, int, int]]:
     """모니터마다 작업 영역(작업 표시줄 뺀 곳) (왼, 위, 오른, 아래)."""
     if WIN:
@@ -169,7 +174,11 @@ def monitors(root) -> list[tuple[int, int, int, int]]:
                 mi.cbSize = ctypes.sizeof(MONITORINFO)
                 if user32.GetMonitorInfoW(ctypes.c_void_p(hmon), ctypes.byref(mi)):
                     w = mi.rcWork
-                    found.append((int(w.left), int(w.top), int(w.right), int(w.bottom)))
+                    rect = (int(w.left), int(w.top), int(w.right), int(w.bottom))
+                    found.append(rect)
+                    if mi.dwFlags & 1:          # MONITORINFOF_PRIMARY
+                        PRIMARY.clear()
+                        PRIMARY.append(rect)
                 return 1
 
             user32.EnumDisplayMonitors(None, None, proc_t(cb), None)
@@ -177,7 +186,10 @@ def monitors(root) -> list[tuple[int, int, int, int]]:
                 return sorted(found)
         except Exception as e:  # noqa: BLE001
             log(f"monitors fail: {e}")
-    return [(0, 0, root.winfo_screenwidth(), root.winfo_screenheight())]
+    only = (0, 0, root.winfo_screenwidth(), root.winfo_screenheight())
+    PRIMARY.clear()
+    PRIMARY.append(only)
+    return [only]
 
 
 class App:
@@ -414,7 +426,8 @@ class Badge:
         if pos and l <= pos[0] - self.w and pos[0] <= r and t <= pos[1] <= b - self.h:
             right, top = pos
         else:
-            right, top = r - int(14 * S), b - self.h - int(10 * S)
+            up = int(STACK_UP * S) if self.mon in PRIMARY else 0
+            right, top = r - int(14 * S), b - self.h - int(10 * S) - up
         self.win.geometry(f"{self.w}x{self.h}+{int(right - self.w)}+{int(top)}")
 
     # --- 끌기·누르기
