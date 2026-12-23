@@ -42,8 +42,13 @@ SIDO_ALIAS = {short: full for full, short in SIDO_SHORT.items()} | {full: full f
 
 
 def field(text: str, name: str) -> str:
+    """거래 노트의 한 칸. 값에 씌운 따옴표 한 겹은 벗긴다(2026-12-24 — PC 기록부 쪽이 쌍점·대괄호가 든 칸에 따옴표를
+    씌우기 시작함. 벗기지 않으면 거래상태 "완료" 가 완료로 안 읽히고 날짜 칸이 날짜 꼴이 아니게 돼 줄이 소리 없이 빠진다)."""
     m = re.search(rf"^{name}:[ \t]*(.*)$", text, re.M)
-    return m.group(1).strip() if m else ""
+    v = m.group(1).strip() if m else ""
+    if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+        v = v[1:-1].strip()
+    return v
 
 
 def status_of(raw: str) -> str:
