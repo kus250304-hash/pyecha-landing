@@ -303,7 +303,7 @@ class App:
         log("restart: badge file changed")
         try:
             release_mutex()
-            subprocess.Popen([python_exe(windowless=True), str(Path(__file__).resolve())],
+            subprocess.Popen([python_exe(windowless=True), str(Path(__file__).resolve()), "--detached"],
                              creationflags=(0x00000008 | 0x00000200) if WIN else 0, close_fds=True)
         except Exception as e:  # noqa: BLE001
             log(f"restart fail: {e}")
@@ -673,7 +673,7 @@ def install() -> int:
     if rc != 0:
         return 1
     if not running():
-        subprocess.Popen([pyw, str(script)], creationflags=0x00000008 | 0x00000200, close_fds=True)
+        subprocess.Popen([pyw, str(script), "--detached"], creationflags=0x00000008 | 0x00000200, close_fds=True)
         print("딱지를 띄움 — 첫 숫자는 1분쯤 뒤에 나옵니다")
         for _ in range(45):
             time.sleep(2)
@@ -722,6 +722,20 @@ def main() -> int:
             app.root.after(600, app.badges[0].open_panel)
         app.root.mainloop()
         return 0
+    # Windows 작업이 띄운 프로세스는 기본 제한(72시간)에 걸려 사흘마다 꺼진다(2026-12-24 PC 설치 때 확인).
+    # 그래서 작업이 띄운 쪽은 딱지를 따로 떼어 띄우고 바로 끝난다 — 작업은 1초 만에 끝나고 딱지는 제한 밖에서 돈다.
+    if WIN and "--detached" not in args:
+        if running():
+            return 0
+        me = [python_exe(windowless=True), str(Path(__file__).resolve()), "--detached"]
+        try:
+            try:
+                subprocess.Popen(me, creationflags=0x00000008 | 0x00000200 | 0x01000000, close_fds=True)
+            except OSError:      # 작업 묶음에서 떼어 내기가 막혀 있으면 그 표시 없이
+                subprocess.Popen(me, creationflags=0x00000008 | 0x00000200, close_fds=True)
+            return 0
+        except Exception as e:  # noqa: BLE001 — 못 떼면 예전처럼 이 프로세스에서 띄운다
+            log(f"detach fail: {type(e).__name__}: {e}")
     if not take_mutex():
         return 0
     log("start")
