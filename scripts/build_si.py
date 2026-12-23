@@ -182,8 +182,13 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], cases: list[
 
     problems, changed = [], []
     OUT.mkdir(exist_ok=True)
-    for i, s in enumerate(si_data):
+    # 문장 묶음 번호 못 박음(2026-12-24): 예전에는 si.json 에 적힌 순번(i)으로 상담·마무리 문장을 골라, 순서가 바뀌면 다른
+    # 시·도 페이지 글이 바뀌었다. 이제 data/si_variant_pins.json 의 번호를 쓰고, 거기 없는 새 시·도는 이름으로 정해지는 번호.
+    pin_file = ROOT / "data" / "si_variant_pins.json"
+    si_pins = json.loads(pin_file.read_text(encoding="utf-8")).get("pins", {}) if pin_file.exists() else {}
+    for s in si_data:
         sido = s["sido"]
+        i = si_pins[sido] if sido in si_pins else V.stable_no("si-variant:" + sido)
         gus = gu_of(sido, gu_data)
         errs = validate(s, gus)
         if errs:

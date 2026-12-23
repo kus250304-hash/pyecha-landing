@@ -42,11 +42,29 @@ def stable_no(key: str, n: int | None = None) -> int:
     return _h(key) % (n or N)
 
 
-def assign_combos(slugs_by_group: dict[str, list[str]]) -> dict[str, tuple[int, int, int]]:
-    """그룹(구)마다 슬러그를 정렬해 i 번째에 서로 다른 (소개, FAQ, 마무리) 조합을 준다.
-    i → (i%5, i//5%5, i//25%5) 는 125개까지 겹치지 않고, 그룹마다 시작점을 달리해 구끼리도 섞이게 한다."""
+def assign_combos(slugs_by_group: dict[str, list[str]], pins: dict[str, list[int]] | None = None) -> dict[str, tuple[int, int, int]]:
+    """동 페이지마다 (소개, FAQ, 마무리) 조합 번호를 준다.
+    2026-12-24: 못 박은 번호(pins = data/dong_variant_pins.json)가 있는 동은 그 번호를 그대로 쓴다. 예전에는 구 안에서 슬러그를
+    줄 세운 순번으로 정해서, 같은 구에 새 동 페이지가 하나 생기면 그 뒤 순번의 동 페이지 문장이 통째로 바뀌었다(순서 뒤집기·
+    하나 빼기 시험에서 확인). 못 박히지 않은 새 동은 이름으로 정해지는 자리에서 시작해, 같은 구의 못 박힌 동이 쓰지 않는 첫
+    조합을 받는다 — 페이지 순번·개수에 기대지 않으므로 뒤에 어떤 페이지가 생겨도 바뀌지 않는다.
+    pins 를 주지 않으면 예전 방식(순번)이다 — 못 박을 번호를 처음 뽑을 때만 쓴다."""
     out = {}
     for group, slugs in slugs_by_group.items():
+        if pins is not None:
+            used = {tuple(pins[s]) for s in slugs if s in pins}
+            for slug in slugs:
+                if slug in pins:
+                    out[slug] = tuple(pins[slug])
+                    continue
+                h = _h("dong-variant:" + slug)
+                for k in range(N ** 3):
+                    j = (h + k) % (N ** 3)
+                    combo = (j % N, (j // N) % N, (j // (N * N)) % N)
+                    if combo not in used:
+                        break
+                out[slug] = combo
+            continue
         h = _h(group)
         o1, o2, o3 = h % N, (h // N) % N, (h // (N * N)) % N
         for i, slug in enumerate(sorted(slugs)):
@@ -184,7 +202,14 @@ TOW_NOTE = [
 # 위 COMMON_FAQ_QUESTIONS 로 합쳤고, 금액 숫자로만 답할 수 있는 고철값·남의 전산 문의 2개는 뺐다. 첫 줄("얼마")은 늘 나온다.
 # 2026-10-21부터 풀은 data/faq_pool.json(질문·답·출처 달·추가일)에 있고 scripts/faq_pool.py add|assign|show 로 다룬다(roadmap 12절).
 FAQ_POOL_PATH = Path(__file__).resolve().parent.parent / "data" / "faq_pool.json"
-CALL_FAQ = [(x["q"], x["a"]) for x in json.loads(FAQ_POOL_PATH.read_text(encoding="utf-8"))["items"]]
+_POOL = json.loads(FAQ_POOL_PATH.read_text(encoding="utf-8"))
+CALL_FAQ = [(x["q"], x["a"]) for x in _POOL["items"]]
+# 못 박은 풀 크기(2026-12-24): 예전에는 풀 전체 개수로 나눠 골라서, 질문이 하나만 늘어도 동·구·시 1,131쪽의 통화 FAQ 가
+# 전부 다시 섞였다(하나 더하기 시험). 이제 앞의 base 개(그날의 풀)로만 예전처럼 고르고, 그 뒤에 더해진 질문은 질문마다
+# 이름으로 정해지는 쪽(CALL_NEW_SHARE 쪽에 한 쪽꼴)에서만 마지막 칸 하나를 바꾼다 — 나머지 쪽은 그대로다.
+# 풀에서 base 안쪽 항목을 지우거나 순서를 바꾸면 전체가 다시 섞이므로 하지 않는다(글 고치기는 괜찮다).
+CALL_BASE = int(_POOL.get("base") or len(CALL_FAQ))
+CALL_NEW_SHARE = 40
 
 
 # 안심 FAQ(2026-10-16 병한님): 동·구·시 페이지 FAQ 맨 위에 늘 넣는다. "지점이 있다"는 말은 쓰지 않는다
@@ -197,13 +222,20 @@ def far_faq(region: str) -> tuple[str, str]:
 
 
 def call_faqs(key: str, n: int) -> list[tuple[str, str]]:
-    """실제 통화 FAQ 를 n 개 고른다. 첫 줄("얼마")은 늘 넣고, 나머지는 key(슬러그 등)마다 다른 출발점·간격으로 고른다."""
-    rest = CALL_FAQ[1:]
+    """실제 통화 FAQ 를 n 개 고른다. 첫 줄("얼마")은 늘 넣고, 나머지는 key(슬러그 등)마다 다른 출발점·간격으로 고른다.
+    고르는 풀은 못 박은 앞 CALL_BASE 개뿐이고, 그 뒤 질문은 이름으로 정해지는 일부 쪽의 마지막 칸에만 들어간다(위 설명)."""
+    base = CALL_BASE if 1 < CALL_BASE <= len(CALL_FAQ) else len(CALL_FAQ)
+    rest = CALL_FAQ[1:base]
     m = len(rest)
     h = _h("call:" + key)
     steps = [s for s in range(1, m) if math.gcd(s, m) == 1]
     start, step = h % m, steps[(h // m) % len(steps)]
-    return [CALL_FAQ[0]] + [rest[(start + k * step) % m] for k in range(n - 1)]
+    picks = [CALL_FAQ[0]] + [rest[(start + k * step) % m] for k in range(n - 1)]
+    if n > 1:
+        for q, a in CALL_FAQ[base:]:
+            if _h("call-new:" + q + "|" + key) % CALL_NEW_SHARE == 0:
+                picks[-1] = (q, a)
+    return picks
 
 
 # 마무리 칸: 마지막 큰 제목(h2, <br> 허용), 아래 견적 카드 안내, "가까운 등록 폐차장" 카드 문장(2026-10-28)

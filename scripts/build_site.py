@@ -721,7 +721,10 @@ def main() -> None:
     labels = title_labels(regions)
     page_map = case_page_map(regions, cases, int(cfg.get("cases_extra_pages_per_case", 5)))
     groups = gu_groups(regions)
-    combos = V.assign_combos({g: [r["slug"] for r in rs] for g, rs in groups.items()})
+    # 문장 묶음 번호 못 박음(2026-12-24, data/dong_variant_pins.json — 같은 구에 새 동이 생겨도 기존 동 페이지 글이 안 바뀌게)
+    pin_file = ROOT / "data" / "dong_variant_pins.json"
+    dong_pins = json.loads(pin_file.read_text(encoding="utf-8")).get("pins", {}) if pin_file.exists() else {}
+    combos = V.assign_combos({g: [r["slug"] for r in rs] for g, rs in groups.items()}, dong_pins)
     gu_data = load_json(GU_DATA, default=[])
     gu_pages = {g["slug"] for g in gu_data}
 

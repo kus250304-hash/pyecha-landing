@@ -35,8 +35,11 @@ PC가 꺼져 있거나 낮 작업이 안 돌면 이 기록이 안 와서, 그게
   다음 실행 때 다시). 셀 때가 아닌 날은 지난 기록을 그대로 넘긴다.
 - 기준(LIMITS)을 넘으면 problems 에 한 줄씩("무엇 — 마지막 시각 — 할 일"). 통화 인박스가 멈춰 있으면 통화 녹음·문자 백업은
   판단하지 않는다(인박스가 처리한 기록으로 보는 값이라, 인박스가 멈추면 같이 멈춘 것처럼 보임).
-- MODE: "observe" 인 동안 고장 점검은 problems 를 고장으로 세지 않는다(기준이 실제 PC 와 맞는지 먼저 보는 기간).
-  맞는 것을 확인한 뒤 "alert" 로 바꾼다. 기록이 안 오는 것(written 이 오늘·어제가 아님)은 MODE 와 상관없이 고장이다.
+- MODE: 2026-12-24 "alert" 로 바꿈 — 고장 점검이 problems 줄을 고장으로 센다. 11/24~12/23 "observe" 한 달 동안 기준은 실제와
+  맞았다(가짜 이상 줄 0). 그 사이 12/9~12/12 "어제 보고 파일이 없음"이 적혔지만 관찰 기간이라 고장으로 세지 않아, 거래 기록부가
+  12/8부터 열엿새 멈춘 것을 못 잡았다. 기록이 안 오는 것(written 이 오늘·어제가 아님)은 MODE 와 상관없이 고장이다.
+- 캘린더→기록부는 보고 파일이 있는지뿐 아니라 첫 줄이 "실패"로 시작하는지도 본다(report_state, 2026-12-24).
+  "확인 필요 N건"은 problems 에 넣지 않는다(고장이 아니라 그 작업이 스스로 알리는 일).
 - 같은 날 두 번 돌면(13:40·13:55) 3시간 안에 적은 기록이 있고 problems 가 같으면 다시 쓰지 않는다.
 - 실패해도 종료 코드는 0 이다(사례 가져오기를 막지 않음). 커밋·푸시에 실패하면 고친 파일을 되돌려 작업 폴더를 깨끗하게 둔다.
 - 손으로 고치지 않는다.
@@ -66,7 +69,7 @@ WEEKLY = WIKI / "마케팅" / "주간"
 CAL_DIRS = [WIKI / "폐차" / "거래기록부" / "_캘린더", WIKI / "폐차" / "거래기록" / "_캘린더"]
 KST = timezone(timedelta(hours=9))
 
-MODE = "observe"   # "alert" 로 바꾸면 고장 점검이 problems 를 캘린더에 올린다
+MODE = "alert"     # 2026-12-24 "observe" → "alert": 한 달 동안 기준이 실제와 맞았고(가짜 이상 줄 0), 관찰만 하느라 기록부 멈춤을 고장으로 못 셌다
 SKIP_HOURS = 3     # 이 시간 안에 적은 기록이 있고 problems 가 같으면 다시 쓰지 않음
 BLOG_NAME = "블로그 공개"   # scripts/blog_drafts.py 의 PC_BLOG_ITEM 과 같은 글자
 BLOG_STALE_DAYS = 8         # 일요일 발행을 한 주 건너뛰면 넘는 날 수(새 글이 며칠 받는 자리라, 한 주 쉬면 그 주는 빈칸)
@@ -105,6 +108,31 @@ TS_RE = re.compile(r"^\D{0,3}(\d{4})[-./](\d{1,2})[-./](\d{1,2})[ T_](\d{1,2}):(
 REC_RE = re.compile(r"_(\d{2})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})(?!\d)")
 SMS_RE = re.compile(r"sms-(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?!\d)")
 NEED_RE = re.compile(r"확인 필요\s*(\d+)\s*건")
+REPORT_OK_RE = re.compile(r"^\W{0,3}성공")     # 캘린더→기록부 보고 첫 줄 "성공: 반영 N건 / 변화 N건"
+REPORT_FAIL_RE = re.compile(r"^\W{0,3}실패")   # 또는 "실패: (이유)" — 업무위키 루틴지시문
+REPORT_LOOKBACK = 45
+
+
+def report_state(cal: Path | None, day: datetime) -> tuple[bool, int | None]:
+    """캘린더→기록부 보고의 첫 줄만 읽어 (failed, days_since_ok) 를 돌려준다(2026-12-24).
+    12/8~12/23 열엿새 동안 그 작업이 날마다 "실패: 멈춤 …"으로 끝났는데, 보고 파일이 있는지만 봐서 정상으로 적혔다.
+    failed: 가장 새 보고(오늘, 없으면 어제)의 첫 줄이 "실패"로 시작하면 True.
+    days_since_ok: 첫 줄이 "성공"인 마지막 보고가 며칠 전인지(오늘이면 0, REPORT_LOOKBACK 일 안에 없으면 None).
+    첫 줄의 글 자체는 어디에도 적지 않는다(손님 이름·차번호가 들어갈 수 있음) — 참·거짓과 날 수만 남긴다."""
+    if not cal:
+        return False, None
+
+    def head(d: datetime) -> str:
+        f = cal / f"보고_{d:%Y-%m-%d}.md"
+        try:
+            with f.open(encoding="utf-8-sig", errors="replace") as fh:
+                return fh.readline().strip()
+        except OSError:
+            return ""
+
+    latest = head(day) or head(day - timedelta(days=1))
+    since_ok = next((i for i in range(REPORT_LOOKBACK + 1) if REPORT_OK_RE.search(head(day - timedelta(days=i)))), None)
+    return bool(REPORT_FAIL_RE.search(latest)), since_ok
 
 
 def now() -> datetime:
@@ -407,17 +435,24 @@ def collect(day: datetime | None = None) -> dict:
             need = int(m.group(1)) if m else 0
         except OSError:
             need = 0
+    failed, since_ok = report_state(cal, day)
     items["캘린더→기록부"] = {"folder": bool(cal), "today": has_today, "yesterday": has_yest, "need_check": need,
-                         "ok": bool(cal) and has_yest}
+                         "failed": failed, "days_since_ok": since_ok,
+                         "ok": bool(cal) and has_yest and not failed}
     items[BLOG_NAME] = blog_item(day)
 
     problems = []
     for name, it in items.items():
         if name == "캘린더→기록부":
-            if not it["ok"]:
+            if it.get("failed"):
+                n = it.get("days_since_ok")
+                how = f"성공한 보고가 {n}일 전" if n is not None else f"{REPORT_LOOKBACK}일 안에 성공한 보고 없음"
+                problems.append(f"캘린더→기록부 — 보고 첫 줄이 '실패'({how}, 그동안 거래 기록부에 반영 없음) — "
+                                "병한님: 클로드 채팅에 이 줄 붙이기(업무위키 창에서 풀 일을 상자로 드립니다)")
+            elif not it["ok"]:
                 problems.append(f"캘린더→기록부 — 어제 보고 파일이 없음 — {TODO[name]}")
-            if it["need_check"]:
-                problems.append(f"기록부 확인 필요 {it['need_check']}건 — 병한님: 저녁 기록부 보고의 '확인 필요' 줄 보기")
+            # "확인 필요 N건"은 고장이 아니라 그 작업이 스스로 [기록부 확인] 일정으로 알리는 일이라 problems 에 넣지 않는다(2026-12-24,
+            # alert 로 바꾸면서 — 넣으면 날마다 가짜 고장이 뜬다). 건수는 items 의 need_check 에 그대로 남는다.
         elif name == BLOG_NAME:
             if it["ok"] is False:
                 problems.append(f"{name} — 마지막 {it.get('last') or '기록 없음'}({it['why']}) — 병한님: 일요일 발행판에서 블로그 예약")

@@ -32,6 +32,8 @@
   6. 낮 1시 40분 PC 오후 2시 30분이 지났으면 오늘, 아니면 어제 날짜의 "Log landing inquiries (날짜)" 커밋이 없으면 고장
   7. PC 상태 기록  data/pc_health.json 의 written 이 오늘·어제가 아니면 고장. mode 가 "alert" 일 때만 problems 줄도 고장
                    (mode "observe" 동안은 기준이 실제 PC 와 맞는지 보는 기간이라 세지 않음 — pc_health.py 맨 위)
+  7-1. 폼 문의 기록 GA4 폼 전송은 있는데(7일 5번 이상) data/form_inquiries.json 기록이 그 절반도 안 되면 고장(2026-12-24, form_inquiries.gap_check)
+  7-2. 주간 검색어  data/gsc_queries.json 의 updated 가 9일 넘게 오래되면 고장(2026-12-24)
   8. 관청 소식 장부 data/region_news.json 의 "갱신" 날짜가 7일 넘게 안 바뀌면 고장(매일 루틴 8-4 가 날마다 채우고 갱신을 고침,
                    2026-12-11 병한님 상자). 파일이 아직 없으면 넘어감
   예약 작업 실패는 예약 작업 쪽(list_triggers)이 본다.
@@ -62,6 +64,7 @@ GSC_DROP = 10            # 색인 수가 7일 전보다 이만큼 넘게 줄면 
 GSC_STALE_DAYS = 3       # 색인 확인 커밋이 이 날 수보다 오래 없으면 고장
 GA4_STALE_DAYS = 3       # GA4 자료의 마지막 날이 이보다 오래되면 네이버 방문은 "확인 못 함"(5번이 같이 뜸)
 NEWS_STALE_DAYS = 7      # 관청 소식 장부 "갱신"이 이보다 오래되면 고장(2026-12-11)
+QUERIES_STALE_DAYS = 9   # 주간 검색어 자료(일요일 밤 PC 작업)가 이보다 오래되면 고장(2026-12-24, 4주 가운데 2주를 건너뜀)
 
 GSC_RE = re.compile(r"GSC index check \((\d{4}-\d{2}-\d{2})\).*?indexed (\d+)/(\d+)")
 
@@ -411,6 +414,35 @@ def run(now: datetime, deploy: bool = True) -> dict:
             seen.append(note)
     except Exception as e:
         fault("확인 못 함: PC 상태 기록", f"data/pc_health.json 을 못 읽음({type(e).__name__})", "클로드가 볼게요")
+
+    # 7-1. 폼 문의 기록이 비었는지(2026-12-24): 사이트 폼 전송(GA4)은 있는데 거래 기록부에서 나오는 기록이 그 절반도 안 되면
+    # PC "캘린더→기록부"가 멈춘 것이다. 12/8~12/23 열엿새 동안 이것을 보는 눈이 없었다(PC 상태 기록은 보고 파일이 있는지만 봄).
+    try:
+        import form_inquiries as FI
+        gap = FI.gap_check()
+        if gap is None:
+            seen.append("폼 문의 기록(자료가 없어 판단 안 함)")
+        elif gap["empty"]:
+            fault("폼 문의 기록이 비어 있음",
+                  f"{mmdd(gap['start'])}~{mmdd(gap['end'])} 사이트 폼 전송 {gap['sent']}번(GA4)인데 기록 {gap['rows']}건"
+                  f"(마지막 기록 {mmdd(gap['last_row']) if gap['last_row'] else '없음'})",
+                  "클로드 채팅에 이 줄을 붙여 주세요(PC 거래 기록부 작업이 멈췄는지 봄)")
+        else:
+            seen.append(f"폼 문의 기록(7일 {gap['rows']}건 · 폼 전송 {gap['sent']}번)")
+    except Exception as e:  # noqa: BLE001 — 이 칸 때문에 점검이 멈추면 안 된다
+        seen.append(f"폼 문의 기록(못 봄: {type(e).__name__})")
+
+    # 7-2. 주간 검색어 자료(2026-12-24): PC 클로드 앱 "폐차_검색어_주간"(일요일 밤 8시)이 12/6·12/20 두 번 건너뛰었는데 알림이 없었다
+    try:
+        up = json.loads((ROOT / "data" / "gsc_queries.json").read_text(encoding="utf-8")).get("updated") or ""
+        last = date.fromisoformat(up[:10]) if up else None
+        if not last or (today - last).days > QUERIES_STALE_DAYS:
+            fault("주간 검색어 자료가 오래됨", f"마지막 {mmdd(last) if last else '없음'}",
+                  "병한님: PC 클로드 앱 → 예약됨 → '폐차_검색어_주간' → 지금 실행")
+        else:
+            seen.append(f"주간 검색어 자료({mmdd(last)})")
+    except Exception as e:  # noqa: BLE001
+        seen.append(f"주간 검색어 자료(못 봄: {type(e).__name__})")
 
     # 8. 관청 소식 장부(2026-12-11): 매일 루틴 8-4 가 채우며 "갱신"을 고침
     news = ROOT / "data" / "region_news.json"

@@ -234,6 +234,34 @@ def merge(old_rows: list[dict], sheet: list[dict] | None) -> list[dict]:
     return sorted(ledger + [r for r in sheet if r["date"] > first], key=key)
 
 
+GAP_DAYS = 7        # 기록이 비었는지 보는 날 수
+GAP_MIN_SENT = 5    # 그 사이 사이트 폼 전송(GA4)이 이만큼은 있어야 "비었다"고 본다
+GAP_RATIO = 0.5     # 기록이 폼 전송의 이 비율보다 적으면 빈 것으로 본다(멀쩡하던 11/8~12/9 에는 늘 1.2배 이상이었다 —
+                    # 기록에는 전화·문자 버튼 알림도 [폼]으로 들어가 폼 전송 수보다 많다. 12/8 멈춘 뒤 0.25 → 0.1 → 0)
+
+
+def gap_check(rows: list[dict] | None = None, ga4_days: dict | None = None) -> dict | None:
+    """사이트에서는 폼이 보내졌는데(GA4 quote_submit) 기록이 거의 없는지 본다(2026-12-24).
+    12/8~12/23 PC "캘린더→기록부" 작업이 멈춰 거래 기록부가 안 채워졌는데, 보고는 날마다 "0건"만 적고 지나가 16일 동안 몰랐다.
+    GA4 마지막 날의 전날까지 GAP_DAYS 일을 본다(기록부는 하루 늦게 마감). 자료를 못 읽으면 None(판단 안 함).
+    돌려주는 것: start·end(날짜 글자)·sent(폼 전송 수)·rows(기록 줄 수)·last_row(마지막 기록 날짜)·empty(비었으면 True)."""
+    try:
+        if rows is None:
+            rows = json.loads(OUT.read_text(encoding="utf-8"))["rows"]
+        if ga4_days is None:
+            ga4_days = json.loads((ROOT / "data" / "ga4_daily.json").read_text(encoding="utf-8"))["days"]
+        end = date.fromisoformat(max(ga4_days)) - timedelta(days=1)
+    except Exception:  # noqa: BLE001 — 자료가 없거나 꼴이 다르면 판단하지 않는다
+        return None
+    start = end - timedelta(days=GAP_DAYS - 1)
+    span = [(start + timedelta(days=i)).isoformat() for i in range(GAP_DAYS)]
+    sent = sum(int((ga4_days.get(d, {}).get("totals") or {}).get("quote_submit", 0) or 0) for d in span)
+    n = sum(1 for r in rows if span[0] <= r.get("date", "") <= span[-1])
+    last_row = max((r["date"] for r in rows if r.get("date")), default="")
+    return {"start": span[0], "end": span[-1], "sent": sent, "rows": n, "last_row": last_row,
+            "empty": sent >= GAP_MIN_SENT and n < sent * GAP_RATIO}
+
+
 def day_name(d: str) -> str:
     x = date.fromisoformat(d)
     return f"{x.month}/{x.day}({WEEK[x.weekday()]})"
@@ -309,6 +337,10 @@ def report(today: date) -> None:
           f" (그 전 7일 {prev_week}건) · 지난주 같은 요일 {same_day}건 → {'+' if diff > 0 else ''}{diff}")
     if strong:
         print("  - 이 지역 강화 후보(최근 7일 2건 이상): " + ", ".join(f"{k} {week_pages[k]}건" for k in strong))
+    gap = gap_check(rows)
+    if gap and gap["empty"]:  # 2026-12-24: 건수가 적은 것이 "문의가 없어서"가 아니라 "기록이 멈춰서"인 때를 가른다
+        print(f"  - ⚠ 기록이 빈 것으로 보임: {day_name(gap['start'])}~{day_name(gap['end'])} 사이트 폼 전송은 {gap['sent']}번(GA4)인데 "
+              f"기록은 {gap['rows']}건(마지막 기록 {day_name(gap['last_row']) if gap['last_row'] else '없음'}) — PC '캘린더→기록부'가 멈췄는지 볼 것")
     later = sorted((d, n) for d, n in count.items() if d > closed.isoformat())
     if later:
         print("  - 아직 마감 전: " + ", ".join(f"{day_name(d)} {n}건" for d, n in later))
