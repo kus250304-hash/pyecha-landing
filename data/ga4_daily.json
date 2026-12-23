@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-12-22T12:27+09:00",
+ "updated": "2026-12-23T12:27+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -12991,11 +12991,11 @@
     "구글": 0,
     "유튜브": 0,
     "직접": 7,
-    "기타": 6
+    "기타": 3
    },
    "events": {
     "네이버": {
-     "quote_submit": 3,
+     "quote_submit": 4,
      "call_click": 2,
      "sms_click": 2,
      "estimate_sms_click": 0,
@@ -13035,7 +13035,7 @@
      "guard_many": 0
     },
     "기타": {
-     "quote_submit": 1,
+     "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
@@ -13046,7 +13046,7 @@
     }
    },
    "totals": {
-    "sessions": 44,
+    "sessions": 41,
     "quote_submit": 4,
     "call_click": 3,
     "sms_click": 2,
@@ -13069,10 +13069,6 @@
     {
      "source": "(direct) / (none)",
      "sessions": 7
-    },
-    {
-     "source": "(not set) / (not set)",
-     "sessions": 3
     },
     {
      "source": "m.blog.naver.com / referral",
@@ -13129,11 +13125,6 @@
      "page": "/guide/폐차-수출-비교.html",
      "bucket": "네이버",
      "sessions": 3
-    },
-    {
-     "page": "(not set)",
-     "bucket": "기타",
-     "sessions": 2
     },
     {
      "page": "/",
@@ -13289,16 +13280,6 @@
      "page": "/si/부산-폐차장.html",
      "bucket": "네이버",
      "sessions": 1
-    },
-    {
-     "page": "/si/제주-폐차장.html",
-     "bucket": "기타",
-     "sessions": 1
-    },
-    {
-     "page": "/thanks.html",
-     "bucket": "기타",
-     "sessions": 1
     }
    ],
    "quote_dedup": "sessions",
@@ -13321,6 +13302,261 @@
     },
     "all": {
      "sessions": 3,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    }
+   }
+  },
+  "2026-12-22": {
+   "sessions": {
+    "네이버": 28,
+    "구글": 0,
+    "유튜브": 1,
+    "직접": 2,
+    "기타": 1
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "유튜브": {
+     "quote_submit": 1,
+     "call_click": 0,
+     "sms_click": 2,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 2,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "기타": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    }
+   },
+   "totals": {
+    "sessions": 32,
+    "quote_submit": 1,
+    "call_click": 0,
+    "sms_click": 2,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 2,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 1
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 17
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 10
+    },
+    {
+     "source": "(direct) / (none)",
+     "sessions": 2
+    },
+    {
+     "source": "kus250304-hash.github.io / referral",
+     "sessions": 1
+    },
+    {
+     "source": "m.blog.naver.com / referral",
+     "sessions": 1
+    },
+    {
+     "source": "youtube.com / referral",
+     "sessions": 1
+    }
+   ],
+   "pages": [
+    {
+     "page": "/",
+     "quote_submit": 1,
+     "call_click": 0
+    }
+   ],
+   "landing": [
+    {
+     "page": "/guide/폐차-필요-서류.html",
+     "bucket": "네이버",
+     "sessions": 4
+    },
+    {
+     "page": "(not set)",
+     "bucket": "네이버",
+     "sessions": 3
+    },
+    {
+     "page": "/gu/상주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/gu/여수시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/guide/저당만-있는-차.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/",
+     "bucket": "유튜브",
+     "sessions": 1
+    },
+    {
+     "page": "/",
+     "bucket": "직접",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/경주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/고령군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/서해구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/시흥시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/영천시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/창원시-마산합포구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/창원시-의창구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/창원시-진해구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/차령초과-폐차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/폐차-절차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/daejeon-daedeok-sintanjin.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeongnam-changwon-jinhae-daecheon.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/seoul-jongno-cheongun.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/qna/index.html",
+     "bucket": "직접",
+     "sessions": 1
+    },
+    {
+     "page": "/si/전북-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/si/충북-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    }
+   ],
+   "quote_dedup": "sessions",
+   "blog": {
+    "ref": {
+     "sessions": 1,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "link": {
+     "sessions": 1,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "all": {
+     "sessions": 1,
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
