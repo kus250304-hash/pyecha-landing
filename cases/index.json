@@ -1,5 +1,53 @@
 [
  {
+  "slug": "case-20240614-ulsan-donggu",
+  "date": "2024-06-14",
+  "sido": "울산광역시",
+  "sigungu": "동구",
+  "dong": "",
+  "region_slug": null,
+  "car": "2011년식 아반떼",
+  "title": "동구 2011년식 아반떼 폐차·수출 비교 상담 사례",
+  "summary": "2011년식 아반떼 차량으로, 시동은 걸리는 상태였습니다.",
+  "facts": [
+   [
+    "차종",
+    "아반떼"
+   ],
+   [
+    "연식",
+    "2011년식"
+   ],
+   [
+    "시동",
+    "걸림"
+   ],
+   [
+    "운행",
+    "가능"
+   ]
+  ],
+  "situation": "2011년식 아반떼 차량으로, 시동은 걸리는 상태였습니다. 운행은 가능한 상태였습니다.",
+  "method": "",
+  "result": "",
+  "quote": "",
+  "thumb": "case-20240614-ulsan-donggu-1.jpg",
+  "photos": [
+   "case-20240614-ulsan-donggu-1.jpg",
+   "case-20240614-ulsan-donggu-2.jpg",
+   "case-20240614-ulsan-donggu-3.jpg",
+   "case-20240614-ulsan-donggu-4.jpg",
+   "case-20240614-ulsan-donggu-5.jpg"
+  ],
+  "videos": [],
+  "spoken": "",
+  "story": {},
+  "depth": [],
+  "thin": true,
+  "card_line": "2011년식 아반떼 차량으로, 시동은 걸리는 상태였습니다.",
+  "added": "2026-12-24"
+ },
+ {
   "slug": "case-20261222-jeju-jeju-aewol",
   "date": "2026-12-22",
   "sido": "제주특별자치도",
@@ -35,7 +83,10 @@
   "photos": [
    "case-20261222-jeju-jeju-aewol-1.jpg",
    "case-20261222-jeju-jeju-aewol-2.jpg",
-   "case-20261222-jeju-jeju-aewol-3.jpg"
+   "case-20261222-jeju-jeju-aewol-3.jpg",
+   "case-20261222-jeju-jeju-aewol-4.jpg",
+   "case-20261222-jeju-jeju-aewol-5.jpg",
+   "case-20261222-jeju-jeju-aewol-6.jpg"
   ],
   "videos": [],
   "spoken": "",
@@ -62,7 +113,8 @@
   ],
   "thin": false,
   "card_line": "폐차를 맡기면 처리가 제대로 되고 서류(말소증)가 잘 남는지",
-  "added": "2026-12-23"
+  "added": "2026-12-23",
+  "photos_added": "2026-12-24"
  },
  {
   "slug": "case-20261221-seoul-geumcheon",

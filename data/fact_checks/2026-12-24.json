@@ -1,0 +1,44 @@
+[
+ {
+  "code": "2720010200",
+  "slug": "daegu-namgu-bongdeok",
+  "items": [
+   {
+    "name": "봉덕시장",
+    "evidence": "대구 봉덕시장 — 대구광역시 남구 봉덕로 115 (봉덕동)",
+    "url": "https://www.ktriptips.com/kor/shopping/1610055",
+    "grade": "opened"
+   }
+  ]
+ },
+ {
+  "code": "2720010100",
+  "slug": "daegu-namgu-icheon",
+  "items": [
+   {
+    "name": "이천동 고미술거리",
+    "evidence": "이천동 99계단 벽화마을 소개: \"대구 남구 이천동 고미술 거리 건너편에 있다\", 근처 여행 스팟 '이천동고미술거리'",
+    "url": "https://www.ktriptips.com/kor/tourspot/2366507",
+    "grade": "opened"
+   },
+   {
+    "name": "수도산",
+    "evidence": "같은 페이지 소개: \"남구 이천동 수도산 자락에 나지막하면서 오래된 한옥이 밀집해 있는\"",
+    "url": "https://www.ktriptips.com/kor/tourspot/2366507",
+    "grade": "opened"
+   }
+  ]
+ },
+ {
+  "code": "1114016200",
+  "slug": "seoul-junggu-sindang",
+  "items": [
+   {
+    "name": "신당동 떡볶이 골목",
+    "evidence": "신당동 떡볶이 골목 — [04611] 서울특별시 중구 퇴계로76길 50 (신당동)",
+    "url": "https://www.ktriptips.com/kor/tourspot/699249",
+    "grade": "opened"
+   }
+  ]
+ }
+]

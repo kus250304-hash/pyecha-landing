@@ -1,5 +1,5 @@
 {
- "갱신": "2026-12-23",
+ "갱신": "2026-12-24",
  "지역": {
   "gyeongbuk-pohang-namgu": [
    {
@@ -3655,6 +3655,18 @@
     "게시판목록주소": "https://www.damyang.go.kr/eminwon/searchList?domainId=DOM_0000001&contentsSid=2&menuCd=DOM_000000190001002001&boardType=special&listType=01",
     "확인일": "2026-12-23"
    }
+  ],
+  "chungbuk-goesan": [
+   {
+    "종류": "C",
+    "날짜": "2026-12-08",
+    "제목": "비상저감조치 발령 시 배출가스 5등급 자동차 운행제한",
+    "기간또는대수": "제8차 미세먼지 계절관리제(2026년 12월~2027년 3월) 비상저감조치 발령일",
+    "낸부서": "괴산군 환경과",
+    "글주소": "https://goesan.go.kr/trenv/selectBbsNttView.do?bbsNo=190&key=433&nttNo=140980",
+    "게시판목록주소": "https://goesan.go.kr/trenv/selectBbsNttList.do?bbsNo=190&key=433",
+    "확인일": "2026-12-24"
+   }
   ]
  },
  "게시판": {
@@ -4745,6 +4757,14 @@
     "검색주소": "https://www.damyang.go.kr/eminwon/getSearchList?listType=01&listGubun=&searchKey=B_Subject&searchVal={검색어}&pageIndex=1",
     "본날": "2026-12-23"
    }
+  ],
+  "chungbuk-goesan": [
+   {
+    "이름": "괴산군 교통/환경 공지사항",
+    "주소": "https://goesan.go.kr/trenv/selectBbsNttList.do?bbsNo=190&key=433",
+    "검색주소": "",
+    "본날": "2026-12-24"
+   }
   ]
  },
  "못 찾음": {
@@ -5291,6 +5311,42 @@
   "gyeongnam-hapcheon": {
    "확인일": "2026-12-23",
    "내용": "합천군 누리집(www.hc.go.kr·eminwon.hc.go.kr) 열기 막힘(이름 찾기 실패), 경남도청 503 — 아무 글도 확인 못 함"
+  },
+  "gyeongbuk-uiseong": {
+   "확인일": "2026-12-24",
+   "내용": "의성군 누리집(usc.go.kr) 고시/공고 검색 — 2025년 이후 무단방치·영치·운행제한·직권말소 공고 못 찾음(2024년 공매 공고뿐)"
+  },
+  "jeonbuk-gochang": {
+   "확인일": "2026-12-24",
+   "내용": "고창군 누리집(gochang.go.kr) 검색 — 2025년 이후 자동차 공고 못 찾음(2009년 무단방치 공시송달뿐)"
+  },
+  "jeonbuk-imsil": {
+   "확인일": "2026-12-24",
+   "내용": "임실군 누리집(imsil.go.kr) 검색 — 2025년 이후 자동차 공고 못 찾음(2013년 처리 문서 목록뿐)"
+  },
+  "gangwon-yangyang": {
+   "확인일": "2026-12-24",
+   "내용": "양양군 누리집(yangyang.go.kr) 검색 — 고시공고에 자동차 공고 못 찾음"
+  },
+  "gangwon-yeongwol": {
+   "확인일": "2026-12-24",
+   "내용": "영월군 누리집(yw.go.kr) 검색 — 2026년 고시공고 2건 열어 봄(주민등록 공고·열리지 않음), 자동차 공고 못 찾음"
+  },
+  "gangwon-yanggu": {
+   "확인일": "2026-12-24",
+   "내용": "양구군 누리집(yanggu.go.kr) 검색 — 자동차 공고 못 찾음(자동차세 안내 쪽뿐)"
+  },
+  "gyeongbuk-bonghwa": {
+   "확인일": "2026-12-24",
+   "내용": "봉화군 누리집(bonghwa.go.kr) 검색 — 자동차 공고 못 찾음(이륜차 안내·회의록뿐)"
+  },
+  "chungnam-cheongyang": {
+   "확인일": "2026-12-24",
+   "내용": "청양군 누리집(cheongyang.go.kr) 검색 — 자동차 공고 못 찾음(의회 회의록뿐)"
+  },
+  "chungbuk-boeun": {
+   "확인일": "2026-12-24",
+   "내용": "보은군 누리집(boeun.go.kr) 검색 — 자동차 공고 못 찾음(부서 안내 쪽뿐)"
   }
  }
 }
