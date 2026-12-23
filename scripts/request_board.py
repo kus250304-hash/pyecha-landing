@@ -112,8 +112,24 @@ def chunks(rows: list[dict], n: int) -> list[list[dict]]:
     return [rows[i:i + n] for i in range(0, len(rows), n)]
 
 
+def with_pins(rows: list[dict], pins: list[str], n: int) -> list[dict]:
+    """--pin "2:/gu/강릉시-폐차장.html|까닭" — 그 쪽을 그날 묶음 맨 앞에 끼운다(이미 목록에 있으면 옮김). 앞 묶음은 그대로다."""
+    base = site_base()
+    for pin in pins:
+        day, _, rest = pin.partition(":")
+        path, _, why = rest.partition("|")
+        path = urllib.parse.unquote(path.strip())
+        if not (ROOT / path.lstrip("/")).exists():
+            raise SystemExit(f"--pin: 그런 쪽이 없음 {path}")
+        rows = [r for r in rows if r["path"] != path]
+        at = min((int(day) - 1) * n, len(rows))
+        rows.insert(at, {"path": path, "why": why.strip() or "따로 넣음", "name": path.lstrip("/"),
+                         "url": base + urllib.parse.quote(path, safe="/-_.~")})
+    return rows
+
+
 def cmd_pick(args) -> int:
-    rows = pick()
+    rows = with_pins(pick(), args.pin, args.per_day)
     days = chunks(rows, args.per_day)
     lines = [f"# 네이버 수집 요청판 주소 ({date.today().isoformat()} 고름, {len(rows)}개 · {len(days)}묶음)", "",
              "고른 기준은 `scripts/request_board.py` 맨 위. 넣은 날은 아래 묶음 제목 옆에 적는다.", ""]
@@ -274,7 +290,7 @@ summary{cursor:pointer;color:var(--muted);font-size:13px}
 
 
 def cmd_page(args) -> int:
-    rows = pick()
+    rows = with_pins(pick(), args.pin, args.per_day)
     start = date.fromisoformat(args.start)
     days = []
     for i, d in enumerate(chunks(rows, args.per_day)):
@@ -308,6 +324,7 @@ def main() -> int:
     p = sub.add_parser("pick")
     p.add_argument("--per-day", type=int, default=50)
     p.add_argument("--write", default="")
+    p.add_argument("--pin", action="append", default=[], help='"날번호:/쪽 경로|까닭" — 그날 묶음 맨 앞에 끼움')
     p.set_defaults(fn=cmd_pick)
     p = sub.add_parser("page")
     p.add_argument("--out", required=True)
@@ -315,6 +332,7 @@ def main() -> int:
     p.add_argument("--per-day", type=int, default=50)
     p.add_argument("--title", default="")
     p.add_argument("--lead", default="")
+    p.add_argument("--pin", action="append", default=[], help='"날번호:/쪽 경로|까닭" — 그날 묶음 맨 앞에 끼움')
     p.set_defaults(fn=cmd_page)
     args = ap.parse_args()
     return args.fn(args)

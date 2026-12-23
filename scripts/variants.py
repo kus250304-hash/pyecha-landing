@@ -37,6 +37,11 @@ def _h(key: str) -> int:
     return int(hashlib.sha1(key.encode("utf-8")).hexdigest(), 16)
 
 
+def stable_no(key: str, n: int | None = None) -> int:
+    """이름(key)만으로 정해지는 0~n-1 번호. 페이지가 늘거나 줄어도 같은 이름은 늘 같은 번호를 받는다."""
+    return _h(key) % (n or N)
+
+
 def assign_combos(slugs_by_group: dict[str, list[str]]) -> dict[str, tuple[int, int, int]]:
     """그룹(구)마다 슬러그를 정렬해 i 번째에 서로 다른 (소개, FAQ, 마무리) 조합을 준다.
     i → (i%5, i//5%5, i//25%5) 는 125개까지 겹치지 않고, 그룹마다 시작점을 달리해 구끼리도 섞이게 한다."""

@@ -52,6 +52,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "templates" / "gu-landing.html"
 DONG_TEMPLATE = ROOT / "templates" / "region-landing-v2.html"
 OUT = ROOT / "gu"
+VARIANT_PINS = ROOT / "data" / "gu_variant_pins.json"   # 구 페이지 문장 묶음 번호 못 박음(2026-12-23, 아래 variant_no)
 MIN_DONG_PAGES = 3
 CAPITAL_SIDOS = {"서울특별시", "경기도", "인천광역시"}
 METRO_SIDOS = {"부산광역시", "대구광역시", "대전광역시", "울산광역시"}
@@ -403,7 +404,13 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], groups: dict
 
     # 같은 이름의 구(중구·동구 …)가 여러 시도에 있으면 제목에 시도 줄임 이름을 붙인다
     title_names = gu_title_names(groups)
-    order = sorted(g["slug"] for g in gu_data)
+    # 문장 묶음 번호(2026-12-23): 예전에는 "구 이름을 줄 세운 순번"으로 골라서, 새 구 페이지가 하나 생기면 그 뒤 순번이 모두 밀려
+    # 기존 구 페이지 180~200장의 소개·상담·마무리 문장이 아침마다 통째로 바뀌었다(12/18 빠진 구 메우기부터 엿새).
+    # 이제는 12/23 의 번호를 data/gu_variant_pins.json 에 못 박아 그대로 쓰고, 거기 없는 새 구는 이름으로 정해지는 번호를 쓴다.
+    variant_pins = json.loads(VARIANT_PINS.read_text(encoding="utf-8")).get("pins", {}) if VARIANT_PINS.exists() else {}
+
+    def variant_no(slug: str) -> int:
+        return variant_pins[slug] if slug in variant_pins else V.stable_no("gu-variant:" + slug)
 
     problems = []
     changed = []
@@ -421,7 +428,7 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], groups: dict
         gu = sigungu or SIDO_SHORT[sido]
         gu_full = " ".join(x for x in (sido, sigungu) if x)
         title_name = title_names.get(g["slug"], gu)
-        i = order.index(g["slug"])
+        i = variant_no(g["slug"])
         v_intro, v_consult, v_close = V.GU_INTRO[i % V.N], V.GU_CONSULT[(i + 2) % V.N], V.GU_CLOSING[(i + 4) % V.N]
 
         # 제목·설명은 고정 틀 하나 (2026-10-01). 단정 표현·가짜 숫자를 넣지 않는다
