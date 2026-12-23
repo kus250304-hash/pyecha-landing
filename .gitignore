@@ -5,3 +5,5 @@ __pycache__/
 *.env
 # 구글 서치 콘솔 서비스 계정 열쇠(2026-10-30, 저장소 밖 gsc-key.json 에 두지만 혹시 들어와도 막음)
 *gsc-key*.json
+# 네이버 자리 기록은 PC 에만(약관) — 실수로 저장소 안에 생겨도 올리지 않는다
+naver_own_rank*.json
