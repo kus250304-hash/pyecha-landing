@@ -88,6 +88,8 @@ details.preview summary{cursor:pointer;color:var(--muted);font-weight:600}
 .prose img{border-radius:6px;max-width:100%;height:auto;display:block}
 .prose .cap{font-size:13px;color:var(--muted);text-align:center;margin-top:-6px}
 .prose a{color:var(--accent);overflow-wrap:anywhere}
+.prose ul{margin:0;padding-left:20px}
+.readfirst{margin:0;border:1px solid var(--note);background:var(--note-soft);color:var(--note);border-radius:8px;padding:8px 12px;font-weight:600}
 @media (prefers-reduced-motion: reduce){.meter i{transition:none}}
 </style>
 
@@ -126,6 +128,7 @@ __EXTRA_NOTES__      <li><b>시각이 지난 카드</b>는 예약 대신 바로 
 (function () {
   var DATA = JSON.parse(document.getElementById('board-data').textContent);
   var posts = DATA.posts;
+  var TS = DATA.kind === 'tistory';     // 티스토리 예약판: 소제목은 제목 꼴, 목록은 목록 꼴, 태그는 쉼표로
   var KEY = '__KEY__';
   var doneSet = {};
   try { (JSON.parse(localStorage.getItem(KEY) || '[]') || []).forEach(function (id) { doneSet[id] = true; }); } catch (e) {}
@@ -134,12 +137,18 @@ __EXTRA_NOTES__      <li><b>시각이 지난 카드</b>는 예약 대신 바로 
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+  // 문단 안의 공식 근거 주소(https://…)는 눌리는 링크로
+  function linkify(line) {
+    return esc(line).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1">$1</a>');
+  }
   function photoOf(p, n) { for (var i = 0; i < p.photos.length; i++) { if (p.photos[i].n === n) return p.photos[i]; } return null; }
 
   // 네이버 글쓰기 창에 붙일 본문(clip=true)과 이 페이지 미리 보기(clip=false)
   function bodyHtml(p, clip) {
     var parts = p.blocks.map(function (b) {
-      if (b.t === 'p') return '<p>' + b.lines.map(esc).join('<br>') + '</p>';
+      if (b.t === 'p') return '<p>' + b.lines.map(linkify).join('<br>') + '</p>';
+      if (b.t === 'h' && TS) return clip ? '<h3>' + esc(b.text) + '</h3>' : '<h4>' + esc(b.text) + '</h4>';
+      if (b.t === 'ul' && TS) return '<ul>' + b.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
       if (b.t === 'h') return clip
         ? '<p><span style="font-size:19px;"><b>■ ' + esc(b.text) + '</b></span></p>'
         : '<h4>■ ' + esc(b.text) + '</h4>';
@@ -164,7 +173,7 @@ __EXTRA_NOTES__      <li><b>시각이 지난 카드</b>는 예약 대신 바로 
     var out = '';
     parts.forEach(function (h, i) {
       var tight = i > 0 && p.blocks[i].t === 'contact' && p.blocks[i - 1].t === 'links';
-      if (i > 0 && clip && !tight) out += '<p><br></p>';
+      if (i > 0 && clip && !tight && !TS) out += '<p><br></p>';
       out += h;
     });
     return out;
@@ -172,7 +181,7 @@ __EXTRA_NOTES__      <li><b>시각이 지난 카드</b>는 예약 대신 바로 
   function bodyText(p) {
     return p.blocks.map(function (b) {
       if (b.t === 'p') return b.lines.join('\n');
-      if (b.t === 'h') return '■ ' + b.text;
+      if (b.t === 'h') return (TS ? '' : '■ ') + b.text;
       if (b.t === 'q') return b.text;
       if (b.t === 'ul') return b.items.map(function (x) { return '- ' + x; }).join('\n');
       if (b.t === 'img') return '[사진 ' + b.n + ': ' + photoOf(p, b.n).cap + ']';
@@ -282,12 +291,13 @@ __EXTRA_NOTES__      <li><b>시각이 지난 카드</b>는 예약 대신 바로 
         '<h3 class="post-title">' + esc(p.title) + '</h3>' +
         '<div class="actions">' +
           '<button type="button" class="btn" id="btn-title-' + p.no + '" data-act="title" data-label="제목 복사"><span class="k">1</span><span class="t">제목 복사</span></button>' +
-          '<button type="button" class="btn primary" id="btn-body-' + p.no + '" data-act="body" data-label="본문 복사 · 사진 포함"><span class="k">2</span><span class="t">본문 복사 · 사진 포함</span></button>' +
+          '<button type="button" class="btn primary" id="btn-body-' + p.no + '" data-act="body" data-label="' + (p.photos.length ? '본문 복사 · 사진 포함' : '본문 복사') + '"><span class="k">2</span><span class="t">' + (p.photos.length ? '본문 복사 · 사진 포함' : '본문 복사') + '</span></button>' +
           '<button type="button" class="btn" id="btn-tags-' + p.no + '" data-act="tags" data-label="태그 복사"><span class="k">3</span><span class="t">태그 복사</span></button>' +
           '<button type="button" class="btn quiet" id="btn-plain-' + p.no + '" data-act="plain" data-label="본문 글자만 복사"><span class="t">본문 글자만 복사</span></button>' +
         '</div>' +
         '<div class="fallback" hidden></div>' +
-        '<div class="photos">' + photos + '</div>' +
+        (photos ? '<div class="photos">' + photos + '</div>' : '') +
+        (p.note ? '<p class="readfirst">' + esc(p.note) + '</p>' : '') +
         '<details class="preview"><summary>글 미리 보기</summary><div class="prose"></div></details>' +
       '</article>';
     });
@@ -310,12 +320,16 @@ __EXTRA_NOTES__      <li><b>시각이 지난 카드</b>는 예약 대신 바로 
         var prose = card.querySelector('.prose');
         if (e.target.open && !prose.innerHTML) prose.innerHTML = bodyHtml(p, false);
       });
+      if (DATA.open) {     // 먼저 읽어야 하는 글: 미리 보기를 펼쳐 둔다
+        card.querySelector('.prose').innerHTML = bodyHtml(p, false);
+        card.querySelector('details').open = true;
+      }
       Array.prototype.forEach.call(card.querySelectorAll('.btn'), function (btn) {
         btn.addEventListener('click', function () {
           var act = btn.getAttribute('data-act');
           var html = null, text = '';
           if (act === 'title') text = p.title;
-          else if (act === 'tags') text = p.tags.join(' ');
+          else if (act === 'tags') text = TS ? p.tags.map(function (t) { return t.replace(/^#/, ''); }).join(',') : p.tags.join(' ');
           else if (act === 'plain') text = bodyText(p);
           else { html = bodyHtml(p, true); text = bodyText(p); }
           card.querySelector('.fallback').hidden = true;

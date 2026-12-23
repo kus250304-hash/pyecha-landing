@@ -3,6 +3,7 @@
 
   python scripts/blog_drafts.py next [--n 3]        # 오늘 쓸 대상(깊은 사례)과 재료 — 걱정 글(A형)
   python scripts/blog_drafts.py next --photo [--n 1]  # 사진 글(B형) 대상과 재료 — 걱정 기록이 없는 사진 사례
+  python scripts/blog_drafts.py next --ask [--n 2]    # 질문 글 대상과 재료 — 지역이 쉬는 중이라 글이 못 된 실제 거래(10절)
   python scripts/blog_drafts.py zoom <사진…>        # 사진을 네 조각으로 잘라 키워 봄(남의 번호판·간판 글씨 찾기)
   python scripts/blog_drafts.py check <파일…>       # 초안 검사 — "오류 0건"이어야 올린다
   python scripts/blog_drafts.py stock               # 아직 안 나간 초안 수
@@ -90,6 +91,16 @@ PHOTO_HOLD_DAYS = 45     # 이 안에 거래한 차가 있는 지역은 걱정 �
 PHOTO_INQUIRY_DAYS = 60  # 문의가 온 시·군을 먼저 고를 때 보는 기간
 PHOTO_LEN = (900, 1600)  # 본문 분량(공백 빼고). 재료가 적어 억지로 늘리지 않는다
 OUTSIDE_KEY = "outside_posts"
+# 질문 글(셋째 글틀, 2026-12-23 — docs/blog-draft-rules.md 10절): 손님이 한 질문이 제목, 첫 문장이 답.
+ASK_KIND_RE = re.compile(r"^- 걱정 종류:\s*질문 글", re.M)
+ASK_DIR = ROOT / "docs" / "blog-asks"   # 초안 폴더(docs/blog-drafts) 밖 — 주간꾸러미는 '같은 지역 120일'로 빼므로 발행판 대신 예약판 페이지로 나간다
+ASK_WEEK_CAP = 2          # 최근 7일에 쓰는 질문 글(하루 1편 자리의 빈 날에 넣음 — 블로그 전체 편수는 늘리지 않음)
+ASK_LEN = (700, 1500)     # 본문 분량(공백 빼고) — 답이 먼저라 지역 글보다 짧다. 억지로 늘리지 않는다
+ASK_TITLE = (22, 50)      # 제목 글자 수(볼 것으로만 알림)
+ASK_REGION_MAX = 6        # 본문에 지역 이름이 이보다 많으면 지역 글처럼 읽힘
+ASK_LAW_RE = re.compile(r"과태료|범칙금|자동차세|환급|법\s*제\s*\d|시행령|시행규칙|등록령|등록규칙|조례")
+ASK_OFFICIAL_RE = re.compile(r"https?://[A-Za-z0-9.-]+\.go\.kr[^\s)]*")
+ASK_FLOW_HEAD_RE = re.compile(r"에서는\s*(?:늘\s*)?이렇게|에서는 이런 순서")   # 걱정 글·사진 글의 '○○에서는 이렇게' 칸 — 질문 글에는 넣지 않음
 ZOOM_DIR = ROOT / ".cases_staging" / "blog_zoom"     # .gitignore 에 든 폴더
 # 쓰지 않는 사진 종류(머리말 '사진N = … (설명)' 의 설명에서 본다)
 PHOTO_BAD_SHOT_RE = re.compile(r"계기판|주행거리|실내|서류|등록증|휴대폰 화면|폐차장")
@@ -307,7 +318,11 @@ def parse_draft(p: Path) -> dict:
     d["slug"] = m.group(1).strip() if m else ""
     d["photos"] = dict(re.findall(r"사진(\d) = (cases/images/[^\s(]+\.jpg)", head))
     d["photo_notes"] = dict(re.findall(r"사진(\d) = cases/images/[^\s(]+\.jpg[ \t]*\(([^\n]*)\)", head))
-    d["kind"] = "photo" if PHOTO_KIND_RE.search(head) else "worry"     # 사진 글(B형) / 걱정 글(A형)
+    d["kind"] = "ask" if ASK_KIND_RE.search(head) else ("photo" if PHOTO_KIND_RE.search(head) else "worry")   # 질문 글 / 사진 글(B형) / 걱정 글(A형)
+    m = re.search(r"^- 질문:[ \t]*(.+)$", head, re.M)
+    d["ask_q"] = m.group(1).strip() if m else ""
+    m = re.search(r"^- 답의 근거:[ \t]*(.+)$", head, re.M)
+    d["basis"] = m.group(1).strip() if m else ""
     m = re.search(r"^- 주제:[ \t]*(.+)$", head, re.M)
     d["topic"] = m.group(1).strip() if m else ""
     m = re.search(r"^- 물음:[ \t]*(.+)$", head, re.M)
@@ -470,11 +485,28 @@ def outside_posts(state: dict) -> list[dict]:
     return out
 
 
+def ask_drafts() -> list[dict]:
+    """질문 글 파일 전부(docs/blog-asks/YYYY-MM-DD/N_지역.md). 예약 전이라 outside_posts 에 아직 안 적힌 것도 든다."""
+    out = []
+    for p in sorted(ASK_DIR.glob("*/[0-9]_*.md")):
+        try:
+            out.append(parse_draft(p))
+        except Exception as e:
+            print(f"(못 읽음: {p.name} — {e})", file=sys.stderr)
+    return out
+
+
+def with_asks(rows: list[dict]) -> list[dict]:
+    """rows 에 질문 글을 더한다(같은 파일은 한 번만 — outside_posts 에 적힌 질문 글은 그쪽 것을 씀)."""
+    have = {d["path"] for d in rows}
+    return rows + [d for d in ask_drafts() if d["path"] not in have]
+
+
 def busy_regions(drafts: list[dict], by_slug: dict, pub: dict | None, state: dict) -> dict:
     """지금 다시 쓰지 않는 지역 → 까닭. 안 나간 초안이 있거나 공개한 지 REGION_GAP 일이 안 된 곳(걱정 글·사진 글 같이 씀)."""
     busy = {}
     for d in drafts:
-        if d["rel"] in state["dead_drafts"]:
+        if d["rel"] in state["dead_drafts"] or d["kind"] == "ask":     # 질문 글은 지역 글이 아니라 지역을 쉬게 하지 않는다
             continue
         reg = region_of_draft(d, by_slug)
         on = published_on(d, pub)
@@ -483,7 +515,7 @@ def busy_regions(drafts: list[dict], by_slug: dict, pub: dict | None, state: dic
         elif on and (today() - on).days < REGION_GAP:
             busy[reg] = f"{on} 공개, {REGION_GAP}일 안 지남"
     for d in outside_posts(state):
-        if (today() - d["on"]).days < REGION_GAP:      # 앞날(예약만 걸린 글)도 여기에 든다
+        if d["kind"] != "ask" and (today() - d["on"]).days < REGION_GAP:      # 앞날(예약만 걸린 글)도 여기에 든다
             busy[region_of_draft(d, by_slug)] = f"{d['on']} 공개(발행판 밖에서 예약), {REGION_GAP}일 안 지남"
     return busy
 
@@ -519,7 +551,7 @@ def cmd_next(n: int) -> None:
     if len(stock) >= STOCK_CAP:
         print("대상 0건: 한도가 차서 오늘은 쓰지 않습니다.")
         return
-    drafted = {d["slug"] for d in drafts + outside_posts(state) if d["slug"]}
+    drafted = {d["slug"] for d in with_asks(drafts + outside_posts(state)) if d["slug"]}
     busy = busy_regions(drafts, by_slug, pub, state)   # 지역 → 까닭
     gu_dir = ROOT / "gu"
     cands, why_not = [], {"깊지 않음": 0, "걱정 없음": 0, "사진 없음": 0, "구 페이지 없음": 0, "이미 초안·건너뜀": 0, "지역 쉬는 중": 0}
@@ -575,6 +607,73 @@ def cmd_next(n: int) -> None:
         print(json.dumps(packet(c), ensure_ascii=False, indent=1))
     if picks:
         print("\n쓴 뒤: python scripts/blog_drafts.py check <파일> → 오류 0건이어야 올립니다. 규칙: docs/blog-draft-rules.md")
+
+# ── 질문 글(2026-12-23, docs/blog-draft-rules.md 10절) ─────────────────────────────────
+def qna_public() -> list[dict]:
+    """사이트 질문 사전(/qna/)에 공개된 쪽: 질문·주소·답과 자세히 줄(문장을 가져오지 않았는지 볼 때 씀)."""
+    base = load(ROOT / "data" / "site_config.json")["site_base_url"].rstrip("/")
+    out = []
+    for it in (load(ROOT / "data" / "qna.json", {}) or {}).get("items", []):
+        if it.get("status") != "공개":
+            continue
+        out.append({"q": it.get("q", ""), "url": f"{base}/qna/{it['slug']}.html?src=blog",
+                    "texts": [it.get("answer", "")] + [x.get("text", "") for x in it.get("details", [])]})
+    return out
+
+
+def cmd_next_ask(n: int) -> None:
+    """질문 글 대상: 걱정(= 손님이 한 질문)과 사진이 있는 깊은 사례인데, 그 지역이 쉬는 중이라 걱정 글이 못 되고 있는 실제 거래."""
+    state = load_state()
+    cs = cases()
+    by_slug = {c["slug"]: c for c in cs}
+    drafts = all_drafts()
+    asks = sorted(with_asks([d for d in outside_posts(state) if d["kind"] == "ask"]), key=post_key)
+    asks = [d for d in asks if d["kind"] == "ask"]
+    _, pub, _ = stock_now(state)
+    week = [d for d in asks if d["date"] and 0 <= (today() - d["date"]).days < 7]
+    print(f"최근 7일에 쓴 질문 글 {len(week)}편 / 한 주 {ASK_WEEK_CAP}편")
+    drafted = {d["slug"] for d in with_asks(drafts + outside_posts(state)) if d["slug"]}
+    busy = busy_regions(drafts, by_slug, pub, state)
+    gu_dir = ROOT / "gu"
+    cands = []
+    for c in cs:
+        st = c.get("story") or {}
+        if not is_deep(c) or c["slug"] in drafted or c["slug"] in state["skip"]:
+            continue
+        if not st.get("걱정") or not c.get("photos") or not (gu_dir / gu_file(c["sido"], c["sigungu"])).exists():
+            continue
+        reg = prefix(c["sido"], c["sigungu"])
+        if reg not in busy:
+            continue                                  # 지역이 쉬지 않으면 걱정 글 몫(next)
+        cands.append((c.get("date") or c.get("added") or "", c["slug"], c, reg))
+    cands.sort(key=lambda x: x[:2], reverse=True)     # 최근 거래부터
+    print(f"쓸 수 있는 거래 {len(cands)}건(걱정·사진이 있는데 지역이 쉬는 중): "
+          + " · ".join(f"{reg} {c.get('car') or ''}".strip() for _, _, c, reg in cands))
+    if len(week) >= ASK_WEEK_CAP:
+        print("대상 0건: 이번 주 몫을 다 썼습니다.")
+        return
+    folder = ASK_DIR / today().isoformat()
+    used_n = sorted(int(p.name[0]) for p in folder.glob("[0-9]_*.md")) if folder.exists() else []
+    start = (used_n[-1] + 1) if used_n else 1
+    picks = cands[:max(0, min(n, ASK_WEEK_CAP - len(week), 10 - start))]
+    if asks:
+        print("\n[지금까지 쓴 질문 글 — 같은 질문·같은 제목 꼴·같은 소제목을 쓰지 않음]")
+        for d in asks[-6:]:
+            print(f"- {d['title']}\n  질문: {d['ask_q']}\n  소제목: {' / '.join(d['headings'])}")
+    qs = qna_public()
+    if qs:
+        print("\n[사이트 질문 사전에 이미 있는 질문 — 같은 질문이면 문장은 새로 쓰고 글 끝에서 그 쪽으로 링크]")
+        for q in qs:
+            print(f"- {q['q']} → {q['url']}")
+    for i, (_, _, c, reg) in enumerate(picks):
+        fn = f"docs/blog-asks/{today().isoformat()}/{start + i}_{reg.replace(' ', '')}.md"
+        print(f"\n===== 대상 {i + 1}: 질문 글 · 지역 쉬는 까닭: {busy[reg]} =====")
+        print(f"쓸 파일: {fn}")
+        print(json.dumps(packet(c), ensure_ascii=False, indent=1))
+    if picks:
+        print("\n쓴 뒤: python scripts/blog_drafts.py check <파일> → 오류 0건. 규칙: docs/blog-draft-rules.md 10절."
+              " 예약한 뒤에는 data/blog_drafts.json 의 outside_posts 에 파일·공개 날짜를 적습니다.")
+
 
 # ── 사진 글(B형) ───────────────────────────────────────────────────────────────
 def iso_day(v) -> date | None:
@@ -667,7 +766,7 @@ def cmd_next_photo(n: int) -> None:
     if len(week) >= PHOTO_WEEK_CAP:
         print(f"대상 0건: 최근 7일에 사진 글을 {len(week)}편 썼습니다(주 {PHOTO_WEEK_CAP}편까지 — 쓸 수 있는 지역이 바닥나지 않게).")
         return
-    drafted = {d["slug"] for d in drafts + outside_posts(state) if d["slug"]}
+    drafted = {d["slug"] for d in with_asks(drafts + outside_posts(state)) if d["slug"]}
     busy = busy_regions(drafts, by_slug, pub, state)
     hold = set()     # 걱정 글 몫으로 남겨 두는 지역
     for c in cs:
@@ -813,6 +912,50 @@ def check_photo(d: dict, c: dict | None, posts: list[dict]) -> tuple[list[str], 
     return err, warn
 
 
+def check_ask(d: dict, others: list[dict]) -> tuple[list[str], list[str]]:
+    """질문 글만의 검사(10절). 제목·링크·분량은 check_one 이 본다."""
+    err, warn = [], []
+    if not d["ask_q"]:
+        err.append("머리말에 '- 질문: (손님이 한 질문)' 줄이 없음")
+    basis = d["basis"]
+    if not basis.startswith(("공식", "실무")):
+        err.append("머리말에 '- 답의 근거: 공식 <.go.kr 주소> (연 날짜)' 또는 '- 답의 근거: 실무(폐차119가 진행하는 방식)' 줄이 없음")
+    elif basis.startswith("공식"):
+        urls = ASK_OFFICIAL_RE.findall(basis)
+        if not urls:
+            err.append("'- 답의 근거: 공식' 줄에 직접 연 공식 주소(.go.kr)가 없음")
+        elif not any(u in d["body"] for u in urls):
+            err.append("공식 근거 주소가 본문에 없음 — 읽는 사람이 눌러 볼 수 있게 '이름: 주소' 한 줄로")
+        if not re.search(r"20\d\d-\d\d-\d\d", basis):
+            err.append("'- 답의 근거: 공식' 줄에 원문을 연 날짜(YYYY-MM-DD)가 없음")
+    elif (m := ASK_LAW_RE.search(d["text"])):
+        warn.append(f"법·세금 얘기가 있음(\"{m.group(0)}\") — 답 자체가 법·세금·보험이면 공식 원문을 열고 '공식'으로 적을 것"
+                    "(5절 고정 문구를 한 줄 곁들인 것이면 그대로 둠)")
+    first = next((l for l in d["lines"] if len(l) >= 8), "")
+    if first.endswith("?"):
+        err.append("첫 문장은 답이어야 함(질문으로 시작하지 않음 — 질문은 제목에 있음)")
+    for h in d["headings"]:
+        if ASK_FLOW_HEAD_RE.search(h):
+            err.append(f"'○○에서는 이렇게' 칸은 질문 글에 넣지 않음: \"{h}\" (걱정 글·사진 글과 뼈대가 달라야 함)")
+    if not 3 <= len(d["headings"]) <= 5:
+        err.append(f"질문 글 소제목(■)은 3~5개 — 지금 {len(d['headings'])}개")
+    for o in others:
+        if o["path"] == d["path"]:
+            continue
+        if d["slug"] and o["slug"] == d["slug"]:
+            err.append(f"{o['rel']} 가 같은 거래로 쓴 글 — 한 거래 = 글 한 편")
+        if o.get("kind") == "ask" and d["ask_q"] and norm(o.get("ask_q", "")) == norm(d["ask_q"]):
+            err.append(f"{o['rel']} 와 같은 질문 — 한 질문 = 글 한 편")
+    flat = re.sub(r"\s+", " ", d["text"])
+    for q in qna_public():
+        for t in q["texts"]:
+            for sent in re.split(r"(?<=[.?!])\s+", (t or "").strip()):
+                sent = sent.strip()
+                if len(sent) >= 20 and sent in flat:
+                    err.append(f"사이트 질문 사전 쪽 문장을 그대로 옮김: \"{sent[:30]}…\" (새 문장으로)")
+    return err, warn
+
+
 def cmd_zoom(files: list[str]) -> int:
     """사진을 네 조각(겹치게)으로 잘라 두 배로 키워 .cases_staging/blog_zoom/ 에 둔다 — 뒤에 선 차 번호판·간판·사람을 찾을 때."""
     try:
@@ -852,6 +995,7 @@ def check_one(d: dict, others: list[dict], by_slug: dict, posts: list[dict] | No
     err, warn = [], []
     c = by_slug.get(d["slug"])
     photo = d.get("kind") == "photo"       # 사진 글(B형): 얇은 사례로 쓰고, 분량·검사가 조금 다르다
+    ask = d.get("kind") == "ask"           # 질문 글: 제목이 손님 질문, 첫 문장이 답(10절)
     if not d["has_sep"]:
         err.append("'==========' 구분선이 없음")
     if not d["title"]:
@@ -867,24 +1011,43 @@ def check_one(d: dict, others: list[dict], by_slug: dict, posts: list[dict] | No
     if c:
         reg = prefix(c["sido"], c["sigungu"])
         head = f"{reg} 폐차장"
-        if not d["title"].startswith(head):
-            err.append(f"제목이 \"{head}\"로 시작해야 함")
-        tag0 = "#" + reg.replace(" ", "") + "폐차장"
-        tags = d["tags"].split()
-        if not tags:
-            err.append("맨 아래 태그 줄이 없음")
-        else:
-            if tags[0] != tag0:
-                err.append(f"첫 태그는 {tag0}")
-            if not 8 <= len(tags) <= 10:
-                warn.append(f"태그 {len(tags)}개(8~10개 권함)")
         short = reg.split()[-1]
         short = re.sub(r"(시|군|구)$", "", short) if len(short) > 2 else short
         cnt = d["text"].count(short)
-        if cnt < 3:
-            warn.append(f"본문에 지역 이름 '{short}'이 {cnt}번(3번은 넘게)")
-        elif cnt > 12:
-            warn.append(f"본문에 지역 이름 '{short}'이 {cnt}번 — 되풀이가 많음(12번 안쪽)")
+        tags = d["tags"].split()
+        if ask:
+            m = re.fullmatch(r"(.+\?)\s*\(([^()]+)\)", d["title"])
+            if not m:
+                err.append("질문 글 제목은 \"손님 질문? (지역 ○○년식 차종)\" 꼴 — 물음표로 끝나는 질문 + 끝 괄호")
+            elif short not in m.group(2) or "년식" not in m.group(2):
+                err.append(f"제목 끝 괄호에 지역(\"{short}\")과 \"○○년식 차종\"을 넣을 것")
+            if d["title"].startswith(head):
+                err.append(f"질문 글 제목은 \"{head}\"로 시작하지 않음(지역 글과 꼴이 달라야 함)")
+            if not ASK_TITLE[0] <= len(d["title"]) <= ASK_TITLE[1]:
+                warn.append(f"제목 {len(d['title'])}자({ASK_TITLE[0]}~{ASK_TITLE[1]}자 권함)")
+            if not tags:
+                err.append("맨 아래 태그 줄이 없음")
+            elif not 6 <= len(tags) <= 10:
+                warn.append(f"태그 {len(tags)}개(6~10개 권함)")
+            if cnt < 1:
+                warn.append(f"본문에 지역 이름 '{short}'이 없음(이 질문이 나온 차를 말할 때 한 번은)")
+            elif cnt > ASK_REGION_MAX:
+                warn.append(f"본문에 지역 이름 '{short}'이 {cnt}번 — 질문 글은 지역을 되풀이하지 않음({ASK_REGION_MAX}번 안쪽)")
+        else:
+            if not d["title"].startswith(head):
+                err.append(f"제목이 \"{head}\"로 시작해야 함")
+            tag0 = "#" + reg.replace(" ", "") + "폐차장"
+            if not tags:
+                err.append("맨 아래 태그 줄이 없음")
+            else:
+                if tags[0] != tag0:
+                    err.append(f"첫 태그는 {tag0}")
+                if not 8 <= len(tags) <= 10:
+                    warn.append(f"태그 {len(tags)}개(8~10개 권함)")
+            if cnt < 3:
+                warn.append(f"본문에 지역 이름 '{short}'이 {cnt}번(3번은 넘게)")
+            elif cnt > 12:
+                warn.append(f"본문에 지역 이름 '{short}'이 {cnt}번 — 되풀이가 많음(12번 안쪽)")
         # 사례 페이지 문장을 그대로 옮기지 않기
         st = c.get("story") or {}
         src = [st.get("걱정"), st.get("이유"), st.get("끝한줄"), c.get("situation"), c.get("method"), c.get("summary")] + list(st.get("확인") or [])
@@ -923,10 +1086,15 @@ def check_one(d: dict, others: list[dict], by_slug: dict, posts: list[dict] | No
     links = [re.match(r"^(.+?): (https?://\S+)$", l) for l in d["lines"]]
     links = [(m.group(1), m.group(2)) for m in links if m]
     gu_links = [u for _, u in links if "/gu/" in u]
-    if not gu_links:
+    if ask:
+        if not any("/qna/" in u or "/guide/" in u for _, u in links):
+            err.append("사이트 질문 사전 쪽이나 안내 글 링크 줄('○○: https://pyecha119.com/qna/…?src=blog' 또는 /guide/)이 없음")
+    elif not gu_links:
         err.append("그 지역 구 페이지 링크 줄('○○ 폐차 안내: https://pyecha119.com/gu/…?src=blog')이 없음")
     for _, u in links:
         if "pyecha119.com/" not in u:
+            if ask and ASK_OFFICIAL_RE.fullmatch(u):
+                continue                    # 질문 글의 공식 근거 링크(.go.kr)
             err.append(f"우리 사이트 밖 링크: {u}")
             continue
         if "src=blog" not in u:
@@ -965,8 +1133,8 @@ def check_one(d: dict, others: list[dict], by_slug: dict, posts: list[dict] | No
     if m:
         warn.append(f"넓게 단정하는 말: \"{m.group(0)}\"")
     n = body_len(d)
-    lo, hi = PHOTO_LEN if photo else (1100, 2400)
-    if n < 900:
+    lo, hi = PHOTO_LEN if photo else (ASK_LEN if ask else (1100, 2400))
+    if n < (600 if ask else 900):
         err.append(f"본문 {n}자 — 너무 짧음(공백 빼고 {lo:,}~{hi:,}자)")
     elif not lo <= n <= hi:
         warn.append(f"본문 {n}자(공백 빼고 {lo:,}~{hi:,}자 권함)")
@@ -974,8 +1142,12 @@ def check_one(d: dict, others: list[dict], by_slug: dict, posts: list[dict] | No
         e2, w2 = check_photo(d, c, posts or [])
         err += e2
         warn += w2
+    if ask:
+        e2, w2 = check_ask(d, others)
+        err += e2
+        warn += w2
     # 주간꾸러미가 지역을 못 맞추면 이 차의 근거(사례 메모·거래 노트·통화표)를 못 읽어 차 상태 문장을 문장째 지운다(⑨-7 ③, 2026-12-03)
-    if c and not bundle_region_ok(d, c):
+    if c and not ask and not bundle_region_ok(d, c):     # 질문 글은 꾸러미(발행판)를 거치지 않는다
         gu_words = (c.get("sigungu") or "").split()
         hint = c.get("dong") or (gu_words[-1] if gu_words else "")
         how = f"제목 괄호 안 맨 앞에 \"{hint}\"처럼 동(없으면 구·읍·면) 이름을 띄어 써서 넣을 것" if hint else "제목 괄호 안에 동·구 이름을 넣을 것"
@@ -987,7 +1159,7 @@ def check_one(d: dict, others: list[dict], by_slug: dict, posts: list[dict] | No
             warn.append(f"주간꾸러미가 이 글의 지역(파일 이름 \"{d['region']}\")을 사례의 지역과 못 맞춤 — {how}"
                         "(지금은 지워질 문장이 없어 그대로 둬도 됨)")
     # 꾸러미는 차종을 제목의 "○○년식 차종"(또는 "— 차종")에서 읽고, 못 읽으면 근거가 없는 것으로 본다(⑨-7 ③)
-    if c and not photo and not re.search(r"년식\s*\S|—\s*\S", d["title"]):
+    if c and not photo and not ask and not re.search(r"년식\s*\S|—\s*\S", d["title"]):
         gone = state_sentences(d)
         if gone:
             err.append(f"제목에 \"○○년식 차종\"이 없어 주간꾸러미가 차를 못 읽음 — 차 상태 문장 {len(gone)}개가 발행판에서 문장째 지워짐: "
@@ -1017,7 +1189,7 @@ def cmd_check(files: list[str]) -> int:
     by_slug = {c["slug"]: c for c in cases()}
     state = load_state()
     drafts = all_drafts()
-    others = drafts + outside_posts(state)      # 발행판 밖에서 예약한 글과도 문장·소제목이 겹치면 안 됨
+    others = with_asks(drafts + outside_posts(state))      # 발행판 밖에서 예약한 글·질문 글과도 문장·소제목이 겹치면 안 됨
     posts = photo_posts(drafts, state)
     total = 0
     for f in files:
@@ -1033,7 +1205,7 @@ def cmd_check(files: list[str]) -> int:
             d["date"] = out["date"]             # 초안 폴더 밖의 글은 적어 둔 쓴 날로 앞뒤를 가린다
         err, warn = check_one(d, others, by_slug, posts)
         total += len(err)
-        kind = " · 사진 글" if d["kind"] == "photo" else ""
+        kind = " · 사진 글" if d["kind"] == "photo" else (" · 질문 글" if d["kind"] == "ask" else "")
         print(f"{d['rel']}: 오류 {len(err)}건 · 볼 것 {len(warn)}건 · 본문 {body_len(d)}자 · 소제목 {len(d['headings'])} · 사진 {len(d['photos'])}{kind}")
         for e in err:
             print(f"  오류: {e}")
@@ -1078,13 +1250,16 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("next"); a.add_argument("--n", type=int, default=None)
     a.add_argument("--photo", action="store_true", help="사진 글(B형) 대상")
+    a.add_argument("--ask", action="store_true", help="질문 글 대상(지역이 쉬는 중인 실제 거래)")
     a = sub.add_parser("check"); a.add_argument("files", nargs="+")
     a = sub.add_parser("zoom"); a.add_argument("files", nargs="+")
     sub.add_parser("stock")
     a = sub.add_parser("skip"); a.add_argument("slug"); a.add_argument("reason")
     args = ap.parse_args()
     if args.cmd == "next":
-        if args.photo:
+        if args.ask:
+            cmd_next_ask(args.n or 2)
+        elif args.photo:
             cmd_next_photo(args.n or 1)
         else:
             cmd_next(args.n or 3)

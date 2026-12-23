@@ -149,7 +149,7 @@ def blog_view() -> tuple[dict, dict, object]:
     drafts = BD.all_drafts()
     _, pub, _ = BD.stock_now(state)
     busy = BD.busy_regions(drafts, by_slug, pub, state)
-    used = {d["slug"] for d in drafts + BD.outside_posts(state) if d["slug"]} | set(state["skip"])
+    used = {d["slug"] for d in BD.with_asks(drafts + BD.outside_posts(state)) if d["slug"]} | set(state["skip"])
     mat: dict[str, dict] = {}
     for c in cs:
         if c["slug"] in used or not (ROOT / "gu" / gu_file(c["sido"], c["sigungu"])).exists():
