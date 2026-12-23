@@ -2,7 +2,7 @@
 
 고른 기준은 `scripts/request_board.py` 맨 위. 넣은 날은 아래 묶음 제목 옆에 적는다.
 
-## 1일차 (50개)
+## 1일차 (50개) — 2026-12-23 낮 1시 19분부터 병한님이 넣음(수집 요청 내역 캡처로 48줄까지 확인)
 
 - https://pyecha119.com/qna/ — qna/ (질문 사전)
 - https://pyecha119.com/qna/%EA%B2%AC%EC%9D%B8%EB%B9%84-%ED%83%81%EC%86%A1%EB%B9%84-%EB%94%B0%EB%A1%9C-%EB%82%B4%EC%9A%94.html — qna/견인비-탁송비-따로-내요.html (질문 사전)
