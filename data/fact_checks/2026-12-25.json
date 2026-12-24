@@ -1,0 +1,38 @@
+[
+ {
+  "code": "1114016500",
+  "slug": "seoul-junggu-hwanghak",
+  "items": [
+   {
+    "name": "서울중앙시장",
+    "evidence": "서울 중구 퇴계로85길 36, 서울시 시장 목록 구주소 '서울특별시 중구 황학동 442'",
+    "url": "https://news.seoul.go.kr/economy/archives/143",
+    "grade": "summary_with_address"
+   }
+  ]
+ },
+ {
+  "code": "2614010400",
+  "slug": "busan-seogu-seodaesin",
+  "items": [
+   {
+    "name": "구덕운동장",
+    "evidence": "부산광역시 서구 망양로 57 (서대신동3가), 부산시 공사정보 '서구 서대신동 3가 210-1번지 일원'",
+    "url": "https://www.busan.go.kr/depart/abcorporation03/view?cnstrcNo=437",
+    "grade": "summary_with_address"
+   }
+  ]
+ },
+ {
+  "code": "2614012400",
+  "slug": "busan-seogu-amnam",
+  "items": [
+   {
+    "name": "송도해수욕장",
+    "evidence": "부산광역시 서구 송도해변로 100, 한국민족문화대백과 '부산광역시 서구 암남동에 있는 해수욕장'",
+    "url": "https://encykorea.aks.ac.kr/Article/E0030773",
+    "grade": "summary_with_address"
+   }
+  ]
+ }
+]
