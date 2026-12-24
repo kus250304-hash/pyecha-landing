@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_cases as BC  # noqa: E402
 import case_story  # noqa: E402
+import ledger_hold  # noqa: E402
 import ledger_read as L  # noqa: E402
 from inquiry_log import SIDO_ALIAS, WIKI_DIR, part_match  # noqa: E402
 
@@ -153,6 +154,9 @@ def deals(folder: Path, rows: list[dict] | None = None) -> tuple[list[dict], Cou
             continue
         if not place:
             why["지역을 구 페이지로 못 정함"] += 1
+            continue
+        if ledger_hold.held(place[0], place[1], car, year):  # 달력으로는 아직 입고 전(2026-12-24, data/ledger_hold.json)
+            why["빼 두는 목록(아직 입고 전)"] += 1
             continue
         closed = ""
         try:

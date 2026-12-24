@@ -55,10 +55,12 @@ def _bad(text: str) -> bool:
 
 @lru_cache(maxsize=1)
 def recent_map() -> dict[tuple[str, str], list[dict]]:
+    import ledger_hold  # 기록부에는 입고인데 달력으로는 아직 입고 전인 거래는 뺀다(2026-12-24, data/ledger_hold.json)
     out = {}
     for p in _load(RECENT, {}).get("places", []):
         cars = [c for c in p.get("cars", []) if c.get("car") and re.fullmatch(r"\d{4}-\d{2}", c.get("month", ""))
-                and not _bad(c["car"])]
+                and not _bad(c["car"])
+                and not ledger_hold.held(p.get("sido", ""), p.get("city", ""), c["car"], c.get("year", ""))]
         if cars:
             out[(p["sido"], p["city"])] = cars
     return out

@@ -20,6 +20,7 @@
      - 등록대수 통계 파일(data/vehicle_stats*.json)이 같이 바뀐 날은 구·시군 쪽을 세지 않는다(통계 줄이 구·시군 쪽 전부에 들어감).
      - 일부러 한 큰 변경이면 사람 세션이 data/big_change_ok.json 에 {"date": "오늘(한국 날짜)", "why": "까닭"} 을 적어 main 에
        올려 둔다(그날 하루만 통과). 루틴은 이 파일을 만들거나 고치지 않는다(허용 경로 밖).
+       "max": {"gu": 150} 처럼 적으면 그 수까지만 통과한다(2026-12-24 저녁 — 미리 세어 본 큰 변경을 전날 허락해 둘 때).
 """
 import argparse
 import json
@@ -82,9 +83,15 @@ def big_change_fail(counts: dict[str, int], changed_files: list[str], today: str
         ok = json.loads(BIG_OK.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         ok = {}
+    limits = dict(BIG_CHANGE)
     if ok.get("date") == today and str(ok.get("why") or "").strip():
-        return "", note + f" (사람이 허락한 큰 변경: {str(ok['why'])[:60]})"
-    what = ", ".join(f"{BIG_NAMES[k]} {n}장(기준 {BIG_CHANGE[k]})" for k, n in over.items())
+        caps = ok.get("max") if isinstance(ok.get("max"), dict) else {}
+        # "max" 가 있으면 그 수까지만 허락한다(미리 세어 본 큰 변경에 여유를 조금 둔 수 — 그보다 훨씬 많으면 다른 일이 난 것)
+        over = {k: n for k, n in over.items() if isinstance(caps.get(k), int) and n > caps[k]}
+        if not over:
+            return "", note + f" (사람이 허락한 큰 변경: {str(ok['why'])[:60]})"
+        limits.update({k: caps[k] for k in over})
+    what = ", ".join(f"{BIG_NAMES[k]} {n}장(기준 {limits[k]})" for k, n in over.items())
     return (f"기존 쪽이 한꺼번에 많이 바뀜(본문 기준): {what}. 새로 만든 쪽 수에 견줘 지나치면 글을 고르는 코드가 페이지 순번·개수에 "
             "기대는지부터 의심한다. 밀어 올리지 말고 그대로 보고한다 — 일부러 한 큰 변경이면 사람 세션이 "
             "data/big_change_ok.json 에 오늘 날짜와 까닭을 적은 뒤 다시 돈다."), note

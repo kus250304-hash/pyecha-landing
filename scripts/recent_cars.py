@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import ledger_hold  # noqa: E402
 import ledger_read as L  # noqa: E402
 from inquiry_log import WIKI_DIR  # noqa: E402
 from sitemap_lib import today  # noqa: E402
@@ -38,6 +39,9 @@ def build(folder: Path) -> tuple[list[dict], list[str]]:
         key = L.city_of(r["지역"], places)
         if not (key and car and L.is_day(day)):
             skipped.append(f"{r['file'][:10]}: " + ("지역을 구 페이지로 못 정함" if not key else "차종 없음·쓸 수 없는 글자" if not car else "날짜 없음"))
+            continue
+        if ledger_hold.held(key[0], key[1], car, L.model_year(r["연식"])):  # 달력으로는 아직 입고 전(data/ledger_hold.json)
+            skipped.append(f"{r['file'][:10]}: 빼 두는 목록(아직 입고 전)")
             continue
         groups.setdefault(key, []).append((day, {"month": day[:7], "car": car, "year": L.model_year(r["연식"]),
                                                  "start": L.start_state(r["차상태"]), "side": L.chosen_side(r)}))
