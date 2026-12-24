@@ -50,6 +50,10 @@ NO_WINDOW = 0x08000000 if WIN else 0
 REFRESH_MIN = 20         # 이 분마다 새로 받는다
 STACK_UP = 40            # 주 모니터에서는 이만큼(화면 배율 곱함) 위에 뜬다 — 같은 구석(시계 바로 위)에 다른 사업의 딱지가
                          # 따로 뜨므로(2026-12-24) 겹치지 않게 한 칸 위. 끌어서 옮긴 자리는 그대로 둔다
+PANEL_GAP_OTHER = 56     # 둘째 모니터에서는 그 딱지가 우리 딱지 바로 위에 선다 — 목록이 그것을 가리지 않게 이만큼 띄워 연다
+# 자리 약속(2026-12-24, 둘째 사업 대화와 맞춤 — 프로젝트 문서 claude/상자-코덱스-PC딱지-12-24.md 의 자리 표):
+#   주 모니터 = 우리가 한 칸 위 · 그쪽이 맨 아래 / 둘째 모니터 = 우리가 맨 아래 · 그쪽이 한 칸 위.
+#   STACK_UP·기본 자리를 바꾸면 겹친다. 바꾸기 전에 그 표를 먼저 보고 그쪽 대화에 알린다.
 STALE_MIN = 180          # 마지막으로 받은 지 이만큼 지나면 회색 ? 를 같이 보인다(죽은 숫자를 믿지 않게)
 PANEL_CLOSE_SEC = 90     # 펼친 목록은 이만큼 뒤 저절로 닫힌다
 
@@ -542,7 +546,9 @@ class Badge:
         l, t, r, b = self.mon
         bx, by = self.win.winfo_x(), self.win.winfo_y()
         x = min(max(l + 4, bx + self.w - w), r - w - 4)
-        y = by - h - int(6 * S)
+        moved = self.key in self.app.settings["pos"]          # 끌어서 옮긴 딱지는 그냥 바로 위에 연다
+        gap = 6 if (self.mon in PRIMARY or moved) else PANEL_GAP_OTHER
+        y = by - h - int(gap * S)
         if y < t + 4:
             y = min(by + self.h + int(6 * S), b - h - 4)
         p.geometry(f"+{int(x)}+{int(y)}")
