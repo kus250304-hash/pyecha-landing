@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-24",
  "source": "병한-업무위키 거래 기록부(scripts/money_monthly.py), 칸 설명 docs/money-monthly.md",
  "months": {
   "2026-07": {
@@ -24,12 +24,12 @@
    "money_n": 0
   },
   "2026-10": {
-   "deals": 15,
-   "lost": 9,
+   "deals": 18,
+   "lost": 18,
    "lost_reasons": [
     [
      "기타",
-     4
+     11
     ],
     [
      "다른 데서 먼저",
@@ -42,15 +42,15 @@
    ],
    "avg_band": "40 이상",
    "vs_last_month": "비교 못 함",
-   "money_n": 6
+   "money_n": 8
   },
   "2026-11": {
-   "deals": 24,
-   "lost": 10,
+   "deals": 37,
+   "lost": 42,
    "lost_reasons": [
     [
      "기타",
-     5
+     37
     ],
     [
      "다른 데서 먼저",
@@ -63,24 +63,24 @@
    ],
    "avg_band": "10~40",
    "vs_last_month": "내려감",
-   "money_n": 4
+   "money_n": 6
   },
   "2026-12": {
-   "deals": 5,
-   "lost": 4,
+   "deals": 17,
+   "lost": 16,
    "lost_reasons": [
     [
      "기타",
-     3
+     15
     ],
     [
      "다른 데서 먼저",
      1
     ]
    ],
-   "avg_band": "기록 없음",
-   "vs_last_month": "비교 못 함",
-   "money_n": 0
+   "avg_band": "10~40",
+   "vs_last_month": "내려감",
+   "money_n": 6
   }
  }
 }
