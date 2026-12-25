@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-12-24T12:27+09:00",
+ "updated": "2026-12-25T12:27+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -13571,11 +13571,11 @@
     "구글": 0,
     "유튜브": 0,
     "직접": 2,
-    "기타": 3
+    "기타": 1
    },
    "events": {
     "네이버": {
-     "quote_submit": 2,
+     "quote_submit": 3,
      "call_click": 1,
      "sms_click": 3,
      "estimate_sms_click": 0,
@@ -13615,7 +13615,7 @@
      "guard_many": 0
     },
     "기타": {
-     "quote_submit": 2,
+     "quote_submit": 1,
      "call_click": 0,
      "sms_click": 0,
      "estimate_sms_click": 0,
@@ -13626,7 +13626,7 @@
     }
    },
    "totals": {
-    "sessions": 26,
+    "sessions": 24,
     "quote_submit": 4,
     "call_click": 1,
     "sms_click": 3,
@@ -13648,10 +13648,6 @@
     },
     {
      "source": "(direct) / (none)",
-     "sessions": 2
-    },
-    {
-     "source": "(not set) / (not set)",
      "sessions": 2
     },
     {
@@ -13710,11 +13706,6 @@
     },
     {
      "page": "(not set)",
-     "bucket": "기타",
-     "sessions": 1
-    },
-    {
-     "page": "(not set)",
      "bucket": "네이버",
      "sessions": 1
     },
@@ -13756,11 +13747,6 @@
     {
      "page": "/gu/보성군-폐차장.html",
      "bucket": "네이버",
-     "sessions": 1
-    },
-    {
-     "page": "/gu/신안군-폐차장.html",
-     "bucket": "기타",
      "sessions": 1
     },
     {
@@ -13824,6 +13810,227 @@
     },
     "all": {
      "sessions": 2,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    }
+   }
+  },
+  "2026-12-24": {
+   "sessions": {
+    "네이버": 21,
+    "구글": 0,
+    "유튜브": 0,
+    "직접": 0,
+    "기타": 0
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 2,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "유튜브": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "기타": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    }
+   },
+   "totals": {
+    "sessions": 21,
+    "quote_submit": 2,
+    "call_click": 0,
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 4
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 16
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 5
+    }
+   ],
+   "pages": [
+    {
+     "page": "/",
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
+    },
+    {
+     "page": "/pages/incheon-seogu-cheongna.html",
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
+    }
+   ],
+   "landing": [
+    {
+     "page": "(not set)",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/cases/case-20261026-gyeonggi-seongnam-bundang.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/강북구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/군산시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/보성군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/서해구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/예산군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/완주군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/춘천시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/저당만-있는-차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/차령초과-폐차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/폐차-수출-비교.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/daegu-dalseong-hyeonpung.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gangwon-samcheok-seongbuk.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeonggi-gwangmyeong-gwangmyeong.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/si/부산-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/si/전북-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/thanks.html",
+     "bucket": "네이버",
+     "sessions": 1
+    }
+   ],
+   "quote_dedup": "sessions",
+   "blog": {
+    "ref": {
+     "sessions": 0,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "link": {
+     "sessions": 0,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "all": {
+     "sessions": 0,
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
