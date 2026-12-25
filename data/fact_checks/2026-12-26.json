@@ -1,0 +1,38 @@
+[
+ {
+  "code": "2620012000",
+  "slug": "busan-yeongdo-cheonghak",
+  "items": [
+   {
+    "name": "영도구청",
+    "evidence": "부산광역시 영도구 태종로 423 (청학동) — 부산시 채용 공고 방문 장소 '영도구 태종로 423, 3층 문화관광과(청학동, 영도구청)'",
+    "url": "https://www.busan.go.kr/resource/Page/childzonecard_younddo-gu.pdf",
+    "grade": "summary_with_address"
+   }
+  ]
+ },
+ {
+  "code": "2620011500",
+  "slug": "busan-yeongdo-bongnae",
+  "items": [
+   {
+    "name": "봉래시장",
+    "evidence": "부산광역시 영도구 태종로113번길 39 (봉래동3가) — 한국관광공사 정보 옮긴 안내",
+    "url": "https://www.ktriptips.com/kor/shopping/1942316",
+    "grade": "summary_with_address"
+   }
+  ]
+ },
+ {
+  "code": "2617010400",
+  "slug": "busan-donggu-beomil",
+  "items": [
+   {
+    "name": "부산진시장",
+    "evidence": "부산광역시 동구 진시장로 24 (범일동) — 도로명주소 목록·영문 위키백과 'Beomil-dong, Dong District'",
+    "url": "https://dorojuso.kr/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C/%EB%8F%99%EA%B5%AC/%EB%B2%94%EC%9D%BC%EC%A0%9C2%EB%8F%99?page=2",
+    "grade": "summary_with_address"
+   }
+  ]
+ }
+]
