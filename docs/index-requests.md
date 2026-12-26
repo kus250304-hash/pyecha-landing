@@ -2039,3 +2039,16 @@
 - https://pyecha119.com/gu/%EB%8B%B9%EC%A7%84%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/당진시-폐차장.html (반응: 최근 7일 폼 1)
 - https://pyecha119.com/gu/%EC%88%9C%EC%B2%9C%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/순천시-폐차장.html (반응: 최근 7일 전화 1)
 - https://pyecha119.com/gu/%EC%8B%A0%EC%95%88%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/신안군-폐차장.html (반응: 최근 7일 폼 1)
+
+## 2026-12-27 네이버
+
+- https://pyecha119.com/gu/%EC%8B%9C%ED%9D%A5%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/시흥시-폐차장.html (바뀜: 2026-12-26 사례가 새로 붙음(시흥시))
+- https://pyecha119.com/gu/%EC%98%A5%EC%B2%9C%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/옥천군-폐차장.html (바뀜: 2026-12-26 사례가 새로 붙음(옥천군))
+- https://pyecha119.com/gu/%ED%8F%AC%ED%95%AD%EC%8B%9C-%EB%82%A8%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/포항시-남구-폐차장.html (바뀜: 2026-12-26 사례가 새로 붙음(포항시 남구))
+- https://pyecha119.com/gu/%EC%9D%B4%EC%B2%9C%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/이천시-폐차장.html (바뀜: 2026-12-26 사례가 새로 붙음(이천시))
+- https://pyecha119.com/gu/%EC%9D%8C%EC%84%B1%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/음성군-폐차장.html (반응: 최근 7일 전화 1)
+- https://pyecha119.com/gu/%EC%9D%B5%EC%82%B0%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/익산시-폐차장.html (반응: 최근 7일 폼 1)
+- https://pyecha119.com/pages/incheon-seogu-cheongna.html — pages/incheon-seogu-cheongna.html (반응: 최근 7일 폼 1)
+- https://pyecha119.com/pages/seoul-gangnam-gaepo.html — pages/seoul-gangnam-gaepo.html (반응: 최근 7일 폼 1)
+- https://pyecha119.com/si/%EB%B6%80%EC%82%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — si/부산-폐차장.html (반응: 최근 7일 폼 1)
+- https://pyecha119.com/si/%EC%A0%9C%EC%A3%BC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — si/제주-폐차장.html (반응: 최근 7일 폼 1)

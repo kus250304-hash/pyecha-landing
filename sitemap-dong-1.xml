@@ -450,7 +450,7 @@
   </url>
   <url>
     <loc>https://pyecha119.com/pages/jeonnam-yeosu-sujeong.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://pyecha119.com/pages/jeonnam-yeosu-jungang.html</loc>
@@ -761,6 +761,10 @@
     <lastmod>2026-12-16</lastmod>
   </url>
   <url>
+    <loc>https://pyecha119.com/pages/busan-donggu-sujeong.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
     <loc>https://pyecha119.com/pages/busan-donggu-beomil.html</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
@@ -775,6 +779,14 @@
   <url>
     <loc>https://pyecha119.com/pages/busan-yeongdo-dongsam.html</loc>
     <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://pyecha119.com/pages/busan-busanjin-buam.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://pyecha119.com/pages/busan-busanjin-gaegeum.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://pyecha119.com/pages/busan-dongnae-myeongjang.html</loc>
@@ -1750,10 +1762,6 @@
   </url>
   <url>
     <loc>https://pyecha119.com/pages/gyeonggi-pyeongtaek-jukbaek.html</loc>
-    <lastmod>2026-12-16</lastmod>
-  </url>
-  <url>
-    <loc>https://pyecha119.com/pages/gyeonggi-pyeongtaek-godeok.html</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>

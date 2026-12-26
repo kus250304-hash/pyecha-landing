@@ -1,0 +1,44 @@
+[
+ {
+  "code": "2617010200",
+  "slug": "busan-donggu-sujeong",
+  "items": [
+   {
+    "name": "동구청",
+    "evidence": "부산광역시 동구 구청로 1(수정동), 동구청 누리집 바닥글",
+    "url": "https://www.bsdonggu.go.kr/",
+    "grade": "opened"
+   }
+  ]
+ },
+ {
+  "code": "2623011100",
+  "slug": "busan-busanjin-gaegeum",
+  "items": [
+   {
+    "name": "부산백병원",
+    "evidence": "인제대학교 부산백병원 부산광역시 부산진구 복지로 75 (개금동), 지역응급의료기관 목록",
+    "url": "https://mcc-covid.crc.pitt.edu/COVID19_official_websites/Korea/busan_situation_updates/2020-03-11_09121583932347.html",
+    "grade": "summary_with_address"
+   },
+   {
+    "name": "인제대학교 부산백병원",
+    "evidence": "부산광역시 부산진구 복지로 75 (개금동)",
+    "url": "https://medieus.com/new/sub/hos_d.asp?hos_num=28",
+    "grade": "summary_with_address"
+   }
+  ]
+ },
+ {
+  "code": "2623010800",
+  "slug": "busan-busanjin-buam",
+  "items": [
+   {
+    "name": "부산진구청",
+    "evidence": "부산광역시 부산진구 시민공원로 30(부암동, 부산진구청 별관 건강증진센터 내) / 부산진구청 공고 접수처 시민공원로 30",
+    "url": "https://bolta.io/biz/6058264580",
+    "grade": "summary_with_address"
+   }
+  ]
+ }
+]

@@ -639,6 +639,10 @@
 "hash": "98a804df5b1d1b2c84dc",
 "lastmod": "2026-12-21"
 },
+"gu/부산-동구-폐차장.html": {
+"hash": "9bc0f96d798e59581c3f",
+"lastmod": "2026-12-27"
+},
 "gu/부산-북구-폐차장.html": {
 "hash": "e1e395011814e69bd178",
 "lastmod": "2026-12-18"
@@ -764,8 +768,8 @@
 "lastmod": "2026-12-22"
 },
 "gu/송파구-폐차장.html": {
-"hash": "01245765489af4fc630a",
-"lastmod": "2026-12-25"
+"hash": "393f26629f4853597473",
+"lastmod": "2026-12-27"
 },
 "gu/수성구-폐차장.html": {
 "hash": "7abfeca742010cf38c91",
@@ -992,8 +996,8 @@
 "lastmod": "2026-12-24"
 },
 "gu/울진군-폐차장.html": {
-"hash": "c278c9d1bfb73f3509f1",
-"lastmod": "2026-12-25"
+"hash": "b06cfa927ca1db185081",
+"lastmod": "2026-12-27"
 },
 "gu/원주시-폐차장.html": {
 "hash": "7132b2c0a0657ea34e83",
@@ -1371,6 +1375,14 @@
 "hash": "da6c851352dfa4a80d44",
 "lastmod": "2026-12-16"
 },
+"pages/busan-busanjin-buam.html": {
+"hash": "305e5a956ea8afdfbc39",
+"lastmod": "2026-12-27"
+},
+"pages/busan-busanjin-gaegeum.html": {
+"hash": "6d08bbf2f33e106f4d59",
+"lastmod": "2026-12-27"
+},
 "pages/busan-donggu-beomil.html": {
 "hash": "e5d7f1f5b5fb01a1a99a",
 "lastmod": "2026-12-26"
@@ -1378,6 +1390,10 @@
 "pages/busan-donggu-choryang.html": {
 "hash": "621bb52a379b4a5f7f9b",
 "lastmod": "2026-12-16"
+},
+"pages/busan-donggu-sujeong.html": {
+"hash": "d32fc15f20c38b99e4f2",
+"lastmod": "2026-12-27"
 },
 "pages/busan-dongnae-chilsan.html": {
 "hash": "b6df33668fc93f4d360b",
@@ -4308,8 +4324,8 @@
 "lastmod": "2026-12-25"
 },
 "pages/jeonnam-yeosu-sujeong.html": {
-"hash": "3afdcd51ae500885f31d",
-"lastmod": "2026-12-25"
+"hash": "9365b5e8d5e365c05368",
+"lastmod": "2026-12-27"
 },
 "pages/sejong-areum.html": {
 "hash": "d073ba379dad39a578f5",
@@ -4940,8 +4956,8 @@
 "lastmod": "2026-12-25"
 },
 "si/부산-폐차장.html": {
-"hash": "78d6850914fee8e5750c",
-"lastmod": "2026-12-26"
+"hash": "0288eea574c94ce7ad7f",
+"lastmod": "2026-12-27"
 },
 "si/서울-폐차장.html": {
 "hash": "12aa39083fc54b19c4f7",
