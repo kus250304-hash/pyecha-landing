@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-12-25T12:27+09:00",
+ "updated": "2026-12-26T12:27+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -14031,6 +14031,181 @@
     },
     "all": {
      "sessions": 0,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    }
+   }
+  },
+  "2026-12-25": {
+   "sessions": {
+    "네이버": 10,
+    "구글": 0,
+    "유튜브": 0,
+    "직접": 0,
+    "기타": 1
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "유튜브": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "기타": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    }
+   },
+   "totals": {
+    "sessions": 11,
+    "quote_submit": 0,
+    "call_click": 0,
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 0
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 6
+    },
+    {
+     "source": "m.blog.naver.com / referral",
+     "sessions": 2
+    },
+    {
+     "source": "(not set) / (not set)",
+     "sessions": 1
+    },
+    {
+     "source": "blog.naver.com / referral",
+     "sessions": 1
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 1
+    }
+   ],
+   "pages": [],
+   "landing": [
+    {
+     "page": "/guide/폐차-절차.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "(not set)",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/검단구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/영양군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/음성군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/전주시-완산구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/충주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/합천군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/시동-안-걸리는-차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeonggi-pyeongtaek-poseung.html",
+     "bucket": "네이버",
+     "sessions": 1
+    }
+   ],
+   "quote_dedup": "sessions",
+   "blog": {
+    "ref": {
+     "sessions": 3,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "link": {
+     "sessions": 3,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "all": {
+     "sessions": 3,
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
