@@ -1,7 +1,7 @@
 {
  "_comment": "scripts/deep_gu.py faq-tried 가 씀(손으로 고치지 않음). 통화표·기록부를 찾아봤는데 그 시·군 손님 질문이 없던 구와 그 날짜.",
  "tried": {
-  "busan-saha": "2026-12-01",
+  "busan-saha": "2026-12-26",
   "chungbuk-eumseong": "2026-12-10",
   "chungbuk-jincheon": "2026-12-21",
   "chungnam-dangjin": "2026-12-07",
@@ -22,14 +22,15 @@
   "gyeonggi-goyang-deokyang": "2026-12-22",
   "gyeonggi-icheon": "2026-12-04",
   "gyeonggi-pyeongtaek": "2026-12-04",
-  "gyeonggi-siheung": "2026-12-11",
+  "gyeonggi-siheung": "2026-12-26",
   "gyeonggi-suwon-gwonseon": "2026-11-27",
-  "gyeonggi-uijeongbu": "2026-12-11",
+  "gyeonggi-uijeongbu": "2026-12-26",
   "gyeonggi-uiwang": "2026-12-24",
   "gyeonggi-yeoncheon": "2026-12-19",
   "gyeonggi-yongin-giheung": "2026-12-16",
   "gyeongnam-gimhae": "2026-12-03",
   "gyeongnam-sancheong": "2026-12-13",
+  "incheon-geomdan": "2026-12-26",
   "incheon-yeongjong": "2026-12-18",
   "jeju-seogwipo": "2026-12-20",
   "jeonbuk-gimje": "2026-12-15",
@@ -39,6 +40,7 @@
   "jeonnam-mokpo": "2026-11-26",
   "jeonnam-suncheon": "2026-12-09",
   "seoul-geumcheon": "2026-12-23",
+  "seoul-nowon": "2026-12-26",
   "seoul-seongbuk": "2026-12-14",
   "seoul-yangcheon": "2026-12-18"
  }
