@@ -55,7 +55,7 @@
 - https://pyecha119.com/gu/%ED%95%A8%EC%95%88%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/함안군-폐차장.html (구·시군 쪽 — 네이버 방문 기록 없음)
 - https://pyecha119.com/gu/%EA%B3%A0%EC%96%91%EC%8B%9C-%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/고양시-일산서구-폐차장.html (구·시군 쪽 — 네이버 방문 기록 없음)
 
-## 2일차 (50개)
+## 2일차 (50개) — 2026-12-27 병한님 "50개 다 했고"(2일차로 봄, 화면 캡처는 없음)
 
 - https://pyecha119.com/gu/%EA%B0%95%EB%A6%89%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/강릉시-폐차장.html (12/23 밤 PC 검색에서 안 보여 맨 앞에 끼움 — 이 뒤 주소는 한 칸씩 밀려 2일차 마지막 주소가 3일차 첫 줄, 3일차 마지막이 4일차 첫 줄이 됨. 4일차는 17개)
 - https://pyecha119.com/gu/%EA%B0%95%EB%8F%99%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/강동구-폐차장.html (구·시군 쪽 — 네이버 방문 기록 없음)
