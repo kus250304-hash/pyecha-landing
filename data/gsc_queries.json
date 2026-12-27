@@ -1,29 +1,15 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-27",
  "site": "sc-domain:pyecha119.com",
- "start": "2026-11-24",
- "end": "2026-12-21",
+ "start": "2026-11-29",
+ "end": "2026-12-26",
  "totals": {
   "clicks": 1,
-  "impressions": 73,
-  "position": 9.9
+  "impressions": 12,
+  "position": 7.2
  },
  "dropped_private": 0,
  "rows": [
-  {
-   "query": "가까운 폐차장",
-   "page": "https://pyecha119.com/pages/incheon-junggu-jungangdong1ga.html",
-   "clicks": 0,
-   "impressions": 2,
-   "position": 9
-  },
-  {
-   "query": "가까운 폐차장",
-   "page": "https://pyecha119.com/pages/gyeonggi-seongnam-bundang-jeongja.html",
-   "clicks": 0,
-   "impressions": 1,
-   "position": 4
-  },
   {
    "query": "대구폐차장",
    "page": "https://pyecha119.com/si/%EB%8C%80%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html",
@@ -32,32 +18,11 @@
    "position": 18
   },
   {
-   "query": "부산 폐차장",
-   "page": "https://pyecha119.com/si/%EB%B6%80%EC%82%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html",
-   "clicks": 0,
-   "impressions": 1,
-   "position": 47
-  },
-  {
    "query": "이거 왜이러는거야",
    "page": "http://pyecha119.com/",
    "clicks": 0,
    "impressions": 1,
    "position": 1
-  },
-  {
-   "query": "인천폐차사업소",
-   "page": "https://pyecha119.com/si/%EC%9D%B8%EC%B2%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html",
-   "clicks": 0,
-   "impressions": 1,
-   "position": 40
-  },
-  {
-   "query": "인천폐차장",
-   "page": "https://pyecha119.com/si/%EC%9D%B8%EC%B2%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html",
-   "clicks": 0,
-   "impressions": 1,
-   "position": 40
   }
  ]
 }
