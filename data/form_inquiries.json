@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T13:57+09:00",
+ "updated": "2026-12-27T13:43+09:00",
  "source": "폼 문의 기록 시트 + 그 전 날짜는 병한-업무위키 거래 기록부(폼으로 온 거래만), scripts/form_inquiries.py",
  "rows": [
   {
@@ -1904,6 +1904,15 @@
    "from": "ledger",
    "car": "코란도C",
    "year": "2014"
+  },
+  {
+   "date": "2026-12-26",
+   "page": "정읍시-폐차장.html",
+   "label": "정읍시",
+   "kind": "지방 시·군",
+   "via": "기록 없음",
+   "type": "기록부(페이지 모름)",
+   "from": "ledger"
   }
  ],
  "landing_unknown": {
