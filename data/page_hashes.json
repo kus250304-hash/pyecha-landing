@@ -655,6 +655,10 @@
 "hash": "98c05f72e3c205fe041f",
 "lastmod": "2026-12-18"
 },
+"gu/부산진구-폐차장.html": {
+"hash": "598ad618ecdf55587093",
+"lastmod": "2026-12-28"
+},
 "gu/부안군-폐차장.html": {
 "hash": "99071f7aaa17548b44ba",
 "lastmod": "2026-12-25"
@@ -808,8 +812,8 @@
 "lastmod": "2026-12-26"
 },
 "gu/신안군-폐차장.html": {
-"hash": "fb57b9b928c08b86fc8b",
-"lastmod": "2026-12-25"
+"hash": "246280237d6f8296229c",
+"lastmod": "2026-12-28"
 },
 "gu/아산시-폐차장.html": {
 "hash": "df37f70a494dfa947dc7",
@@ -940,8 +944,8 @@
 "lastmod": "2026-12-26"
 },
 "gu/옥천군-폐차장.html": {
-"hash": "00d4ac36d70539761514",
-"lastmod": "2026-12-26"
+"hash": "981b7ebdf74a59b8ff50",
+"lastmod": "2026-12-28"
 },
 "gu/옹진군-폐차장.html": {
 "hash": "aa02a8311946ae002c4f",
@@ -1104,8 +1108,8 @@
 "lastmod": "2026-12-26"
 },
 "gu/종로구-폐차장.html": {
-"hash": "28ef232679834b7aa511",
-"lastmod": "2026-12-25"
+"hash": "ed8fda6b7b8a98dea47c",
+"lastmod": "2026-12-28"
 },
 "gu/중랑구-폐차장.html": {
 "hash": "803131452d29bc22fc28",
@@ -1312,36 +1316,36 @@
 "lastmod": "2026-12-23"
 },
 "guide/고쳐-탈까-폐차할까.html": {
-"hash": "e79f6a0e02ce50fe7c9f",
-"lastmod": "2026-12-26"
+"hash": "3db2d60feceb89ab1e57",
+"lastmod": "2026-12-28"
 },
 "guide/방치차-오래-세워둔-차.html": {
-"hash": "1f8656687ea40d7886ec",
-"lastmod": "2026-12-25"
+"hash": "ba3f8699acd04de69b54",
+"lastmod": "2026-12-28"
 },
 "guide/상속차-법인차-서류.html": {
-"hash": "3729c8f8ff83abbb2f00",
-"lastmod": "2026-12-25"
+"hash": "debb794efd7b01dc9208",
+"lastmod": "2026-12-28"
 },
 "guide/시동-안-걸리는-차.html": {
-"hash": "d5824d3fbde653710dd1",
-"lastmod": "2026-12-25"
+"hash": "404e3c4a5e5b5e931ac9",
+"lastmod": "2026-12-28"
 },
 "guide/압류-있는-차-폐차.html": {
-"hash": "87fcc56c4c86d2a8863b",
-"lastmod": "2026-12-26"
+"hash": "1cad7e6765cff926ba24",
+"lastmod": "2026-12-28"
 },
 "guide/저당만-있는-차.html": {
-"hash": "47b6dd0488f21a215616",
-"lastmod": "2026-12-25"
+"hash": "8f0317779a71d5dd361a",
+"lastmod": "2026-12-28"
 },
 "guide/조기폐차-지원-안내.html": {
 "hash": "3913f2bceb3458363372",
 "lastmod": "2026-12-06"
 },
 "guide/차령초과-폐차.html": {
-"hash": "593e5c284a9d71c2f122",
-"lastmod": "2026-12-25"
+"hash": "59c5617a37f9cd52b096",
+"lastmod": "2026-12-28"
 },
 "guide/폐차-금액-정하는-방법.html": {
 "hash": "54f5b1a6b87a398e2119",
@@ -1360,8 +1364,8 @@
 "lastmod": "2026-12-15"
 },
 "index.html": {
-"hash": "b5687f89c6412f91d7fe",
-"lastmod": "2026-12-25"
+"hash": "5bd4d535b774ac02b15a",
+"lastmod": "2026-12-28"
 },
 "pages/busan-bukgu-geumgok.html": {
 "hash": "ebb71029b1aa1ee2c9b8",
@@ -1382,6 +1386,10 @@
 "pages/busan-busanjin-gaegeum.html": {
 "hash": "6d08bbf2f33e106f4d59",
 "lastmod": "2026-12-27"
+},
+"pages/busan-busanjin-jeonpo.html": {
+"hash": "033935ae34cf988dfe2e",
+"lastmod": "2026-12-28"
 },
 "pages/busan-donggu-beomil.html": {
 "hash": "e5d7f1f5b5fb01a1a99a",
@@ -4956,8 +4964,8 @@
 "lastmod": "2026-12-25"
 },
 "si/부산-폐차장.html": {
-"hash": "0288eea574c94ce7ad7f",
-"lastmod": "2026-12-27"
+"hash": "ac712ce808461baba8e0",
+"lastmod": "2026-12-28"
 },
 "si/서울-폐차장.html": {
 "hash": "12aa39083fc54b19c4f7",
