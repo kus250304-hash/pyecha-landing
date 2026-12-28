@@ -2661,6 +2661,21 @@
       }
      ]
     }
+   },
+   {
+    "dong": "달동",
+    "line": "고하도 전망대가 있는 달동은 섬 안 길가에 세워 둔 차라도 기사가 차 있는 자리로 갑니다.",
+    "fact_check": {
+     "checked_on": "2026-12-29",
+     "items": [
+      {
+       "name": "고하도 전망대",
+       "evidence": "[58762] 전남광주통합특별시 목포시 고하도안길 234 (달동)",
+       "url": "https://www.ktriptips.com/kor/tourspot/2706019",
+       "grade": "opened"
+      }
+     ]
+    }
    }
   ]
  },
