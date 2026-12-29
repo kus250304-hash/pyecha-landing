@@ -6,6 +6,7 @@
 
 - 시·군 구 쪽 132장을 "지난 8주 네이버에서 들어온 날 수"가 비슷한 것끼리 둘씩 짝지어, 짝마다 한 장은 넣는 쪽(A 66장), 한 장은 그대로 두는 쪽(B 66장). 어느 쪽이 A 인지는 쪽 이름으로만 정해짐(`data/phrase_test.json`, 손으로 고치지 않음).
 - 따로 넣는 곳 2장: 강릉시(화면으로 빠진 것이 확인됨)·포천시(방문이 크게 줆). 넣기는 하되 A·B 견줌에서는 뺌.
+- 큰 시 묶음: 구가 있는 시 13곳(지역 검색량의 4분의 1, 방문은 가장 적음)은 시마다 지난 8주에 가장 많이 들어온 구 쪽 한 장을 "얼굴"로 보고, 검색량이 비슷한 시끼리 짝지어 6곳(수원·천안·청주·안양·부천·고양)의 얼굴 쪽에만 "수원 폐차장은 …" 질문을 넣음. 나머지 7곳(화성·창원·안산·전주·포항·용인·성남)은 그대로. 수가 적어 셈으로 가르지는 못하고 달력 줄에서 시마다 봄.
 - 넣는 것: 자주 묻는 질문 둘째 자리에 질문 하나 — "{짧은 이름} 폐차장은 어떤 절차로 진행되나요?"(강릉시 쪽이면 "강릉 폐차장은 …") + 답(5벌 가운데 쪽 이름으로 정해지는 하나, `scripts/phrase_test.py` 의 `ANSWERS`).
 - 안 바뀌는 것: 제목·큰 제목·첫 화면·전화 버튼·폼. 전환 변경이 아님.
 
@@ -16,9 +17,9 @@
 2. git merge --no-ff origin/test/phrase-faq   (scripts/phrase_test.py · build_gu.py · check_pages.py · naver_own_rank.py · data/phrase_test.json)
    - 겹치면: naver_own_rank.py 는 main 것을 살리고 test_lines 함수와 report() 끝 줄의 `lambda: test_lines(days, day, nm)` 만 다시 넣는다.
 3. data/phrase_test.json 의 "started" 에 쪽이 실제로 나가는 날(다음 날 아침 날짜, YYYY-MM-DD)을 적는다.
-4. data/big_change_ok.json 을 그 날짜로: {"date": "<그 날짜>", "why": "손님이 치는 말 시험 — 시·군 쪽 68장에 질문 하나", "max": {"gu": 200}}
+4. data/big_change_ok.json 을 그 날짜로: {"date": "<그 날짜>", "why": "손님이 치는 말 시험 — 구·시군 쪽 74장에 질문 하나", "max": {"gu": 200}}
    (그날 아침 다른 까닭으로 바뀌는 구 쪽과 합쳐 120장을 넘으면 게이트가 멈추므로)
-5. python3 scripts/build_site.py → 끝 줄 "구 페이지 N개" 가 68 + 그날 다른 변경 수인지 본다 → python3 scripts/check_pages.py 오류 0건
+5. python3 scripts/build_site.py → 끝 줄 "구 페이지 N개" 가 74(시·군 66 + 따로 2 + 큰 시 6) + 그날 다른 변경 수인지 본다 → python3 scripts/check_pages.py 오류 0건
 6. 지은 쪽 파일은 되돌리고(git checkout -- gu guide si rss.xml sitemap.xml sitemap-core.xml data/page_hashes.json) 스크립트·자료만 올린다
    — 쪽은 다음 날 아침 6시 2분 루틴이 지어서 내보낸다.
 7. docs/changelog.md "색인·링크·사이트맵·운영 변경" 표에 한 줄, CLAUDE.md "네이버 노출 지금" 줄 끝에 시험 한 문장, docs/wiki/지금-할-일.md 에 읽는 날(아래).
