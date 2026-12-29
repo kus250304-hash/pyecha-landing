@@ -304,8 +304,8 @@ def check_faq_first_sentence() -> list[str]:
 
 def check_phrase_test() -> list[str]:
     """손님이 치는 말 시험(2026-12-30, scripts/phrase_test.py): 묶음 파일이 있을 때만 본다.
-    - 넣는 쪽(A·따로 넣는 곳)에는 그 질문이 FAQ 소제목과 FAQPage 구조화 데이터에 있고, 둘째 질문 자리다
-    - 그대로 두는 쪽(B)에는 그 질문이 없다(묶음이 섞이면 견줄 수 없다)
+    - 넣는 쪽(A·따로 넣는 곳·큰 시 묶음의 넣는 시)에는 그 질문이 FAQ 소제목과 FAQPage 구조화 데이터에 있고, 둘째 질문 자리다
+    - 그대로 두는 쪽(B·큰 시 묶음의 그대로 두는 시)에는 그 질문이 없다(묶음이 섞이면 견줄 수 없다)
     - 답 5벌이 FAQ 답 첫 문장 규칙·본문 금지 표현을 지킨다"""
     import html as html_lib
     import phrase_test
@@ -315,16 +315,16 @@ def check_phrase_test() -> list[str]:
         return []
     problems = []
     for i, ans in enumerate(phrase_test.ANSWERS, 1):
-        text = ans.format(short="강릉", full="강원특별자치도 강릉시")
+        text = ans.format(short="강릉", full="강릉시")
         if m := (BODY_BAN_RE.search(text) or TOW_BAN_RE.search(text)):
             problems.append(f"phrase_test 답 {i}번: 금지 표현 '{m.group(0)}'")
         if "상담 후 확인" in text:
             problems.append(f"phrase_test 답 {i}번: '상담 후 확인'은 쓰지 않음(페이지당 2번 제한)")
     gu = {g["slug"]: g for g in json.loads((ROOT / "data" / "gu.json").read_text(encoding="utf-8"))}
-    on = set(d.get("A", [])) | set(d.get("pilot", []))
-    if on & set(d.get("B", [])):
-        problems.append("data/phrase_test.json: 같은 쪽이 A 와 B 에 함께 있음")
-    for slug in list(on) + list(d.get("B", [])):
+    on, off = phrase_test.treated(d), phrase_test.untreated(d)
+    if on & off:
+        problems.append("data/phrase_test.json: 같은 쪽이 넣는 묶음과 그대로 두는 묶음에 함께 있음")
+    for slug in sorted(on) + sorted(off):
         g = gu.get(slug)
         if not g:
             problems.append(f"data/phrase_test.json: gu.json 에 없는 쪽 {slug}")
@@ -345,7 +345,7 @@ def check_phrase_test() -> list[str]:
             if f'"name": "{q}"' not in page:
                 problems.append(f"gu/{f.name}: 시험 질문이 FAQPage 구조화 데이터에 없음")
         elif mark in page:
-            problems.append(f"gu/{f.name}: 그대로 두는 쪽(B)인데 시험 질문이 들어 있음")
+            problems.append(f"gu/{f.name}: 그대로 두는 쪽인데 시험 질문이 들어 있음")
     return problems
 
 

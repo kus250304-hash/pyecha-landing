@@ -1,5 +1,5 @@
 {
- "설명": "손님이 치는 말 시험(scripts/phrase_test.py). A = 질문 하나를 넣은 쪽, B = 그대로 둔 쪽, pilot = 넣되 견줌에서는 빼는 곳. 한 번 나눈 묶음은 바꾸지 않는다. 손으로 고치지 않는다.",
+ "설명": "손님이 치는 말 시험(scripts/phrase_test.py). A = 질문 하나를 넣은 쪽, B = 그대로 둔 쪽, pilot = 넣되 견줌에서는 빼는 곳, city_A·city_B = 구가 있는 큰 시의 얼굴 쪽(넣는 시·그대로 두는 시). 한 번 나눈 묶음은 바꾸지 않는다. 손으로 고치지 않는다.",
  "started": "",
  "A": [
   "gyeonggi-siheung",
@@ -141,6 +141,23 @@
   "gangwon-gangneung",
   "gyeonggi-pocheon"
  ],
+ "city_A": [
+  "gyeonggi-suwon-gwonseon",
+  "chungnam-cheonan-seobuk",
+  "chungbuk-cheongju-heungdeok",
+  "gyeonggi-anyang-dongan",
+  "gyeonggi-bucheon-sosa",
+  "gyeonggi-goyang-deokyang"
+ ],
+ "city_B": [
+  "gyeonggi-hwaseong-manse",
+  "gyeongnam-changwon-jinhae",
+  "gyeonggi-ansan-sangnok",
+  "jeonbuk-jeonju-wansan",
+  "gyeongbuk-pohang-namgu",
+  "gyeonggi-yongin-cheoin",
+  "gyeonggi-seongnam-jungwon"
+ ],
  "short": {
   "gyeonggi-siheung": "시흥",
   "gyeongnam-yangsan": "양산",
@@ -275,7 +292,35 @@
   "gangwon-hwacheon": "화천",
   "jeonnam-jindo": "진도",
   "gangwon-gangneung": "강릉",
-  "gyeonggi-pocheon": "포천"
+  "gyeonggi-pocheon": "포천",
+  "gyeonggi-suwon-gwonseon": "수원",
+  "gyeonggi-hwaseong-manse": "화성",
+  "gyeongnam-changwon-jinhae": "창원",
+  "chungnam-cheonan-seobuk": "천안",
+  "chungbuk-cheongju-heungdeok": "청주",
+  "gyeonggi-ansan-sangnok": "안산",
+  "jeonbuk-jeonju-wansan": "전주",
+  "gyeonggi-anyang-dongan": "안양",
+  "gyeonggi-bucheon-sosa": "부천",
+  "gyeongbuk-pohang-namgu": "포항",
+  "gyeonggi-goyang-deokyang": "고양",
+  "gyeonggi-yongin-cheoin": "용인",
+  "gyeonggi-seongnam-jungwon": "성남"
+ },
+ "full": {
+  "gyeonggi-suwon-gwonseon": "수원시",
+  "gyeonggi-hwaseong-manse": "화성시",
+  "gyeongnam-changwon-jinhae": "창원시",
+  "chungnam-cheonan-seobuk": "천안시",
+  "chungbuk-cheongju-heungdeok": "청주시",
+  "gyeonggi-ansan-sangnok": "안산시",
+  "jeonbuk-jeonju-wansan": "전주시",
+  "gyeonggi-anyang-dongan": "안양시",
+  "gyeonggi-bucheon-sosa": "부천시",
+  "gyeongbuk-pohang-namgu": "포항시",
+  "gyeonggi-goyang-deokyang": "고양시",
+  "gyeonggi-yongin-cheoin": "용인시",
+  "gyeonggi-seongnam-jungwon": "성남시"
  },
  "skipped": [
   "달성군(긴 이름으로 더 많이 찾음)",
