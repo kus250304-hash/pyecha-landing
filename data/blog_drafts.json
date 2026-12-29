@@ -10,7 +10,8 @@
   "case-20261028-gyeongbuk-goryeong": "2026-12-17 검사 통과 못 함: 지역 이름 '고령'이 나이 금지어(AGE_SEX_RE '고령')에 걸림",
   "case-20261106-seoul-gangnam-samseong": "2026-12-27 개인 상담 사정",
   "case-20230314-seoul-gangnam-daechi": "2026-12-27 쓸 사진 2장 안 됨(1번 사람 모습, 3번 다른 차 번호판, 4번 계기판)",
-  "case-20250718-daejeon-seogu-wolpyeong": "2026-12-28 쓸 사진 2장 안 됨(1번·2번 다른 차 번호판, 3번 상호·마당, 5번 마당·사람, 6번 계기판)"
+  "case-20250718-daejeon-seogu-wolpyeong": "2026-12-28 쓸 사진 2장 안 됨(1번·2번 다른 차 번호판, 3번 상호·마당, 5번 마당·사람, 6번 계기판)",
+  "case-20250630-gyeonggi-hwaseong-manse-jangan": "2026-12-29 쓸 사진 2장 안 됨(1번 벽의 경비회사 간판, 2번 벽의 회사 간판, 4번 계기판, 5번 실내)"
  },
  "dead_drafts": [
   "docs/blog-drafts/2026-11-05/4_전주.md"
