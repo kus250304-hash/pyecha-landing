@@ -298,6 +298,12 @@ def test_lines(days: dict, day: str, nm: dict[str, str]) -> list[str]:
     pilot = [f"{nm.get(s, s)} {spot(R.get(s))}" for s in d.get("pilot", [])]
     if pilot:
         lines.append("  - 시험에서 따로 보는 곳: " + " · ".join(pilot))
+    full = d.get("full") or {}
+    for label, key in (("큰 시 — 넣은 시", "city_A"), ("큰 시 — 그대로 둔 시", "city_B")):   # 시마다 얼굴 쪽 한 장의 자리
+        parts = [f"{full.get(s, nm.get(s, s))} {spot(R.get(s))}" + (f"(← {spot(days[base]['regions'].get(s))})" if base < day else "")
+                 for s in d.get(key, [])]
+        if parts:
+            lines.append(f"  - {label}: " + " · ".join(parts))
     return lines
 
 

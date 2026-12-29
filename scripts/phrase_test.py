@@ -17,6 +17,9 @@
   둘씩 짝지어 짝마다 한 장은 A, 한 장은 B. 짝 안에서 어느 쪽이 A 인지는 쪽 이름으로만 정한다(사람이 고르지 않는다).
   검색량 순으로만 짝지으면 묶음끼리 방문이 크게 달랐다(12월 60 대 99) — 방문은 검색량으로 잘 안 맞춰진다. 네이버 자리 자료는 쓰지 않는다.
 - 따로 넣는 곳(PILOT): 화면으로 빠진 것이 확인된 강릉시, 방문이 크게 준 포천시. 넣기는 하되 A·B 견줌에서는 뺀다.
+- 큰 시 묶음(city_A·city_B): 구가 있는 시 13곳(수원·천안·청주 …)은 "수원폐차장"에 맞는 쪽이 따로 없고 구 쪽뿐이다. 지역 검색량의 4분의 1이
+  여기 있는데 방문은 가장 적다. 시마다 지난 8주에 가장 많이 들어온 구 쪽 한 장을 "그 시의 얼굴"로 보고, 검색량이 비슷한 시끼리 짝지어
+  절반(city_A)의 얼굴 쪽에만 "수원 폐차장은 …" 질문을 넣는다. 수가 적어 A·B 처럼 셈하지는 못하고, 달력의 "검색 많은 곳" 줄에서 시마다 본다.
 - 넣는 것: 자주 묻는 질문 둘째 자리에 질문 하나 + 답(5벌 가운데 쪽 이름으로 정해지는 하나). 제목·큰 제목·첫 화면·버튼은 그대로.
 - 묶음 파일에는 쪽 이름과 짧은 이름만 든다(방문 수·네이버 자리 없음). 네이버 자리로 본 결과는 달력에만 나간다(naver_own_rank.py).
 """
@@ -65,14 +68,23 @@ def load() -> dict:
     return _cache
 
 
+def treated(d: dict) -> set[str]:
+    return set(d.get("A", [])) | set(d.get("pilot", [])) | set(d.get("city_A", []))
+
+
+def untreated(d: dict) -> set[str]:
+    return set(d.get("B", [])) | set(d.get("city_B", []))
+
+
 def faq(slug: str, full: str) -> tuple[str, str] | None:
-    """그 구·시군 쪽에 넣을 (질문, 답). A 묶음과 따로 넣는 곳만, 아니면 None. build_gu 가 부른다."""
+    """그 구·시군 쪽에 넣을 (질문, 답). A 묶음·따로 넣는 곳·큰 시 묶음의 넣는 쪽만, 아니면 None. build_gu 가 부른다."""
     d = load()
-    if not d or slug not in set(d.get("A", [])) | set(d.get("pilot", [])):
+    if not d or slug not in treated(d):
         return None
     short = (d.get("short") or {}).get(slug)
     if not short:
         return None
+    full = (d.get("full") or {}).get(slug) or full          # 큰 시 묶음은 구 이름이 아니라 시 이름으로("수원시 어디든")
     no = int(hashlib.sha1(("phrase-test:" + slug).encode("utf-8")).hexdigest(), 16) % len(ANSWERS)
     return QUESTION.format(short=short), ANSWERS[no].format(short=short, full=full)
 
@@ -112,6 +124,38 @@ def eligible() -> tuple[list[dict], list[str]]:
     return out, skipped
 
 
+def cities() -> list[dict]:
+    """구가 있는 시마다: 시 이름 검색량(겹치는 검색어는 한 번만), 지난 8주에 가장 많이 들어온 구 쪽(그 시의 얼굴). 검색량 큰 순."""
+    import re
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import build_site
+    gu = json.loads((ROOT / "data" / "gu.json").read_text(encoding="utf-8"))
+    pr = {(e["sido"], e["sigungu"]): e for e in json.loads((ROOT / "data" / "priority_regions.json").read_text(encoding="utf-8")).get("gu", [])}
+    days = json.loads((ROOT / "data" / "ga4_daily.json").read_text(encoding="utf-8"))["days"]
+    keys = sorted(k for k in days if "landing" in (days[k] or {}))[-PAIR_DAYS:]
+    by: dict[tuple[str, str], list[dict]] = {}
+    for g in gu:
+        if " " in g["sigungu"]:
+            by.setdefault((g["sido"], g["sigungu"].split()[0]), []).append(g)
+    out = []
+    for (sido, city), gs in by.items():
+        old = [g for g in gs if str(g.get("checked_on", "")) < NEW_FROM]
+        if len(gs) < 2 or not old:
+            continue
+        kw: dict[str, int] = {}
+        for g in gs:
+            for k in pr.get((sido, g["sigungu"]), {}).get("keywords", []):
+                if m := re.match(r"(.+?) (\d+)$", k):
+                    kw[m.group(1)] = int(m.group(2))
+        seen = visit_days(days, {g["slug"]: "/gu/" + build_site.gu_file(sido, g["sigungu"]) for g in old}, keys[0], keys[-1])
+        face = sorted(old, key=lambda g: (-seen[g["slug"]], g["slug"]))[0]
+        out.append({"city": city, "short": city[:-1], "slug": face["slug"], "face": face["sigungu"], "volume": sum(kw.values()),
+                    "visits": seen[face["slug"]]})
+    out.sort(key=lambda x: (-x["volume"], x["city"]))
+    return out
+
+
 def split() -> dict:
     rows, skipped = eligible()
     gu = {(g["sido"], g["sigungu"]): g for g in json.loads((ROOT / "data" / "gu.json").read_text(encoding="utf-8"))}
@@ -129,9 +173,20 @@ def split() -> dict:
         if key in gu:
             pilot.append(gu[key]["slug"])
             short[gu[key]["slug"]] = key[1][:-1]
-    return {"설명": "손님이 치는 말 시험(scripts/phrase_test.py). A = 질문 하나를 넣은 쪽, B = 그대로 둔 쪽, pilot = 넣되 견줌에서는 빼는 곳. "
-                  "한 번 나눈 묶음은 바꾸지 않는다. 손으로 고치지 않는다.",
-            "started": "", "A": a, "B": b, "pilot": pilot, "short": short, "skipped": skipped,
+    ca, cb, full = [], [], {}
+    cs = cities()
+    for i in range(0, len(cs) - 1, 2):                     # 큰 시: 검색량이 비슷한 시끼리 짝, 짝 안에서는 시 이름으로
+        pair = sorted(cs[i:i + 2], key=lambda x: hashlib.sha1(("phrase-test-city:" + x["city"]).encode("utf-8")).hexdigest())
+        ca.append(pair[0]["slug"])
+        cb.append(pair[1]["slug"])
+    if len(cs) % 2:
+        cb.append(cs[-1]["slug"])
+    for c in cs:
+        short[c["slug"]] = c["short"]
+        full[c["slug"]] = c["city"]
+    return {"설명": "손님이 치는 말 시험(scripts/phrase_test.py). A = 질문 하나를 넣은 쪽, B = 그대로 둔 쪽, pilot = 넣되 견줌에서는 빼는 곳, "
+                  "city_A·city_B = 구가 있는 큰 시의 얼굴 쪽(넣는 시·그대로 두는 시). 한 번 나눈 묶음은 바꾸지 않는다. 손으로 고치지 않는다.",
+            "started": "", "A": a, "B": b, "pilot": pilot, "city_A": ca, "city_B": cb, "short": short, "full": full, "skipped": skipped,
             "volume_sum": {"A": sum(r["volume"] for r in rows if r["slug"] in set(a)),
                            "B": sum(r["volume"] for r in rows if r["slug"] in set(b))},
             "visit_days_8w": {"A": sum(r["visits"] for r in rows if r["slug"] in set(a)),
@@ -163,7 +218,8 @@ def report() -> list[str]:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import build_site
     gu = {g["slug"]: g for g in json.loads((ROOT / "data" / "gu.json").read_text(encoding="utf-8"))}
-    paths = {s: "/gu/" + build_site.gu_file(gu[s]["sido"], gu[s]["sigungu"]) for s in d["A"] + d["B"] + d.get("pilot", []) if s in gu}
+    everyone = d["A"] + d["B"] + d.get("pilot", []) + d.get("city_A", []) + d.get("city_B", [])
+    paths = {s: "/gu/" + build_site.gu_file(gu[s]["sido"], gu[s]["sigungu"]) for s in everyone if s in gu}
     days = json.loads((ROOT / "data" / "ga4_daily.json").read_text(encoding="utf-8"))["days"]
     keys = sorted(k for k in days if "landing" in (days[k] or {}))
     start = date.fromisoformat(d["started"])
@@ -195,6 +251,11 @@ def report() -> list[str]:
     for s in d.get("pilot", []):
         if s in paths:
             lines.append(f"  - 따로 보는 곳 {gu[s]['sigungu']}: 넣기 전 4주 {before[s]} → 넣은 뒤 {after[s]}")
+    for name, label in (("city_A", "큰 시 — 넣은 시"), ("city_B", "큰 시 — 그대로 둔 시")):
+        sl = [s for s in d.get(name, []) if s in paths]
+        if sl:
+            lines.append(f"  - {label} {len(sl)}곳(얼굴 쪽만): 넣기 전 4주 {sum(before[s] for s in sl)} → 넣은 뒤 {sum(after[s] for s in sl)} — "
+                         + " · ".join(f"{(d.get('full') or {}).get(s, s)} {before[s]}→{after[s]}" for s in sl))
     return lines
 
 
@@ -215,6 +276,8 @@ def main() -> int:
                 print(f"{g['sido']} {g['sigungu']}: " + (f"\n  질문: {qa[0]}\n  답: {qa[1]}" if qa else "넣지 않는 쪽"))
         return 0
     d = split()
+    full = d.get("full") or {}
+    print("큰 시 — 넣는 시: " + " · ".join(full[s] for s in d["city_A"]) + " / 그대로 두는 시: " + " · ".join(full[s] for s in d["city_B"]))
     print(f"A(넣는 쪽) {len(d['A'])}장 · 월 검색량 합 {d['volume_sum']['A']} · 지난 8주 들어온 날 {d['visit_days_8w']['A']} / "
           f"B(그대로) {len(d['B'])}장 · {d['volume_sum']['B']} · {d['visit_days_8w']['B']} / "
           f"따로 넣는 곳 {len(d['pilot'])}장 / 뺀 곳 {len(d['skipped'])}: " + " · ".join(d["skipped"]))
