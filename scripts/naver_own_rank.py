@@ -3,8 +3,11 @@
 
 왜: 12월 초 강릉시 쪽이 네이버 검색에서 안 보이게 됐는데(대신 강원 시·도 쪽이 보임) 3주 동안 몰랐다. 서치어드바이저에는
 페이지별 숫자가 없고, 방문 끊김 검사(naver_page_watch.py)는 2주쯤 지나야 잡는다. "어느 지역 검색에 우리 어느 쪽이 몇 번째로
-나오는지"를 날마다 자동으로 볼 수 있는 정식 길은 네이버 공식 검색 API 뿐이다(10/27 에는 이것으로 "강릉폐차장 2번째"를 봤다).
+나오는지"를 날마다 자동으로 볼 수 있는 정식 길은 네이버 공식 검색 API 뿐이다.
 예전 것(naver_rank.py, 11/11 끔)은 다른 사이트 이름까지 저장소에 쌓아서 약관에 걸렸다. 이 스크립트는 그 선 안에서만 돈다.
+(2026-12-30 바로잡음: 여기에 "10월에는 이것으로 2번째를 봤다"고 적었던 것은 틀렸다 — 그 숫자는 우리 쪽이 아니라 다른 사이트
+ 자리였다. 10월 기록에는 휴대폰 화면에서 웹사이트 칸 맨 위였던 쪽이 이 API 로는 30번째 밖이었던 일이 있다. 곧 이 API 의 순서는
+ 휴대폰 화면과 다르고, 같은 API 끼리 날짜를 견줄 때만 뜻이 있다.)
 
 약관(NAVER API HUB 검색 API 특약 2.3·2.4 — docs/naver-rank.md 맨 위, 2026-11-13 읽음)에 맞춘 것
   - 받은 결과에서 **우리 사이트 줄만** 남기고 나머지는 그 자리에서 버린다. 다른 사이트 이름·순서는 어디에도 적지 않는다.
@@ -22,6 +25,10 @@
 - 한계: 웹문서 검색 API 30번째까지만 본다. 휴대폰 통합검색 화면(광고·지도·블로그 칸)과 다르다. 우리 쪽이 여기 안 보여도
   실제 화면에는 보일 수 있고 그 반대도 있다 — "달라진 곳"을 고르는 데 쓰고, 고른 곳은 병한님 휴대폰 캡처로 확인한다.
 - 종료 코드는 늘 0 이다(PC 낮 작업을 막지 않는다).
+- 2026-12-30 더한 줄(모두 달력에만 나간다): ① 자리 나눔(1~5·6~10·11~20·21~30번째에 몇 곳) ② 기록 첫 이틀과 최근 이틀 견줌 —
+  하루 사이로는 안 잡히는 "서서히 밀린 곳"(12월 말 강릉시: 날마다 한두 계단씩이라 "달라진 곳"에 한 번도 안 걸림)
+  ③ 검색 많은 TOP_N 곳의 오늘 자리(문의가 가장 많이 걸린 곳) ④ 부르는 이름으로 물은 곳(AKA — 새 구 이름 대신 손님이 치는 이름)
+  ⑤ 실제 방문(GA4)과 맞대 보기 — 이 API 에 보이는 것과 손님이 실제로 들어오는 것이 얼마나 겹치는지 ⑥ 방문이 크게 준 곳의 자리.
 """
 from __future__ import annotations
 
@@ -41,6 +48,12 @@ KEEP_DAYS = 20        # 약관은 이력 조회용 보관을 21일까지 허용 
 BIG_MOVE = 10         # 이만큼 넘게 오르내리면 "크게 움직임"
 EDGE = 20             # 어제 이 순서 안에 있던 쪽이 오늘 안 보일 때만 "사라짐"(21~30번째는 30번째 밖으로 드나드는 흔들림이 잦다)
 LIST_CAP = 40         # 보고 한 줄에 적는 지역 수
+SLIDE = 4             # 기록 첫 이틀 평균과 최근 이틀 평균이 이만큼 넘게 벌어지면 "서서히 움직인 곳"(이틀 평균이라 하루 흔들림 1~2계단은 안 걸림)
+TREND_GAP = 5         # 기록 첫날이 오늘보다 이만큼은 앞서야 견준다
+TOP_N = 20            # 검색 많은 곳 몇 곳의 자리를 날마다 적나(data/priority_regions.json 의 월 검색량 순)
+# 부르는 이름(2026-12-30): 2026년 7월에 새로 생긴 구는 손님이 아직 옛 이름·섬 이름으로 찾는다. web_names 는 "영종폐차"처럼
+# 아무도 안 치는 말만 물으므로, 이 이름으로도 한 번 더 묻는다(지역마다 "{이름}폐차"·"{이름}폐차장"). 본 자리(own)와 섞지 않고 따로 적는다.
+AKA = {("인천광역시", "영종구"): ["영종도"], ("인천광역시", "서해구"): ["인천서구"], ("인천광역시", "제물포구"): ["인천중구", "인천동구"]}
 STORE = Path(os.environ.get("NAVER_OWN_RANK_FILE") or (Path.home() / "naver_own_rank.json"))
 
 KINDS = (("/gu/", "구·시군"), ("/si/", "시·도"), ("/pages/", "동"), ("/cases/", "사례"), ("/guide/", "안내"), ("/qna/", "질문"))
@@ -96,6 +109,16 @@ def collect(client, gu: list[dict], names, gu_path, our_host: str) -> dict:
                 done[q] = our_rows(items, our_host) if items is not None else None
             qs[q] = done[q]
         regions[g["slug"]] = region_state(qs, gu_path(g))
+        for aka in AKA.get((g["sido"], g["sigungu"]), []):      # 부르는 이름으로 한 번 더(본 자리와 따로 적음)
+            aq = {}
+            for q in (aka + "폐차", aka + "폐차장"):
+                if q not in done:
+                    items = client.search("webkr", q)
+                    if getattr(client, "auth_error", None):
+                        return {}
+                    done[q] = our_rows(items, our_host) if items is not None else None
+                aq[q] = done[q]
+            regions[g["slug"]].setdefault("aka", {})[aka] = region_state(aq, gu_path(g))
     return {"calls": client.calls, "failed": client.failed, "regions": regions}
 
 
@@ -135,7 +158,119 @@ def names_of(gu: list[dict]) -> dict[str, str]:
     return {g["slug"]: g["sigungu"] or g["sido"] for g in gu}
 
 
-def report(store: dict, day: str, gu: list[dict], watch_lost: list[dict] | None = None) -> list[str]:
+def spread(regions: dict) -> list[int]:
+    """우리 구 쪽이 보인 곳을 자리로 나눈 수: [1~5번째, 6~10, 11~20, 21~30]."""
+    b = [0, 0, 0, 0]
+    for r in regions.values():
+        o = r.get("own")
+        if o and not r.get("err"):
+            b[0 if o <= 5 else 1 if o <= 10 else 2 if o <= 20 else 3] += 1
+    return b
+
+
+def spread_lines(days: dict, day: str) -> list[str]:
+    def txt(b: list[int]) -> str:
+        return f"1~5번째 {b[0]} · 6~10번째 {b[1]} · 11~20번째 {b[2]} · 21~30번째 {b[3]}"
+    first = min(days)
+    line = "  - 자리 나눔(우리 구 쪽이 보인 곳): " + txt(spread(days[day]["regions"]))
+    if first < day:
+        f = spread(days[first]["regions"])
+        line += f" ← 기록 첫날 {mmdd(first)}: {f[0]} · {f[1]} · {f[2]} · {f[3]}"
+    return [line]
+
+
+def two_day(days: dict, keys: list[str], slug: str) -> tuple[float | None, bool]:
+    """이틀 치 자리의 평균. (평균 또는 None=이틀 다 안 보임, 견줄 수 있나). 못 본 날이 끼거나 하루만 보이면 견주지 않는다."""
+    xs = []
+    for k in keys:
+        r = days[k]["regions"].get(slug)
+        if not r or r.get("err"):
+            return None, False
+        xs.append(r.get("own"))
+    if all(xs):
+        return sum(xs) / len(xs), True
+    return None, not any(xs)
+
+
+def trend_lines(days: dict, day: str, nm: dict[str, str], cap) -> list[str]:
+    """하루 견줌으로는 안 잡히는 느린 움직임: 기록에 남은 첫 이틀과 최근 이틀을 견준다(기록은 KEEP_DAYS 일 치라 길어야 3주 사이)."""
+    keys = sorted(k for k in days if k <= day)
+    if len(keys) < 4 or (date.fromisoformat(day) - date.fromisoformat(keys[0])).days < TREND_GAP:
+        return []
+    base, now = keys[:2], keys[-2:]
+    down, up, gone, new = [], [], [], []
+    for slug in days[day]["regions"]:
+        b, okb = two_day(days, base, slug)
+        n, okn = two_day(days, now, slug)
+        if not (okb and okn):
+            continue
+        who = nm.get(slug, slug)
+        if b is not None and n is not None:
+            if n - b > SLIDE:
+                down.append((b - n, f"{who}({b:g} → {n:g})"))
+            elif b - n > SLIDE:
+                up.append((n - b, f"{who}({b:g} → {n:g})"))
+        elif b is not None:
+            gone.append((b, f"{who}({b:g}번째 → 이틀째 안 보임)"))
+        elif n is not None:
+            new.append((n, f"{who}(→ {n:g}번째)"))
+    lines = [f"기록 첫 이틀({mmdd(base[0])}·{mmdd(base[1])})과 최근 이틀을 견줌(이틀 평균): {SLIDE}계단 넘게 내려간 곳 {len(down)} · "
+             f"올라간 곳 {len(up)} · 안 보이게 된 곳 {len(gone)} · 새로 보인 곳 {len(new)}"]
+    for label, xs in (("서서히 내려간 곳", down), ("안 보이게 된 곳", gone), ("서서히 올라간 곳", up), ("새로 보인 곳", new)):
+        if xs:
+            lines.append(f"  - {label}: " + cap([t for _, t in sorted(xs, key=lambda x: x[0])]))
+    return lines
+
+
+def top_lines(R: dict, gu: list[dict]) -> list[str]:
+    """검색이 많은 곳(문의가 가장 많이 걸린 곳)의 오늘 자리. 일반구는 시 이름으로 묶어 그 시의 구 쪽 가운데 가장 좋은 자리."""
+    pr = json.loads((ROOT / "data" / "priority_regions.json").read_text(encoding="utf-8")).get("gu", [])
+    by_key = {(g["sido"], g["sigungu"]): g["slug"] for g in gu}
+    groups: dict[str, list[str]] = {}
+    for e in sorted(pr, key=lambda e: -(e.get("volume") or 0)):
+        slug = by_key.get((e["sido"], e["sigungu"]))
+        if not slug or slug not in R:
+            continue
+        sg = e["sigungu"] or e["sido"]
+        label = sg.split()[0] if " " in sg else sg
+        if label not in groups:
+            if len(groups) >= TOP_N:
+                continue
+            groups[label] = []
+        groups[label].append(slug)
+    parts = []
+    for label, slugs in groups.items():
+        rs = [R[s] for s in slugs if not R[s].get("err")]
+        owns = [r["own"] for r in rs if r.get("own")]
+        alts = [r["alt"]["rank"] for r in rs if r.get("alt")]
+        parts.append(f"{label} " + (str(min(owns)) if owns else f"다른 쪽 {min(alts)}" if alts else "없음" if rs else "못 봄"))
+    return ["  - 검색 많은 곳의 오늘 자리(월 검색량 큰 순, 숫자 = 우리 구 쪽이 몇 번째): " + " · ".join(parts)] if parts else []
+
+
+def aka_lines(R: dict, nm: dict[str, str]) -> list[str]:
+    parts = [f"{aka}({nm.get(s, s)} 쪽) {spot(st)}" for s, r in R.items() for aka, st in (r.get("aka") or {}).items()]
+    return ["  - 부르는 이름으로 물은 곳: " + " · ".join(parts)] if parts else []
+
+
+def visit_lines(R: dict, gu: list[dict]) -> list[str]:
+    """이 API 에 보이는 것과 손님이 실제로 들어온 것(GA4 "네이버에서 처음 들어온 쪽")이 얼마나 겹치나 — 이 숫자를 얼마나 믿을지의 잣대."""
+    import build_site
+    days = json.loads((ROOT / "data" / "ga4_daily.json").read_text(encoding="utf-8"))["days"]
+    keys = sorted(k for k in days if "landing" in (days[k] or {}))[-14:]
+    seen = {urllib.parse.unquote(r.get("page", "")) for k in keys for r in days[k]["landing"]
+            if r.get("bucket") == "네이버" and r.get("sessions")}
+    path = {g["slug"]: "/gu/" + build_site.gu_file(g["sido"], g["sigungu"]) for g in gu}
+    ok = {s: r for s, r in R.items() if s in path and not r.get("err")}
+    came = [s for s in ok if path[s] in seen]
+    rest = [s for s in ok if path[s] not in seen]
+    if not keys or not ok:
+        return []
+    return [f"  - 실제 방문과 맞대 보기(GA4 최근 {len(keys)}일): 네이버에서 손님이 들어온 구 쪽 {len(came)}곳 가운데 여기에도 보인 곳 "
+            f"{sum(1 for s in came if ok[s].get('own'))} · 손님이 없던 {len(rest)}곳 가운데 보인 곳 {sum(1 for s in rest if ok[s].get('own'))}"]
+
+
+def report(store: dict, day: str, gu: list[dict], watch_lost: list[dict] | None = None,
+           watch_drop: list[dict] | None = None) -> list[str]:
     days = store.get("days", {})
     cur = days.get(day)
     if not cur:
@@ -185,16 +320,24 @@ def report(store: dict, day: str, gu: list[dict], watch_lost: list[dict] | None 
         lines.append("  - 구 쪽 대신 우리 다른 쪽이 보인 곳: "
                      + cap([f"{nm.get(s, s)}({r['alt']['kind']} {r['alt']['rank']})"
                             for s, r in sorted(alt.items(), key=lambda x: x[1]["alt"]["rank"])]))
-    if watch_lost:
+    if watch_lost or watch_drop:
         by_path = {}
         try:
             import build_site
             by_path = {"/gu/" + build_site.gu_file(g["sido"], g["sigungu"]): g["slug"] for g in gu}
         except Exception:  # noqa: BLE001
             pass
-        parts = [f"{x['name']} — {spot(R.get(by_path.get(x['path'])))}" for x in watch_lost if x["path"] in by_path]
-        if parts:
-            lines.append("  - 방문이 끊긴 곳(naver_page_watch)의 오늘 자리: " + cap(parts))
+        for label, xs in (("방문이 끊긴 곳(naver_page_watch)의 오늘 자리", watch_lost), ("방문이 크게 준 곳의 오늘 자리", watch_drop)):
+            parts = [f"{x['name']} — {spot(R.get(by_path.get(x['path'])))}" for x in xs or [] if x["path"] in by_path]
+            if parts:
+                lines.append(f"  - {label}: " + cap(parts))
+    # 2026-12-30 더한 줄들. 하나가 틀어져도 위의 줄은 그대로 나가게 하나씩 감싼다
+    for make in (lambda: spread_lines(days, day), lambda: trend_lines(days, day, nm, cap), lambda: top_lines(R, gu),
+                 lambda: aka_lines(R, nm), lambda: visit_lines(R, gu)):
+        try:
+            lines += make()
+        except Exception:  # noqa: BLE001
+            pass
     return lines
 
 
@@ -206,16 +349,17 @@ def main() -> int:
     try:
         gu = json.loads((ROOT / "data" / "gu.json").read_text(encoding="utf-8"))
         store = load_store()
-        watch_lost = None
+        watch_lost = watch_drop = None
         try:
             import naver_page_watch
             w = naver_page_watch.watch()
             watch_lost = w["lost"] if w else None
+            watch_drop = w.get("dropped") if w else None
         except Exception:  # noqa: BLE001
             pass
         if a.show:
             last = max(store.get("days", {}), default=None)
-            print("\n".join(report(store, last, gu, watch_lost)) if last else "네이버 자리: 적힌 기록 없음")
+            print("\n".join(report(store, last, gu, watch_lost, watch_drop)) if last else "네이버 자리: 적힌 기록 없음")
             return 0
         import naver_rank as nr
         import build_site
@@ -232,7 +376,7 @@ def main() -> int:
         if not a.dry:
             save_store(store, today)
         print("== 달력에 옮길 글(이 아래 줄만. 저장소·위키·보고 파일에는 적지 않는다) ==")
-        print("\n".join(report(store, today, gu, watch_lost)))
+        print("\n".join(report(store, today, gu, watch_lost, watch_drop)))
         print("== 끝 ==")
         print(f"적은 곳: {'안 적음(--dry)' if a.dry else STORE} · 남긴 날 수 {len(store['days'])}")
     except Exception as e:  # noqa: BLE001

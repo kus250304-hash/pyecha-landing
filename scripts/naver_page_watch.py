@@ -17,11 +17,18 @@ GA4 가 날마다 적는 "네이버에서 처음 들어온 쪽"(data/ga4_daily.j
   "볼 것"(MIN_PREV 번 이상)을 가른다. 고장 점검(fault_check 2-1)은 뚜렷하고, 막 끊겼고, 아직 안 알린 곳만 캘린더로 알린다.
 - 방문이 끊겼다고 네이버에서 빠진 것은 아니다(검색하는 사람이 없던 주일 수 있다). 빠졌는지는 병한님 휴대폰 검색과
   서치어드바이저 "검증 → 문서 상태 확인"으로만 안다. 이 스크립트는 "어디를 볼지"를 고르는 데 쓴다.
+- 2026-12-30 세어 본 것(끊긴 곳 진단): 구·시도 쪽은 한 장에 한 주 한 번꼴로 들어온다. 2주에 3번 넘게 들어온 "잘 나오던 쪽"은
+  실력이 그대로여도 다음 2주에 4할쯤만 남는 것이 보통이다(10월부터 2주마다 지킨 몫 36~46%, 우연만으로 나오는 몫 38~45%).
+  그래서 "볼 것"(3번 → 0)은 대부분 우연이고, 따로 손대지 않는다. 손댈 만한 것은 "뚜렷함"과 아래 "크게 준 곳"뿐이다.
+- 크게 준 곳(2026-12-30): 0 은 아니지만 뚝 떨어진 쪽(12월 포천시: 11월에 11일 들어옴 → 12월에 하루). 같은 사람이 하루에 여러 번
+  들어온 것을 한 번으로 세려고 방문 수가 아니라 "들어온 날 수"로, 최근 4주와 그 앞 4주를 견준다. 앞 4주 DROP_PREV 일 이상 →
+  최근 4주가 그 4분의 1 아래이고, 실력이 그대로일 때 우연히 그렇게 될 확률이 DROP_P 아래일 때만 적는다.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import urllib.parse
 from collections import Counter
 from datetime import date, timedelta
@@ -36,6 +43,9 @@ MIN_PREV = 3         # 앞 창에 이만큼은 와야 "끊김"으로 본다
 STRONG_PREV = 8      # 이 이상이면 뚜렷함(고장 점검이 알리는 기준)
 NEW_DAYS = 3         # 끊긴 것으로 처음 잡힌 뒤 이 날 수 동안만 고장 점검이 알린다(같은 곳을 몇 주씩 울리지 않게)
 MIN_COVER = 35       # 두 창 42일 가운데 landing 자료가 있는 날이 이보다 적으면 판단하지 않는다
+DROP_DAYS = 28       # "크게 준 곳": 최근 이 날 수와 그 앞 같은 날 수를 견준다(세는 것은 들어온 날 수)
+DROP_PREV = 6        # 앞 창에 들어온 날이 이만큼은 돼야 본다
+DROP_P = 0.02        # 실력이 그대로일 때 우연히 이만큼 줄 확률이 이보다 낮을 때만 적는다
 
 # 이미 병한님께 알리고 같이 보고 있는 곳: 쪽 경로 → 알린 날. 알린 날 뒤에 방문이 다시 생겼다가 또 끊기면 그때 다시 알린다.
 ACK = {
@@ -73,6 +83,19 @@ def naver_rows(days: dict, keys: list[str]) -> tuple[Counter, dict[str, str]]:
     return c, seen
 
 
+def naver_days(days: dict, keys: list[str]) -> Counter:
+    """쪽 → 네이버에서 들어온 '날 수'. 같은 사람이 하루에 여러 번 들어온 것을 한 번으로 센다(구·시군·시·도 쪽만)."""
+    c: Counter = Counter()
+    for k in keys:
+        c.update(naver_rows(days, [k])[0].keys())
+    return c
+
+
+def binom_tail(k: int, n: int) -> float:
+    """실력이 그대로라면(두 창에 반반) 뒤 창에 k 일 이하만 들어올 확률."""
+    return sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
+
+
 def live_pages() -> set[str] | None:
     """지금 있는 쪽 경로(/gu/…). 고장 점검은 scripts·data·docs 만 받은 저장소에서 돌아 gu/ 폴더가 없으므로
     쪽 파일이 아니라 data/page_hashes.json(빌드가 쪽마다 적는 목록)으로 본다. 못 읽으면 None(거르지 않음)."""
@@ -108,7 +131,21 @@ def watch(days: dict | None = None, last: date | None = None) -> dict | None:
                      "strong": n >= STRONG_PREV, "new": gone < RECENT_DAYS + NEW_DAYS,
                      "ack": ACK.get(p, "") >= seen[p]})
     lost.sort(key=lambda x: (-x["prev"], x["path"]))
-    return {"last": last.isoformat(), "lost": lost, "pages_recent": len(cr), "pages_before": len(c14),
+    # 크게 준 곳(2026-12-30): 0 은 아니라서 위에 안 걸리지만 뚝 떨어진 쪽. 최근 4주 대 그 앞 4주, 들어온 날 수로 견준다
+    dropped = []
+    now_keys = [(last - timedelta(days=i)).isoformat() for i in range(DROP_DAYS)]
+    old_keys = [(last - timedelta(days=i)).isoformat() for i in range(DROP_DAYS, 2 * DROP_DAYS)]
+    if sum(k in have for k in now_keys + old_keys) >= 2 * DROP_DAYS - 7:
+        dn, do = naver_days(days, now_keys), naver_days(days, old_keys)
+        lost_paths = {x["path"] for x in lost}
+        for p, b in do.items():
+            a = dn.get(p, 0)
+            if b < DROP_PREV or p in lost_paths or (live is not None and p not in live):
+                continue
+            if a * 4 <= b and binom_tail(a, a + b) < DROP_P:
+                dropped.append({"path": p, "name": name(p), "before": b, "now": a})
+        dropped.sort(key=lambda x: (-x["before"], x["path"]))
+    return {"last": last.isoformat(), "lost": lost, "dropped": dropped, "pages_recent": len(cr), "pages_before": len(c14),
             "sessions_recent": sum(cr.values()), "sessions_before": sum(c14.values())}
 
 
@@ -119,8 +156,11 @@ def report_lines(res: dict | None) -> list[str]:
     weak = [x for x in res["lost"] if not x["strong"]]
     tail = (f"  - 네이버 방문이 있던 구·시도 쪽: 그 앞 2주 {res['pages_before']}곳({res['sessions_before']}번) → "
             f"최근 2주 {res['pages_recent']}곳({res['sessions_recent']}번)")
+    drop = res.get("dropped") or []
+    mid = ([f"  - 네이버 방문이 크게 준 구·시군 쪽(들어온 날 수, 앞 4주 → 최근 4주): "
+            + " · ".join(f"{x['name']} {x['before']} → {x['now']}" for x in drop[:8])] if drop else [])
     if not res["lost"]:
-        return [f"네이버 방문이 끊긴 구·시군 쪽({mmdd(res['last'])} 기준): 없음", tail]
+        return [f"네이버 방문이 끊긴 구·시군 쪽({mmdd(res['last'])} 기준): 없음", *mid, tail]
     parts = []
     if strong:
         parts.append(f"뚜렷함 {len(strong)}곳 — " + " · ".join(
@@ -129,7 +169,7 @@ def report_lines(res: dict | None) -> list[str]:
         parts.append(f"볼 것 {len(weak)}곳 — " + " · ".join(f"{x['name']} {x['prev']}" for x in weak[:12])
                      + ("…" if len(weak) > 12 else "") + "(방문이 적어 우연일 수 있음)")
     head = "⚠ " if strong else ""
-    return [f"{head}네이버 방문이 끊긴 구·시군 쪽(앞 4주 → 최근 2주 0, {mmdd(res['last'])} 기준): " + " / ".join(parts), tail]
+    return [f"{head}네이버 방문이 끊긴 구·시군 쪽(앞 4주 → 최근 2주 0, {mmdd(res['last'])} 기준): " + " / ".join(parts), *mid, tail]
 
 
 def main() -> int:
@@ -153,6 +193,8 @@ def main() -> int:
     for x in res["lost"]:
         flag = ("뚜렷함" if x["strong"] else "볼 것") + (" · 새로" if x["new"] else "") + (" · 알림" if x["ack"] else "")
         print(f"  {x['name']:<14} 앞 4주 {x['prev']:>2}번 → 0 · 마지막 {x['last_seen']} ({x['days']}일 전) · {flag}")
+    for x in res.get("dropped") or []:
+        print(f"  {x['name']:<14} 들어온 날 앞 4주 {x['before']:>2}일 → 최근 4주 {x['now']}일 · 크게 줆")
     print("\n".join(report_lines(res)[-1:]))
     return 0
 
