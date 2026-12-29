@@ -4,6 +4,10 @@
   python3 scripts/request_board.py pick                         # 고른 주소를 묶음별로 보기만
   python3 scripts/request_board.py pick --write docs/x.md        # 고른 주소를 문서로 남김
   python3 scripts/request_board.py page --out <폴더> --start 2026-12-23 [--per-day 50]
+  python3 scripts/request_board.py page --out <폴더> --from-page <옛 판 index.html>          # 묶음은 그대로, 모양만 새로
+
+판 모양(2026-12-30 병한님 "복사하면 색깔이 바뀌어 다른 일 하다가도 헷갈리지 않게"): 줄이 늘 펼쳐져 있고, 복사한 줄은 초록 "넣음",
+다음 줄에는 테두리, 화면 아래에 큰 단추 [다음 주소 복사 · 이름 (n/50)]가 늘 붙어 있다. 수집 요청판은 앞으로 이 모양으로만 만든다.
 
 왜(2026-12-23 병한님 "폐차119도 손으로 색인을 더 해야 하나" → 서치어드바이저 사이트 진단 캡처):
   네이버 색인이 약 440쪽에서 한 달째 그대로(사이트맵 1,224쪽). 바뀐 쪽 자동 알림만으로는 새로 만든 쪽이 안 들어가는 것으로 보여,
@@ -153,75 +157,95 @@ def cmd_pick(args) -> int:
     return 0
 
 
-PAGE = r"""<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:search" content="폐차119 네이버 수집 요청판 서치어드바이저 웹 페이지 수집">
-<title>__TITLE__</title>
+PAGE = r"""<title>__TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="폐차119 네이버 수집 요청판. 네이버 서치어드바이저 웹 페이지 수집에 넣을 주소를 하루 묶음으로 나눈 목록입니다. 단추를 누르면 다음 주소가 복사되고 그 줄이 초록색 넣음으로 바뀝니다. 색인 요청 체크리스트.">
 <style>
-/* 설계 한 줄: 하루 묶음 하나에 큰 단추 하나. 누르면 다음 주소가 복사되고 그 줄이 "넣음"이 된다. */
-:root{--bg:#eef1f5;--surface:#fff;--ink:#16212c;--muted:#586574;--line:#d3dae2;--accent:#c4202f;--accent-ink:#fff;
-  --done:#1b7a52;--done-soft:#e2f2ea;--chip:#e3e8ee;--note:#6a4c00;--note-soft:#fff3d2;
-  --font:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#11161c;--surface:#1a2129;--ink:#e7ecf1;--muted:#9aa7b4;--line:#2d3743;
-  --accent:#ff6b78;--accent-ink:#1d0b0e;--done:#55c995;--done-soft:#163326;--chip:#27313c;--note:#f0d78a;--note-soft:#3a3013;color-scheme:dark}}
+/* 설계 한 줄: 화면 아래에 늘 붙어 있는 큰 단추 하나. 누르면 다음 주소가 복사되고, 그 줄이 초록 "넣음"으로 바뀌고, 다음 줄에 테두리가 옮겨 간다. */
+:root{--bg:#f1f3f6;--surface:#fff;--ink:#16212c;--muted:#5a6775;--line:#d5dbe3;--accent:#c4202f;--accent-ink:#fff;
+  --done:#17734c;--done-soft:#dff1e7;--done-line:#b9dfc9;--chip:#e3e8ee;--note:#6a4c00;--note-soft:#fff3d2;
+  --font:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--mono:ui-monospace,"D2Coding",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161c;--surface:#1a2129;--ink:#e7ecf1;--muted:#9aa7b4;--line:#2d3743;
+  --accent:#ff6b78;--accent-ink:#1d0b0e;--done:#62d2a0;--done-soft:#153224;--done-line:#245a40;--chip:#27313c;--note:#f0d78a;--note-soft:#3a3013;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161c;--surface:#1a2129;--ink:#e7ecf1;--muted:#9aa7b4;--line:#2d3743;
+  --accent:#ff6b78;--accent-ink:#1d0b0e;--done:#62d2a0;--done-soft:#153224;--done-line:#245a40;--chip:#27313c;--note:#f0d78a;--note-soft:#3a3013;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
-.wrap{max-width:820px;margin:0 auto;padding:24px 16px 80px;display:flex;flex-direction:column;gap:18px}
-h1{font-size:25px;line-height:1.25;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding-block:24px 170px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1{font-size:24px;line-height:1.25;margin:0;text-wrap:balance}
 .lead{margin:6px 0 0;color:var(--muted)}
-.how{background:var(--note-soft);color:var(--note);border-radius:12px;padding:12px 16px}
-.how ol{margin:6px 0 0;padding-left:20px}
+.how{background:var(--note-soft);color:var(--note);border-radius:12px;padding:10px 16px}
+.how summary{cursor:pointer;font-weight:700}
+.how ol{margin:6px 0 4px;padding-left:20px}
 .how a{color:inherit;font-weight:700}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.total{display:flex;align-items:center;gap:12px}
 .count{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .meter{flex:1;height:8px;border-radius:99px;background:var(--chip);overflow:hidden}
-.meter i{display:block;height:100%;width:0;background:var(--done);transition:width .2s}
-.day{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
-.day h2{margin:0;font-size:18px}
-.day .sub{color:var(--muted);font-size:13px;margin:2px 0 12px}
-.go{display:block;width:100%;min-height:56px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.meter i{display:block;height:100%;width:0;background:var(--done)}
+.days{display:flex;flex-wrap:wrap;gap:8px}
+.day{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 14px;font:inherit;font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer}
+.day[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.day.full{background:var(--done-soft);border-color:var(--done-line);color:var(--done)}
+.sub{margin:0;color:var(--muted);font-size:13px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:10px;background:var(--surface);border:2px solid transparent;border-radius:10px;padding:10px 12px;scroll-margin:90px 0 170px}
+.row .n{flex:0 0 26px;color:var(--muted);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:15px;overflow-wrap:anywhere}
+.row .t code{display:block;font-family:var(--mono);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.row .act{flex:0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.row.next{border-color:var(--accent)}
+.row.done{background:var(--done-soft);border-color:var(--done-soft)}
+.row.done .t b,.row.done .t code{color:var(--done)}
+.row.just{border-color:var(--done)}
+.tag{color:var(--done);font-weight:700;font-size:13px;white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.row.next .btn.copy{border-color:var(--accent);color:var(--accent)}
+.undo{border:0;background:none;color:var(--done);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 2px;white-space:nowrap}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.dock .in{max-width:820px;margin:0 auto}
+.go{display:block;width:100%;min-height:58px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
 .go:disabled{background:var(--done-soft);color:var(--done);cursor:default}
-.go:focus-visible,.row button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.msg{min-height:22px;margin:8px 0 0;font-size:13px;color:var(--done);font-weight:600;overflow-wrap:anywhere}
-details{margin-top:8px}
-summary{cursor:pointer;color:var(--muted);font-size:13px}
-.row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
-.row .n{flex:0 0 26px;color:var(--muted);font-variant-numeric:tabular-nums}
-.row .t{flex:1;min-width:0;overflow-wrap:anywhere}
-.row .t small{display:block;color:var(--muted)}
-.row.done .t{color:var(--muted);text-decoration:line-through}
-.row button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:4px 8px;font:inherit;font-size:12px;cursor:pointer}
-.row.done .mark{background:var(--done-soft);color:var(--done);border-color:transparent}
+.msg{min-height:22px;margin:6px 0 0;text-align:center;font-size:14px;color:var(--done);font-weight:700;overflow-wrap:anywhere}
+.msg.bad{color:var(--accent)}
+@media (max-width:520px){.row{flex-wrap:wrap}.row .act{flex:1 0 100%;justify-content:flex-start;padding-left:36px}}
 </style>
-</head>
-<body>
 <div class="wrap">
   <header>
     <h1>__TITLE__</h1>
     <p class="lead">__LEAD__</p>
   </header>
-  <div class="how">
-    <strong>하실 일 (하루 한 묶음, 5~10분)</strong>
+  <details class="how" id="how">
+    <summary>하는 법 (하루 한 묶음, 5~10분)</summary>
     <ol>
-      <li>크롬에서 <a href="__CONSOLE__" target="_blank" rel="noopener">네이버 서치어드바이저</a>를 열고 [웹마스터 도구] → pyecha119.com → 왼쪽 메뉴 요청 → 웹 페이지 수집으로 갑니다.</li>
-      <li>이 페이지에서 그날 묶음의 빨간 단추 [다음 주소 복사]를 누릅니다.</li>
+      <li>크롬 새 탭에서 <a href="__CONSOLE__" target="_blank" rel="noopener">네이버 서치어드바이저</a>를 열고 pyecha119.com → 왼쪽 메뉴 요청 → 웹 페이지 수집으로 갑니다.</li>
+      <li>이 화면 맨 아래의 큰 단추 [다음 주소 복사]를 누릅니다. 복사된 줄은 초록색 "넣음"으로 바뀝니다.</li>
       <li>서치어드바이저의 주소 칸에 붙여 넣고(Ctrl+V) [확인]을 누릅니다. 묶음이 끝날 때까지 2번과 3번을 되풀이합니다.</li>
     </ol>
-  </div>
-  <div class="bar"><span class="count" id="count"></span><span class="meter"><i id="meter"></i></span></div>
-  <main id="days"></main>
+    네이버는 하루 50개까지 받습니다. 다른 일을 하다 돌아오면 테두리가 있는 줄이 다음에 넣을 주소입니다.
+  </details>
+  <div class="total"><span class="count" id="count"></span><span class="meter"><i id="meter"></i></span></div>
+  <nav class="days" id="days" aria-label="묶음 고르기"></nav>
+  <p class="sub" id="sub"></p>
+  <main class="list" id="list"></main>
 </div>
+<div class="dock"><div class="in">
+  <button class="go" id="go" type="button"></button>
+  <p class="msg" id="msg" aria-live="polite"></p>
+</div></div>
 <script id="board-data" type="application/json">__DATA__</script>
 <script>
 (function () {
   var DATA = JSON.parse(document.getElementById('board-data').textContent);
   var KEY = 'naver-request-board-' + DATA.id;
-  var done = {};
+  var done = {}, last = '';
   try { (JSON.parse(localStorage.getItem(KEY) || '[]') || []).forEach(function (u) { done[u] = true; }); } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(Object.keys(done))); } catch (e) {} }
+  try { last = localStorage.getItem(KEY + '-last') || ''; } catch (e) {}
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(Object.keys(done))); localStorage.setItem(KEY + '-last', last); } catch (e) {}
+  }
   function copy(text) {
     function old() {
       var ta = document.createElement('textarea');
@@ -235,77 +259,149 @@ summary{cursor:pointer;color:var(--muted);font-size:13px}
     }
     return Promise.resolve(old());
   }
-  var total = 0; DATA.days.forEach(function (d) { total += d.rows.length; });
-  var root = document.getElementById('days');
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function left(d) { var n = 0; d.rows.forEach(function (r) { if (!done[r.url]) n++; }); return n; }
+  function nextOf(d) { for (var i = 0; i < d.rows.length; i++) { if (!done[d.rows[i].url]) return d.rows[i]; } return null; }
+
+  var total = 0; DATA.days.forEach(function (d) { total += d.rows.length; });
+  var active = 0;
+  for (var i = 0; i < DATA.days.length; i++) { active = i; if (left(DATA.days[i]) > 0) break; }
+  var daysEl = document.getElementById('days'), listEl = document.getElementById('list'), subEl = document.getElementById('sub');
+  var go = document.getElementById('go'), msg = document.getElementById('msg');
+  var chips = [], rowEls = [];
+  function say(text, bad) { msg.textContent = text; msg.classList.toggle('bad', !!bad); }
 
   DATA.days.forEach(function (d, di) {
-    var sec = el('section', 'day');
-    sec.appendChild(el('h2', '', d.label));
-    sec.appendChild(el('p', 'sub', d.sub));
-    var go = el('button', 'go'); go.type = 'button';
-    var msg = el('p', 'msg'); msg.setAttribute('aria-live', 'polite');
-    var det = el('details'); det.appendChild(el('summary', '', '주소 ' + d.rows.length + '개 펼쳐 보기'));
-    var rowEls = [];
+    var b = el('button', 'day'); b.type = 'button'; b.id = 'day-' + (di + 1);
+    b.addEventListener('click', function () { active = di; build(); paint(); say(''); });
+    daysEl.appendChild(b); chips.push(b);
+  });
+
+  function take(r, mark) {
+    copy(r.url).then(function (ok) {
+      if (!ok) { say('복사가 안 됐습니다. 그 줄의 [복사]를 한 번 더 눌러 보시고, 그래도 안 되면 채팅에 알려 주세요.', true); return; }
+      if (mark) { done[r.url] = true; }
+      last = r.url; save(); paint();
+      say('복사했습니다: ' + r.title + ' → 서치어드바이저 칸에 Ctrl+V, 확인');
+      var nx = nextOf(DATA.days[active]);
+      rowEls.forEach(function (x) { if (nx && x.r === nx) { x.row.scrollIntoView({ block: 'nearest' }); } });
+    });
+  }
+
+  function build() {
+    listEl.textContent = ''; rowEls = [];
+    var d = DATA.days[active];
     d.rows.forEach(function (r, i) {
       var row = el('div', 'row');
       row.appendChild(el('span', 'n', String(i + 1)));
-      var t = el('span', 't', r.name); t.appendChild(el('small', '', r.why)); row.appendChild(t);
-      var again = el('button', '', '다시 복사'); again.type = 'button';
-      again.addEventListener('click', function () { copy(r.url).then(function (ok) { msg.textContent = ok ? '다시 복사함: ' + r.name : '복사가 안 됐습니다 — 채팅에 알려 주세요.'; }); });
-      var mark = el('button', 'mark'); mark.type = 'button';
-      mark.addEventListener('click', function () { if (done[r.url]) delete done[r.url]; else done[r.url] = true; save(); paint(); });
-      row.appendChild(again); row.appendChild(mark);
-      det.appendChild(row); rowEls.push({ row: row, mark: mark, r: r });
+      var t = el('div', 't'); t.appendChild(el('b', '', r.title)); t.appendChild(el('code', '', r.show)); row.appendChild(t);
+      var act = el('div', 'act'); row.appendChild(act);
+      listEl.appendChild(row); rowEls.push({ row: row, act: act, r: r, state: '' });
     });
-    go.addEventListener('click', function () {
-      var next = null;
-      for (var i = 0; i < d.rows.length; i++) { if (!done[d.rows[i].url]) { next = d.rows[i]; break; } }
-      if (!next) return;
-      copy(next.url).then(function (ok) {
-        if (!ok) { msg.textContent = '복사가 안 됐습니다 — 아래를 펼쳐 [다시 복사]를 눌러 보시고, 그래도 안 되면 채팅에 알려 주세요.'; return; }
-        done[next.url] = true; save(); paint();
-        msg.textContent = '복사함: ' + next.name + ' — 서치어드바이저 칸에 붙여 넣고 [확인]';
-      });
-    });
-    sec.appendChild(go); sec.appendChild(msg); sec.appendChild(det); root.appendChild(sec);
-    d._paint = function () {
-      var n = 0;
-      rowEls.forEach(function (x) { var on = !!done[x.r.url]; if (on) n++; x.row.classList.toggle('done', on); x.mark.textContent = on ? '넣음 ✓' : '넣음으로'; });
-      go.disabled = n >= d.rows.length;
-      go.textContent = n >= d.rows.length ? '이 묶음 끝 (' + n + '/' + d.rows.length + ')' : '다음 주소 복사 (' + (n + 1) + '/' + d.rows.length + ')';
-    };
-  });
-  function paint() {
-    var n = 0; DATA.days.forEach(function (d) { d._paint(); d.rows.forEach(function (r) { if (done[r.url]) n++; }); });
-    document.getElementById('count').textContent = '넣음 ' + n + ' / ' + total;
-    document.getElementById('meter').style.width = (total ? Math.round(n * 100 / total) : 0) + '%';
   }
-  paint();
+
+  function paint() {
+    var all = 0;
+    DATA.days.forEach(function (d, di) {
+      var n = d.rows.length - left(d); all += n;
+      chips[di].textContent = (di + 1) + '일차 ' + n + '/' + d.rows.length + (n >= d.rows.length ? ' ✓' : '');
+      chips[di].classList.toggle('full', n >= d.rows.length);
+      chips[di].setAttribute('aria-pressed', di === active ? 'true' : 'false');
+    });
+    document.getElementById('count').textContent = '넣음 ' + all + ' / ' + total;
+    document.getElementById('meter').style.width = (total ? Math.round(all * 100 / total) : 0) + '%';
+    var d = DATA.days[active], nx = nextOf(d), n = d.rows.length - left(d);
+    subEl.textContent = d.label + ' — ' + d.sub;
+    rowEls.forEach(function (x) {
+      var st = done[x.r.url] ? (x.r.url === last ? 'just' : 'done') : (x.r === nx ? 'next' : 'todo');
+      if (st === x.state) return;
+      x.state = st;
+      x.row.className = 'row' + (st === 'just' ? ' done just' : st === 'todo' ? '' : ' ' + st);
+      x.act.textContent = '';
+      if (st === 'done' || st === 'just') {
+        x.act.appendChild(el('span', 'tag', st === 'just' ? '방금 넣음' : '넣음'));
+        var u = el('button', 'undo', '되돌리기'); u.type = 'button';
+        u.addEventListener('click', function () { delete done[x.r.url]; if (last === x.r.url) last = ''; save(); paint(); say('되돌렸습니다: ' + x.r.title); });
+        var a = el('button', 'btn', '다시 복사'); a.type = 'button';
+        a.addEventListener('click', function () { take(x.r, false); });
+        x.act.appendChild(u); x.act.appendChild(a);
+      } else {
+        var c = el('button', 'btn copy', '복사'); c.type = 'button';
+        c.addEventListener('click', function () { take(x.r, true); });
+        x.act.appendChild(c);
+      }
+    });
+    if (nx) { go.disabled = false; go.textContent = '다음 주소 복사 · ' + nx.title + ' (' + (n + 1) + '/' + d.rows.length + ')'; }
+    else { go.disabled = true; go.textContent = (active + 1) + '일차 끝 (' + n + '/' + d.rows.length + ')'; }
+  }
+
+  go.addEventListener('click', function () { var nx = nextOf(DATA.days[active]); if (nx) take(nx, true); });
+  build(); paint();
+  var d0 = DATA.days[active];
+  if (!nextOf(d0)) { say('이 묶음은 끝났습니다. 네이버는 하루 50개까지라 다음 묶음은 내일 하세요.'); }
+  else if (left(d0) === d0.rows.length && active === 0) { document.getElementById('how').open = true; }
+  else { rowEls.forEach(function (x) { if (x.state === 'next') x.row.scrollIntoView({ block: 'center' }); }); }
 })();
 </script>
-</body>
-</html>
 """
 
 
+def nice(path: str) -> tuple[str, str]:
+    """줄에 굵게 보일 이름과 그 아래 보일 주소(한글 그대로). 복사되는 것은 인코딩한 주소다."""
+    path = "/" + path.lstrip("/")
+    show = site_base().split("//", 1)[-1] + path
+    stem = path.rsplit("/", 1)[-1].replace(".html", "")
+    if path.startswith("/gu/"):
+        return stem.replace("-폐차장", "").replace("-", " "), show
+    if path.startswith("/si/"):
+        return stem.replace("-폐차장", "") + " (시·도)", show
+    if path.startswith("/qna/"):
+        return ("질문 사전 목록" if not stem else "질문: " + stem.replace("-", " ")), show
+    if path.startswith("/cases/"):
+        try:
+            for c in json.loads((ROOT / "cases/index.json").read_text(encoding="utf-8")):
+                if c.get("slug") == stem:
+                    where = " ".join(x for x in (c.get("sigungu") or c.get("sido"), c.get("dong")) if x)
+                    return f"사례: {where} {c.get('car', '')}".strip(), show
+        except Exception:
+            pass
+        return "사례: " + stem, show
+    return stem or "첫 화면", show
+
+
+def data_from_page(path: str) -> dict:
+    """이미 만든 판(index.html)에서 묶음을 그대로 읽는다 — 넣기 시작한 판의 모양만 바꿀 때 목록과 '넣음' 기록이 어긋나지 않게."""
+    m = re.search(r'<script id="board-data" type="application/json">(.*?)</script>', Path(path).read_text(encoding="utf-8"), re.S)
+    if not m:
+        raise SystemExit(f"--from-page: 판 자료를 못 찾음 {path}")
+    return json.loads(m.group(1).replace("<\\/", "</"))
+
+
 def cmd_page(args) -> int:
-    rows = with_pins(pick(), args.pin, args.per_day)
-    start = date.fromisoformat(args.start)
-    days = []
-    for i, d in enumerate(chunks(rows, args.per_day)):
-        day = start + timedelta(days=i)
-        kinds: dict[str, int] = {}
-        for r in d:
-            k = r["why"].split("(")[0].split(" — ")[0]
-            kinds[k] = kinds.get(k, 0) + 1
-        days.append({"label": f"{i + 1}일차 · {day.month}월 {day.day}일({WEEKDAY[day.weekday()]}) · {len(d)}개",
-                     "sub": " · ".join(f"{k} {v}" for k, v in kinds.items()),
-                     "rows": [{"url": r["url"], "name": r["name"], "why": r["why"]} for r in d]})
-    data = {"id": args.start, "days": days}
+    if args.from_page:
+        data = data_from_page(args.from_page)
+        days = data["days"]
+        rows = [r for d in days for r in d["rows"]]
+    else:
+        rows = with_pins(pick(), args.pin, args.per_day)
+        start = date.fromisoformat(args.start)
+        days = []
+        for i, d in enumerate(chunks(rows, args.per_day)):
+            day = start + timedelta(days=i)
+            kinds: dict[str, int] = {}
+            for r in d:
+                k = r["why"].split("(")[0].split(" — ")[0]
+                kinds[k] = kinds.get(k, 0) + 1
+            days.append({"label": f"{i + 1}일차 · {day.month}월 {day.day}일({WEEKDAY[day.weekday()]}) · {len(d)}개",
+                         "sub": " · ".join(f"{k} {v}" for k, v in kinds.items()),
+                         "rows": [{"url": r["url"], "name": r["name"], "why": r["why"]} for r in d]})
+        data = {"id": args.start, "days": days}
+    for d in days:
+        for r in d["rows"]:
+            r["title"], r["show"] = nice(r["name"])
     title = args.title or "폐차119 네이버 수집 요청판"
     lead = args.lead or (f"네이버 검색에서 들어온 적이 없는 쪽 {len(rows)}개를 {len(days)}묶음으로 나눴습니다. "
-                         "한 번만 하면 되는 일이고, 넣은 줄은 이 브라우저에 '넣음'으로 남습니다.")
+                         "복사한 줄은 초록색 '넣음'으로 바뀌고 이 브라우저에 남습니다.")
     page = (PAGE.replace("__TITLE__", html.escape(title)).replace("__LEAD__", html.escape(lead))
             .replace("__CONSOLE__", CONSOLE)
             .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
@@ -328,10 +424,11 @@ def main() -> int:
     p.set_defaults(fn=cmd_pick)
     p = sub.add_parser("page")
     p.add_argument("--out", required=True)
-    p.add_argument("--start", required=True, help="1일차 날짜 YYYY-MM-DD")
+    p.add_argument("--start", default="", help="1일차 날짜 YYYY-MM-DD(--from-page 때는 없어도 됨)")
     p.add_argument("--per-day", type=int, default=50)
     p.add_argument("--title", default="")
     p.add_argument("--lead", default="")
+    p.add_argument("--from-page", default="", help="이미 만든 판(index.html)의 묶음을 그대로 씀(다시 고르지 않음)")
     p.add_argument("--pin", action="append", default=[], help='"날번호:/쪽 경로|까닭" — 그날 묶음 맨 앞에 끼움')
     p.set_defaults(fn=cmd_page)
     args = ap.parse_args()
