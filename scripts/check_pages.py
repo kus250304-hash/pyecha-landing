@@ -302,6 +302,53 @@ def check_faq_first_sentence() -> list[str]:
     return problems
 
 
+def check_phrase_test() -> list[str]:
+    """손님이 치는 말 시험(2026-12-30, scripts/phrase_test.py): 묶음 파일이 있을 때만 본다.
+    - 넣는 쪽(A·따로 넣는 곳)에는 그 질문이 FAQ 소제목과 FAQPage 구조화 데이터에 있고, 둘째 질문 자리다
+    - 그대로 두는 쪽(B)에는 그 질문이 없다(묶음이 섞이면 견줄 수 없다)
+    - 답 5벌이 FAQ 답 첫 문장 규칙·본문 금지 표현을 지킨다"""
+    import html as html_lib
+    import phrase_test
+    from build_site import gu_file
+    d = phrase_test.load()
+    if not d:
+        return []
+    problems = []
+    for i, ans in enumerate(phrase_test.ANSWERS, 1):
+        text = ans.format(short="강릉", full="강원특별자치도 강릉시")
+        if m := (BODY_BAN_RE.search(text) or TOW_BAN_RE.search(text)):
+            problems.append(f"phrase_test 답 {i}번: 금지 표현 '{m.group(0)}'")
+        if "상담 후 확인" in text:
+            problems.append(f"phrase_test 답 {i}번: '상담 후 확인'은 쓰지 않음(페이지당 2번 제한)")
+    gu = {g["slug"]: g for g in json.loads((ROOT / "data" / "gu.json").read_text(encoding="utf-8"))}
+    on = set(d.get("A", [])) | set(d.get("pilot", []))
+    if on & set(d.get("B", [])):
+        problems.append("data/phrase_test.json: 같은 쪽이 A 와 B 에 함께 있음")
+    for slug in list(on) + list(d.get("B", [])):
+        g = gu.get(slug)
+        if not g:
+            problems.append(f"data/phrase_test.json: gu.json 에 없는 쪽 {slug}")
+            continue
+        f = ROOT / "gu" / gu_file(g["sido"], g["sigungu"])
+        if not f.exists():
+            continue
+        page = f.read_text(encoding="utf-8")
+        q = phrase_test.QUESTION.format(short=d["short"][slug])
+        mark = f'<summary><h3 class="faq-q">{html_lib.escape(q)}</h3></summary>'
+        if slug in on:
+            if mark not in page:
+                problems.append(f"gu/{f.name}: 시험 질문 '{q}' 이 FAQ 에 없음")
+                continue
+            heads = re.findall(r'<summary><h3 class="faq-q">([^<]*)</h3></summary>', page)
+            if len(heads) < 2 or html_lib.unescape(heads[1]) != q:
+                problems.append(f"gu/{f.name}: 시험 질문이 FAQ 둘째 자리가 아님")
+            if f'"name": "{q}"' not in page:
+                problems.append(f"gu/{f.name}: 시험 질문이 FAQPage 구조화 데이터에 없음")
+        elif mark in page:
+            problems.append(f"gu/{f.name}: 그대로 두는 쪽(B)인데 시험 질문이 들어 있음")
+    return problems
+
+
 def check_region_news_and_faq_shape() -> list[str]:
     """관청 소식(2026-12-11, scripts/region_news.py)과 구·시 FAQ 모양.
     - 장부(data/region_news.json) 검사: 공식 사이트(.go.kr)·2025년 뒤 날짜·차량번호·전화·금액 없음
@@ -1520,6 +1567,7 @@ def main() -> None:
         import early_scrap  # 조기폐차 칸 금지 표현·FAQ 첫 문장·출처(2026-11-12)
         errors.extend(early_scrap.problems())
         errors.extend(check_region_news_and_faq_shape())  # 관청 소식 칸·구·시 FAQ 소제목 모양(2026-12-11)
+        errors.extend(check_phrase_test())  # 손님이 치는 말 시험(2026-12-30): 넣는 쪽·그대로 두는 쪽이 안 섞였나
         # 눈가리개 감사(2026-10-22): 시·도 링크 통일(3번), 본문 대표번호 tel: 링크(10번), 동 페이지 문장·FAQ 경고(2·11번)
         errors.extend(check_sido_links())
         errors.extend(check_phone_links(site_cfg))

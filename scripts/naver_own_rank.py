@@ -269,6 +269,38 @@ def visit_lines(R: dict, gu: list[dict]) -> list[str]:
             f"{sum(1 for s in came if ok[s].get('own'))} · 손님이 없던 {len(rest)}곳 가운데 보인 곳 {sum(1 for s in rest if ok[s].get('own'))}"]
 
 
+def test_lines(days: dict, day: str, nm: dict[str, str]) -> list[str]:
+    """손님이 치는 말 시험(scripts/phrase_test.py)의 두 묶음 자리 — 묶음 파일이 있을 때만. 묶음은 수로만, 지역 이름은 따로 보는 곳만."""
+    import phrase_test
+    d = phrase_test.load()
+    if not d:
+        return []
+
+    def stat(regions: dict, slugs: list[str]) -> str:
+        owns = sorted(r["own"] for s in slugs if (r := regions.get(s)) and not r.get("err") and r.get("own"))
+        return f"보인 곳 {len(owns)} · 가운데 자리 {owns[len(owns) // 2] if owns else '-'} · 10번째 안 {sum(1 for o in owns if o <= 10)}"
+
+    R = days[day]["regions"]
+    before = [k for k in days if k < (d.get("started") or day)]      # 견줄 날: 시작 전날(기록에 있으면), 없으면 기록 첫날
+    base = max(before) if before else min(days)
+    out = []
+    for label, key in (("넣은 쪽 A", "A"), ("그대로 둔 쪽 B", "B")):
+        txt = f"{label} {len(d.get(key, []))}장 — {stat(R, d.get(key, []))}"
+        if base < day:
+            B0 = days[base]["regions"]
+            txt += f" ← {mmdd(base)}: {stat(B0, d.get(key, []))}"
+            both = [R[s]["own"] - B0[s]["own"] for s in d.get(key, [])
+                    if (R.get(s) or {}).get("own") and (B0.get(s) or {}).get("own")]
+            if both:                                   # 두 날 다 보인 쪽만: 자리가 평균 몇 계단 움직였나(−면 올라감)
+                txt += f" · 두 날 다 보인 {len(both)}곳의 자리 변화 평균 {sum(both) / len(both):+.1f}"
+        out.append(txt)
+    lines = ["  - 손님이 치는 말 시험" + (f"({mmdd(d['started'])} 시작)" if d.get("started") else "(시작 전)") + ": " + " / ".join(out)]
+    pilot = [f"{nm.get(s, s)} {spot(R.get(s))}" for s in d.get("pilot", [])]
+    if pilot:
+        lines.append("  - 시험에서 따로 보는 곳: " + " · ".join(pilot))
+    return lines
+
+
 def report(store: dict, day: str, gu: list[dict], watch_lost: list[dict] | None = None,
            watch_drop: list[dict] | None = None) -> list[str]:
     days = store.get("days", {})
@@ -333,7 +365,7 @@ def report(store: dict, day: str, gu: list[dict], watch_lost: list[dict] | None 
                 lines.append(f"  - {label}: " + cap(parts))
     # 2026-12-30 더한 줄들. 하나가 틀어져도 위의 줄은 그대로 나가게 하나씩 감싼다
     for make in (lambda: spread_lines(days, day), lambda: trend_lines(days, day, nm, cap), lambda: top_lines(R, gu),
-                 lambda: aka_lines(R, nm), lambda: visit_lines(R, gu)):
+                 lambda: aka_lines(R, nm), lambda: visit_lines(R, gu), lambda: test_lines(days, day, nm)):
         try:
             lines += make()
         except Exception:  # noqa: BLE001
