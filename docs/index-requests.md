@@ -2125,3 +2125,16 @@
 - https://pyecha119.com/guide/%EC%B0%A8%EB%A0%B9%EC%B4%88%EA%B3%BC-%ED%8F%90%EC%B0%A8.html — guide/차령초과-폐차.html (바뀜: 2026-12-29 본문 바뀜(안내))
 - https://pyecha119.com/gu/%EB%8C%80%EC%A0%84-%EC%84%9C%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/대전-서구-폐차장.html (바뀜: 2026-12-29 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/부산진구-폐차장.html (바뀜: 2026-12-28 본문 바뀜(구·시군))
+
+## 2026-12-30 네이버
+
+- https://pyecha119.com/gu/%EB%B3%B4%EC%84%B1%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/보성군-폐차장.html (반응: 최근 7일 폼 1)
+- https://pyecha119.com/gu/%EC%9A%A9%EC%9D%B8%EC%8B%9C-%EC%88%98%EC%A7%80%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/용인시-수지구-폐차장.html (반응: 최근 7일 폼 1)
+- https://pyecha119.com/pages/gyeongnam-tongyeong-mujeon.html — pages/gyeongnam-tongyeong-mujeon.html (반응: 최근 7일 폼 1)
+- https://pyecha119.com/guide/%ED%8F%90%EC%B0%A8-%ED%95%84%EC%9A%94-%EC%84%9C%EB%A5%98.html — guide/폐차-필요-서류.html (바뀜: 2026-12-30 본문 바뀜(안내))
+- https://pyecha119.com/gu/%EA%B2%BD%EC%82%B0%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/경산시-폐차장.html (바뀜: 2026-12-30 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B2%BD%EC%A3%BC%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/경주시-폐차장.html (바뀜: 2026-12-30 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B3%A0%EB%A0%B9%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/고령군-폐차장.html (바뀜: 2026-12-30 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B4%91%EC%96%91%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/광양시-폐차장.html (바뀜: 2026-12-30 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B9%80%EC%B2%9C%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/김천시-폐차장.html (바뀜: 2026-12-30 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EB%AC%B8%EA%B2%BD%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/문경시-폐차장.html (바뀜: 2026-12-30 본문 바뀜(구·시군))

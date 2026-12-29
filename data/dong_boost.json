@@ -32,12 +32,6 @@
    "last": "2026-12-10"
   },
   {
-   "slug": "gyeonggi-yeoju-hongmun",
-   "quote_submit": 1,
-   "call_click": 0,
-   "last": "2026-11-28"
-  },
-  {
    "slug": "gyeonggi-yongin-suji-jukjeon",
    "quote_submit": 1,
    "call_click": 0,
@@ -60,6 +54,12 @@
    "quote_submit": 0,
    "call_click": 1,
    "last": "2026-12-10"
+  },
+  {
+   "slug": "gyeongnam-tongyeong-mujeon",
+   "quote_submit": 1,
+   "call_click": 0,
+   "last": "2026-12-28"
   },
   {
    "slug": "incheon-seogu-cheongna",
