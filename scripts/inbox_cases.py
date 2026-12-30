@@ -33,6 +33,8 @@ PC "사례 가져오기" 앞 단계: 구글 드라이브 인박스(G:\\내 드�
   ① 시간 묶음보다 먼저 그 "차" 목록으로 나눈다. "파일" 이 이름 목록이면 그 파일만, 글자(예: "그 시각 묶음 전부")면
     "올린 시각"(분까지)에 올라온 시간 묶음을 통째로 그 차로. 남은 파일만 시간으로 묶는다.
   ② 그 차는 scan 이 answer.json 초안(지역·지역근거 "병한님"·차종·연식, 알림에 있으면 걱정·확인·고른쪽·이유도)을 써 둔다. "병한님"은 말·등록증·GPS 와 같은 급.
+     옛 차(2026-12-31): 알림에 "날짜"(YYYY-MM-DD 또는 "미상")·"시동"·"운행"이 있으면 초안에 옮기고, 날짜가 없으면 사진에 적힌 촬영 날짜가
+     올린 날보다 7일 넘게 앞설 때 그 날을 거래 날짜로 쓴다(차 폴더와 같은 규칙 — 옛 사진이 오늘 날짜의 사례가 되지 않게).
   ③ apply 로 원본 폴더를 만든 차는 _지역알림.json 에서 뺀다.
   "이름(1).jpg" 처럼 같은 묶음의 원본과 내용이 똑같은 사본은 옮기지 않고 지운다(드라이브 휴지통).
 
@@ -751,6 +753,18 @@ def cmd_scan(args) -> None:
                      "차번호": "", "압류": "", "등록증": [], "조회": [], "보류": ""}
             # 병한님이 채팅으로 말한 사연(걱정·확인·고른쪽·이유 등, 2026-11-17)이 알림에 있으면 초안에 그대로 옮긴다
             draft.update({k: car[k] for k in MEMO_KEYS[10:] if str(car.get(k) or "").strip()})
+            # 옛 차를 알림으로 올린 경우(2026-12-31 — 병한님이 옛 사진을 인박스에 그냥 올리고 채팅에 알림): 차 폴더와 같은 규칙으로
+            # 옛 사진이 오늘 날짜의 사례가 되지 않게 한다. 알림에 날짜(YYYY-MM-DD 또는 "미상")·시동·운행이 적혀 있으면 그것이 먼저,
+            # 없으면 사진에 적힌 촬영 날짜가 올린 날보다 OLD_SHOT_DAYS 넘게 앞설 때 그 날.
+            for k in ("시동", "운행"):
+                if str(car.get(k) or "").strip():
+                    draft[k] = str(car[k]).strip()
+            told = str(car.get("날짜") or "").strip()
+            told = told if (re.fullmatch(r"\d{4}-\d{2}-\d{2}", told) or told == "미상") else ""
+            old_day = told or old_shot_day([p for p in files if kind_of(p) in ("image", "video")])
+            if old_day:
+                draft["날짜"] = old_day
+                plan["groups"][gid].update(date=old_day, date_from="알림" if told else "촬영 날짜")
             (d / "answer.json").write_text(json.dumps(draft, ensure_ascii=False, indent=1), encoding="utf-8")
         elif hits:
             pass  # 이미 사이트에 있는 사진이 든 시간 묶음: 기록부로 새 차 초안을 쓰지 않는다(지시문 3-4 "이미 사이트에 있는 사진"대로 정함)
@@ -781,6 +795,8 @@ def cmd_scan(args) -> None:
               + (f" · 똑같은 사본 {dups}개(옮기지 않고 지움)" if (dups := sum(1 for i in g["files"] if i.get("dup"))) else "")
               + (f" — 병한님 알림 '{g['notice'].get('이름', '')}'(answer.json 초안 씀)" if g.get("notice") else "")
               + (f" — 폴더 '{g['folder']}'" if g.get("folder") else ""))
+        if g.get("notice") and g.get("date"):
+            print(f"     거래 날짜 {g['date']} — {g['date_from']}에서(옛 차로 봄. answer.json 의 \"날짜\"를 바꾸지 않는다)")
         if sp := g.get("site_photos"):
             if g.get("site_done"):
                 print(f"     이미 사이트에 있는 사진: 사진 {sp['of']}장이 모두 사례 {', '.join(sp['cases'])}({sp['labels']}) 에 붙어 있음 "
