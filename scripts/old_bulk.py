@@ -1007,7 +1007,8 @@ def settle(inbox: Path, idx: dict, rows: list[dict], names: set[str], limit: int
     sure 가 없는 차·못 읽은 차는 건드리지 않는다(목록 카드로 남아 병한님이 보신다)."""
     import case_story
     from build_cases import banned_text
-    out = {"told": merge_tells(idx), "made": [], "stories": 0, "aside": 0, "asks": [], "waiting": 0, "cards": 0, "story_msg": ""}
+    out = {"told": merge_tells(idx), "made": [], "stories": 0, "aside": 0, "asks": [], "waiting": 0, "cards": 0, "unread": 0,
+           "story_msg": ""}
     bulk = bulk_dir(inbox)
     cases = {c["slug"]: c for c in load_json(ROOT / "cases" / "index.json", default=[]) or []}
     has_fix = {f.get("slug") for f in load_json(FIXES, default=[]) or [] if (f.get("memo") or {}).get("걱정")}
@@ -1015,10 +1016,17 @@ def settle(inbox: Path, idx: dict, rows: list[dict], names: set[str], limit: int
     to_file = []
     for u in cap_units(idx):
         n, slug = u["note"], unit_slug(idx, u)
-        if slug == "?" or not n:
+        if slug == "?":
+            continue
+        if not n:
+            out["unread"] += 1                     # 아직 못 읽은 차(다음 실행 때 다시 읽을 차로 나온다)
             continue
         if not n.get("sure"):
-            out["cards"] += 1
+            if slug:    # 이미 사이트에 있는 차는 목록 카드로 보이지 않으므로, 확신이 없으면 병한님께 여쭌다(답하시면 그 답으로 끝낸다)
+                out["asks"].append({**unit_label(u, n, cases.get(slug) or {"car": ""}),
+                                    "need": "같이 올린 캡처가 이 차 이야기인지 PC 가 확신하지 못함 — 왜 폐차하려 하셨는지 · 폐차로 갔는지 수출로 갔는지 · 왜 그쪽으로 갔는지"})
+            else:
+                out["cards"] += 1
             continue
         live = [idx["photos"][str(i)] for i in u["photos"] if (bulk / idx["photos"][str(i)]["rel"]).is_file()]
         if not live:
@@ -1072,7 +1080,7 @@ def settle(inbox: Path, idx: dict, rows: list[dict], names: set[str], limit: int
         tally[k] += out[k]
     tally["made"] += len(out["made"])
     out["asks"] = [a for a in out["asks"] if not BAD_TEXT_RE.search(" ".join(str(v) for v in a.values()))][:30]
-    idx["asks"], idx["cards"] = out["asks"], out["cards"]
+    idx["asks"], idx["cards"], idx["unread"] = out["asks"], out["cards"], out["unread"]
     if out["made"] or out["stories"] or out["aside"]:
         tidy_empty(bulk)
     save_index(inbox, idx)
@@ -1230,6 +1238,7 @@ def status_data(idx: dict, sheet: dict, extra: dict) -> dict:
         # 캡처를 읽어 저절로 끝낸 것(지금까지): 차 폴더 · 이미 있는 사례에 넣은 이야기 · 더할 것이 없어 치워 둔 차
         "auto_made": auto.get("made", 0), "auto_stories": auto.get("stories", 0), "auto_aside": auto.get("aside", 0),
         "cap_cards": idx.get("cards", 0),      # 읽었지만 한 대인지 확신 못 해 목록 카드로 남긴 차
+        "cap_unread": idx.get("unread", 0),    # 캡처와 같이 올렸는데 아직 못 읽은 차(마지막 settle 때)
         # 여쭐 것: 캡처로 올린 차에 빠진 칸(사진 번호 · 차종 연식 · 적힌 지역 · 빠진 것). 클로드가 채팅에서 여쭙고 tell 로 답을 넣는다
         "asks": idx.get("asks") or [],
         "videos": extra.get("videos", 0), "left": extra.get("left", 0), "mb": extra.get("mb", 0),
@@ -1638,7 +1647,7 @@ def cmd_show(args) -> None:
               f" · 차 폴더가 된 차의 캡처 {st.get('cap_used', 0)}장 · 읽은 것 그대로 확인 {st.get('note_same', 0)}대/고치심 {st.get('note_changed', 0)}대"
               + (f" · 캡처하고 폴더에 들어오기까지 {lag}초(가운데 값)" if lag is not None else ""))
         print(f"  캡처를 읽어 저절로 끝낸 것(지금까지): 차 폴더 {st.get('auto_made', 0)}대 · 있는 사례에 이야기 {st.get('auto_stories', 0)}대 · "
-              f"치워 둔 차 {st.get('auto_aside', 0)}대 · 목록 카드로 남긴 차 {st.get('cap_cards', 0)}대")
+              f"치워 둔 차 {st.get('auto_aside', 0)}대 · 목록 카드로 남긴 차 {st.get('cap_cards', 0)}대 · 아직 못 읽은 차 {st.get('cap_unread', 0)}대")
     for a in st.get("asks") or []:
         print(ask_line(a))
     for p in st.get("problems") or []:
