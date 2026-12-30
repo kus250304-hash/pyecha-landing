@@ -304,6 +304,18 @@ def prefix(sido: str, sigungu: str) -> str:
     return name
 
 
+# 부르는 이름(2026-12-30 — 끊긴 곳 진단): 2026-07-01 에 생긴 구는 손님이 아직 옛 이름·부르는 이름으로 찾는다. 네이버 키워드 도구
+# (data/keywords, 2026-10-02) 한 달 검색: "영종도폐차장" 90 · "영종구폐차장" 자료 없음 / "인천서구폐차장" 70 · "서해구폐차장" 15.
+# 이 지역의 걱정 글·사진 글 제목은 "{부르는 이름} 폐차장"으로 시작한다(지금 이름으로 시작해도 통과). 본문에는 지금 이름을 그대로 쓰고
+# 첫 태그도 지금 이름 — 부르는 이름은 제목과 첫 문장("영종도(인천 영종구) …")·태그 하나에만.
+REGION_AKA = {"인천 영종구": ["영종도"], "인천 서해구": ["인천 서구"]}
+
+
+def title_heads(reg: str) -> list[str]:
+    """그 지역 글 제목이 시작해도 되는 말들 — 부르는 이름이 있으면 그것이 맨 앞(권하는 것)."""
+    return [f"{a} 폐차장" for a in REGION_AKA.get(reg, [])] + [f"{reg} 폐차장"]
+
+
 def is_deep(c: dict) -> bool:
     return not c.get("thin")
 
@@ -314,6 +326,7 @@ def parse_draft(p: Path) -> dict:
     d = {"path": p, "rel": p.relative_to(ROOT).as_posix(), "head": head, "body": body, "has_sep": bool(sep)}
     m = re.search(r"^제목 후보 1:\s*(.+)$", head, re.M)
     d["title"] = m.group(1).strip() if m else ""
+    d["titles"] = [t.strip() for t in re.findall(r"^제목 후보 \d:\s*(.+)$", head, re.M)]   # 공개된 글과 맞출 때는 후보 전부(예약 뒤 제목을 바꾼 글)
     m = re.search(r"^- 사례:\s*(\S+)", head, re.M) or re.search(r"사례:\s*(\S+)", head)
     d["slug"] = m.group(1).strip() if m else ""
     d["photos"] = dict(re.findall(r"사진(\d) = (cases/images/[^\s(]+\.jpg)", head))
@@ -383,10 +396,10 @@ def rss_date(d: dict, pub: dict | None) -> date | None:
     """공개 목록(RSS)에서 본 이 초안의 공개 날짜. 목록을 못 읽었거나 목록에 없으면 None."""
     if pub is None:
         return None
-    t = norm(d["title"])
-    for k, v in pub.items():
-        if t and (k == t or k.startswith(t[:24]) or t.startswith(k[:24])):
-            return v
+    for t in dict.fromkeys(norm(x) for x in [d["title"]] + list(d.get("titles") or [])):
+        for k, v in pub.items():
+            if t and (k == t or k.startswith(t[:24]) or t.startswith(k[:24])):
+                return v
     return None
 
 
@@ -602,7 +615,7 @@ def cmd_next(n: int) -> None:
     for i, (c, fresh, reg) in enumerate(picks):
         fn = f"docs/blog-drafts/{today().isoformat()}/{start + i}_{reg.replace(' ', '')}.md"
         vol = top_keyword(c["sido"], c["sigungu"])[1]
-        print(f"\n===== 대상 {i + 1}: {'새 거래' if fresh else '깊은 사례'} · 제목 맨 앞 \"{reg} 폐차장\" (한 달 검색 {vol or '적음'}) =====")
+        print(f"\n===== 대상 {i + 1}: {'새 거래' if fresh else '깊은 사례'} · 제목 맨 앞 \"{title_heads(reg)[0]}\" (한 달 검색 {vol or '적음'}) =====")
         print(f"쓸 파일: {fn}")
         print(json.dumps(packet(c), ensure_ascii=False, indent=1))
     if picks:
@@ -849,7 +862,7 @@ def cmd_next_photo(n: int) -> None:
         fn = f"docs/blog-drafts/{today().isoformat()}/{start + i}_{reg.replace(' ', '')}.md"
         vol = top_keyword(c["sido"], c["sigungu"])[1]
         tag = f"최근 {PHOTO_INQUIRY_DAYS}일 문의 {n_asked}건 · " if n_asked else ""
-        print(f"\n===== 대상 {i + 1}: 사진 글 · {tag}제목 맨 앞 \"{reg} 폐차장\" (한 달 검색 {vol or '적음'}) =====")
+        print(f"\n===== 대상 {i + 1}: 사진 글 · {tag}제목 맨 앞 \"{title_heads(reg)[0]}\" (한 달 검색 {vol or '적음'}) =====")
         print(f"쓸 파일: {fn}")
         print(json.dumps(photo_packet(c), ensure_ascii=False, indent=1))
     print("\n쓴 뒤: python scripts/blog_drafts.py check <파일> → 오류 0건이어야 올립니다. 규칙: docs/blog-draft-rules.md 8절")
@@ -1057,8 +1070,11 @@ def check_one(d: dict, others: list[dict], by_slug: dict, posts: list[dict] | No
             elif cnt > ASK_REGION_MAX:
                 warn.append(f"본문에 지역 이름 '{short}'이 {cnt}번 — 질문 글은 지역을 되풀이하지 않음({ASK_REGION_MAX}번 안쪽)")
         else:
-            if not d["title"].startswith(head):
-                err.append(f"제목이 \"{head}\"로 시작해야 함")
+            heads = title_heads(reg)
+            if not d["title"].startswith(tuple(heads)):
+                err.append("제목이 " + " 또는 ".join(f'"{h}"' for h in heads) + "로 시작해야 함")
+            elif len(heads) > 1 and not d["title"].startswith(heads[0]):
+                warn.append(f"이 지역은 손님이 \"{heads[0]}\"으로 더 많이 찾음 — 제목을 그 말로 시작하기를 권함")
             tag0 = "#" + reg.replace(" ", "") + "폐차장"
             if not tags:
                 err.append("맨 아래 태그 줄이 없음")
