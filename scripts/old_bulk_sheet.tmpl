@@ -57,6 +57,14 @@ a.mini{text-decoration:none}
 .shot .tag{position:absolute;left:0;right:0;bottom:0;font-size:11.5px;line-height:1.3;padding:2px 5px 2px;background:rgba(27,122,82,.9);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shot.has-tag .num{bottom:20px}
 
+.card.is-car{border-top:3px solid #2b6cb0}
+.caps{align-items:flex-start}
+.shot.cap{width:84px;height:150px;border:2px solid #2b6cb0}
+.shot.cap img{object-position:top}
+.shot.cap .num{left:4px;right:auto;background:#2b6cb0;color:#fff}
+.note.read{color:#134a2f;background:#dff3e8}
+.loose{display:flex;flex-direction:column;gap:8px}
+
 .fields{display:grid;grid-template-columns:minmax(200px,2.2fr) minmax(130px,1.4fr) 92px auto;gap:10px;align-items:end}
 .f{display:flex;flex-direction:column;gap:3px;min-width:0}
 .f span{font-size:13.5px;color:var(--muted);font-weight:600}
@@ -67,7 +75,7 @@ a.mini{text-decoration:none}
 .seg button:first-child{border-radius:8px 0 0 8px}
 .seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
 .seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-@media (max-width:760px){.fields{grid-template-columns:1fr 1fr}.shot{width:31%;height:auto;aspect-ratio:4/3}}
+@media (max-width:760px){.fields{grid-template-columns:1fr 1fr}.shot{width:31%;height:auto;aspect-ratio:4/3}.shot.cap{width:84px;height:150px;aspect-ratio:auto}}
 
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--surface);border-top:2px solid var(--ink);padding:12px 16px}
 .bar-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -82,6 +90,8 @@ a.mini{text-decoration:none}
 #zoom{position:fixed;inset:0;z-index:20;background:rgba(10,14,18,.86);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
 #zoom[hidden]{display:none}
 #zoom img{max-width:96vw;max-height:94vh;border-radius:6px}
+#zoom.tall{align-items:flex-start;overflow:auto}
+#zoom.tall img{max-height:none;max-width:min(96vw,760px);margin:16px 0}
 </style>
 </head>
 <body>
@@ -96,8 +106,10 @@ a.mini{text-decoration:none}
       <li>모르는 차는 <b>비워 두세요</b>. 다 적은 차만 들어갑니다. 차 사진이 아니거나 안 쓸 묶음은 <b>빼기</b>.</li>
       <li>맨 아래 <b>복사</b>를 누르고, 클로드 채팅에 <b>붙여 넣기(Ctrl+V)</b>. 그 뒤는 저절로 됩니다(하루 10대씩 사이트 사례로).</li>
     </ol>
+    <p>차 이야기를 적은 <b>화면 캡처를 같이 올린 차</b>는 맨 위에 파란 줄 카드로 나옵니다. 칸이 미리 채워져 있으면 <b>맞는지만 보고</b> 틀린 칸만 고친 뒤 복사하세요. 캡처를 누르면 크게 보입니다.</p>
     <p>한 카드에 차가 두 대 섞였으면 둘째 차의 첫 사진에 마우스를 올려 <b>✂ 여기부터 다른 차</b>를 누르세요. 같은 차가 두 카드로 나뉘었으면 아래 카드의 <b>↑ 위 차와 합치기</b>. 사진을 누르면 크게 보입니다. 지역은 구까지(알면 동까지) — 예: <b>창원 의창구</b>, <b>양주</b>, <b>서울 노원구 공릉동</b>.</p>
   </section>
+  <section class="how loose" id="loose" hidden></section>
   <div class="tools" id="tools" hidden>
     <label><input type="checkbox" id="only-open"> 아직 안 적은 차만 보기</label>
     <span id="sum"></span>
@@ -122,6 +134,9 @@ a.mini{text-decoration:none}
 (function () {
   'use strict';
   var D = DATA, P = D.photos || [];
+  // 캡처와 같이 올린 차: 찍은 시각으로 나누지 않고 같이 올린 덩어리가 카드 하나(나누기·합치기 없음). 읽어 둔 것(pre)은 고칠 수 있는 밑글
+  var CARS = (D.cars || []).map(function (c) { var g = c.p.slice(); g.car = c; return g; });
+  var TOTAL = P.length + CARS.reduce(function (n, g) { return n + g.length; }, 0);
   var KEY = 'oldbulk:' + D.book;
   var S = load();
   var $ = function (id) { return document.getElementById(id); };
@@ -162,8 +177,9 @@ a.mini{text-decoration:none}
     return '';
   }
   function val(g) {
-    var v = S.v[g[0].i] || {};
-    return { r: (v.r || '').trim(), c: (v.c === undefined ? guessOf(g) : v.c).trim(), y: (v.y || '').trim(), s: v.s || '', x: !!v.x };
+    var v = S.v[g[0].i] || {}, pre = (g.car && g.car.pre) || {};
+    function pick(k, d) { return v[k] === undefined ? (d || '') : (v[k] || ''); }
+    return { r: pick('r', pre.r).trim(), c: pick('c', pre.c || guessOf(g)).trim(), y: pick('y', pre.y).trim(), s: pick('s', pre.s), x: !!v.x };
   }
   function yearOk(y) { var d = y.replace(/\D/g, ''); return d.length === 2 || d.length === 4; }
   function clean(t) { return t.replace(/[|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -171,6 +187,8 @@ a.mini{text-decoration:none}
     var v = val(g);
     if (v.x) return '사진 ' + spec(g) + ' | 빼기';
     if (!(v.r && v.c && yearOk(v.y) && v.s)) return '';
+    // 캡처에서 읽은 지역이 모자란(구가 빠진) 차는 병한님이 지역 칸을 손보기 전에는 다 적은 것으로 치지 않는다
+    if (g.car && g.car.why && (S.v[g[0].i] || {}).r === undefined) return '';
     return '사진 ' + spec(g) + ' | ' + clean(v.r) + ' | ' + clean(v.c) + ' | ' + v.y.replace(/\D/g, '') + ' | ' + v.s;
   }
   function stateOf(g) {
@@ -195,26 +213,33 @@ a.mini{text-decoration:none}
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function thumb(p) { return D.thumbs + ('00000' + p.i).slice(-6) + '.jpg'; }
+  function capSrc(i) { return D.capdir + ('00000' + i).slice(-6) + '.jpg'; }
+  function capHtml(i) { return '<div class="shot cap"><img loading="lazy" src="' + esc(capSrc(i)) + '" alt="캡처 ' + i + '" data-zoom="tall"><span class="num">캡처</span></div>'; }
 
   var STATE_LABEL = { open: '아직', ready: '다 적음 · 복사 전', copied: '복사함', skip: '뺌' };
 
   function cardHtml(g, n) {
-    var v = val(g), st = stateOf(g), id = g[0].i;
+    var v = val(g), st = stateOf(g), id = g[0].i, car = g.car;
     var gps = null, site = '', notCar = false;
     g.forEach(function (p) { if (!gps && p.g) gps = p.g; if (!site && p.w) site = p.w; if (p.q === '차 아님') notCar = true; });
-    var h = '<article class="card is-' + st + '" data-id="' + id + '">';
-    h += '<div class="head"><span class="no">' + n + '번</span><span class="when">' + esc(whenText(g)) + '</span>' +
+    var when = car ? '캡처와 같이 올린 차' + (car.day ? ' · 사진에 찍힌 날짜 ' + car.day : '') : whenText(g);
+    var h = '<article class="card is-' + st + (car ? ' is-car' : '') + '" data-id="' + id + '">';
+    h += '<div class="head"><span class="no">' + n + '번</span><span class="when">' + esc(when) + '</span>' +
       '<span class="meta">사진 ' + g.length + '장 · 번호 ' + esc(spec(g)) + '</span><span class="state">' + STATE_LABEL[st] + '</span><span class="right">';
     if (gps) h += '<a class="mini" target="_blank" rel="noopener" href="https://map.kakao.com/link/map/' + encodeURIComponent('사진 찍은 곳') + ',' + gps[0] + ',' + gps[1] + '">찍은 곳 지도</a>';
-    if (n > 1) h += '<button type="button" class="mini" data-act="merge">↑ 위 차와 합치기</button>';
+    if (!car && n - 1 > CARS.length) h += '<button type="button" class="mini" data-act="merge">↑ 위 차와 합치기</button>';
     h += '<button type="button" class="mini" data-act="skip">' + (v.x ? '빼기 취소' : '빼기') + '</button></span></div>';
     if (site) h += '<div class="note">이미 사이트에 올라간 차로 보입니다(' + esc(site) + '). 같은 차면 <b>빼기</b>를 누르세요. 사진을 더 붙이고 싶으면 그대로 적으셔도 됩니다.</div>';
     else if (notCar) h += '<div class="note">차 사진이 아닌 것 같습니다. 맞으면 <b>빼기</b>를 누르세요.</div>';
-    h += '<div class="shots">';
+    if (car && car.read) h += '<div class="note read">캡처에서 읽어 미리 적어 두었습니다. <b>맞는지 보고</b> 틀린 칸만 고쳐 주세요.' +
+      (car.why ? ' 지역은 더 적어 주세요 — ' + esc(car.why) : '') + '</div>';
+    else if (car) h += '<div class="note">캡처를 아직 읽지 못했습니다. 아래 캡처를 눌러 크게 보고 적어 주세요.</div>';
+    h += '<div class="shots' + (car ? ' caps' : '') + '">';
+    if (car) car.caps.forEach(function (i) { h += capHtml(i); });
     g.forEach(function (p, k) {
       h += '<div class="shot' + (p.w ? ' has-tag' : '') + '">' +
         '<img loading="lazy" src="' + esc(thumb(p)) + '" alt="사진 ' + p.i + '" data-zoom="1">' +
-        (k ? '<button type="button" class="cut" data-act="cut" data-photo="' + p.i + '" title="이 사진부터 다른 차로 나누기">✂ 여기부터 다른 차</button>' : '') +
+        (k && !car ? '<button type="button" class="cut" data-act="cut" data-photo="' + p.i + '" title="이 사진부터 다른 차로 나누기">✂ 여기부터 다른 차</button>' : '') +
         '<span class="num">' + p.i + '</span>' + (p.w ? '<span class="tag">이미 사이트에 있음</span>' : '') + '</div>';
     });
     h += '</div><div class="fields">' +
@@ -231,14 +256,14 @@ a.mini{text-decoration:none}
   function byId(id) { for (var k = 0; k < G.length; k++) if (G[k][0].i === id) return G[k]; return null; }
 
   function render() {
-    G = groups();
+    G = CARS.concat(groups());
     var box = $('cards'), html = '', shownN = 0;
     G.forEach(function (g, k) {
       var st = stateOf(g);
       if (S.only && st !== 'open') return;
       html += cardHtml(g, k + 1); shownN++;
     });
-    if (!P.length) html = '<div class="empty">' + esc(D.empty || '지금 적을 차가 없습니다.') + '</div>';
+    if (!TOTAL) html = '<div class="empty">' + esc(D.empty || '지금 적을 차가 없습니다.') + '</div>';
     else if (!shownN) html = '<div class="empty">안 적은 차가 없습니다. 맨 아래 <b>복사</b>를 눌러 주세요.</div>';
     box.innerHTML = html;
     refreshBar();
@@ -265,12 +290,12 @@ a.mini{text-decoration:none}
     } else if (!(n.ready + n.copied + n.skip)) {
       $('hint').textContent = '차를 한 대라도 다 적으면 복사할 수 있습니다.';
     }
-    $('sum').textContent = '차 묶음 ' + G.length + '개 · 사진 ' + P.length + '장';
+    $('sum').textContent = '차 묶음 ' + G.length + '개 · 사진 ' + TOTAL + '장';
   }
 
   function setVal(g, k, value) {
-    var id = g[0].i, v = S.v[id] || (S.v[id] = {});
-    if (v.c === undefined) v.c = guessOf(g);
+    var id = g[0].i, c = val(g).c, v = S.v[id] || (S.v[id] = {});
+    if (v.c === undefined) v.c = c;
     v[k] = value;
     save(); refreshCard(g); refreshBar();
   }
@@ -281,15 +306,14 @@ a.mini{text-decoration:none}
     setVal(g, k, e.target.value);
   });
   $('cards').addEventListener('click', function (e) {
-    var img = e.target.closest('img[data-zoom]');
-    if (img) { var z = $('zoom'); z.querySelector('img').src = img.src; z.hidden = false; return; }
+    if (e.target.closest('img[data-zoom]')) return;      // 크게 보기는 아래 문서 전체 듣기에서
     var b = e.target.closest('[data-act]'); if (!b) return;
     var card = b.closest('.card'), g = card && byId(+card.dataset.id); if (!g) return;
     var act = b.dataset.act, id = g[0].i, y = window.scrollY;
     if (act === 'start') {
-      var cur = (S.v[id] || {}).s;
+      var cur = val(g).s;
       setVal(g, 's', cur === b.dataset.v ? '' : b.dataset.v);
-      card.querySelectorAll('[data-act="start"]').forEach(function (x) { x.classList.toggle('on', (S.v[id] || {}).s === x.dataset.v); });
+      card.querySelectorAll('[data-act="start"]').forEach(function (x) { x.classList.toggle('on', val(g).s === x.dataset.v); });
       return;
     }
     if (act === 'skip') { var v = S.v[id] || (S.v[id] = {}); v.x = !v.x; save(); render(); window.scrollTo(0, y); return; }
@@ -298,6 +322,13 @@ a.mini{text-decoration:none}
       if (!window.confirm('위 카드의 차와 같은 차로 합칠까요?\n(이 카드에 적은 글은 지워지고 위 카드의 글을 씁니다)')) return;
       S.del[id] = 1; delete S.add[id]; delete S.v[id]; delete S.cp[id]; save(); render(); window.scrollTo(0, y); return;
     }
+  });
+  document.addEventListener('click', function (e) {
+    var img = e.target.closest && e.target.closest('img[data-zoom]');
+    if (!img) return;
+    var z = $('zoom');
+    z.classList.toggle('tall', img.getAttribute('data-zoom') === 'tall');
+    z.querySelector('img').src = img.src; z.hidden = false; z.scrollTop = 0;
   });
   $('zoom').addEventListener('click', function () { this.hidden = true; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('zoom').hidden = true; });
@@ -339,7 +370,8 @@ a.mini{text-decoration:none}
 
   // 처음 그리기
   var c = D.counts || {};
-  var lead = D.made + ' 기준 · 사진 ' + P.length + '장';
+  var lead = D.made + ' 기준 · 사진 ' + TOTAL + '장';
+  if (CARS.length) lead += ' · 캡처와 같이 올린 차 ' + CARS.length + '대';
   if (c.waiting) lead += ' · 답을 받아 차례를 기다리는 차 ' + c.waiting + '대';
   if (c.applied) lead += ' · 지금까지 넣은 차 ' + c.applied + '대';
   if (c.hidden) lead += ' · 이미 사이트에 있어 안 보이는 사진 ' + c.hidden + '장';
@@ -352,7 +384,13 @@ a.mini{text-decoration:none}
       D.problems.map(function (p) { return '· 사진 ' + esc(p.photos) + ' — ' + esc(p.why); }).join('<br>');
     $('how').after(ul);
   }
-  if (P.length) { $('tools').hidden = false; $('bar').hidden = false; $('only-open').checked = !!S.only; }
+  if (D.loose && D.loose.length) {
+    var lb = $('loose');
+    lb.innerHTML = '<div><b>어느 차와도 짝을 못 지은 캡처 ' + D.loose.length + '장</b> — 눌러서 크게 볼 수 있습니다. 어느 차 이야기인지 아시면 아래 그 차 카드에 적어 주세요.</div>' +
+      '<div class="shots caps">' + D.loose.map(capHtml).join('') + '</div>';
+    lb.hidden = false;
+  }
+  if (TOTAL) { $('tools').hidden = false; $('bar').hidden = false; $('only-open').checked = !!S.only; }
   render();
 })();
 </script>

@@ -132,6 +132,11 @@ def auto_items(today: date) -> list[dict]:
         if n > 0 and 0 <= (today - date.fromisoformat(str(st.get("written", ""))[:10])).days <= OLD_BULK_DAYS:
             out.append({"id": "auto-oldbulk", "title": f"옛사진 목록 — 지역·연식·시동 적을 차 묶음 {n}개",
                         "where": "PC 탐색기 → G: 내 드라이브 → 폐차_인박스 → 옛사진 → 한꺼번에 → '옛사진 목록' 더블클릭"})
+        # 캡처와 같이 올린 차에 빠진 칸(2026-12-31): 클로드가 채팅에서 여쭙고 답을 넣는다(old_bulk.py tell)
+        asks = len(st.get("asks") or [])
+        if asks and 0 <= (today - date.fromisoformat(str(st.get("written", ""))[:10])).days <= OLD_BULK_DAYS:
+            out.append({"id": "auto-oldbulk-asks", "title": f"옛 차 사진 — 클로드가 여쭐 것 {asks}대(지역의 구 · 폐차인지 수출인지 등)",
+                        "where": "클로드 채팅에 \"옛 차 여쭐 것\"이라고 하시면 한 대씩 여쭙니다"})
     except Exception:  # noqa: BLE001
         pass
     return out
