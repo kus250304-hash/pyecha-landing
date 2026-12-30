@@ -5,6 +5,7 @@
   python3 scripts/request_board.py pick --write docs/x.md        # 고른 주소를 문서로 남김
   python3 scripts/request_board.py page --out <폴더> --start 2026-12-23 [--per-day 50]
   python3 scripts/request_board.py page --out <폴더> --from-page <옛 판 index.html>          # 묶음은 그대로, 모양만 새로
+  python3 scripts/request_board.py page --out <폴더> --start 2026-12-31 --since 2026-12-31    # 그날부터 새로 만든 쪽·본문이 바뀐 쪽
 
 판 모양(2026-12-30 병한님 "복사하면 색깔이 바뀌어 다른 일 하다가도 헷갈리지 않게"): 줄이 늘 펼쳐져 있고, 복사한 줄은 초록 "넣음",
 다음 줄에는 테두리, 화면 아래에 큰 단추 [다음 주소 복사 · 이름 (n/50)]가 늘 붙어 있다. 수집 요청판은 앞으로 이 모양으로만 만든다.
@@ -21,6 +22,11 @@
 고르지 않는 것: 동 페이지(12/17 판단 — 한 틀에서 나온 쪽이라 밀지 않음), 안내·주제 쪽(모두 네이버 방문이 있음), 사이트맵 밖의 쪽.
 "네이버에서 들어온 기록"은 data/ga4_daily.json 의 날짜별 들어온 쪽 상위 50개라서, 기록이 없다고 꼭 색인이 안 된 것은 아니다
 (이미 색인된 쪽을 한 번 더 요청해도 해가 없다). 주소·쪽 이름만 다루고 손님 정보는 없다.
+
+--since(2026-12-31 병한님 "네이버 수집 요청하자 … 굉장히 중요할 것 같아"): 그날부터 새로 만든 쪽과 본문이 바뀐 쪽을 고른다
+(pick_changed — data/page_hashes.json 의 본문 날짜, 사이트맵에 있는 쪽만, 동 쪽은 빼고). 순서는 새로 만든 쪽 → 이야기가 붙은
+사례 → 끊기거나 크게 준 곳·따로 고친 구 → 손님이 치는 말 시험의 쪽. 시험의 넣은 쪽(A)은 짝인 그대로 둔 쪽(B)과 나란히 넣는다 —
+한쪽만 네이버가 다시 가져가면 두 묶음을 견줄 수 없게 된다.
 """
 from __future__ import annotations
 
@@ -112,6 +118,66 @@ def pick() -> list[dict]:
     return rows
 
 
+def hash_key(path: str) -> str:
+    rel = path.lstrip("/")
+    return rel + "index.html" if (not rel or rel.endswith("/")) else rel
+
+
+def pick_changed(since: str) -> list[dict]:
+    """since(YYYY-MM-DD)부터 새로 만든 쪽과 본문이 바뀐 쪽. 사이트맵에 있는 쪽만, 동 쪽(/pages/)은 넣지 않는다."""
+    import build_site
+    hashes = json.loads((ROOT / "data/page_hashes.json").read_text(encoding="utf-8"))
+    core, cases = sitemap_paths("sitemap-core.xml"), sitemap_paths("sitemap-cases.xml")
+
+    def lastmod(p: str) -> str:
+        return (hashes.get(hash_key(p)) or {}).get("lastmod", "")
+
+    changed = [p for p in core + cases if lastmod(p) >= since]
+    new = {p for p in changed if published(hash_key(p)) >= since}
+    try:      # 손님이 치는 말 시험(scripts/phrase_test.py): 넣은 쪽 A 와 그대로 둔 쪽 B 는 순서대로 짝이다
+        pt = json.loads((ROOT / "data/phrase_test.json").read_text(encoding="utf-8"))
+        gu = {g["slug"]: "/gu/" + build_site.gu_file(g["sido"], g["sigungu"])
+              for g in json.loads((ROOT / "data/gu.json").read_text(encoding="utf-8")) if g.get("slug")}
+    except Exception:  # noqa: BLE001
+        pt, gu = {}, {}
+    path_of = lambda slug: gu.get(slug, "")       # noqa: E731
+    test_a = [path_of(x) for x in pt.get("A", [])]
+    test_b = [path_of(x) for x in pt.get("B", [])]
+    pilot = {path_of(x) for x in pt.get("pilot", [])}
+    city_a = {path_of(x) for x in pt.get("city_A", [])}
+    in_test = set(test_a) | set(test_b)
+    rows, used = [], set()
+
+    def add(p: str, why: str) -> None:
+        if p and p not in used and p in set(core + cases):
+            used.add(p)
+            rows.append({"path": p, "why": why})
+
+    order = lambda p: (not p.startswith("/si/"), not p.startswith("/qna/"), not p.startswith("/cases/"), p)   # noqa: E731
+    for p in sorted(new, key=order):
+        add(p, "새로 만든 쪽")
+    for p in sorted((p for p in changed if p.startswith("/cases/")), reverse=True):
+        add(p, "사례 — 이야기가 붙음")
+    for p in sorted(p for p in changed if p in pilot):
+        add(p, "네이버 방문이 끊기거나 크게 준 곳")
+    rank = gu_rank()
+    for p in sorted((p for p in changed if p.startswith("/gu/") and p not in in_test and p not in city_a), key=lambda p: (rank.get(p, 9999), p)):
+        add(p, "구·시군 쪽 — 본문 바뀜")
+    for p in sorted(p for p in changed if p in city_a):
+        add(p, "큰 시의 구 쪽 — 질문 넣음")
+    for a, b in zip(test_a, test_b):
+        if a in changed or b in changed:
+            add(a, "시험 — 질문 넣은 쪽")
+            add(b, "시험 — 그 짝(그대로 둔 쪽)")
+    for p in sorted(p for p in changed if p not in used):
+        add(p, "본문 바뀜")
+    base = site_base()
+    for r in rows:
+        r["url"] = base + urllib.parse.quote(r["path"], safe="/-_.~")
+        r["name"] = r["path"].lstrip("/") or "첫 화면"
+    return rows
+
+
 def chunks(rows: list[dict], n: int) -> list[list[dict]]:
     return [rows[i:i + n] for i in range(0, len(rows), n)]
 
@@ -133,7 +199,7 @@ def with_pins(rows: list[dict], pins: list[str], n: int) -> list[dict]:
 
 
 def cmd_pick(args) -> int:
-    rows = with_pins(pick(), args.pin, args.per_day)
+    rows = with_pins(pick_changed(args.since) if args.since else pick(), args.pin, args.per_day)
     days = chunks(rows, args.per_day)
     lines = [f"# 네이버 수집 요청판 주소 ({date.today().isoformat()} 고름, {len(rows)}개 · {len(days)}묶음)", "",
              "고른 기준은 `scripts/request_board.py` 맨 위. 넣은 날은 아래 묶음 제목 옆에 적는다.", ""]
@@ -383,7 +449,7 @@ def cmd_page(args) -> int:
         days = data["days"]
         rows = [r for d in days for r in d["rows"]]
     else:
-        rows = with_pins(pick(), args.pin, args.per_day)
+        rows = with_pins(pick_changed(args.since) if args.since else pick(), args.pin, args.per_day)
         start = date.fromisoformat(args.start)
         days = []
         for i, d in enumerate(chunks(rows, args.per_day)):
@@ -400,8 +466,9 @@ def cmd_page(args) -> int:
         for r in d["rows"]:
             r["title"], r["show"] = nice(r["name"])
     title = args.title or "폐차119 네이버 수집 요청판"
-    lead = args.lead or (f"네이버 검색에서 들어온 적이 없는 쪽 {len(rows)}개를 {len(days)}묶음으로 나눴습니다. "
-                         "복사한 줄은 초록색 '넣음'으로 바뀌고 이 브라우저에 남습니다.")
+    lead = args.lead or ((f"새로 만든 쪽과 고친 쪽 {len(rows)}개를 {len(days)}묶음으로 나눴습니다. " if getattr(args, "since", "") else
+                          f"네이버 검색에서 들어온 적이 없는 쪽 {len(rows)}개를 {len(days)}묶음으로 나눴습니다. ")
+                         + "복사한 줄은 초록색 '넣음'으로 바뀌고 이 브라우저에 남습니다.")
     page = (PAGE.replace("__TITLE__", html.escape(title)).replace("__LEAD__", html.escape(lead))
             .replace("__CONSOLE__", CONSOLE)
             .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
@@ -420,6 +487,7 @@ def main() -> int:
     p = sub.add_parser("pick")
     p.add_argument("--per-day", type=int, default=50)
     p.add_argument("--write", default="")
+    p.add_argument("--since", default="", help="이 날짜(YYYY-MM-DD)부터 새로 만든 쪽·본문이 바뀐 쪽을 고름(없으면 네이버 방문 기록이 없는 쪽)")
     p.add_argument("--pin", action="append", default=[], help='"날번호:/쪽 경로|까닭" — 그날 묶음 맨 앞에 끼움')
     p.set_defaults(fn=cmd_pick)
     p = sub.add_parser("page")
@@ -429,6 +497,7 @@ def main() -> int:
     p.add_argument("--title", default="")
     p.add_argument("--lead", default="")
     p.add_argument("--from-page", default="", help="이미 만든 판(index.html)의 묶음을 그대로 씀(다시 고르지 않음)")
+    p.add_argument("--since", default="", help="이 날짜(YYYY-MM-DD)부터 새로 만든 쪽·본문이 바뀐 쪽을 고름")
     p.add_argument("--pin", action="append", default=[], help='"날번호:/쪽 경로|까닭" — 그날 묶음 맨 앞에 끼움')
     p.set_defaults(fn=cmd_page)
     args = ap.parse_args()
