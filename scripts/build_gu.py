@@ -127,6 +127,39 @@ def redirect_html(gu: str, new_file: str, new_abs: str) -> str:
     )
 
 
+# 이름이 바뀐 구의 옛 이름 한 줄(2026-12-30 병한님 "알아서 좋은 쪽으로" — 프로젝트 문서 claude/이름-바뀐-지역-12-30.md 의 1번).
+# 2026-07-01 에 새로 생기거나 이름이 바뀐 구는 손님이 아직 옛 이름·부르는 이름("인천 서구 폐차장", "영종도 폐차장", "광주 북구 폐차장")으로
+# 찾는데, 구 쪽 본문에는 그 글자가 한 번도 없었다(동 쪽은 "(옛 중구 신포동)"과 회색 안내 줄로 이미 적고 있음). 소개 칸 둘째 문단에 사실
+# 한 줄만 더한다 — 근거는 CLAUDE.md "행정구역이 바뀐 지역" 줄(동 쪽 안내 줄과 같은 사실)뿐이고, 새 사실을 지어 넣지 않는다.
+# 제목·큰 제목·첫 화면·버튼은 그대로(전환 변경이 아님). 옛 시·도 이름 "광주광역시"는 이 줄에서만 한 번 쓴다(check_pages 가 그 수를 봄).
+GU_RENAMED_ON = "2026년 7월 1일"
+GU_OLD_NAMES = {
+    ("인천광역시", "영종구"): ("인천 중구의 영종도·용유·무의 지역은 영종구가 되었습니다.", ["영종도", "인천 중구"]),
+    ("인천광역시", "제물포구"): ("인천 중구(영종도·용유·무의 지역 제외)와 인천 동구는 제물포구가 되었습니다.", ["인천 중구", "인천 동구"]),
+    ("인천광역시", "서해구"): ("인천 서구는 서해구가 되었습니다(아라뱃길 북쪽 검단 지역은 검단구).", ["인천 서구"]),
+    ("인천광역시", "검단구"): ("인천 서구의 아라뱃길 북쪽 지역은 검단구가 되었습니다.", ["인천 서구", "검단"]),
+}
+GU_OLD_SIDO = {"전남광주통합특별시": ("광주광역시", "광주")}   # 구 이름은 그대로이고 시·도 이름만 바뀐 곳(구 쪽만 — 시·군은 이름이 그대로라 안 넣음)
+
+
+def renamed_gu_line(sido: str, sigungu: str) -> str:
+    """이름이 바뀐 구 쪽 소개 칸에 붙는 한 줄(해당 없으면 빈 글). 문장 틀은 이것 하나뿐이다."""
+    if (sido, sigungu) in GU_OLD_NAMES:
+        fact, names = GU_OLD_NAMES[(sido, sigungu)]
+    elif sido in GU_OLD_SIDO and sigungu.endswith("구") and " " not in sigungu:
+        old_sido, city = GU_OLD_SIDO[sido]
+        fact, names = f"{old_sido} {sigungu}는 {sido} {sigungu}가 되었습니다.", [f"{city} {sigungu}"]
+    else:
+        return ""
+    find = ", ".join(f"{n} 폐차장" for n in names)
+    return f"{GU_RENAMED_ON}부터 {fact} {find}으로 찾으시던 분도 이 페이지에서 그대로 문의하시면 됩니다."
+
+
+def gu_old_sidos(sido: str, sigungu: str) -> set[str]:
+    """그 구 쪽 본문에 한 번 나와도 되는 옛 시·도 이름(renamed_gu_line 이 쓰는 것) — check_pages 가 부른다."""
+    return {GU_OLD_SIDO[sido][0]} if sido in GU_OLD_SIDO and renamed_gu_line(sido, sigungu) else set()
+
+
 def validate(g: dict, dongs: list[dict]) -> list[str]:
     errs = []
     need_dongs = min_dong_pages(g["sido"], g["sigungu"])
@@ -448,6 +481,8 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], groups: dict
             cases_sub = f"{gu} 사례는 준비 중입니다. 유튜브와 블로그에서 실제 진행 사례를 보실 수 있습니다"
 
         intro_html = f"<p>{esc(g['intro'].strip())}</p>"
+        if old_line := renamed_gu_line(sido, sigungu):      # 이름이 바뀐 구: 옛 이름 한 줄(2026-12-30)
+            intro_html += f'\n        <p class="renamed-gu">{esc(old_line)}</p>'
         # 동 목록(2026-10-20 보강): 동 이름 + 그 동 페이지에서 이미 사실 확인을 거친 랜드마크 문장 첫 줄(regions.json 그대로)
         dong_list = "".join(
             f'<a href="../pages/{esc(r["slug"])}.html"><b>{esc(r["dong"])} 폐차</b><span>{esc(landmark_line(r))}</span></a>'

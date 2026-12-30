@@ -621,7 +621,21 @@ def check_gu_pages(cfg: dict, sitemap: str, all_sidos: set[str]) -> list[str]:
             problems.append(f"{tag}: '최종 업데이트: YYYY년 M월 D일' 줄 없음")
         for m in AMOUNT_RE.finditer(body):
             problems.append(f"{tag}: 금액 표현 '{m.group(0)}' → …{body[max(0, m.start()-15):m.end()+15]}…")
+        # 이름이 바뀐 구의 옛 이름 한 줄(2026-12-30, build_gu.renamed_gu_line): 그 줄이 있어야 할 쪽에만 꼭 한 번 있고,
+        # 옛 시·도 이름("광주광역시")은 그 줄에서 한 번만 나온다. 다른 쪽에 옛 시·도 이름이 나오면 지금처럼 오류.
+        from build_gu import gu_old_sidos, renamed_gu_line
+        old_line = renamed_gu_line(g["sido"], g["sigungu"])
+        n_line = html.count('<p class="renamed-gu">')
+        if old_line and (n_line != 1 or body.count(html_lib.escape(old_line)) != 1):
+            problems.append(f"{tag}: 이름이 바뀐 구의 옛 이름 한 줄이 소개 칸에 꼭 한 번 있어야 함")
+        if not old_line and n_line:
+            problems.append(f"{tag}: 이름이 바뀐 구가 아닌데 옛 이름 줄(renamed-gu)이 있음")
+        allowed_old = gu_old_sidos(g["sido"], g["sigungu"])
         for sido in all_sidos - {g["sido"]}:
+            if sido in allowed_old:
+                if body.count(sido) != 1:
+                    problems.append(f"{tag}: 옛 시도 이름 '{sido}' 는 옛 이름 한 줄에서 한 번만 ({body.count(sido)}번 나옴)")
+                continue
             if sido in body:
                 problems.append(f"{tag}: 다른 시도 이름 '{sido}' 가 있음")
         from build_gu import min_dong_pages  # 수도권·광역시 자치구 3개, 그 밖의 지방 시·군 0개(2026-10-15)
