@@ -70,6 +70,7 @@ BUDGET = 100        # run 한 번이 새 사진을 읽는 데 쓰는 시간(초)
 LOOK = 30           # 한 번에 차종을 봐 달라고 내놓는 미리보기 수
 MAX_PER_ANSWER = 200
 BIG_MB = 3000       # 한꺼번에 폴더가 이보다 크면 알린다(구글 드라이브 15GB)
+BIG_GROUP = 30      # 한 묶음이 이보다 크면 알린다(차 한 대의 사진이 이만큼일 리 없다 — 찍은 때를 모르는 사진이 뭉친 것)
 LIVE = ("open", "dup", "screen", "bad")   # 파일이 한꺼번에 폴더에 그대로 있어야 하는 상태
 SCREEN_RE = re.compile(r"screenshot|스크린샷|캡처|capture", re.I)
 NAME_DT_RE = re.compile(r"(?<!\d)(20[0-4]\d)[-_.]?(0[1-9]|1[0-2])[-_.]?(0[1-9]|[12]\d|3[01])[-_ T.]?([01]\d|2[0-3])[-_.:]?([0-5]\d)[-_.:]?([0-5]\d)")
@@ -715,7 +716,7 @@ def write_sheet(inbox: Path, idx: dict, rows: list[dict], extra: dict | None = N
             .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
     (bulk_dir(inbox) / SHEET).write_text(html, encoding="utf-8")
     return {"groups": len(v["groups"]), "shown": len(photos), "hidden": v["hidden"], "waiting": counts["waiting"],
-            "problems": v["problems"]}
+            "problems": v["problems"], "max_group": max((len(g) for g in v["groups"]), default=0)}
 
 
 # ── 상태(저장소에 올리는 숫자) ───────────────────────────────────────────────────────────────
@@ -724,13 +725,17 @@ def status_data(idx: dict, sheet: dict, extra: dict) -> dict:
     for r in idx["photos"].values():
         by[r["state"]] = by.get(r["state"], 0) + 1
     open_ids = [int(i) for i, r in idx["photos"].items() if r["state"] == "open"]
+    times = {"exif": 0, "name": 0, "day": 0, "file": 0}     # 열려 있는 사진의 찍은 때를 어디서 읽었나(나누기가 믿을 만한지 보는 숫자)
+    for r in idx["photos"].values():
+        if r["state"] == "open":
+            times[r.get("src") if r.get("src") in times else "file"] += 1
     return {
         "about": "옛사진 한꺼번에 넣기의 PC 쪽 상태(scripts/old_bulk.py run 이 씀, 손으로 고치지 않음). 숫자와 사진 번호뿐이다.",
         "written": datetime.now().astimezone().isoformat(timespec="seconds"),
         "book": idx["book"],
         "photos": sum(by.get(k, 0) for k in ("open", "applied", "skipped")),
         "open": by.get("open", 0), "open_ids": spec_of(open_ids),
-        "groups": sheet["groups"], "waiting": sheet["waiting"],
+        "groups": sheet["groups"], "waiting": sheet["waiting"], "max_group": sheet.get("max_group", 0), "times": times,
         "applied": len(idx["applied"]), "applied_keys": sorted(idx["applied"], key=lambda k: ids_of(k)[0]),
         "skipped": by.get("skipped", 0), "on_site": sheet["hidden"],
         "screens": by.get("screen", 0), "bad": by.get("bad", 0), "dups": by.get("dup", 0),
@@ -798,6 +803,12 @@ def stage_looks(inbox: Path, ids: list[int]) -> list[tuple[int, Path]]:
     return out
 
 
+def times_line(st: dict) -> str:
+    t = st.get("times") or {}
+    return (f"찍은 때: 사진 속 촬영 정보 {t.get('exif', 0)}장 · 파일 이름의 날짜 {t.get('name', 0) + t.get('day', 0)}장 · "
+            f"모름(파일 날짜로 나눔) {t.get('file', 0)}장 · 가장 큰 묶음 {st.get('max_group', 0)}장")
+
+
 def cmd_run(args) -> None:
     inbox = Path(args.inbox)
     if not inbox.is_dir():
@@ -834,6 +845,10 @@ def cmd_run(args) -> None:
         print(f"  새 사진 {ing['new']}장에 번호를 붙임" + (f"(옛사진 폴더에 그냥 놓여 있던 {moved}장을 옮겨 옴)" if moved else ""))
     if ing["left"]:
         print(f"  더 남음: 새 사진 {ing['left']}장은 시간 한도로 못 읽음 — 이 명령을 한 번 더 실행하면 이어서 읽습니다")
+    if st["open"]:
+        print("  " + times_line(st))
+    if st["max_group"] >= BIG_GROUP:
+        print(f"  ⚠ 사진 {st['max_group']}장이 한 묶음으로 나옴 — 찍은 때 정보가 없는 사진으로 보입니다(목록에서 ✂ 로 차마다 나눠야 함)")
     others = [f"화면 캡처 {st['screens']}장" if st["screens"] else "", f"영상 {st['videos']}개" if st["videos"] else "",
               f"못 여는 파일 {st['bad']}개" if st["bad"] else "", f"같은 사진 {st['dups']}장" if st["dups"] else "",
               f"이미 사이트에 있는 사진 {st['on_site']}장" if st["on_site"] else ""]
@@ -928,6 +943,8 @@ def cmd_show(args) -> None:
     rest = [f"화면 캡처 {st.get('screens', 0)}", f"영상 {st.get('videos', 0)}", f"못 여는 파일 {st.get('bad', 0)}",
             f"같은 사진 {st.get('dups', 0)}", f"이미 사이트에 있는 사진 {st.get('on_site', 0)}", f"아직 못 읽은 새 사진 {st.get('left', 0)}"]
     print("  목록에 안 넣은 것: " + " · ".join(rest) + f" · 폴더 크기 {st.get('mb', 0):,}MB")
+    if st.get("open"):
+        print("  " + times_line(st))
     for p in st.get("problems") or []:
         print(f"  못 넣은 답: 사진 {p['photos']} — {p['why']}")
 
