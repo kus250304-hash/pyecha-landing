@@ -6,6 +6,8 @@
   python3 scripts/request_board.py page --out <폴더> --start 2026-12-23 [--per-day 50]
   python3 scripts/request_board.py page --out <폴더> --from-page <옛 판 index.html>          # 묶음은 그대로, 모양만 새로
   python3 scripts/request_board.py page --out <폴더> --start 2026-12-31 --since 2026-12-31    # 그날부터 새로 만든 쪽·본문이 바뀐 쪽
+  python3 scripts/request_board.py page … --since 2026-12-31 --new-since 2026-12-24 --carry "<옛 판 index.html>:3,4"
+                                            # 새로 만든 쪽·사례는 12/24부터, 옛 판의 3·4묶음에서 남은 쪽도 같이
 
 판 모양(2026-12-30 병한님 "복사하면 색깔이 바뀌어 다른 일 하다가도 헷갈리지 않게"): 줄이 늘 펼쳐져 있고, 복사한 줄은 초록 "넣음",
 다음 줄에는 테두리, 화면 아래에 큰 단추 [다음 주소 복사 · 이름 (n/50)]가 늘 붙어 있다. 수집 요청판은 앞으로 이 모양으로만 만든다.
@@ -24,9 +26,14 @@
 (이미 색인된 쪽을 한 번 더 요청해도 해가 없다). 주소·쪽 이름만 다루고 손님 정보는 없다.
 
 --since(2026-12-31 병한님 "네이버 수집 요청하자 … 굉장히 중요할 것 같아"): 그날부터 새로 만든 쪽과 본문이 바뀐 쪽을 고른다
-(pick_changed — data/page_hashes.json 의 본문 날짜, 사이트맵에 있는 쪽만, 동 쪽은 빼고). 순서는 새로 만든 쪽 → 이야기가 붙은
-사례 → 끊기거나 크게 준 곳·따로 고친 구 → 손님이 치는 말 시험의 쪽. 시험의 넣은 쪽(A)은 짝인 그대로 둔 쪽(B)과 나란히 넣는다 —
-한쪽만 네이버가 다시 가져가면 두 묶음을 견줄 수 없게 된다.
+(pick_changed — data/page_hashes.json 의 본문 날짜, 사이트맵에 있는 쪽만, 동 쪽은 빼고). 순서는 새로 만든 쪽 → 끊기거나 크게 준 곳 →
+이름이 바뀐 구(옛 이름 줄) → 큰 시의 구 쪽 두 묶음 → 사례 → 따로 고친 구 → 손님이 치는 말 시험의 쪽 → 그 밖에 바뀐 쪽
+(첫 화면·시·도·안내 — 네이버가 자주 다시 읽는 쪽이라 뒤로). 시험의 넣은 쪽(A)은 짝인 그대로 둔 쪽(B)과 나란히, 같은 날
+묶음에 넣는다 — 한쪽만 네이버가 다시 가져가면 두 묶음을 견줄 수 없게 된다(chunks 가 짝을 날 사이에 가르지 않음). 시험 쪽을
+앞쪽에 두는 까닭: 네이버가 이 사이트를 느리게 다시 읽어서(색인 수가 한 달째 그대로), 넣은 질문이 읽히지 않으면 1/28 에 견줄 것이 없다.
+--new-since: 새로 만든 쪽과 사례만은 이 날짜부터 본다(지난번 판을 고른 날 — 그 뒤로 만든 쪽은 한 번도 넣지 않았으므로).
+--carry "<옛 판 index.html>:3,4": 옛 판에서 아직 안 넣은 묶음의 쪽을 새 판에 합친다(판은 늘 하나만 — 병한님이 두 판을 오가지
+않게). 구·시군·시·도 쪽은 시험 쪽 앞에(네이버에서 들어온 적이 없는 쪽이라 먼저), 사례 쪽은 맨 뒤에 붙는다.
 """
 from __future__ import annotations
 
@@ -123,9 +130,11 @@ def hash_key(path: str) -> str:
     return rel + "index.html" if (not rel or rel.endswith("/")) else rel
 
 
-def pick_changed(since: str) -> list[dict]:
-    """since(YYYY-MM-DD)부터 새로 만든 쪽과 본문이 바뀐 쪽. 사이트맵에 있는 쪽만, 동 쪽(/pages/)은 넣지 않는다."""
+def pick_changed(since: str, new_since: str = "") -> list[dict]:
+    """since(YYYY-MM-DD)부터 본문이 바뀐 쪽과, new_since(없으면 since)부터 새로 만든 쪽·새로 올라오거나 이야기가 붙은 사례.
+    사이트맵에 있는 쪽만, 동 쪽(/pages/)은 넣지 않는다."""
     import build_site
+    new_since = new_since or since
     hashes = json.loads((ROOT / "data/page_hashes.json").read_text(encoding="utf-8"))
     core, cases = sitemap_paths("sitemap-core.xml"), sitemap_paths("sitemap-cases.xml")
 
@@ -133,7 +142,8 @@ def pick_changed(since: str) -> list[dict]:
         return (hashes.get(hash_key(p)) or {}).get("lastmod", "")
 
     changed = [p for p in core + cases if lastmod(p) >= since]
-    new = {p for p in changed if published(hash_key(p)) >= since}
+    wide = [p for p in core + cases if lastmod(p) >= new_since]      # 새로 만든 쪽·사례는 지난번 판을 고른 날 뒤부터 본다
+    new = {p for p in wide if published(hash_key(p)) >= new_since}
     try:      # 손님이 치는 말 시험(scripts/phrase_test.py): 넣은 쪽 A 와 그대로 둔 쪽 B 는 순서대로 짝이다
         pt = json.loads((ROOT / "data/phrase_test.json").read_text(encoding="utf-8"))
         gu = {g["slug"]: "/gu/" + build_site.gu_file(g["sido"], g["sigungu"])
@@ -148,29 +158,44 @@ def pick_changed(since: str) -> list[dict]:
     in_test = set(test_a) | set(test_b)
     rows, used = [], set()
 
-    def add(p: str, why: str) -> None:
-        if p and p not in used and p in set(core + cases):
+    live = set(core + cases)
+
+    def add(p: str, why: str, pair: int = 0) -> None:
+        if p and p not in used and p in live:
             used.add(p)
-            rows.append({"path": p, "why": why})
+            rows.append({"path": p, "why": why, **({"pair": pair} if pair else {})})
 
     order = lambda p: (not p.startswith("/si/"), not p.startswith("/qna/"), not p.startswith("/cases/"), p)   # noqa: E731
+    def renamed(p: str) -> bool:      # 2026-07-01 에 이름이 바뀐 구 — 소개 칸에 옛 이름 한 줄이 든 쪽(build_gu.renamed_gu_line)
+        f = ROOT / p.lstrip("/")
+        return p.startswith("/gu/") and f.exists() and "2026년 7월 1일부터" in f.read_text(encoding="utf-8")
+
     for p in sorted(new, key=order):
         add(p, "새로 만든 쪽")
-    for p in sorted((p for p in changed if p.startswith("/cases/")), reverse=True):
-        add(p, "사례 — 이야기가 붙음")
     for p in sorted(p for p in changed if p in pilot):
         add(p, "네이버 방문이 끊기거나 크게 준 곳")
+    for p in sorted(p for p in changed if p not in in_test and p not in city_a and renamed(p)):
+        add(p, "이름이 바뀐 구 — 옛 이름 줄 넣음")
+    city_b = {path_of(x) for x in pt.get("city_B", [])}
+    if any(p in changed for p in city_a):        # 큰 시 두 묶음(질문만 넣은 시 / 시 전체 쪽을 만든 시)은 같은 날 같이 넣는다
+        for p in sorted(city_a):
+            add(p, "큰 시의 구 쪽 — 질문 넣음")
+        for p in sorted(city_b):
+            add(p, "큰 시의 구 쪽 — 시 전체 쪽을 만든 시")
+    for p in sorted((p for p in wide if p.startswith("/cases/")), key=lambda p: (lastmod(p), p), reverse=True):
+        add(p, "사례 — 새로 올라오거나 이야기가 붙음")
     rank = gu_rank()
-    for p in sorted((p for p in changed if p.startswith("/gu/") and p not in in_test and p not in city_a), key=lambda p: (rank.get(p, 9999), p)):
+    recent = lambda p: tuple(-int(x) for x in lastmod(p).split("-"))      # noqa: E731 — 최근에 고친 것 먼저
+    for p in sorted((p for p in changed if p.startswith("/gu/") and p not in in_test and p not in used),
+                    key=lambda p: (recent(p), rank.get(p, 9999), p)):
         add(p, "구·시군 쪽 — 본문 바뀜")
-    for p in sorted(p for p in changed if p in city_a):
-        add(p, "큰 시의 구 쪽 — 질문 넣음")
-    for a, b in zip(test_a, test_b):
+    for k, (a, b) in enumerate(zip(test_a, test_b), 1):
         if a in changed or b in changed:
-            add(a, "시험 — 질문 넣은 쪽")
-            add(b, "시험 — 그 짝(그대로 둔 쪽)")
-    for p in sorted(p for p in changed if p not in used):
-        add(p, "본문 바뀜")
+            add(a, "시험 — 질문 넣은 쪽", k)
+            add(b, "시험 — 그 짝(그대로 둔 쪽)", k)
+    hub = lambda p: (p != "/", not p.startswith("/si/"), not p.startswith("/qna/"), p)      # noqa: E731 — 첫 화면 → 시·도 → 질문 사전 → 안내
+    for p in sorted((p for p in changed if p not in used), key=hub):
+        add(p, "그 밖에 바뀐 쪽")
     base = site_base()
     for r in rows:
         r["url"] = base + urllib.parse.quote(r["path"], safe="/-_.~")
@@ -179,7 +204,53 @@ def pick_changed(since: str) -> list[dict]:
 
 
 def chunks(rows: list[dict], n: int) -> list[list[dict]]:
-    return [rows[i:i + n] for i in range(0, len(rows), n)]
+    """n개씩 나누되, 시험의 짝(같은 pair 값이 이어진 줄)은 날 사이에 가르지 않는다 — 한 묶음이 n보다 한두 개 적을 수 있다."""
+    groups, i = [], 0
+    while i < len(rows):
+        j = i + 1
+        while rows[i].get("pair") and j < len(rows) and rows[j].get("pair") == rows[i]["pair"]:
+            j += 1
+        groups.append(rows[i:j])
+        i = j
+    out: list[list[dict]] = []
+    cur: list[dict] = []
+    for g in groups:
+        if cur and len(cur) + len(g) > n:
+            out.append(cur)
+            cur = []
+        cur = cur + g
+    if cur:
+        out.append(cur)
+    return out
+
+
+def with_carry(rows: list[dict], specs: list[str]) -> list[dict]:
+    """--carry "<옛 판 index.html>:3,4" — 옛 판의 그 묶음들에서, 새 목록에 없고 지금도 사이트맵에 있는 쪽을 합친다.
+    구·시군·시·도 쪽은 시험 쪽 앞에, 사례 쪽은 맨 뒤에."""
+    if not specs:
+        return rows
+    base = site_base()
+    live = set(sitemap_paths("sitemap-core.xml") + sitemap_paths("sitemap-cases.xml"))
+    have = {r["path"] for r in rows}
+    extra: list[dict] = []
+    for spec in specs:
+        path, _, days = spec.rpartition(":")
+        want = {int(x) for x in days.split(",") if x.strip()}
+        for i, d in enumerate(data_from_page(path)["days"], 1):
+            if i not in want:
+                continue
+            for r in d["rows"]:
+                p = urllib.parse.unquote(r["url"])[len(base):]
+                if p in have or p not in live:
+                    continue
+                have.add(p)
+                kind = "사례 쪽" if p.startswith("/cases/") else "시·도 쪽" if p.startswith("/si/") else "구·시군 쪽"
+                extra.append({"path": p, "why": f"지난 판에서 남은 것 — {kind}", "name": p.lstrip("/") or "첫 화면",
+                              "url": base + urllib.parse.quote(p, safe="/-_.~")})
+    first = [r for r in extra if not r["path"].startswith("/cases/")]
+    last = [r for r in extra if r["path"].startswith("/cases/")]
+    at = next((i for i, r in enumerate(rows) if r.get("pair")), len(rows))
+    return rows[:at] + first + rows[at:] + last
 
 
 def with_pins(rows: list[dict], pins: list[str], n: int) -> list[dict]:
@@ -199,7 +270,7 @@ def with_pins(rows: list[dict], pins: list[str], n: int) -> list[dict]:
 
 
 def cmd_pick(args) -> int:
-    rows = with_pins(pick_changed(args.since) if args.since else pick(), args.pin, args.per_day)
+    rows = with_pins(with_carry(pick_changed(args.since, args.new_since) if args.since else pick(), args.carry), args.pin, args.per_day)
     days = chunks(rows, args.per_day)
     lines = [f"# 네이버 수집 요청판 주소 ({date.today().isoformat()} 고름, {len(rows)}개 · {len(days)}묶음)", "",
              "고른 기준은 `scripts/request_board.py` 맨 위. 넣은 날은 아래 묶음 제목 옆에 적는다.", ""]
@@ -420,7 +491,14 @@ def nice(path: str) -> tuple[str, str]:
     if path.startswith("/gu/"):
         return stem.replace("-폐차장", "").replace("-", " "), show
     if path.startswith("/si/"):
-        return stem.replace("-폐차장", "") + " (시·도)", show
+        name = stem.replace("-폐차장", "")
+        try:
+            cities = {c["city"] for c in json.loads((ROOT / "data/city.json").read_text(encoding="utf-8"))}
+        except Exception:  # noqa: BLE001
+            cities = set()
+        return name + (" (시 전체 쪽)" if name in cities else " (시·도)"), show
+    if path.startswith("/guide/"):
+        return "안내: " + (stem.replace("-", " ") or "목록"), show
     if path.startswith("/qna/"):
         return ("질문 사전 목록" if not stem else "질문: " + stem.replace("-", " ")), show
     if path.startswith("/cases/"):
@@ -449,7 +527,7 @@ def cmd_page(args) -> int:
         days = data["days"]
         rows = [r for d in days for r in d["rows"]]
     else:
-        rows = with_pins(pick_changed(args.since) if args.since else pick(), args.pin, args.per_day)
+        rows = with_pins(with_carry(pick_changed(args.since, args.new_since) if args.since else pick(), args.carry), args.pin, args.per_day)
         start = date.fromisoformat(args.start)
         days = []
         for i, d in enumerate(chunks(rows, args.per_day)):
@@ -461,7 +539,7 @@ def cmd_page(args) -> int:
             days.append({"label": f"{i + 1}일차 · {day.month}월 {day.day}일({WEEKDAY[day.weekday()]}) · {len(d)}개",
                          "sub": " · ".join(f"{k} {v}" for k, v in kinds.items()),
                          "rows": [{"url": r["url"], "name": r["name"], "why": r["why"]} for r in d]})
-        data = {"id": args.start, "days": days}
+        data = {"id": args.id or args.start, "days": days}
     for d in days:
         for r in d["rows"]:
             r["title"], r["show"] = nice(r["name"])
@@ -489,6 +567,8 @@ def main() -> int:
     p.add_argument("--write", default="")
     p.add_argument("--since", default="", help="이 날짜(YYYY-MM-DD)부터 새로 만든 쪽·본문이 바뀐 쪽을 고름(없으면 네이버 방문 기록이 없는 쪽)")
     p.add_argument("--pin", action="append", default=[], help='"날번호:/쪽 경로|까닭" — 그날 묶음 맨 앞에 끼움')
+    p.add_argument("--carry", action="append", default=[], help='"<옛 판 index.html>:3,4" — 옛 판의 그 묶음에서 남은 쪽을 합침')
+    p.add_argument("--new-since", default="", help="새로 만든 쪽·사례만은 이 날짜부터(없으면 --since 와 같음)")
     p.set_defaults(fn=cmd_pick)
     p = sub.add_parser("page")
     p.add_argument("--out", required=True)
@@ -499,6 +579,9 @@ def main() -> int:
     p.add_argument("--from-page", default="", help="이미 만든 판(index.html)의 묶음을 그대로 씀(다시 고르지 않음)")
     p.add_argument("--since", default="", help="이 날짜(YYYY-MM-DD)부터 새로 만든 쪽·본문이 바뀐 쪽을 고름")
     p.add_argument("--pin", action="append", default=[], help='"날번호:/쪽 경로|까닭" — 그날 묶음 맨 앞에 끼움')
+    p.add_argument("--carry", action="append", default=[], help='"<옛 판 index.html>:3,4" — 옛 판의 그 묶음에서 남은 쪽을 합침')
+    p.add_argument("--id", default="", help="판 이름표(넣음 표시를 브라우저에 남기는 열쇠). 없으면 --start 날짜")
+    p.add_argument("--new-since", default="", help="새로 만든 쪽·사례만은 이 날짜부터(없으면 --since 와 같음)")
     p.set_defaults(fn=cmd_page)
     args = ap.parse_args()
     return args.fn(args)

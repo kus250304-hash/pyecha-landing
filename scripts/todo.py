@@ -20,6 +20,7 @@
   python3 scripts/todo.py calendar                  달력 "📌 할 일" 일정에 넣을 제목·메모(json)
   python3 scripts/todo.py add --kind do --title "…" --where "…" [--short 짧은이름] [--from 2026-12-27] [--repeat 7] [--id 이름]
   python3 scripts/todo.py done <id 또는 제목 일부> […]   끝난 줄 지우기(되풀이 줄은 다음 날짜로 넘김)
+  python3 scripts/todo.py done --end <id>           되풀이 줄을 아주 끝냄(다음 차례 없이 목록에서 뺌)
   python3 scripts/todo.py md --write                docs/wiki/지금-할-일.md 의 표시 사이를 이 목록으로 다시 씀
 
 규칙
@@ -275,7 +276,7 @@ def cmd_done(a) -> int:
             rc = 1
             continue
         it = hits[0]
-        if it.get("repeat"):
+        if it.get("repeat") and not getattr(a, "end", False):
             base = date.fromisoformat(it.get("from") or today.isoformat())
             if base > today:        # 아직 안 온 되풀이 줄은 넘기지 않는다(다음 차례를 건너뛰게 됨)
                 print(f"그대로 둠: [{it['id']}] {it['title']} — {mmdd(base)}부터 보이는 줄")
@@ -361,6 +362,7 @@ def main() -> int:
     ad.add_argument("--short", help="달력 제목에 쓸 짧은 이름(12자 안쪽)")
     dn = sub.add_parser("done")
     dn.add_argument("keys", nargs="+")
+    dn.add_argument("--end", action="store_true", help="되풀이 줄을 아주 끝냄(다음 차례를 만들지 않고 목록에서 뺌)")
     md = sub.add_parser("md")
     md.add_argument("--write", action="store_true")
     a = ap.parse_args()
