@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>옛사진 목록</title>
+<style>
+/* 설계 한 줄: 위에서 아래로 찍은 날짜 순, 카드 하나가 차 한 대. 카드마다 지역·차종·연식·시동 네 칸 → 맨 아래 띠의 복사 한 번. */
+:root{
+  --bg:#eef1f5; --surface:#fff; --ink:#16212c; --muted:#586574; --line:#d3dae2;
+  --accent:#c4202f; --accent-soft:#fbe8ea; --done:#1b7a52; --done-soft:#e2f2ea;
+  --ready:#8a5a00; --ready-soft:#fff3d2; --chip:#e3e8ee; --skip:#8793a0;
+  --font:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-bottom:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 16px 130px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:26px;line-height:1.25;margin:0}
+.lead{margin:4px 0 0;color:var(--muted)}
+.how{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.how ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.how p{margin:10px 0 0;color:var(--muted);font-size:14.5px}
+.tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14.5px}
+.tools label{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--ink);font-weight:600}
+.tools input{width:18px;height:18px;margin:0}
+
+.card{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.is-ready{border-left-color:#d79a00;background:var(--ready-soft)}
+.card.is-copied{border-left-color:var(--done);background:var(--done-soft)}
+.card.is-skip{border-left-color:var(--skip);background:#e9edf1;color:var(--muted)}
+.card.is-skip .fields,.card.is-skip .shots{opacity:.45}
+.head{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.no{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.when{font-weight:600}
+.meta{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.state{font-size:13.5px;font-weight:700;padding:1px 9px;border-radius:99px;background:var(--chip);color:var(--muted)}
+.is-ready .state{background:#f6d98a;color:#5b3c00}
+.is-copied .state{background:var(--done);color:#fff}
+.head .right{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.mini{font:inherit;font-size:14px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.mini:hover{border-color:var(--ink)}
+a.mini{text-decoration:none}
+.note{font-size:14px;color:#7a4b00;background:#fff3d2;border-radius:6px;padding:4px 10px}
+.is-copied .note,.is-ready .note{background:#fff}
+
+.shots{display:flex;flex-wrap:wrap;gap:8px}
+.shot{position:relative;width:150px;height:112px;border-radius:6px;overflow:hidden;background:var(--chip);flex:0 0 auto}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.shot .cut{position:absolute;left:4px;top:4px;font:inherit;font-size:12.5px;line-height:1;padding:5px 7px;border-radius:6px;border:0;background:rgba(22,33,44,.78);color:#fff;cursor:pointer;opacity:.0;transition:opacity .12s}
+.shot:hover .cut,.shot .cut:focus{opacity:1}
+.shot .cut:hover{background:var(--accent)}
+@media (hover:none){.shot .cut{opacity:1}}
+.shot .num{position:absolute;right:4px;bottom:4px;font-size:11.5px;line-height:1;padding:3px 5px;border-radius:5px;background:rgba(255,255,255,.85);color:#16212c;font-variant-numeric:tabular-nums}
+.shot .tag{position:absolute;left:0;right:0;bottom:0;font-size:11.5px;line-height:1.3;padding:2px 5px 2px;background:rgba(27,122,82,.9);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot.has-tag .num{bottom:20px}
+
+.fields{display:grid;grid-template-columns:minmax(200px,2.2fr) minmax(130px,1.4fr) 92px auto;gap:10px;align-items:end}
+.f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.f span{font-size:13.5px;color:var(--muted);font-weight:600}
+.f input{font:inherit;font-size:17px;padding:8px 10px;border:1px solid #aab4bf;border-radius:8px;background:#fff;color:var(--ink);width:100%;min-width:0}
+.f input:focus{outline:2px solid #2b6cb0;outline-offset:1px;border-color:#2b6cb0}
+.seg{display:flex;gap:0}
+.seg button{font:inherit;font-size:16px;padding:8px 12px;border:1px solid #aab4bf;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.seg button:first-child{border-radius:8px 0 0 8px}
+.seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:760px){.fields{grid-template-columns:1fr 1fr}.shot{width:31%;height:auto;aspect-ratio:4/3}}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--surface);border-top:2px solid var(--ink);padding:12px 16px}
+.bar-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.count{font-weight:700;font-variant-numeric:tabular-nums}
+.go{font:inherit;font-size:18px;font-weight:700;padding:10px 22px;border-radius:10px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+.go[disabled]{background:#b9c2cc;cursor:default}
+.go.ok{background:var(--done)}
+.hint{color:var(--muted);font-size:14.5px;flex:1 1 220px;min-width:0}
+.fallback{max-width:1040px;margin:10px auto 0;display:flex;flex-direction:column;gap:6px}
+.fallback textarea{width:100%;height:150px;font:14px/1.5 Consolas,monospace;padding:8px;border:1px solid #aab4bf;border-radius:8px}
+.empty{background:var(--surface);border:1px dashed #aab4bf;border-radius:10px;padding:26px 18px;text-align:center;color:var(--muted)}
+#zoom{position:fixed;inset:0;z-index:20;background:rgba(10,14,18,.86);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+#zoom[hidden]{display:none}
+#zoom img{max-width:96vw;max-height:94vh;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>옛사진 목록</h1>
+    <p class="lead" id="lead"></p>
+  </header>
+  <section class="how" id="how">
+    <ol>
+      <li>카드 하나가 차 한 대입니다. <b>지역 · 연식 · 시동</b>만 적어 주세요. 차종은 미리 적혀 있으면 맞는지만 보시면 됩니다.</li>
+      <li>모르는 차는 <b>비워 두세요</b>. 다 적은 차만 들어갑니다. 차 사진이 아니거나 안 쓸 묶음은 <b>빼기</b>.</li>
+      <li>맨 아래 <b>복사</b>를 누르고, 클로드 채팅에 <b>붙여 넣기(Ctrl+V)</b>. 그 뒤는 저절로 됩니다(하루 10대씩 사이트 사례로).</li>
+    </ol>
+    <p>한 카드에 차가 두 대 섞였으면 둘째 차의 첫 사진에 마우스를 올려 <b>✂ 여기부터 다른 차</b>를 누르세요. 같은 차가 두 카드로 나뉘었으면 아래 카드의 <b>↑ 위 차와 합치기</b>. 사진을 누르면 크게 보입니다. 지역은 구까지(알면 동까지) — 예: <b>창원 의창구</b>, <b>양주</b>, <b>서울 노원구 공릉동</b>.</p>
+  </section>
+  <div class="tools" id="tools" hidden>
+    <label><input type="checkbox" id="only-open"> 아직 안 적은 차만 보기</label>
+    <span id="sum"></span>
+  </div>
+  <div id="cards"></div>
+</div>
+<div class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <span class="count" id="count"></span>
+    <button type="button" class="go" id="copy" disabled>복사</button>
+    <span class="hint" id="hint">차를 한 대라도 다 적으면 복사할 수 있습니다.</span>
+  </div>
+  <div class="fallback" id="fallback" hidden>
+    <span>복사가 막혔습니다. 아래 상자 안을 누르고 전체 선택(Ctrl+A) 뒤 복사(Ctrl+C)해서 클로드 채팅에 붙여 넣어 주세요.</span>
+    <textarea id="fallback-text" readonly aria-label="복사할 글"></textarea>
+  </div>
+</div>
+<div id="zoom" hidden><img alt=""></div>
+<datalist id="regions">__REGIONS__</datalist>
+<script>var DATA = __DATA__;</script>
+<script>
+(function () {
+  'use strict';
+  var D = DATA, P = D.photos || [];
+  var KEY = 'oldbulk:' + D.book;
+  var S = load();
+  var $ = function (id) { return document.getElementById(id); };
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function fresh() { return { v: {}, add: {}, del: {}, cp: {}, only: false }; }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (s && s.v && s.add && s.del && s.cp) return s;
+    } catch (e) {}
+    return fresh();
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  // 묶음: 찍은 시각으로 나눈 경계(p.b) + 병한님이 나눈 곳(add) − 합친 곳(del)
+  function groups() {
+    var out = [], cur = null;
+    P.forEach(function (p, k) {
+      var cut = k === 0 || ((p.b || S.add[p.i]) && !S.del[p.i]);
+      if (cut) { cur = []; out.push(cur); }
+      cur.push(p);
+    });
+    return out;
+  }
+  function spec(g) {
+    var ids = g.map(function (p) { return p.i; }).sort(function (a, b) { return a - b; });
+    var parts = [], a = ids[0], b = ids[0];
+    for (var k = 1; k <= ids.length; k++) {
+      if (k < ids.length && ids[k] === b + 1) { b = ids[k]; continue; }
+      parts.push(a === b ? String(a) : a + '-' + b);
+      a = b = ids[k];
+    }
+    return parts.join(',');
+  }
+  function guessOf(g) {
+    for (var k = 0; k < g.length; k++) if (g[k].q && g[k].q !== '차 아님') return g[k].q;
+    return '';
+  }
+  function val(g) {
+    var v = S.v[g[0].i] || {};
+    return { r: (v.r || '').trim(), c: (v.c === undefined ? guessOf(g) : v.c).trim(), y: (v.y || '').trim(), s: v.s || '', x: !!v.x };
+  }
+  function yearOk(y) { var d = y.replace(/\D/g, ''); return d.length === 2 || d.length === 4; }
+  function clean(t) { return t.replace(/[|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function line(g) {
+    var v = val(g);
+    if (v.x) return '사진 ' + spec(g) + ' | 빼기';
+    if (!(v.r && v.c && yearOk(v.y) && v.s)) return '';
+    return '사진 ' + spec(g) + ' | ' + clean(v.r) + ' | ' + clean(v.c) + ' | ' + v.y.replace(/\D/g, '') + ' | ' + v.s;
+  }
+  function stateOf(g) {
+    var l = line(g), v = val(g);
+    if (v.x) return 'skip';
+    if (!l) return 'open';
+    return S.cp[g[0].i] === l ? 'copied' : 'ready';
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function parseT(t) { var m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(t || ''); return m ? m.slice(1).map(Number) : null; }
+  function hm(a) { var h = a[3], ap = h < 12 ? '오전' : '오후'; h = h % 12 || 12; return ap + ' ' + h + '시' + (a[4] ? ' ' + a[4] + '분' : ''); }
+  function whenText(g) {
+    var a = parseT(g[0].t), z = parseT(g[g.length - 1].t), p = g[0];
+    if (!a || p.s === 'f') return '찍은 때 모름';
+    var day = a[0] + '년 ' + a[1] + '월 ' + a[2] + '일 (' + WD[new Date(a[0], a[1] - 1, a[2]).getDay()] + ')';
+    if (p.s === 'd') return day;
+    var t = day + ' ' + hm(a);
+    if (z && (z[0] !== a[0] || z[1] !== a[1] || z[2] !== a[2])) t += ' ~ ' + z[1] + '월 ' + z[2] + '일';
+    else if (z && (z[3] !== a[3] || z[4] !== a[4])) t += ' ~ ' + hm(z);
+    return t;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function thumb(p) { return D.thumbs + ('00000' + p.i).slice(-6) + '.jpg'; }
+
+  var STATE_LABEL = { open: '아직', ready: '다 적음 · 복사 전', copied: '복사함', skip: '뺌' };
+
+  function cardHtml(g, n) {
+    var v = val(g), st = stateOf(g), id = g[0].i;
+    var gps = null, site = '', notCar = false;
+    g.forEach(function (p) { if (!gps && p.g) gps = p.g; if (!site && p.w) site = p.w; if (p.q === '차 아님') notCar = true; });
+    var h = '<article class="card is-' + st + '" data-id="' + id + '">';
+    h += '<div class="head"><span class="no">' + n + '번</span><span class="when">' + esc(whenText(g)) + '</span>' +
+      '<span class="meta">사진 ' + g.length + '장 · 번호 ' + esc(spec(g)) + '</span><span class="state">' + STATE_LABEL[st] + '</span><span class="right">';
+    if (gps) h += '<a class="mini" target="_blank" rel="noopener" href="https://map.kakao.com/link/map/' + encodeURIComponent('사진 찍은 곳') + ',' + gps[0] + ',' + gps[1] + '">찍은 곳 지도</a>';
+    if (n > 1) h += '<button type="button" class="mini" data-act="merge">↑ 위 차와 합치기</button>';
+    h += '<button type="button" class="mini" data-act="skip">' + (v.x ? '빼기 취소' : '빼기') + '</button></span></div>';
+    if (site) h += '<div class="note">이미 사이트에 올라간 차로 보입니다(' + esc(site) + '). 같은 차면 <b>빼기</b>를 누르세요. 사진을 더 붙이고 싶으면 그대로 적으셔도 됩니다.</div>';
+    else if (notCar) h += '<div class="note">차 사진이 아닌 것 같습니다. 맞으면 <b>빼기</b>를 누르세요.</div>';
+    h += '<div class="shots">';
+    g.forEach(function (p, k) {
+      h += '<div class="shot' + (p.w ? ' has-tag' : '') + '">' +
+        '<img loading="lazy" src="' + esc(thumb(p)) + '" alt="사진 ' + p.i + '" data-zoom="1">' +
+        (k ? '<button type="button" class="cut" data-act="cut" data-photo="' + p.i + '" title="이 사진부터 다른 차로 나누기">✂ 여기부터 다른 차</button>' : '') +
+        '<span class="num">' + p.i + '</span>' + (p.w ? '<span class="tag">이미 사이트에 있음</span>' : '') + '</div>';
+    });
+    h += '</div><div class="fields">' +
+      '<label class="f"><span>지역 (구까지, 알면 동까지)</span><input data-k="r" list="regions" autocomplete="off" placeholder="예: 창원 의창구" value="' + esc(v.r) + '"></label>' +
+      '<label class="f"><span>차종</span><input data-k="c" autocomplete="off" placeholder="예: 아반떼" value="' + esc(v.c) + '"></label>' +
+      '<label class="f"><span>연식</span><input data-k="y" inputmode="numeric" autocomplete="off" placeholder="08" value="' + esc(v.y) + '"></label>' +
+      '<div class="f"><span>시동</span><div class="seg"><button type="button" data-act="start" data-v="시동됨"' + (v.s === '시동됨' ? ' class="on"' : '') + '>시동됨</button>' +
+      '<button type="button" data-act="start" data-v="시동안됨"' + (v.s === '시동안됨' ? ' class="on"' : '') + '>안됨</button></div></div>' +
+      '</div></article>';
+    return h;
+  }
+
+  var G = [];
+  function byId(id) { for (var k = 0; k < G.length; k++) if (G[k][0].i === id) return G[k]; return null; }
+
+  function render() {
+    G = groups();
+    var box = $('cards'), html = '', shownN = 0;
+    G.forEach(function (g, k) {
+      var st = stateOf(g);
+      if (S.only && st !== 'open') return;
+      html += cardHtml(g, k + 1); shownN++;
+    });
+    if (!P.length) html = '<div class="empty">' + esc(D.empty || '지금 적을 차가 없습니다.') + '</div>';
+    else if (!shownN) html = '<div class="empty">안 적은 차가 없습니다. 맨 아래 <b>복사</b>를 눌러 주세요.</div>';
+    box.innerHTML = html;
+    refreshBar();
+  }
+  function refreshCard(g) {
+    var el = document.querySelector('.card[data-id="' + g[0].i + '"]');
+    if (!el) return;
+    var st = stateOf(g);
+    el.className = 'card is-' + st;
+    el.querySelector('.state').textContent = STATE_LABEL[st];
+  }
+  function refreshBar() {
+    var n = { open: 0, ready: 0, copied: 0, skip: 0 }, skipNew = 0;
+    G.forEach(function (g) { var st = stateOf(g); n[st]++; if (st === 'skip' && S.cp[g[0].i] !== line(g)) skipNew++; });
+    var fresh = n.ready + skipNew;
+    $('count').textContent = '다 적은 차 ' + (n.ready + n.copied) + '대' + (n.skip ? ' · 뺀 묶음 ' + n.skip + '개' : '') + ' · 남은 ' + n.open + '대';
+    var btn = $('copy');
+    btn.disabled = !(n.ready + n.copied + n.skip);
+    btn.classList.toggle('ok', !fresh && btn.dataset.done === '1');
+    btn.textContent = fresh ? '복사 (' + fresh + '줄 새로 적음)' : (btn.dataset.done === '1' ? '복사됨 — 채팅에 붙여 넣기' : '복사');
+    if (fresh) {
+      btn.dataset.done = '';
+      $('hint').textContent = '복사를 누르고, 클로드 채팅에 붙여 넣어(Ctrl+V) 보내 주세요. 나머지 차는 나중에 이어서 적어도 됩니다.';
+    } else if (!(n.ready + n.copied + n.skip)) {
+      $('hint').textContent = '차를 한 대라도 다 적으면 복사할 수 있습니다.';
+    }
+    $('sum').textContent = '차 묶음 ' + G.length + '개 · 사진 ' + P.length + '장';
+  }
+
+  function setVal(g, k, value) {
+    var id = g[0].i, v = S.v[id] || (S.v[id] = {});
+    if (v.c === undefined) v.c = guessOf(g);
+    v[k] = value;
+    save(); refreshCard(g); refreshBar();
+  }
+
+  $('cards').addEventListener('input', function (e) {
+    var k = e.target.getAttribute('data-k'); if (!k) return;
+    var card = e.target.closest('.card'), g = card && byId(+card.dataset.id); if (!g) return;
+    setVal(g, k, e.target.value);
+  });
+  $('cards').addEventListener('click', function (e) {
+    var img = e.target.closest('img[data-zoom]');
+    if (img) { var z = $('zoom'); z.querySelector('img').src = img.src; z.hidden = false; return; }
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var card = b.closest('.card'), g = card && byId(+card.dataset.id); if (!g) return;
+    var act = b.dataset.act, id = g[0].i, y = window.scrollY;
+    if (act === 'start') {
+      var cur = (S.v[id] || {}).s;
+      setVal(g, 's', cur === b.dataset.v ? '' : b.dataset.v);
+      card.querySelectorAll('[data-act="start"]').forEach(function (x) { x.classList.toggle('on', (S.v[id] || {}).s === x.dataset.v); });
+      return;
+    }
+    if (act === 'skip') { var v = S.v[id] || (S.v[id] = {}); v.x = !v.x; save(); render(); window.scrollTo(0, y); return; }
+    if (act === 'cut') { var pid = +b.dataset.photo; S.add[pid] = 1; delete S.del[pid]; save(); render(); window.scrollTo(0, y); return; }
+    if (act === 'merge') {
+      if (!window.confirm('위 카드의 차와 같은 차로 합칠까요?\n(이 카드에 적은 글은 지워지고 위 카드의 글을 씁니다)')) return;
+      S.del[id] = 1; delete S.add[id]; delete S.v[id]; delete S.cp[id]; save(); render(); window.scrollTo(0, y); return;
+    }
+  });
+  $('zoom').addEventListener('click', function () { this.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('zoom').hidden = true; });
+  $('only-open').addEventListener('change', function () { S.only = this.checked; save(); render(); });
+
+  function legacyCopy(text) {
+    var ok = false, ta = document.createElement('textarea');
+    ta.value = text; ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+  function copyText(text) {
+    var p = null;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) p = navigator.clipboard.writeText(text); } catch (e) { p = null; }
+    if (!p) return Promise.resolve(legacyCopy(text));
+    return p.then(function () { return true; }, function () { return legacyCopy(text); });
+  }
+  $('copy').addEventListener('click', function () {
+    var lines = [], done = [];
+    G.forEach(function (g) { var l = line(g); if (l) { lines.push(l); done.push([g[0].i, l]); } });
+    if (!lines.length) return;
+    var text = '옛사진 답 (목록 ' + D.book + '):\n' + lines.join('\n') + '\n';
+    var btn = this;
+    copyText(text).then(function (ok) {
+      if (ok) {
+        done.forEach(function (d) { S.cp[d[0]] = d[1]; });
+        save(); btn.dataset.done = '1'; $('fallback').hidden = true;
+        $('hint').textContent = lines.length + '줄을 복사했습니다. 클로드 채팅에 붙여 넣어(Ctrl+V) 보내 주세요.';
+        render();
+      } else {
+        $('fallback').hidden = false;
+        var ta = $('fallback-text'); ta.value = text; ta.focus(); ta.select();
+        $('hint').textContent = '복사가 막혔습니다 — 아래 상자의 글을 직접 복사해 주세요.';
+      }
+    });
+  });
+
+  // 처음 그리기
+  var c = D.counts || {};
+  var lead = D.made + ' 기준 · 사진 ' + P.length + '장';
+  if (c.waiting) lead += ' · 답을 받아 차례를 기다리는 차 ' + c.waiting + '대';
+  if (c.applied) lead += ' · 지금까지 넣은 차 ' + c.applied + '대';
+  if (c.hidden) lead += ' · 이미 사이트에 있어 안 보이는 사진 ' + c.hidden + '장';
+  if (c.left) lead += ' · 아직 못 올린 새 사진 ' + c.left + '장(다음 실행 때)';
+  $('lead').textContent = lead;
+  if (D.problems && D.problems.length) {
+    var ul = document.createElement('div');
+    ul.className = 'how';
+    ul.innerHTML = '<b>못 넣은 답 ' + D.problems.length + '줄</b> — 아래 카드에서 다시 적어 주세요.<br>' +
+      D.problems.map(function (p) { return '· 사진 ' + esc(p.photos) + ' — ' + esc(p.why); }).join('<br>');
+    $('how').after(ul);
+  }
+  if (P.length) { $('tools').hidden = false; $('bar').hidden = false; $('only-open').checked = !!S.only; }
+  render();
+})();
+</script>
+</body>
+</html>

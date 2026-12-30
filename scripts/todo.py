@@ -11,7 +11,7 @@
   빨강 red     고장 — scripts/fault_check.py 가 낸 줄(멈춘 작업·끊긴 기록). 손으로 넣지 않는다.
   노랑 yellow  병한님이 하셔야 하는 일 — data/todo.json 의 kind "do"
   파랑 blue    확인만 하면 되는 것 — data/todo.json 의 kind "check" + 저절로 세는 것(거래 기록부 확인 필요 건수,
-               사진은 왔는데 칸을 몰라 멈춘 최근 차 대수)
+               사진은 왔는데 칸을 몰라 멈춘 최근 차 대수, 옛사진 목록에서 답을 기다리는 차 묶음 수)
 
 사용법
   python3 scripts/todo.py show                      지금 목록(사람이 읽는 꼴)
@@ -48,6 +48,7 @@ KIND_COLOR = {"do": "yellow", "check": "blue"}
 COLOR_NAME = {"red": "고장", "yellow": "하실 일", "blue": "확인만"}
 COLOR_DOT = {"red": "🔴", "yellow": "🟡", "blue": "🔵"}
 STUCK_DAYS = 21          # 멈춘 차는 이 날 수 안의 것만 센다(오래된 것은 늘 켜져 있어 표시가 무뎌짐)
+OLD_BULK_DAYS = 30       # 옛사진 목록은 PC 기록이 이 날 수 안에 바뀐 동안만 센다(더 손대지 않는 목록이 늘 켜져 있지 않게)
 DONE_KEEP = 60
 
 # 공개 저장소에 적으면 안 되는 꼴(전화번호 · 차번호 · 금액)
@@ -123,6 +124,14 @@ def auto_items(today: date) -> list[dict]:
         if n > 0:
             out.append({"id": "auto-stuck", "title": f"사진은 왔는데 시동·연식·구를 몰라 멈춘 차 {n}대",
                         "where": "클로드 채팅에 \"멈춘 차 보여 줘\" → 아는 칸만 한 줄씩"})
+    except Exception:  # noqa: BLE001
+        pass
+    try:   # 옛사진 한꺼번에(2026-12-30, scripts/old_bulk.py): PC 가 나눠 둔 차 묶음 가운데 병한님 답을 기다리는 수
+        st = json.loads((ROOT / "data" / "old_bulk_status.json").read_text(encoding="utf-8"))
+        n = int(st.get("groups") or 0)
+        if n > 0 and 0 <= (today - date.fromisoformat(str(st.get("written", ""))[:10])).days <= OLD_BULK_DAYS:
+            out.append({"id": "auto-oldbulk", "title": f"옛사진 목록 — 지역·연식·시동 적을 차 묶음 {n}개",
+                        "where": "PC 탐색기 → G: 내 드라이브 → 폐차_인박스 → 옛사진 → 한꺼번에 → '옛사진 목록' 더블클릭"})
     except Exception:  # noqa: BLE001
         pass
     return out

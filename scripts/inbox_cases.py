@@ -25,6 +25,9 @@ PC "사례 가져오기" 앞 단계: 구글 드라이브 인박스(G:\\내 드�
   "미상"(사례 페이지에 날짜를 쓰지 않고, 사진 글은 "예전에"로 씀)으로 두고, 이미 만든 사례와는 날짜 창 없이 지역·차종·연식으로만 맞춰
   사진을 붙이며(같은 차가 두 번 만들어지지 않게), 거래 기록부와는 맞추지 않는다. 옛 차(옛사진 폴더, 또는 30일 넘게 지난 날짜)인데
   시동 여부를 모르면 사례가 되지 못하므로(걱정·고른쪽이 메모에 없으면) 보류하고 묻는다.
+  2026-12-30: 거래 날짜를 아는 옛 차(폴더 메모·폴더 이름·사진의 촬영 날짜)는 사례 날짜와 30일 안일 때만 같은 차로 본다(사진 없는 사례도).
+  한꺼번에 폴더(2026-12-30 병한님 "3"): 옛사진 안 "한꺼번에" 폴더는 차 폴더가 아니다 — 차마다 나누지 않은 사진을 통째로 넣는 곳이고
+  scripts/old_bulk.py 가 찍은 시각으로 나눠 병한님 답(지역·연식·시동)을 받은 차만 옛사진 차 폴더로 만들어 준다. 여기서는 보지 않는다.
 
 병한님 알림(2026-10-28): 인박스에 _지역알림.json 이 있으면(클로드 채팅이 병한님 "○○ 올림"을 받고 적음)
   ① 시간 묶음보다 먼저 그 "차" 목록으로 나눈다. "파일" 이 이름 목록이면 그 파일만, 글자(예: "그 시각 묶음 전부")면
@@ -154,15 +157,17 @@ FOLDER_DRIVE_RE = re.compile(r"운행\s*(안\s*됨|불가|못\s*함|[Xx×]|됨|�
 OLD_SHOT_DAYS = 7    # 사진에 적힌 촬영 날짜가 올린 날보다 이만큼 넘게 앞서면 옛 사진으로 보고 그 촬영 날짜를 거래 날짜로 쓴다
 OLD_CAR_DAYS = 30    # 거래 날짜가 이만큼 넘게 지난 새 차는 기록부·통화로 시동을 채울 길이 없어, 폴더 이름에 없으면 묻는다
 OLD_DIR = "옛사진"    # 인박스 안 이 폴더 아래의 차 폴더 = 예전에 폐차한 차(2026-12-02 병한님). 날짜를 몰라도 된다
+BULK_DIR = "한꺼번에"  # 옛사진 폴더 안: 차마다 나누지 않은 사진을 통째로 넣는 곳(2026-12-30 병한님 "3"). 차 폴더가 아니다 —
+                      # scripts/old_bulk.py 가 찍은 시각으로 나누고, 병한님 답을 받아 옛사진 차 폴더로 만들어 준다
 PLACE_SUFFIX = ("시", "군", "구", "동", "읍", "면")
 ATTACH_DAYS = 30  # 사진이 있는 사례는 사례 날짜와 촬영 날짜가 이 안일 때만 같은 차로 본다(사진 없는 사례는 날짜를 보지 않음)
 
 
 def car_folders(inbox: Path) -> list[Path]:
     """인박스 바로 아래 차 폴더. '_'·'.' 로 시작하는 폴더, 문자백업·제외 폴더, 이름에 "후기"가 든 폴더(reviews.py 몫)는 보지 않는다.
-    "옛사진" 폴더는 차 폴더가 아니라 옛 차 폴더들을 담는 곳이다(old_car_folders)."""
+    "옛사진" 폴더는 차 폴더가 아니라 옛 차 폴더들을 담는 곳이다(old_car_folders). "한꺼번에" 폴더는 old_bulk.py 몫이다."""
     return sorted(p for p in inbox.iterdir() if p.is_dir() and not p.name.startswith(("_", "."))
-                  and p.name != OLD_DIR and not any(w in p.name for w in ("문자백업", "제외", "후기", "처리됨")))
+                  and p.name not in (OLD_DIR, BULK_DIR) and not any(w in p.name for w in ("문자백업", "제외", "후기", "처리됨")))
 
 
 def old_car_folders(inbox: Path) -> list[Path]:
@@ -269,9 +274,11 @@ def place_hit(place: str, c: dict) -> bool:
     return (sido == c.get("sido") or place in (c.get("sigungu") or "").split() or place == c.get("dong"))
 
 
-def match_cases(parsed: dict, day: str, index: list[dict]) -> list[dict]:
+def match_cases(parsed: dict, day: str, index: list[dict], strict: bool = False) -> list[dict]:
     """폴더 이름(지역·차종·연식)과 맞는 이미 만든 사례. 지역 낱말이 전부 맞고, 차종이 서로 포함되고, 연식이 둘 다 있으면 같아야 한다.
-    사진이 이미 있는 사례는 사례 날짜가 촬영 날짜 ±30일 안일 때만(같은 차종의 다른 차에 붙지 않게)."""
+    사진이 이미 있는 사례는 사례 날짜가 촬영 날짜 ±30일 안일 때만(같은 차종의 다른 차에 붙지 않게).
+    strict(옛사진 폴더의 날짜 아는 차, 2026-12-30): day 가 진짜 거래 날짜이므로 사진 없는 사례에도 같은 날짜 창을 댄다
+    (2022년 사진이 요즘 기록부 사례에 붙지 않게)."""
     from pc_cases import car_key
     want = car_key(parsed["car"])
     if not want or not parsed["places"]:
@@ -290,7 +297,7 @@ def match_cases(parsed: dict, day: str, index: list[dict]) -> list[dict]:
         cy = case_year(c)
         if parsed["year"] and cy and parsed["year"] != cy:
             continue
-        if c.get("photos") and d0:
+        if (c.get("photos") or strict) and d0:
             try:
                 if abs((date.fromisoformat(c.get("date") or "") - d0).days) > ATTACH_DAYS:
                     continue
@@ -417,8 +424,11 @@ def folder_draft(folder: Path, files: list[Path], rows: list[dict], names: set[s
     if not parsed["car"]:
         info["hold"] = "확인 필요: 폴더 이름에서 차종을 못 찾음 (예: 청주 흥덕구 아반떼 08년 시동됨)"
         return None, info
-    # 옛 차는 이미 만든 사례와 날짜 창 없이 지역·차종·연식으로만 맞춘다(옛 사진 묶음과 같은 차가 두 번 만들어지지 않게)
-    hits = match_cases(parsed, "" if old_dir else day, index)
+    # 옛 차는 이미 만든 사례와 지역·차종·연식으로 맞춘다(옛 사진 묶음과 같은 차가 두 번 만들어지지 않게). 날짜를 모르는 옛 차는
+    # 날짜 창 없이. 거래 날짜를 아는 옛 차(폴더 메모 → 폴더 이름 → 사진의 촬영 날짜)는 사진이 있는 사례와 날짜가 ATTACH_DAYS 안일
+    # 때만 같은 차로 본다(2026-12-30: 한꺼번에 넣기로 옛 차가 많아지면 같은 구·같은 차종·같은 연식의 다른 해 차가 한 사례에 붙을 수
+    # 있어서 — 날짜가 한 달 넘게 다르면 다른 차다. 사진 없는 사례(기록부로 만든 요즘 사례)에도 같은 창을 댄다).
+    hits = match_cases(parsed, known if old_dir else day, index, strict=old_dir)
     if len(hits) == 1:
         c = hits[0]
         if len(c.get("photos") or []) >= MAX_PHOTOS:  # 이미 6장: 붙일 자리가 없다(같은 사진을 다시 올린 경우 등, 2026-12-02)
