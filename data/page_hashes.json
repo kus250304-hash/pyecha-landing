@@ -51,6 +51,10 @@
 "hash": "4c46286f90724e421aa6",
 "lastmod": "2026-10-28"
 },
+"cases/case-20250624-gyeonggi-paju-geumchon.html": {
+"hash": "870584a1f89e3c4175b0",
+"lastmod": "2026-12-31"
+},
 "cases/case-20250828-jeonbuk-gunsan-gaejeong.html": {
 "hash": "7378f845ef4521bd6817",
 "lastmod": "2026-10-28"
@@ -299,6 +303,22 @@
 "hash": "6b442d500f1bce1e3d1e",
 "lastmod": "2026-12-30"
 },
+"cases/case-20261229-gyeongnam-changwon-masanhoewon-naeseo.html": {
+"hash": "93402eebb1b1d38530b5",
+"lastmod": "2026-12-31"
+},
+"cases/case-20261229-incheon-yeonsu.html": {
+"hash": "94cb6c9e5f3377dc99d3",
+"lastmod": "2026-12-31"
+},
+"cases/case-20261229-jeonnam-gwangyang.html": {
+"hash": "74821dcfa70dc8a91368",
+"lastmod": "2026-12-31"
+},
+"cases/case-20261230-gwangju-gwangsan-wolgye.html": {
+"hash": "ede0a89e5d7d3ccfeb2e",
+"lastmod": "2026-12-31"
+},
 "gu/가평군-폐차장.html": {
 "hash": "2ad8f95427ee1eff5779",
 "lastmod": "2026-12-23"
@@ -312,8 +332,8 @@
 "lastmod": "2026-12-23"
 },
 "gu/강릉시-폐차장.html": {
-"hash": "a5f7210aad972b26e7f1",
-"lastmod": "2026-12-22"
+"hash": "3a55436445f930f9f69b",
+"lastmod": "2026-12-31"
 },
 "gu/강북구-폐차장.html": {
 "hash": "287b2892fbb8307cd027",
@@ -324,40 +344,40 @@
 "lastmod": "2026-12-22"
 },
 "gu/강진군-폐차장.html": {
-"hash": "40e3773cc80e5951eb38",
-"lastmod": "2026-12-25"
+"hash": "2ce4d77e9473cd4abc7a",
+"lastmod": "2026-12-31"
 },
 "gu/강화군-폐차장.html": {
-"hash": "21c6d5aa02c52cc3d1f4",
-"lastmod": "2026-12-23"
+"hash": "910f414ef96b30e1f21c",
+"lastmod": "2026-12-31"
 },
 "gu/거제시-폐차장.html": {
-"hash": "88a23b6b225805f57dc9",
-"lastmod": "2026-12-25"
+"hash": "faefaa784fb7cff43c9b",
+"lastmod": "2026-12-31"
 },
 "gu/거창군-폐차장.html": {
-"hash": "8a33f5f744298699c673",
-"lastmod": "2026-12-25"
+"hash": "8eba02af8410d7dd37f7",
+"lastmod": "2026-12-31"
 },
 "gu/검단구-폐차장.html": {
-"hash": "a7d539a497da361d2494",
-"lastmod": "2026-12-25"
+"hash": "0668efdac311720bfc81",
+"lastmod": "2026-12-31"
 },
 "gu/경남-고성군-폐차장.html": {
-"hash": "345e8dc8a9e0dd0f71a2",
-"lastmod": "2026-12-25"
+"hash": "fdacc845b4d213b22f2a",
+"lastmod": "2026-12-31"
 },
 "gu/경산시-폐차장.html": {
 "hash": "620527465cf60ed61cd6",
 "lastmod": "2026-12-30"
 },
 "gu/경주시-폐차장.html": {
-"hash": "5348c84911f1588f62f4",
-"lastmod": "2026-12-30"
+"hash": "0f1587c64081e4368937",
+"lastmod": "2026-12-31"
 },
 "gu/계룡시-폐차장.html": {
-"hash": "8124be05020b10dc97ce",
-"lastmod": "2026-12-23"
+"hash": "2a54f20d9f3160461254",
+"lastmod": "2026-12-31"
 },
 "gu/계양구-폐차장.html": {
 "hash": "a092b2e6bb9b6c9cfb3a",
@@ -368,8 +388,8 @@
 "lastmod": "2026-12-30"
 },
 "gu/고양시-덕양구-폐차장.html": {
-"hash": "12f7a31f22cd54951e84",
-"lastmod": "2026-12-26"
+"hash": "c2bbb4416f85e47a1d34",
+"lastmod": "2026-12-31"
 },
 "gu/고양시-일산동구-폐차장.html": {
 "hash": "2916412334fa6be5a703",
@@ -384,20 +404,20 @@
 "lastmod": "2026-12-23"
 },
 "gu/고흥군-폐차장.html": {
-"hash": "245c383ddba94dd73cbe",
-"lastmod": "2026-12-25"
+"hash": "2f9b692514cb33e573fa",
+"lastmod": "2026-12-31"
 },
 "gu/곡성군-폐차장.html": {
-"hash": "6ea3e48353fd4ad01a31",
-"lastmod": "2026-12-25"
+"hash": "f67c10933acff5be00c0",
+"lastmod": "2026-12-31"
 },
 "gu/공주시-폐차장.html": {
-"hash": "1ed76f824a812f06493e",
-"lastmod": "2026-12-19"
+"hash": "bdd60336f7abd7a62ee4",
+"lastmod": "2026-12-31"
 },
 "gu/과천시-폐차장.html": {
-"hash": "54ed7136deb59cac9859",
-"lastmod": "2026-12-26"
+"hash": "a39328774627e918b32a",
+"lastmod": "2026-12-31"
 },
 "gu/관악구-폐차장.html": {
 "hash": "4d09e1417d277e28c7b9",
@@ -408,12 +428,12 @@
 "lastmod": "2026-12-26"
 },
 "gu/광산구-폐차장.html": {
-"hash": "d743985e38e6d1909eb2",
-"lastmod": "2026-12-22"
+"hash": "aab97ebf81ee4df0e067",
+"lastmod": "2026-12-31"
 },
 "gu/광양시-폐차장.html": {
-"hash": "9bf8935eac22db4b599a",
-"lastmod": "2026-12-30"
+"hash": "3fddbca6f05e3f32e89f",
+"lastmod": "2026-12-31"
 },
 "gu/광주시-폐차장.html": {
 "hash": "a9565ba223035adbe7d4",
@@ -424,36 +444,36 @@
 "lastmod": "2026-12-23"
 },
 "gu/괴산군-폐차장.html": {
-"hash": "e75c48ad8f521a6d2a4c",
-"lastmod": "2026-12-26"
+"hash": "dcf435273841ab123d8f",
+"lastmod": "2026-12-31"
 },
 "gu/구례군-폐차장.html": {
-"hash": "25a098a5de79e3ff4298",
-"lastmod": "2026-12-25"
+"hash": "f107a542810273b1f74f",
+"lastmod": "2026-12-31"
 },
 "gu/구로구-폐차장.html": {
 "hash": "a0d9c88015272c797195",
 "lastmod": "2026-12-23"
 },
 "gu/구리시-폐차장.html": {
-"hash": "10011e0da546992eee60",
-"lastmod": "2026-12-26"
+"hash": "38602d676bfecf12ee1e",
+"lastmod": "2026-12-31"
 },
 "gu/구미시-폐차장.html": {
-"hash": "24245745d9cf59b71072",
-"lastmod": "2026-12-30"
+"hash": "59d0325897d75923bda9",
+"lastmod": "2026-12-31"
 },
 "gu/군산시-폐차장.html": {
 "hash": "291416b0190458b15fd8",
 "lastmod": "2026-12-23"
 },
 "gu/군위군-폐차장.html": {
-"hash": "9dec09f84ed9a08f39df",
-"lastmod": "2026-12-19"
+"hash": "87ebc9c9406eb2493abc",
+"lastmod": "2026-12-31"
 },
 "gu/군포시-폐차장.html": {
-"hash": "f240a65d42823b39ed48",
-"lastmod": "2026-12-26"
+"hash": "1813d1baadd61db5af79",
+"lastmod": "2026-12-31"
 },
 "gu/금정구-폐차장.html": {
 "hash": "596572c1682f26c9ebb8",
@@ -464,32 +484,32 @@
 "lastmod": "2026-12-25"
 },
 "gu/기장군-폐차장.html": {
-"hash": "3d16a95854d0745fbba0",
-"lastmod": "2026-12-18"
+"hash": "daf55231ebc4180f7e10",
+"lastmod": "2026-12-31"
 },
 "gu/김제시-폐차장.html": {
-"hash": "6a90f6ef5139fc8c644b",
-"lastmod": "2026-12-23"
+"hash": "b9a9d67cd86153323bdf",
+"lastmod": "2026-12-31"
 },
 "gu/김천시-폐차장.html": {
-"hash": "17b3c3dbb7ed6e74bbb6",
-"lastmod": "2026-12-30"
+"hash": "7a852c3e207474c1a877",
+"lastmod": "2026-12-31"
 },
 "gu/김포시-폐차장.html": {
-"hash": "393d6300bd4bb97259d9",
-"lastmod": "2026-12-23"
+"hash": "41674024a88f0c678758",
+"lastmod": "2026-12-31"
 },
 "gu/김해시-폐차장.html": {
-"hash": "07cf294676af61bcd65c",
-"lastmod": "2026-12-23"
+"hash": "ecacadedfa7535574e6c",
+"lastmod": "2026-12-31"
 },
 "gu/나주시-폐차장.html": {
-"hash": "439a492f399c38f67b18",
-"lastmod": "2026-12-25"
+"hash": "0dd082314165c89127e3",
+"lastmod": "2026-12-31"
 },
 "gu/남동구-폐차장.html": {
-"hash": "cabf59fda9b061b6d160",
-"lastmod": "2026-12-23"
+"hash": "daea8c0b1acd22d8f17e",
+"lastmod": "2026-12-31"
 },
 "gu/남양주시-폐차장.html": {
 "hash": "d1b24f947d7318460ff1",
@@ -500,20 +520,20 @@
 "lastmod": "2026-12-23"
 },
 "gu/남해군-폐차장.html": {
-"hash": "3c219f4dd923c2cbb965",
-"lastmod": "2026-12-25"
+"hash": "bad20600c482e5b49533",
+"lastmod": "2026-12-31"
 },
 "gu/노원구-폐차장.html": {
 "hash": "a16a33cfc3412979f72c",
 "lastmod": "2026-12-26"
 },
 "gu/논산시-폐차장.html": {
-"hash": "3feba21df160dd918920",
-"lastmod": "2026-12-19"
+"hash": "fe83bb72fa0da5727cd5",
+"lastmod": "2026-12-31"
 },
 "gu/단양군-폐차장.html": {
-"hash": "ae68832ee13aa58f6498",
-"lastmod": "2026-12-26"
+"hash": "75223f7e29f05651fad1",
+"lastmod": "2026-12-31"
 },
 "gu/달서구-폐차장.html": {
 "hash": "c13b43800ab932681d72",
@@ -524,12 +544,12 @@
 "lastmod": "2026-12-19"
 },
 "gu/담양군-폐차장.html": {
-"hash": "8b0f00c90ae541d0559f",
-"lastmod": "2026-12-25"
+"hash": "d27d61bc028c6805e8f7",
+"lastmod": "2026-12-31"
 },
 "gu/당진시-폐차장.html": {
-"hash": "e8f306d78649898f3e18",
-"lastmod": "2026-12-26"
+"hash": "2152277dd9f3810f0833",
+"lastmod": "2026-12-31"
 },
 "gu/대구-남구-폐차장.html": {
 "hash": "75092e9ad3e26f79ef42",
@@ -576,8 +596,8 @@
 "lastmod": "2026-12-23"
 },
 "gu/동두천시-폐차장.html": {
-"hash": "6b86d701058318553916",
-"lastmod": "2026-12-26"
+"hash": "90e3297b0881d7b6bc78",
+"lastmod": "2026-12-31"
 },
 "gu/동래구-폐차장.html": {
 "hash": "70d6c1451344ef4fe6a0",
@@ -588,44 +608,44 @@
 "lastmod": "2026-12-23"
 },
 "gu/동해시-폐차장.html": {
-"hash": "12d5efd0ad36c0ea1fd3",
-"lastmod": "2026-12-22"
+"hash": "03d5de29f83b2627cfb5",
+"lastmod": "2026-12-31"
 },
 "gu/마포구-폐차장.html": {
 "hash": "ae70b2c61db32b057686",
 "lastmod": "2026-12-23"
 },
 "gu/목포시-폐차장.html": {
-"hash": "4b8d10cd90aed40ee904",
-"lastmod": "2026-12-29"
+"hash": "94909da5012d7d9375d5",
+"lastmod": "2026-12-31"
 },
 "gu/무안군-폐차장.html": {
-"hash": "d400803466526000e82a",
-"lastmod": "2026-12-25"
+"hash": "a28e459e1631e1426752",
+"lastmod": "2026-12-31"
 },
 "gu/무주군-폐차장.html": {
 "hash": "b41ce04a13a239cf5eb8",
 "lastmod": "2026-12-23"
 },
 "gu/문경시-폐차장.html": {
-"hash": "0f1427f0df0de5ae9c74",
-"lastmod": "2026-12-30"
+"hash": "fc5bc0001db1cf022b66",
+"lastmod": "2026-12-31"
 },
 "gu/미추홀구-폐차장.html": {
-"hash": "01d695a9703458415b58",
-"lastmod": "2026-12-23"
+"hash": "8c557fbb01a7df41febc",
+"lastmod": "2026-12-31"
 },
 "gu/밀양시-폐차장.html": {
-"hash": "7d44429ad1adca109e6c",
-"lastmod": "2026-12-25"
+"hash": "6d375195b179c0a38bf1",
+"lastmod": "2026-12-31"
 },
 "gu/보령시-폐차장.html": {
 "hash": "4894314a7374cfcd0426",
 "lastmod": "2026-12-19"
 },
 "gu/보성군-폐차장.html": {
-"hash": "9321f2a06f1a20d7bcd3",
-"lastmod": "2026-12-25"
+"hash": "fcdb50d472342a1d6f6d",
+"lastmod": "2026-12-31"
 },
 "gu/보은군-폐차장.html": {
 "hash": "0f4b94ef4f64502299f5",
@@ -640,8 +660,8 @@
 "lastmod": "2026-12-20"
 },
 "gu/부산-남구-폐차장.html": {
-"hash": "98a804df5b1d1b2c84dc",
-"lastmod": "2026-12-21"
+"hash": "43e7e0018876c0d492d7",
+"lastmod": "2026-12-31"
 },
 "gu/부산-동구-폐차장.html": {
 "hash": "9bc0f96d798e59581c3f",
@@ -668,12 +688,12 @@
 "lastmod": "2026-12-29"
 },
 "gu/부여군-폐차장.html": {
-"hash": "a07518e10c0312ea2afb",
-"lastmod": "2026-12-22"
+"hash": "f003413b076d3f240d1d",
+"lastmod": "2026-12-31"
 },
 "gu/부천시-소사구-폐차장.html": {
-"hash": "07e26b0e5e5d74834b5d",
-"lastmod": "2026-12-26"
+"hash": "7510863dcef03b950ad7",
+"lastmod": "2026-12-31"
 },
 "gu/부천시-오정구-폐차장.html": {
 "hash": "d92c9712cb8b72c4b686",
@@ -684,24 +704,24 @@
 "lastmod": "2026-12-26"
 },
 "gu/부평구-폐차장.html": {
-"hash": "d62dfe064ed8059c5c13",
-"lastmod": "2026-12-23"
+"hash": "4b0dd75b72df6d9a8910",
+"lastmod": "2026-12-31"
 },
 "gu/사상구-폐차장.html": {
 "hash": "d1eba7d079bbb4743d11",
 "lastmod": "2026-12-18"
 },
 "gu/사천시-폐차장.html": {
-"hash": "b35bfb523178923d93c3",
-"lastmod": "2026-12-25"
+"hash": "cbd686dc6fc8a1eca3c3",
+"lastmod": "2026-12-31"
 },
 "gu/사하구-폐차장.html": {
 "hash": "32af030f15bff3811863",
 "lastmod": "2026-12-25"
 },
 "gu/산청군-폐차장.html": {
-"hash": "9efa31a5ac2d7ddd5c2b",
-"lastmod": "2026-12-25"
+"hash": "acb1cc82fd59c0dbeb49",
+"lastmod": "2026-12-31"
 },
 "gu/삼척시-폐차장.html": {
 "hash": "84254bfb8475fde96c4f",
@@ -720,28 +740,28 @@
 "lastmod": "2026-12-23"
 },
 "gu/서산시-폐차장.html": {
-"hash": "2f91c4bcbe781059382a",
-"lastmod": "2026-12-19"
+"hash": "4a6371effa9a82894af2",
+"lastmod": "2026-12-31"
 },
 "gu/서울-강서구-폐차장.html": {
-"hash": "ecf5fd4e0c82c9bb39eb",
-"lastmod": "2026-12-23"
+"hash": "c6fce54491d7f5826d03",
+"lastmod": "2026-12-31"
 },
 "gu/서울-중구-폐차장.html": {
 "hash": "7fbba09b53bffa572c7f",
 "lastmod": "2026-12-25"
 },
 "gu/서천군-폐차장.html": {
-"hash": "1594eb82ba7c6ee0b1ec",
-"lastmod": "2026-12-19"
+"hash": "664e4fb2865349fd9736",
+"lastmod": "2026-12-31"
 },
 "gu/서초구-폐차장.html": {
 "hash": "4c6c9aa543d89d637d7a",
 "lastmod": "2026-12-23"
 },
 "gu/서해구-폐차장.html": {
-"hash": "b4ceddc22cb702bb0898",
-"lastmod": "2026-12-23"
+"hash": "b59132d8941f52e90fd8",
+"lastmod": "2026-12-31"
 },
 "gu/성남시-분당구-폐차장.html": {
 "hash": "22992f06b23c988d5d8c",
@@ -764,32 +784,32 @@
 "lastmod": "2026-12-23"
 },
 "gu/성주군-폐차장.html": {
-"hash": "ae4b6bdf64401b71ab78",
-"lastmod": "2026-12-30"
+"hash": "b35869b131025daf25f0",
+"lastmod": "2026-12-31"
 },
 "gu/세종-폐차장.html": {
 "hash": "0a8451d091a95726183e",
 "lastmod": "2026-12-23"
 },
 "gu/속초시-폐차장.html": {
-"hash": "65aa7fd918bda480bb85",
-"lastmod": "2026-12-22"
+"hash": "a88308746daaa44fc911",
+"lastmod": "2026-12-31"
 },
 "gu/송파구-폐차장.html": {
 "hash": "393f26629f4853597473",
 "lastmod": "2026-12-27"
 },
 "gu/수성구-폐차장.html": {
-"hash": "7abfeca742010cf38c91",
-"lastmod": "2026-12-19"
+"hash": "2ad9b55f678ab1caac9a",
+"lastmod": "2026-12-31"
 },
 "gu/수영구-폐차장.html": {
 "hash": "a0e3cf99e1d9e56d7347",
 "lastmod": "2026-12-18"
 },
 "gu/수원시-권선구-폐차장.html": {
-"hash": "8bd56c7641f6861b905d",
-"lastmod": "2026-12-25"
+"hash": "866e5f6a3bbe20164b39",
+"lastmod": "2026-12-31"
 },
 "gu/수원시-영통구-폐차장.html": {
 "hash": "d84182f9d342c77b868a",
@@ -804,20 +824,20 @@
 "lastmod": "2026-12-26"
 },
 "gu/순창군-폐차장.html": {
-"hash": "2e077aa3d88b4b888ddd",
-"lastmod": "2026-12-23"
+"hash": "6b6221d3d1f3860dc045",
+"lastmod": "2026-12-31"
 },
 "gu/순천시-폐차장.html": {
-"hash": "712d988c7889362fb54c",
-"lastmod": "2026-12-25"
+"hash": "d54dad33c0cb7d3dbfe5",
+"lastmod": "2026-12-31"
 },
 "gu/시흥시-폐차장.html": {
-"hash": "b5d75a6c3ca5086deec1",
-"lastmod": "2026-12-26"
+"hash": "046ecda971976bd55f5f",
+"lastmod": "2026-12-31"
 },
 "gu/신안군-폐차장.html": {
-"hash": "246280237d6f8296229c",
-"lastmod": "2026-12-28"
+"hash": "5f0f7fec9322f3a22a03",
+"lastmod": "2026-12-31"
 },
 "gu/아산시-폐차장.html": {
 "hash": "df37f70a494dfa947dc7",
@@ -840,28 +860,28 @@
 "lastmod": "2026-12-26"
 },
 "gu/안양시-동안구-폐차장.html": {
-"hash": "1d1eba251ce8d7511f8d",
-"lastmod": "2026-12-23"
+"hash": "c2d0b79238f86f00dffc",
+"lastmod": "2026-12-31"
 },
 "gu/안양시-만안구-폐차장.html": {
 "hash": "20757a74a38635718062",
 "lastmod": "2026-12-26"
 },
 "gu/양구군-폐차장.html": {
-"hash": "f2ddfcbc52eddc53f51d",
-"lastmod": "2026-12-22"
+"hash": "f03045244e7caaca6390",
+"lastmod": "2026-12-31"
 },
 "gu/양산시-폐차장.html": {
-"hash": "6fdc87fb7f6a69e8435c",
-"lastmod": "2026-12-25"
+"hash": "58b4081e91db889fb3e1",
+"lastmod": "2026-12-31"
 },
 "gu/양양군-폐차장.html": {
 "hash": "8648d4b7d4e94aea36f9",
 "lastmod": "2026-12-22"
 },
 "gu/양주시-폐차장.html": {
-"hash": "b9fcce4856cced35e76f",
-"lastmod": "2026-12-26"
+"hash": "dc1b13023f278596a9de",
+"lastmod": "2026-12-31"
 },
 "gu/양천구-폐차장.html": {
 "hash": "dbbca002ce6514e54fc3",
@@ -872,16 +892,16 @@
 "lastmod": "2026-12-26"
 },
 "gu/여수시-폐차장.html": {
-"hash": "1d64832d74d91cac83e2",
-"lastmod": "2026-12-25"
+"hash": "ba97265732045197e2d7",
+"lastmod": "2026-12-31"
 },
 "gu/여주시-폐차장.html": {
 "hash": "b5454a4040f79ebaf016",
 "lastmod": "2026-12-26"
 },
 "gu/연수구-폐차장.html": {
-"hash": "f4a1a6746cfa38d4354a",
-"lastmod": "2026-12-29"
+"hash": "4cb472423e666ed881d5",
+"lastmod": "2026-12-31"
 },
 "gu/연제구-폐차장.html": {
 "hash": "b7f9ebfb5c1209a58eb8",
@@ -892,8 +912,8 @@
 "lastmod": "2026-12-26"
 },
 "gu/영광군-폐차장.html": {
-"hash": "ccca83565c12391c7fe7",
-"lastmod": "2026-12-25"
+"hash": "650e92a4dbb71a880ddb",
+"lastmod": "2026-12-31"
 },
 "gu/영덕군-폐차장.html": {
 "hash": "f8c3cff5c356c1ceaabe",
@@ -912,52 +932,52 @@
 "lastmod": "2026-12-23"
 },
 "gu/영암군-폐차장.html": {
-"hash": "92da7400b703297d2e3b",
-"lastmod": "2026-12-25"
+"hash": "2127a66e784a9103876d",
+"lastmod": "2026-12-31"
 },
 "gu/영양군-폐차장.html": {
-"hash": "1db053eaaad6a01e6ac1",
-"lastmod": "2026-12-30"
+"hash": "7429bca7bebef1a2a4a5",
+"lastmod": "2026-12-31"
 },
 "gu/영월군-폐차장.html": {
-"hash": "f120c2d6fcd51dbb1468",
-"lastmod": "2026-12-22"
+"hash": "08c73818c5f9dafbcb58",
+"lastmod": "2026-12-31"
 },
 "gu/영종구-폐차장.html": {
-"hash": "00cd2d09af6fc22aafa4",
-"lastmod": "2026-12-23"
+"hash": "b406d797a4d11a868b70",
+"lastmod": "2026-12-31"
 },
 "gu/영주시-폐차장.html": {
-"hash": "adb4b42a8426efa0d8ca",
-"lastmod": "2026-12-30"
+"hash": "3b344d80c4861442fe8f",
+"lastmod": "2026-12-31"
 },
 "gu/영천시-폐차장.html": {
-"hash": "619222410322913866c8",
-"lastmod": "2026-12-30"
+"hash": "88498bb417961e51b447",
+"lastmod": "2026-12-31"
 },
 "gu/예산군-폐차장.html": {
-"hash": "faf6474e83c1b34c849d",
-"lastmod": "2026-12-22"
+"hash": "cd54068c41e20a7d0cd7",
+"lastmod": "2026-12-31"
 },
 "gu/예천군-폐차장.html": {
 "hash": "f7e9e0aecf7071096641",
 "lastmod": "2026-12-30"
 },
 "gu/오산시-폐차장.html": {
-"hash": "0ad51ea2978c5096086c",
-"lastmod": "2026-12-26"
+"hash": "2cc362a1c429b16f9eff",
+"lastmod": "2026-12-31"
 },
 "gu/옥천군-폐차장.html": {
 "hash": "981b7ebdf74a59b8ff50",
 "lastmod": "2026-12-28"
 },
 "gu/옹진군-폐차장.html": {
-"hash": "aa02a8311946ae002c4f",
-"lastmod": "2026-12-23"
+"hash": "6734b0e6d8cc97fe6066",
+"lastmod": "2026-12-31"
 },
 "gu/완도군-폐차장.html": {
-"hash": "da374a49720eef2e7d79",
-"lastmod": "2026-12-25"
+"hash": "0287ecef37669abd73ad",
+"lastmod": "2026-12-31"
 },
 "gu/완주군-폐차장.html": {
 "hash": "ed52cfb3979f5d74650c",
@@ -968,8 +988,8 @@
 "lastmod": "2026-12-23"
 },
 "gu/용인시-기흥구-폐차장.html": {
-"hash": "4ab559b494e5dbc16e7e",
-"lastmod": "2026-12-26"
+"hash": "4893a011b2a9aeae6097",
+"lastmod": "2026-12-31"
 },
 "gu/용인시-수지구-폐차장.html": {
 "hash": "43cf6f5f040368798414",
@@ -980,8 +1000,8 @@
 "lastmod": "2026-12-25"
 },
 "gu/울릉군-폐차장.html": {
-"hash": "b58cddf75c7b04865c4a",
-"lastmod": "2026-12-30"
+"hash": "bfd8b39494103d5bb7a9",
+"lastmod": "2026-12-31"
 },
 "gu/울산-남구-폐차장.html": {
 "hash": "a8cde04c3eeb0e83e177",
@@ -1004,8 +1024,8 @@
 "lastmod": "2026-12-24"
 },
 "gu/울진군-폐차장.html": {
-"hash": "60614bb8c1edddcb2be0",
-"lastmod": "2026-12-30"
+"hash": "e8b483042a0e9930f9a1",
+"lastmod": "2026-12-31"
 },
 "gu/원주시-폐차장.html": {
 "hash": "7132b2c0a0657ea34e83",
@@ -1024,12 +1044,12 @@
 "lastmod": "2026-12-26"
 },
 "gu/의령군-폐차장.html": {
-"hash": "31cddc69a679f37f53b1",
-"lastmod": "2026-12-25"
+"hash": "9aa5e0234338a8206070",
+"lastmod": "2026-12-31"
 },
 "gu/의성군-폐차장.html": {
-"hash": "16aff207a2e2fbefe503",
-"lastmod": "2026-12-30"
+"hash": "4a9b3571e838a4e977c9",
+"lastmod": "2026-12-31"
 },
 "gu/의왕시-폐차장.html": {
 "hash": "befa84673bb57d3835dd",
@@ -1044,8 +1064,8 @@
 "lastmod": "2026-12-26"
 },
 "gu/익산시-폐차장.html": {
-"hash": "8ecd8521c8f89c359f20",
-"lastmod": "2026-12-25"
+"hash": "3f26f9666604cbd62ada",
+"lastmod": "2026-12-31"
 },
 "gu/인제군-폐차장.html": {
 "hash": "8efea758fbe0f39dd67d",
@@ -1056,32 +1076,32 @@
 "lastmod": "2026-12-23"
 },
 "gu/장성군-폐차장.html": {
-"hash": "1990c1e8bdb82dcd5ca8",
-"lastmod": "2026-12-25"
+"hash": "8eeea263a2974938c17c",
+"lastmod": "2026-12-31"
 },
 "gu/장수군-폐차장.html": {
 "hash": "018425976adca431c404",
 "lastmod": "2026-12-23"
 },
 "gu/장흥군-폐차장.html": {
-"hash": "8a1fd1844304506722d4",
-"lastmod": "2026-12-25"
+"hash": "43b0d10ce77fee0ddf85",
+"lastmod": "2026-12-31"
 },
 "gu/전남광주-남구-폐차장.html": {
-"hash": "ba012c9e5315f641b503",
-"lastmod": "2026-12-25"
+"hash": "aadaa68009ae1f08c86e",
+"lastmod": "2026-12-31"
 },
 "gu/전남광주-동구-폐차장.html": {
-"hash": "d8c1a593b312ff2f5286",
-"lastmod": "2026-12-25"
+"hash": "63ea2e140b8265abe4ee",
+"lastmod": "2026-12-31"
 },
 "gu/전남광주-북구-폐차장.html": {
-"hash": "0769c090aa0127b8e40a",
-"lastmod": "2026-12-22"
+"hash": "2dbefa2dcd86ad90d488",
+"lastmod": "2026-12-31"
 },
 "gu/전남광주-서구-폐차장.html": {
-"hash": "413744cafd5ffee3f3ee",
-"lastmod": "2026-12-25"
+"hash": "bf7df70a6720607f406b",
+"lastmod": "2026-12-31"
 },
 "gu/전주시-덕진구-폐차장.html": {
 "hash": "5f1049e0a292d9bf2c47",
@@ -1092,20 +1112,20 @@
 "lastmod": "2026-12-25"
 },
 "gu/정선군-폐차장.html": {
-"hash": "9e1053505ac49d805931",
-"lastmod": "2026-12-22"
+"hash": "ff6e89905b217f670ae9",
+"lastmod": "2026-12-31"
 },
 "gu/정읍시-폐차장.html": {
-"hash": "48695f52b8f63776b581",
-"lastmod": "2026-12-23"
+"hash": "1aa83a2ead148ce55dae",
+"lastmod": "2026-12-31"
 },
 "gu/제물포구-폐차장.html": {
-"hash": "7d6ddfb76887e4c168a3",
-"lastmod": "2026-12-23"
+"hash": "305e32fcaaf3728509fc",
+"lastmod": "2026-12-31"
 },
 "gu/제주시-폐차장.html": {
-"hash": "eb58f74a694f6490a3bf",
-"lastmod": "2026-12-23"
+"hash": "2f22f329037085283c32",
+"lastmod": "2026-12-31"
 },
 "gu/제천시-폐차장.html": {
 "hash": "ef027399b53cf3ffa009",
@@ -1124,68 +1144,68 @@
 "lastmod": "2026-12-26"
 },
 "gu/진도군-폐차장.html": {
-"hash": "3dd6a828427138afd6a0",
-"lastmod": "2026-12-25"
+"hash": "35276d0d6f606cdeba87",
+"lastmod": "2026-12-31"
 },
 "gu/진안군-폐차장.html": {
-"hash": "6098ff73096179f0c08a",
-"lastmod": "2026-12-23"
+"hash": "2e965db3ab5cb37befde",
+"lastmod": "2026-12-31"
 },
 "gu/진주시-폐차장.html": {
-"hash": "ff8a7421ed4230d7d16c",
-"lastmod": "2026-12-25"
+"hash": "4a9595e995add750eb95",
+"lastmod": "2026-12-31"
 },
 "gu/진천군-폐차장.html": {
 "hash": "ab32447e2c3d5f44aa20",
 "lastmod": "2026-12-26"
 },
 "gu/창녕군-폐차장.html": {
-"hash": "dad0e14965911cdc549e",
-"lastmod": "2026-12-25"
+"hash": "8a012e7cbb0c4f34a248",
+"lastmod": "2026-12-31"
 },
 "gu/창원시-마산합포구-폐차장.html": {
-"hash": "173368f6f565874e6442",
-"lastmod": "2026-12-25"
+"hash": "0c67e7600bdae2486da2",
+"lastmod": "2026-12-31"
 },
 "gu/창원시-마산회원구-폐차장.html": {
-"hash": "e60d1b76f6807d9a1e3d",
-"lastmod": "2026-12-25"
+"hash": "4080a624abde6d04dd86",
+"lastmod": "2026-12-31"
 },
 "gu/창원시-성산구-폐차장.html": {
-"hash": "18fc4d94be5eaac138d8",
-"lastmod": "2026-12-25"
+"hash": "9ee814ccdc054618cbb4",
+"lastmod": "2026-12-31"
 },
 "gu/창원시-의창구-폐차장.html": {
-"hash": "10466803650dcfb02181",
-"lastmod": "2026-12-25"
+"hash": "cd3be8068302fd5183a5",
+"lastmod": "2026-12-31"
 },
 "gu/창원시-진해구-폐차장.html": {
-"hash": "ca18a866cc64e984873c",
-"lastmod": "2026-12-25"
+"hash": "e271b4f6630fe2f6da54",
+"lastmod": "2026-12-31"
 },
 "gu/천안시-동남구-폐차장.html": {
 "hash": "a0abbd2c74a6998e4915",
 "lastmod": "2026-12-19"
 },
 "gu/천안시-서북구-폐차장.html": {
-"hash": "0d87ea640cd829a4bd40",
-"lastmod": "2026-12-19"
+"hash": "516c790fd33988651065",
+"lastmod": "2026-12-31"
 },
 "gu/철원군-폐차장.html": {
-"hash": "d23a9d1de3f789997bc1",
-"lastmod": "2026-12-22"
+"hash": "90984cbdba5297c2aed4",
+"lastmod": "2026-12-31"
 },
 "gu/청도군-폐차장.html": {
 "hash": "ca3561af9ebfec7323a7",
 "lastmod": "2026-12-30"
 },
 "gu/청송군-폐차장.html": {
-"hash": "83bd404ae036d9a110a5",
-"lastmod": "2026-12-30"
+"hash": "14f29a4fa7df3a940bc1",
+"lastmod": "2026-12-31"
 },
 "gu/청양군-폐차장.html": {
-"hash": "bfaead980ff651e6ae7a",
-"lastmod": "2026-12-19"
+"hash": "fe87a070f87364f600a1",
+"lastmod": "2026-12-31"
 },
 "gu/청주시-상당구-폐차장.html": {
 "hash": "79d903d2c3d934538f20",
@@ -1200,36 +1220,36 @@
 "lastmod": "2026-12-26"
 },
 "gu/청주시-흥덕구-폐차장.html": {
-"hash": "515c56cb533c3b67b1a3",
-"lastmod": "2026-12-26"
+"hash": "9da6d250afcfc848106d",
+"lastmod": "2026-12-31"
 },
 "gu/춘천시-폐차장.html": {
-"hash": "fcb630d687a42df6def7",
-"lastmod": "2026-12-22"
+"hash": "00ad4edebb99f93da7b5",
+"lastmod": "2026-12-31"
 },
 "gu/충주시-폐차장.html": {
-"hash": "1028583dd2cec53ef810",
-"lastmod": "2026-12-26"
+"hash": "a6b41172c80679f3c46c",
+"lastmod": "2026-12-31"
 },
 "gu/칠곡군-폐차장.html": {
 "hash": "3516099e99f35ae4f1c2",
 "lastmod": "2026-12-30"
 },
 "gu/태백시-폐차장.html": {
-"hash": "8a0f02d5ce560b2999b5",
-"lastmod": "2026-12-22"
+"hash": "30dab77b85d25f21813a",
+"lastmod": "2026-12-31"
 },
 "gu/태안군-폐차장.html": {
-"hash": "b442eb7190b06193d3ad",
-"lastmod": "2026-12-19"
+"hash": "4f3704e021200b344da4",
+"lastmod": "2026-12-31"
 },
 "gu/통영시-폐차장.html": {
-"hash": "2e8d9df060159c2516f3",
-"lastmod": "2026-12-25"
+"hash": "0da6ef730ceaa8397d62",
+"lastmod": "2026-12-31"
 },
 "gu/파주시-폐차장.html": {
-"hash": "7179c710beb6d0893e0e",
-"lastmod": "2026-12-26"
+"hash": "862356793963ab9e8fa3",
+"lastmod": "2026-12-31"
 },
 "gu/평창군-폐차장.html": {
 "hash": "182dd46393e4ecbe1ae6",
@@ -1240,12 +1260,12 @@
 "lastmod": "2026-12-23"
 },
 "gu/포천시-폐차장.html": {
-"hash": "3a416fe83ca67e2c1dfd",
-"lastmod": "2026-12-23"
+"hash": "3f45f7ddcb08ded29b54",
+"lastmod": "2026-12-31"
 },
 "gu/포항시-남구-폐차장.html": {
-"hash": "333bb90715a09afe770b",
-"lastmod": "2026-12-30"
+"hash": "ff971c7f6c36fa025977",
+"lastmod": "2026-12-31"
 },
 "gu/포항시-북구-폐차장.html": {
 "hash": "f5169d6b8a84ad013a04",
@@ -1256,28 +1276,28 @@
 "lastmod": "2026-12-29"
 },
 "gu/하동군-폐차장.html": {
-"hash": "33348f8c403e222a891e",
-"lastmod": "2026-12-25"
+"hash": "fa8fdb9a1261bc85081c",
+"lastmod": "2026-12-31"
 },
 "gu/함안군-폐차장.html": {
-"hash": "dd33d0ac37f7a3796fcb",
-"lastmod": "2026-12-25"
+"hash": "a5c0134312915bb35374",
+"lastmod": "2026-12-31"
 },
 "gu/함양군-폐차장.html": {
-"hash": "f50df4d0a4e656e48332",
-"lastmod": "2026-12-25"
+"hash": "b780c9687e8f387d1640",
+"lastmod": "2026-12-31"
 },
 "gu/함평군-폐차장.html": {
-"hash": "9e933aa09310ded045c8",
-"lastmod": "2026-12-25"
+"hash": "1c40f2696525c6d5b574",
+"lastmod": "2026-12-31"
 },
 "gu/합천군-폐차장.html": {
-"hash": "a99af93337e7ac2cd51e",
-"lastmod": "2026-12-25"
+"hash": "4ba32b292275a9049dd4",
+"lastmod": "2026-12-31"
 },
 "gu/해남군-폐차장.html": {
-"hash": "d80573de73eeef7ec315",
-"lastmod": "2026-12-25"
+"hash": "90dc95515b27d0c4d438",
+"lastmod": "2026-12-31"
 },
 "gu/해운대구-폐차장.html": {
 "hash": "b2ff20c478572afd1f40",
@@ -1308,12 +1328,12 @@
 "lastmod": "2026-12-26"
 },
 "gu/화순군-폐차장.html": {
-"hash": "f8b5558f201fe6eda127",
-"lastmod": "2026-12-25"
+"hash": "20d1969079d8cb26511d",
+"lastmod": "2026-12-31"
 },
 "gu/화천군-폐차장.html": {
-"hash": "867e5b9c9dca7a884af9",
-"lastmod": "2026-12-22"
+"hash": "bb227872a5be28d7283e",
+"lastmod": "2026-12-31"
 },
 "gu/횡성군-폐차장.html": {
 "hash": "6ceb8c6016f0dcf2dee3",
@@ -1324,8 +1344,8 @@
 "lastmod": "2026-12-30"
 },
 "guide/방치차-오래-세워둔-차.html": {
-"hash": "f471f0c57e06dcda58e8",
-"lastmod": "2026-12-30"
+"hash": "99f5803f243359bf0288",
+"lastmod": "2026-12-31"
 },
 "guide/상속차-법인차-서류.html": {
 "hash": "f3a207f2e036a6748cbd",
@@ -1368,8 +1388,8 @@
 "lastmod": "2026-12-30"
 },
 "index.html": {
-"hash": "a92cd83669f69378a7ca",
-"lastmod": "2026-12-30"
+"hash": "dc79656f081802ba2b57",
+"lastmod": "2026-12-31"
 },
 "pages/busan-bukgu-geumgok.html": {
 "hash": "ebb71029b1aa1ee2c9b8",
@@ -2432,16 +2452,16 @@
 "lastmod": "2026-12-16"
 },
 "pages/gwangju-gwangsan-singa.html": {
-"hash": "c33ebc11ee1f62509548",
-"lastmod": "2026-12-20"
+"hash": "8ce47443fe09a0969188",
+"lastmod": "2026-12-31"
 },
 "pages/gwangju-gwangsan-suwan.html": {
-"hash": "8762d38791ffbe42bb39",
-"lastmod": "2026-12-20"
+"hash": "d2016904710ea8755df3",
+"lastmod": "2026-12-31"
 },
 "pages/gwangju-gwangsan-wolgye.html": {
-"hash": "97688ae1fef796a48584",
-"lastmod": "2026-12-21"
+"hash": "20a2149cda29a9eaa379",
+"lastmod": "2026-12-31"
 },
 "pages/gwangju-namgu-bongseon.html": {
 "hash": "d5b25ef5b46640246e3d",
@@ -3052,16 +3072,16 @@
 "lastmod": "2026-12-16"
 },
 "pages/gyeonggi-paju-adong.html": {
-"hash": "85d03a0c54504818ab02",
-"lastmod": "2026-12-16"
+"hash": "755584b3318f9bf3adce",
+"lastmod": "2026-12-31"
 },
 "pages/gyeonggi-paju-geumchon.html": {
-"hash": "83e57ee0735205ced817",
-"lastmod": "2026-12-16"
+"hash": "7e943446052844dafc18",
+"lastmod": "2026-12-31"
 },
 "pages/gyeonggi-paju-yadong.html": {
-"hash": "2314eaad6dbe5d4506ae",
-"lastmod": "2026-12-16"
+"hash": "b14407f8c9668b539ee5",
+"lastmod": "2026-12-31"
 },
 "pages/gyeonggi-pocheon-eoryong.html": {
 "hash": "142fe4904efba76fb11d",
@@ -3420,100 +3440,100 @@
 "lastmod": "2026-12-16"
 },
 "pages/gyeongnam-changnyeong-changnyeong.html": {
-"hash": "1e543ba52cf47f7654da",
-"lastmod": "2026-12-16"
+"hash": "094f22827e569f6c2dc1",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changnyeong-namji.html": {
-"hash": "ceb3865dd3009de68978",
-"lastmod": "2026-12-16"
+"hash": "329b484a7641aceff8ff",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-jinhae-changseon.html": {
-"hash": "126026e35048d78f2df0",
-"lastmod": "2026-12-16"
+"hash": "1ddfefb51ea7183724be",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-jinhae-daecheon.html": {
-"hash": "2eb5db7832a9c2df16d2",
-"lastmod": "2026-12-16"
+"hash": "e1efe13769e6c935a22e",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-jinhae-jehwangsan.html": {
-"hash": "9b93f44eacefc75822ab",
-"lastmod": "2026-12-16"
+"hash": "3856035c0ddfcf8b7a54",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-masanhappo-gapo.html": {
-"hash": "54eb44c1243ae5705318",
-"lastmod": "2026-12-25"
+"hash": "7dfb9201b1b935029346",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-masanhappo-gyobang.html": {
-"hash": "4f93726b75a914cd4e43",
-"lastmod": "2026-12-16"
+"hash": "2ea8d329850051dcea27",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-masanhappo-gyowon.html": {
-"hash": "947171c5103577e63eff",
-"lastmod": "2026-12-16"
+"hash": "e55550067d955a8707f3",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-masanhoewon-bongam.html": {
-"hash": "73fe11756818d5a20b37",
-"lastmod": "2026-12-16"
+"hash": "926115d82cbe0e84a85e",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-masanhoewon-guam.html": {
-"hash": "ff5379d7a7dadbc9ade5",
-"lastmod": "2026-12-16"
+"hash": "37b819ffabb9de81850e",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-masanhoewon-seokjeon.html": {
-"hash": "06b9982d147071219661",
-"lastmod": "2026-12-16"
+"hash": "e9cea699edc884edc716",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-seongsan-gaeumjeong.html": {
-"hash": "04dbcb9572367ad51d17",
-"lastmod": "2026-12-16"
+"hash": "13017cbbcb126a84df69",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-seongsan-oe.html": {
-"hash": "eb9477b6ecfcab0f71a9",
-"lastmod": "2026-12-16"
+"hash": "0c98a837b5ccf99f831c",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-seongsan-sangnam.html": {
-"hash": "947751076647a056098a",
-"lastmod": "2026-12-16"
+"hash": "ed40fe21ee206c552739",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-uichang-buk.html": {
-"hash": "aff00d382fec63ffae4b",
-"lastmod": "2026-12-16"
+"hash": "1e984a9880a63d31c451",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-uichang-dogye.html": {
-"hash": "be17654cac75d5b0415d",
-"lastmod": "2026-12-16"
+"hash": "716ef13f62677901c257",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-uichang-dongjeong.html": {
-"hash": "d49fce6cf65a15483c3d",
-"lastmod": "2026-12-16"
+"hash": "0b0123d77b8580f9d68b",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-uichang-jung.html": {
-"hash": "fa49b58cb081d9a33a19",
-"lastmod": "2026-12-16"
+"hash": "e545ea510a9f3d400514",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-uichang-seosang.html": {
-"hash": "567851530dc5b8222553",
-"lastmod": "2026-12-16"
+"hash": "db2187e83498d8d2fa84",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-changwon-uichang-sodap.html": {
-"hash": "7b331dc87a031163346b",
-"lastmod": "2026-12-16"
+"hash": "7797f75de2647db4198d",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-geochang-geochang.html": {
-"hash": "397edeb10117be95290f",
-"lastmod": "2026-12-16"
+"hash": "87c2440e044bf9d6ba93",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-geoje-gohyeon.html": {
-"hash": "6810320d973603fcb66d",
-"lastmod": "2026-12-16"
+"hash": "10b023584497703d65ce",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-geoje-jangseungpo.html": {
-"hash": "2cb20ace9296326d8df0",
-"lastmod": "2026-12-16"
+"hash": "ad62fe3c16733eac6ade",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-geoje-neungpo.html": {
-"hash": "1c37cf072cf68ee2a62d",
-"lastmod": "2026-12-16"
+"hash": "b462e6fa074df05601a0",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-gimhae-an.html": {
 "hash": "e553e7403b817c3969b9",
@@ -3636,28 +3656,28 @@
 "lastmod": "2026-12-16"
 },
 "pages/gyeongnam-goseong-goseong.html": {
-"hash": "4fd091ad8f8b280df678",
-"lastmod": "2026-12-16"
+"hash": "3a7e81b347b4eee5601f",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-hadong-hadong.html": {
-"hash": "22db7e09d7af59bc2f5c",
-"lastmod": "2026-12-16"
+"hash": "25dd81f7f127b84810ec",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-haman-chilwon.html": {
-"hash": "b0a1240facf923610f26",
-"lastmod": "2026-12-16"
+"hash": "6ee69ad215020b3e51b5",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-haman-gaya.html": {
-"hash": "df582797cf4325a7472d",
-"lastmod": "2026-12-16"
+"hash": "a82f077919b7388a184b",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-hamyang-hamyang.html": {
-"hash": "1783c59019358e809a78",
-"lastmod": "2026-12-16"
+"hash": "03e9eefbd792b53b9cad",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-hapcheon-hapcheon.html": {
-"hash": "a355f3db066778fa5017",
-"lastmod": "2026-12-16"
+"hash": "f80e67a0818b0d013a00",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-jinju-bonseong.html": {
 "hash": "90c5c3fa4841d240203b",
@@ -3672,52 +3692,52 @@
 "lastmod": "2026-12-16"
 },
 "pages/gyeongnam-milyang-gyo.html": {
-"hash": "9819fdf1767a963788bc",
-"lastmod": "2026-12-16"
+"hash": "fa971f45e0206f067b3d",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-milyang-naei.html": {
-"hash": "4b185c660a6121641346",
-"lastmod": "2026-12-16"
+"hash": "f4a0c3766aa655d1cdd7",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-milyang-naeil.html": {
-"hash": "6abf163f5b3591beb220",
-"lastmod": "2026-12-16"
+"hash": "1667d4b326f4734c05d8",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-namhae-namhae.html": {
-"hash": "0d50b52586f6fd45aa82",
-"lastmod": "2026-12-16"
+"hash": "7af6256dd102962f5258",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-sacheon-dong.html": {
-"hash": "3f18f9f37f2e1725088b",
-"lastmod": "2026-12-16"
+"hash": "5694804f6ffb88783041",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-sacheon-seo.html": {
-"hash": "9b49639726c03c770e88",
-"lastmod": "2026-12-16"
+"hash": "b462d1bdd5ac0a86d7b7",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-sacheon-seongu.html": {
-"hash": "5a5c10ae668c7a87cef8",
-"lastmod": "2026-12-16"
+"hash": "2bc4fc1c86fd1f5a7aef",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-sancheong-sancheong.html": {
-"hash": "97e82d9bc0c8aa582ca1",
-"lastmod": "2026-12-16"
+"hash": "bf251ad1524a83877327",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-tongyeong-docheon.html": {
-"hash": "22b131979d5055a307d4",
-"lastmod": "2026-12-16"
+"hash": "6be0d471b77b73d3a19c",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-tongyeong-mujeon.html": {
-"hash": "19c49e1faae7ffd245c3",
-"lastmod": "2026-12-16"
+"hash": "59af32aad71d428cd8b6",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-tongyeong-seoho.html": {
-"hash": "cb486171ce13e0e8a76a",
-"lastmod": "2026-12-16"
+"hash": "3beb326202ec4d7a0cef",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-uiryeong-uiryeong.html": {
-"hash": "2ba35d0683fe5b3b8fff",
-"lastmod": "2026-12-16"
+"hash": "b7328f1012a294ec866a",
+"lastmod": "2026-12-31"
 },
 "pages/gyeongnam-yangsan-dabang.html": {
 "hash": "8a4f7388edf8929e794a",
@@ -3828,16 +3848,16 @@
 "lastmod": "2026-12-19"
 },
 "pages/incheon-namdong-ganseok.html": {
-"hash": "f1f19589f9ee3c0f464b",
-"lastmod": "2026-12-16"
+"hash": "4ab1e710957f554ebcb6",
+"lastmod": "2026-12-31"
 },
 "pages/incheon-namdong-guwol.html": {
-"hash": "5e6c2a93e1dca2eaa80c",
-"lastmod": "2026-12-16"
+"hash": "e60a30943d5ddf0655a6",
+"lastmod": "2026-12-31"
 },
 "pages/incheon-namdong-nonhyeon.html": {
-"hash": "cd6b84b324414aef9995",
-"lastmod": "2026-12-16"
+"hash": "89beb77d77b85309f0cc",
+"lastmod": "2026-12-31"
 },
 "pages/incheon-seogu-cheongna.html": {
 "hash": "2976d6f7b9e01ff8700b",
@@ -4132,20 +4152,20 @@
 "lastmod": "2026-12-16"
 },
 "pages/jeonnam-boseong-beolgyo.html": {
-"hash": "13b5a4f9c4baee1db17f",
-"lastmod": "2026-12-25"
+"hash": "a607eb1ecf19e6b81fa2",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-boseong-boseong.html": {
-"hash": "64c353a8c9286c47e57c",
-"lastmod": "2026-12-25"
+"hash": "d67df12391596ffd7a76",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-damyang-damyang.html": {
-"hash": "f965d24d129430f93f9c",
-"lastmod": "2026-12-25"
+"hash": "0d88e87a3c2cdedef5a8",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-gangjin-gangjin.html": {
-"hash": "3301c680b134a8e8ff70",
-"lastmod": "2026-12-25"
+"hash": "7a60e69ffcc35bdc462d",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-goheung-doyang.html": {
 "hash": "7194c1890741d1547cdf",
@@ -4156,56 +4176,56 @@
 "lastmod": "2026-12-16"
 },
 "pages/jeonnam-gokseong-gokseong.html": {
-"hash": "9869a37fef4fb15a1e9f",
-"lastmod": "2026-12-25"
+"hash": "dc66b499ed29e15e6e53",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-gurye-gurye.html": {
-"hash": "66e8f1376089916d99dc",
-"lastmod": "2026-12-25"
+"hash": "9674f7f540b7d1bf8b32",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-gwangyang-hwanggeum.html": {
-"hash": "48ac6bd1c6295999acaa",
-"lastmod": "2026-12-25"
+"hash": "f48950a601c25eb5c087",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-gwangyang-hwanggil.html": {
-"hash": "857e25808fa70fe42828",
-"lastmod": "2026-12-25"
+"hash": "647c6ade7b1a3d218418",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-gwangyang-jung.html": {
-"hash": "7bf645e50222a8cc8486",
-"lastmod": "2026-12-25"
+"hash": "d942ec16175ae110aa10",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-haenam-haenam.html": {
-"hash": "8c2ed4a478f73348509b",
-"lastmod": "2026-12-25"
+"hash": "8d1f023f04abee9dc497",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-hampyeong-hampyeong.html": {
-"hash": "fc85d350c509ccfe0cde",
-"lastmod": "2026-12-25"
+"hash": "27070dc4c42846cce8b6",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-hwasun-hwasun.html": {
-"hash": "41e02edce3650afc3547",
-"lastmod": "2026-12-25"
+"hash": "a17ce9efe3c82c4e479e",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-jangheung-daedeok.html": {
-"hash": "1f5323c9d1bcb29d4665",
-"lastmod": "2026-12-25"
+"hash": "a8da46993a2b48f25e08",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-jangheung-gwansan.html": {
-"hash": "4094b22d396afa48a9a5",
-"lastmod": "2026-12-25"
+"hash": "b7b78c653f6c7f7e7b3b",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-jangheung-jangheung.html": {
-"hash": "047c343a4bedb6d4af65",
-"lastmod": "2026-12-25"
+"hash": "cf48f1dccd58f9a7cab3",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-jangseong-jangseong.html": {
-"hash": "d3997985ddbd29c43250",
-"lastmod": "2026-12-25"
+"hash": "070e90892a950c3df1d9",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-jindo-jindo.html": {
-"hash": "bc6e959b71dec7cd967a",
-"lastmod": "2026-12-25"
+"hash": "359bc5ec4d5e3b92eaaa",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-mokpo-daeseong.html": {
 "hash": "ffb37d8f041233865eae",
@@ -4252,16 +4272,16 @@
 "lastmod": "2026-12-16"
 },
 "pages/jeonnam-muan-illo.html": {
-"hash": "e15211841cbf31dcad01",
-"lastmod": "2026-12-25"
+"hash": "164226a27142293ad943",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-muan-muan.html": {
-"hash": "415a32d28a320df90510",
-"lastmod": "2026-12-25"
+"hash": "fac6acd4cc58d9c53cc7",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-muan-samhyang.html": {
-"hash": "9cda8e9cf66d2cd0ca9d",
-"lastmod": "2026-12-25"
+"hash": "449a060dce1afce3f9e5",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-naju-anchang.html": {
 "hash": "cf76d49f927241bb7346",
@@ -4276,12 +4296,12 @@
 "lastmod": "2026-12-16"
 },
 "pages/jeonnam-sinan-aphae.html": {
-"hash": "43de859616d651c82a4a",
-"lastmod": "2026-12-25"
+"hash": "20bb1a2bc97cce0ea5d3",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-sinan-jido.html": {
-"hash": "dafc285114ac3b7fcfd0",
-"lastmod": "2026-12-25"
+"hash": "564741769b7b6df3675c",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-suncheon-jorye.html": {
 "hash": "c5d17b1d2991f3b11c5f",
@@ -4308,36 +4328,36 @@
 "lastmod": "2026-12-16"
 },
 "pages/jeonnam-yeongam-samho.html": {
-"hash": "946e7b7cfdf7a8d85c9c",
-"lastmod": "2026-12-25"
+"hash": "056783e28e7e821beda7",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-yeongam-yeongam.html": {
-"hash": "f70a04e5d6d0507c9bb2",
-"lastmod": "2026-12-25"
+"hash": "56344ab987a5d03377a0",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-yeonggwang-baeksu.html": {
-"hash": "710f044c4faa8771ce3d",
-"lastmod": "2026-12-25"
+"hash": "d603c2808a6744527753",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-yeonggwang-hongnong.html": {
-"hash": "38e3aacbd027c9abb35a",
-"lastmod": "2026-12-25"
+"hash": "db21e5828d655410a5fc",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-yeonggwang-yeonggwang.html": {
-"hash": "2d70b20f0142cd295314",
-"lastmod": "2026-12-25"
+"hash": "6f3a87d188a14d21fe8f",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-yeosu-jonghwa.html": {
-"hash": "bf46cc6f9dd496e08ca6",
-"lastmod": "2026-12-25"
+"hash": "d262535b6cfac82911cf",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-yeosu-jungang.html": {
-"hash": "ae9e99542f096098b9a3",
-"lastmod": "2026-12-25"
+"hash": "41e14c6587e3d88183be",
+"lastmod": "2026-12-31"
 },
 "pages/jeonnam-yeosu-sujeong.html": {
-"hash": "9365b5e8d5e365c05368",
-"lastmod": "2026-12-27"
+"hash": "cb3524f94925c89b5930",
+"lastmod": "2026-12-31"
 },
 "pages/sejong-areum.html": {
 "hash": "d073ba379dad39a578f5",
@@ -4900,8 +4920,8 @@
 "lastmod": "2026-12-24"
 },
 "qna/index.html": {
-"hash": "9e0e3235fab51c922f19",
-"lastmod": "2026-12-30"
+"hash": "7fd9baa4ffcc71f9bda0",
+"lastmod": "2026-12-31"
 },
 "qna/견인비-탁송비-따로-내요.html": {
 "hash": "515ddf7f2da88618834f",
@@ -4915,6 +4935,10 @@
 "hash": "cf20a18fbbce0ac20905",
 "lastmod": "2026-12-16"
 },
+"qna/말소-나오면-보험료-돌려받아요.html": {
+"hash": "4aae7262e91484e3ffc5",
+"lastmod": "2026-12-31"
+},
 "qna/말소증-언제-받아요.html": {
 "hash": "b0e32ecfd1c5020ba8d5",
 "lastmod": "2026-12-16"
@@ -4922,6 +4946,10 @@
 "qna/몰고-가기-불안한-차.html": {
 "hash": "f534a1c0779f4a53032a",
 "lastmod": "2026-12-30"
+},
+"qna/보험은-언제-해지해요.html": {
+"hash": "334b4a7b573823cc536e",
+"lastmod": "2026-12-31"
 },
 "qna/사고-난-차도-가져가요.html": {
 "hash": "66e7d01338bd386bd988",
@@ -4952,63 +4980,91 @@
 "lastmod": "2026-12-19"
 },
 "si/강원-폐차장.html": {
-"hash": "3e006e76c72f19e5a9bb",
-"lastmod": "2026-12-18"
+"hash": "62e258cabd8b9eb1bf1d",
+"lastmod": "2026-12-31"
 },
 "si/경기-폐차장.html": {
-"hash": "cbf391ea6caf40be28f2",
-"lastmod": "2026-12-26"
+"hash": "a3982ab48b3236e95217",
+"lastmod": "2026-12-31"
 },
 "si/경남-폐차장.html": {
-"hash": "7d04f2e18ab63bcbf324",
-"lastmod": "2026-12-25"
+"hash": "d1668ccc9a08ca89756f",
+"lastmod": "2026-12-31"
 },
 "si/경북-폐차장.html": {
-"hash": "35b123aec746f1b15ab4",
-"lastmod": "2026-12-30"
+"hash": "9f40b8322c2984067a3c",
+"lastmod": "2026-12-31"
 },
 "si/대구-폐차장.html": {
-"hash": "b91e270aef949d626f22",
-"lastmod": "2026-12-24"
+"hash": "e75e66f9b9f17798cbdf",
+"lastmod": "2026-12-31"
 },
 "si/대전-폐차장.html": {
 "hash": "f33976be1e69bc054866",
 "lastmod": "2026-12-25"
 },
 "si/부산-폐차장.html": {
-"hash": "ac712ce808461baba8e0",
-"lastmod": "2026-12-28"
+"hash": "0baed275e8c3d3d5c693",
+"lastmod": "2026-12-31"
 },
 "si/서울-폐차장.html": {
 "hash": "12aa39083fc54b19c4f7",
 "lastmod": "2026-12-25"
+},
+"si/성남시-폐차장.html": {
+"hash": "9ad5a7fa96fd409d66cd",
+"lastmod": "2026-12-31"
+},
+"si/안산시-폐차장.html": {
+"hash": "98d46b88d09a3b52d7ed",
+"lastmod": "2026-12-31"
+},
+"si/용인시-폐차장.html": {
+"hash": "0584b74de59243479536",
+"lastmod": "2026-12-31"
 },
 "si/울산-폐차장.html": {
 "hash": "9736d92a3ba8e66ebde4",
 "lastmod": "2026-12-24"
 },
 "si/인천-폐차장.html": {
-"hash": "4a25dcf54e609bedc404",
-"lastmod": "2026-12-29"
+"hash": "bca97d28820174b4835b",
+"lastmod": "2026-12-31"
 },
 "si/전남광주-폐차장.html": {
-"hash": "f1bb7358d3ed9c00b169",
-"lastmod": "2026-12-30"
+"hash": "4205c4a77848041e28cc",
+"lastmod": "2026-12-31"
 },
 "si/전북-폐차장.html": {
-"hash": "d2bea88031b612914d0c",
-"lastmod": "2026-12-25"
+"hash": "cbfd55f47cec5a1414ff",
+"lastmod": "2026-12-31"
+},
+"si/전주시-폐차장.html": {
+"hash": "457ae13f38393365b414",
+"lastmod": "2026-12-31"
 },
 "si/제주-폐차장.html": {
 "hash": "b49e6557a64a08a010ee",
 "lastmod": "2026-12-23"
 },
+"si/창원시-폐차장.html": {
+"hash": "3d664580cecf898718ad",
+"lastmod": "2026-12-31"
+},
 "si/충남-폐차장.html": {
-"hash": "b71c7c374678847e168f",
-"lastmod": "2026-12-25"
+"hash": "95f90f057638b5376914",
+"lastmod": "2026-12-31"
 },
 "si/충북-폐차장.html": {
 "hash": "0cabdc7b49d949e2377e",
 "lastmod": "2026-12-26"
+},
+"si/포항시-폐차장.html": {
+"hash": "d5368ecd347c42f39f25",
+"lastmod": "2026-12-31"
+},
+"si/화성시-폐차장.html": {
+"hash": "dfbd3b3ffc121b4e316c",
+"lastmod": "2026-12-31"
 }
 }

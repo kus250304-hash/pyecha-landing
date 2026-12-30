@@ -2146,3 +2146,16 @@
 - https://pyecha119.com/gu/%EA%B4%91%EC%96%91%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/광양시-폐차장.html (바뀜: 2026-12-30 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EA%B9%80%EC%B2%9C%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/김천시-폐차장.html (바뀜: 2026-12-30 본문 바뀜(구·시군))
 - https://pyecha119.com/gu/%EB%AC%B8%EA%B2%BD%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/문경시-폐차장.html (바뀜: 2026-12-30 본문 바뀜(구·시군))
+
+## 2026-12-31 네이버
+
+- https://pyecha119.com/gu/%EA%B4%91%EC%82%B0%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/광산구-폐차장.html (바뀜: 2026-12-31 사례가 새로 붙음(광산구))
+- https://pyecha119.com/gu/%EC%97%B0%EC%88%98%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/연수구-폐차장.html (바뀜: 2026-12-31 사례가 새로 붙음(연수구))
+- https://pyecha119.com/gu/%EC%B0%BD%EC%9B%90%EC%8B%9C-%EB%A7%88%EC%82%B0%ED%9A%8C%EC%9B%90%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/창원시-마산회원구-폐차장.html (바뀜: 2026-12-31 사례가 새로 붙음(창원시 마산회원구))
+- https://pyecha119.com/gu/%EC%99%84%EC%A3%BC%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/완주군-폐차장.html (바뀜: 2026-12-30 사례가 새로 붙음(완주군))
+- https://pyecha119.com/gu/%EC%84%9C%EC%82%B0%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/서산시-폐차장.html (바뀜: 2026-12-30 사례가 새로 붙음(서산시))
+- https://pyecha119.com/gu/%ED%99%94%EC%84%B1%EC%8B%9C-%EB%8F%99%ED%83%84%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/화성시-동탄구-폐차장.html (바뀜: 2026-12-30 사례가 새로 붙음(화성시 동탄구))
+- https://pyecha119.com/gu/%EB%8C%80%EA%B5%AC-%EC%A4%91%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/대구-중구-폐차장.html (바뀜: 2026-12-30 사례가 새로 붙음(중구))
+- https://pyecha119.com/gu/%EB%8B%AC%EC%84%B1%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/달성군-폐차장.html (바뀜: 2026-12-30 사례가 새로 붙음(달성군))
+- https://pyecha119.com/gu/%EA%B9%80%ED%8F%AC%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/김포시-폐차장.html (바뀜: 2026-12-30 사례가 새로 붙음(김포시))
+- https://pyecha119.com/gu/%EC%A0%84%EB%82%A8%EA%B4%91%EC%A3%BC-%EC%84%9C%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/전남광주-서구-폐차장.html (바뀜: 2026-12-30 사례가 새로 붙음(서구))
