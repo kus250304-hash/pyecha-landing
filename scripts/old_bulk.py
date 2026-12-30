@@ -924,6 +924,34 @@ def unit_slug(idx: dict, unit: dict) -> str:
     return "" if not slugs else slugs.pop() if len(slugs) == 1 else "?"
 
 
+def told_cases() -> set[str]:
+    """이야기(걱정)가 이미 있는 사이트 사례 — 지은 사례와, 고침 통로에 들어가 다음 아침에 붙을 사례."""
+    out = {c["slug"] for c in load_json(ROOT / "cases" / "index.json", default=[]) or [] if (c.get("story") or {}).get("걱정")}
+    return out | {f.get("slug") for f in load_json(FIXES, default=[]) or [] if (f.get("memo") or {}).get("걱정")}
+
+
+def nothing_to_add(idx: dict, unit: dict, told: set[str]) -> bool:
+    """이 차의 사진이 모두 한 사이트 사례에 이미 붙어 있고 그 사례에 이야기도 있다 — 캡처를 읽을 것도 여쭐 것도 없다."""
+    slug = unit_slug(idx, unit)
+    return bool(slug) and slug != "?" and slug in told and all(idx["photos"][str(i)].get("slug") == slug for i in unit["photos"])
+
+
+def tidy_told(inbox: Path, idx: dict) -> int:
+    """방금 번호를 붙인 차 가운데 더할 것이 없는 차(nothing_to_add)는 바로 치워 둔다 — PC 가 그 캡처를 읽느라 시간을 쓰지 않게."""
+    told, bulk, n = told_cases(), bulk_dir(inbox), 0
+    for u in cap_units(idx):
+        if not nothing_to_add(idx, u, told):
+            continue
+        live = [idx["photos"][str(i)] for i in u["photos"] if (bulk / idx["photos"][str(i)]["rel"]).is_file()]
+        if live:
+            set_aside(inbox, idx, live, u)
+            n += 1
+    if n:
+        tally = idx.setdefault("auto_tally", {"made": 0, "stories": 0, "aside": 0})
+        tally["aside"] = tally.get("aside", 0) + n
+    return n
+
+
 def unit_label(unit: dict, n: dict, case: dict | None = None) -> dict:
     """여쭐 것 줄에 적는 그 차의 이름표: 사진 번호 · 차종 연식 · 적힌 지역(저장소에 올라가므로 번호·이름은 없다).
     이미 사이트에 있는 차는 그 사례에 이미 나와 있는 지역·차종·날짜를 쓴다(캡처에서 그 칸을 안 읽었어도 어느 차인지 알게)."""
@@ -1011,12 +1039,20 @@ def settle(inbox: Path, idx: dict, rows: list[dict], names: set[str], limit: int
            "story_msg": ""}
     bulk = bulk_dir(inbox)
     cases = {c["slug"]: c for c in load_json(ROOT / "cases" / "index.json", default=[]) or []}
-    has_fix = {f.get("slug") for f in load_json(FIXES, default=[]) or [] if (f.get("memo") or {}).get("걱정")}
+    has_story = told_cases()
     room = max(0, limit - sum(1 for f in IC.old_car_folders(inbox) if IC.folder_files(f)))
     to_file = []
     for u in cap_units(idx):
         n, slug = u["note"], unit_slug(idx, u)
         if slug == "?":
+            continue
+        live = [idx["photos"][str(i)] for i in u["photos"] if (bulk / idx["photos"][str(i)]["rel"]).is_file()]
+        if not live:
+            continue
+        told = bool(slug) and slug in has_story
+        if nothing_to_add(idx, u, has_story):       # 사진이 모두 그 사례에 이미 붙어 있고 이야기도 있다 — 캡처를 안 읽었어도 치워 둔다
+            set_aside(inbox, idx, live, u)
+            out["aside"] += 1
             continue
         if not n:
             out["unread"] += 1                     # 아직 못 읽은 차(다음 실행 때 다시 읽을 차로 나온다)
@@ -1024,15 +1060,13 @@ def settle(inbox: Path, idx: dict, rows: list[dict], names: set[str], limit: int
         if not n.get("sure"):
             if slug:    # 이미 사이트에 있는 차는 목록 카드로 보이지 않으므로, 확신이 없으면 병한님께 여쭌다(답하시면 그 답으로 끝낸다)
                 out["asks"].append({**unit_label(u, n, cases.get(slug) or {"car": ""}),
-                                    "need": "같이 올린 캡처가 이 차 이야기인지 PC 가 확신하지 못함 — 왜 폐차하려 하셨는지 · 폐차로 갔는지 수출로 갔는지 · 왜 그쪽으로 갔는지"})
+                                    "need": ("사진 가운데 일부만 사이트의 이 차 사진과 같음 — 같이 올린 나머지 사진도 이 차인지" if told else
+                                             "같이 올린 캡처가 이 차 이야기인지 PC 가 확신하지 못함 — 왜 폐차하려 하셨는지 · 폐차로 갔는지 수출로 갔는지 · 왜 그쪽으로 갔는지")})
             else:
                 out["cards"] += 1
             continue
-        live = [idx["photos"][str(i)] for i in u["photos"] if (bulk / idx["photos"][str(i)]["rel"]).is_file()]
-        if not live:
-            continue
         if slug:                                   # 이미 사이트에 있는 차
-            if slug in has_fix or (cases.get(slug, {}).get("story") or {}).get("걱정"):
+            if told:
                 set_aside(inbox, idx, live, u)     # 그 사례에 이야기가 이미 있다 — 더할 것이 없다
                 out["aside"] += 1
                 continue
@@ -1331,8 +1365,11 @@ def stage_caps(inbox: Path, idx: dict, n: int) -> list[dict]:
     work = bulk_dir(inbox) / WORK
     d, out = STAGE / "cap", []
     answered = {i for a in answered_now(idx, load_answers()["answers"])[0] for i in ids_of(a["photos"])}
+    told = told_cases()
     for c in cap_units(idx):          # 이미 사이트에 있는 차도 읽는다(그 사례에 넣을 이야기가 캡처에 있다)
         if c["note"] or unit_slug(idx, c) == "?" or set(c["photos"]) <= answered:
+            continue
+        if nothing_to_add(idx, c, told):      # 이야기까지 이미 있는 차는 읽지 않는다(settle 이 사진·캡처를 치워 둔다)
             continue
         d.mkdir(parents=True, exist_ok=True)
         caps = []
@@ -1385,8 +1422,10 @@ def cmd_run(args) -> None:
     ap = apply_answers(inbox, idx, rows, names, args.n) if idx["photos"] else {"made": [], "skipped": 0, "waiting": 0, "problems": [], "pending": 0}
     se = settle(inbox, idx, rows, names, args.n, args.push) if idx["photos"] else None     # 어제 읽어 둔 차 · 채팅에서 알려 주신 것
     ing = ingest(inbox, idx, args.budget)
+    late = 0
     if idx["photos"]:
         mark_site(idx)
+        late = tidy_told(inbox, idx)      # 방금 올라온 차 가운데 사이트에 사진도 이야기도 이미 있는 차
         drop_thumbs(inbox, idx)
         save_index(inbox, idx)
     sheet = write_sheet(inbox, idx, rows, ing)
@@ -1401,6 +1440,8 @@ def cmd_run(args) -> None:
         print(f"  차 폴더 만듦: {IC.OLD_DIR}\\{name}")
     for line in settle_lines(se) if se else []:
         print(line)
+    if late:
+        print(f"  방금 올라온 차 가운데 이미 사이트에 있고 이야기도 있는 차 {late}대 — 사진·캡처를 '{OUT}'으로 옮김(읽지 않음)")
     if ap["waiting"]:
         print(f"  옛사진 폴더에 아직 처리 전인 차 폴더가 있어 {ap['waiting']}대는 다음 실행 때 만듭니다(한 번에 {args.n}대까지)")
     if ing["new"] or moved:
