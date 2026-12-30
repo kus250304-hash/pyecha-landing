@@ -1,6 +1,6 @@
 {
- "설명": "손님이 치는 말 시험(scripts/phrase_test.py). A = 질문 하나를 넣은 쪽, B = 그대로 둔 쪽, pilot = 넣되 견줌에서는 빼는 곳, city_A·city_B = 구가 있는 큰 시의 얼굴 쪽(넣는 시·그대로 두는 시). 한 번 나눈 묶음은 바꾸지 않는다. 손으로 고치지 않는다.",
- "started": "",
+ "설명": "손님이 치는 말 시험(scripts/phrase_test.py). A = 질문 둘(절차·서류)을 넣은 쪽, B = 그대로 둔 쪽, pilot = 넣되 견줌에서는 빼는 곳, city_A·city_B = 구가 있는 큰 시의 얼굴 쪽(넣는 시·그대로 두는 시). 한 번 나눈 묶음은 바꾸지 않는다. 손으로 고치지 않는다.",
+ "started": "2026-12-31",
  "A": [
   "gyeonggi-siheung",
   "jeonnam-suncheon",
