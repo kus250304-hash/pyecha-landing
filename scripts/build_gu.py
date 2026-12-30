@@ -497,9 +497,10 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], groups: dict
         if (nf := region_news.news_faq(g["slug"], gu, es_urls)) and nf[0] not in {q for q, _ in faqs}:
             n_own = 1 + len(mine_q) + len(g["faqs"]) + (len(early_scrap.faqs(es_notice)) if es_notice else 0)
             faqs = faqs[:n_own] + [nf] + faqs[n_own:]  # 구 질문 뒤, 통화 FAQ 앞
-        # 손님이 치는 말 시험(2026-12-30, scripts/phrase_test.py): 묶음 A 와 따로 넣는 곳에만, 안심 FAQ 바로 뒤에 질문 하나
-        if (pf := phrase_test.faq(g["slug"], gu)) and pf[0] not in {q for q, _ in faqs}:
-            faqs = faqs[:1] + [pf] + faqs[1:]
+        # 손님이 치는 말 시험(2026-12-30, scripts/phrase_test.py): 넣는 묶음에만, 안심 FAQ 바로 뒤에 질문 둘(절차·서류)
+        have_q = {q for q, _ in faqs}
+        pf = [qa for qa in phrase_test.faqs(g["slug"], gu) if qa[0] not in have_q]
+        faqs = faqs[:1] + pf + faqs[1:]
         faq_html = "\n      ".join(faq_item_html(q, tel_text(esc(a)), esc) for q, a in faqs)
         info_rows = "\n        ".join(
             f'<tr><th>{esc(row["label"])}</th><td>{esc(info_value(row))}'

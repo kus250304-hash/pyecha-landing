@@ -314,7 +314,7 @@ def check_phrase_test() -> list[str]:
     if not d:
         return []
     problems = []
-    for i, ans in enumerate(phrase_test.ANSWERS, 1):
+    for i, ans in enumerate(phrase_test.ANSWERS + phrase_test.ANSWERS2, 1):
         text = ans.format(short="강릉", full="강릉시")
         if m := (BODY_BAN_RE.search(text) or TOW_BAN_RE.search(text)):
             problems.append(f"phrase_test 답 {i}번: 금지 표현 '{m.group(0)}'")
@@ -333,19 +333,17 @@ def check_phrase_test() -> list[str]:
         if not f.exists():
             continue
         page = f.read_text(encoding="utf-8")
-        q = phrase_test.QUESTION.format(short=d["short"][slug])
-        mark = f'<summary><h3 class="faq-q">{html_lib.escape(q)}</h3></summary>'
-        if slug in on:
-            if mark not in page:
-                problems.append(f"gu/{f.name}: 시험 질문 '{q}' 이 FAQ 에 없음")
-                continue
-            heads = re.findall(r'<summary><h3 class="faq-q">([^<]*)</h3></summary>', page)
-            if len(heads) < 2 or html_lib.unescape(heads[1]) != q:
-                problems.append(f"gu/{f.name}: 시험 질문이 FAQ 둘째 자리가 아님")
-            if f'"name": "{q}"' not in page:
-                problems.append(f"gu/{f.name}: 시험 질문이 FAQPage 구조화 데이터에 없음")
-        elif mark in page:
-            problems.append(f"gu/{f.name}: 그대로 두는 쪽인데 시험 질문이 들어 있음")
+        heads = [html_lib.unescape(h) for h in re.findall(r'<summary><h3 class="faq-q">([^<]*)</h3></summary>', page)]
+        for n, q in enumerate(phrase_test.questions(slug), 1):
+            if slug in on:
+                if q not in heads:
+                    problems.append(f"gu/{f.name}: 시험 질문 '{q}' 이 FAQ 에 없음")
+                elif heads.index(q) != n:
+                    problems.append(f"gu/{f.name}: 시험 질문 '{q}' 이 FAQ {n + 1}번째 자리가 아님")
+                if f'"name": "{q}"' not in page:
+                    problems.append(f"gu/{f.name}: 시험 질문 '{q}' 이 FAQPage 구조화 데이터에 없음")
+            elif q in heads:
+                problems.append(f"gu/{f.name}: 그대로 두는 쪽인데 시험 질문 '{q}' 이 들어 있음")
     return problems
 
 

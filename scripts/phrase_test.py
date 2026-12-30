@@ -20,7 +20,8 @@
 - 큰 시 묶음(city_A·city_B): 구가 있는 시 13곳(수원·천안·청주 …)은 "수원폐차장"에 맞는 쪽이 따로 없고 구 쪽뿐이다. 지역 검색량의 4분의 1이
   여기 있는데 방문은 가장 적다. 시마다 지난 8주에 가장 많이 들어온 구 쪽 한 장을 "그 시의 얼굴"로 보고, 검색량이 비슷한 시끼리 짝지어
   절반(city_A)의 얼굴 쪽에만 "수원 폐차장은 …" 질문을 넣는다. 수가 적어 A·B 처럼 셈하지는 못하고, 달력의 "검색 많은 곳" 줄에서 시마다 본다.
-- 넣는 것: 자주 묻는 질문 둘째 자리에 질문 하나 + 답(5벌 가운데 쪽 이름으로 정해지는 하나). 제목·큰 제목·첫 화면·버튼은 그대로.
+- 넣는 것: 자주 묻는 질문 둘째·셋째 자리에 질문 둘("… 어떤 절차로 진행되나요?", "… 폐차할 때 필요한 서류는 무엇인가요?") + 답(질문마다
+  5벌 가운데 쪽 이름으로 정해지는 하나). 제목·큰 제목·첫 화면·버튼은 그대로.
 - 묶음 파일에는 쪽 이름과 짧은 이름만 든다(방문 수·네이버 자리 없음). 네이버 자리로 본 결과는 달력에만 나간다(naver_own_rank.py).
 """
 from __future__ import annotations
@@ -36,6 +37,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FILE = ROOT / "data" / "phrase_test.json"
 QUESTION = "{short} 폐차장은 어떤 절차로 진행되나요?"
+# 둘째 질문(2026-12-30 낮 더함): 병한님이 보낸 그날 네이버 "강릉 폐차장" 화면의 관련질문 문장 그대로. 답은 안내 글 "폐차 필요 서류"
+# (2026-11-24 국가법령정보센터에서 조문 확인)에 이미 있는 사실만 — 본인 명의는 등록증·신분증, 원부는 차 번호로 우리가 먼저 봄,
+# 대신 맡길 때만 인감증명서·위임장, 공동명의는 명의자 모두의 신분증.
+QUESTION2 = "{short} 폐차장에서 폐차할 때 필요한 서류는 무엇인가요?"
+ANSWERS2 = [
+    "본인 명의 차는 자동차등록증과 신분증이면 됩니다. 등록증을 잃어버리셨어도 진행할 방법이 있고, 등록원부는 차 번호만 주시면 저희가 먼저 봅니다. "
+    "다른 분이 대신 맡기거나 상속·압류가 걸린 차는 서류가 더 필요해서, 통화 때 상황에 맞춰 문자로 정리해 드립니다.",
+    "차 주인이 직접 맡기시면 자동차등록증과 신분증 두 가지입니다. 인감증명서는 다른 분이 대신 맡길 때 필요하고, 그때는 위임장도 함께 냅니다. "
+    "등록증이 없거나 압류·상속처럼 사정이 있는 차는 필요한 서류를 문자로 하나씩 알려 드립니다.",
+    "자동차등록증과 신분증이 기본입니다. 등록원부는 따로 떼지 않으셔도 차 번호로 저희가 먼저 확인하고, 저당이나 압류가 있으면 그에 맞는 서류를 "
+    "말씀드립니다. 공동명의 차는 명의자 모두의 신분증이 필요합니다.",
+    "본인 차라면 신분증과 자동차등록증만 준비하시면 됩니다. 등록증을 잃어버리신 경우에도 방법이 있으니 먼저 말씀해 주세요. "
+    "다른 분이 대신 맡기거나 상속받은 차는 서류가 달라지니, 차 번호와 사정을 알려 주시면 필요한 것만 문자로 보내드립니다.",
+    "신분증과 자동차등록증, 이 두 가지로 시작합니다. 차 주인이 직접 맡기면 인감증명서는 필요 없고, 등록원부는 저희가 차 번호로 먼저 봅니다. "
+    "압류나 저당이 걸려 있거나 상속 차라면 더 필요한 서류를 통화 때 바로 말씀드립니다.",
+]
 # 답 5벌: 첫 문장이 답(variants.FAQ_ANSWER_RULE 2번). 금액·결과 약속 없음, 견인비는 정해진 문구만, 차가 등록 폐차장으로 들어간다는 사실을 밝힌다.
 ANSWERS = [
     "차 번호를 보내 주시면 폐차값과 수출값을 같이 알아보고, 금액과 날짜가 정해지면 차를 확인한 뒤 먼저 입금하고 차를 가져갑니다. "
@@ -76,17 +93,25 @@ def untreated(d: dict) -> set[str]:
     return set(d.get("B", [])) | set(d.get("city_B", []))
 
 
-def faq(slug: str, full: str) -> tuple[str, str] | None:
-    """그 구·시군 쪽에 넣을 (질문, 답). A 묶음·따로 넣는 곳·큰 시 묶음의 넣는 쪽만, 아니면 None. build_gu 가 부른다."""
+def faqs(slug: str, full: str) -> list[tuple[str, str]]:
+    """그 구·시군 쪽에 넣을 [(질문, 답), …] — 지금은 둘(절차·서류). A 묶음·따로 넣는 곳·큰 시 묶음의 넣는 쪽만, 아니면 빈 목록.
+    build_gu 가 부른다."""
     d = load()
     if not d or slug not in treated(d):
-        return None
+        return []
     short = (d.get("short") or {}).get(slug)
     if not short:
-        return None
+        return []
     full = (d.get("full") or {}).get(slug) or full          # 큰 시 묶음은 구 이름이 아니라 시 이름으로("수원시 어디든")
-    no = int(hashlib.sha1(("phrase-test:" + slug).encode("utf-8")).hexdigest(), 16) % len(ANSWERS)
-    return QUESTION.format(short=short), ANSWERS[no].format(short=short, full=full)
+    h = int(hashlib.sha1(("phrase-test:" + slug).encode("utf-8")).hexdigest(), 16)
+    return [(QUESTION.format(short=short), ANSWERS[h % len(ANSWERS)].format(short=short, full=full)),
+            (QUESTION2.format(short=short), ANSWERS2[(h // 7) % len(ANSWERS2)].format(short=short, full=full))]
+
+
+def questions(slug: str) -> list[str]:
+    """그 쪽에 들어가(거나 들어가면 안 되)는 질문 글자들 — check_pages 가 쓴다."""
+    short = (load().get("short") or {}).get(slug, "")
+    return [QUESTION.format(short=short), QUESTION2.format(short=short)] if short else []
 
 
 PAIR_DAYS = 56               # 짝을 지을 때 보는 지난 날 수(네이버에서 들어온 날 수)
@@ -272,8 +297,8 @@ def main() -> int:
         gu = json.loads((ROOT / "data" / "gu.json").read_text(encoding="utf-8"))
         for g in gu:
             if g["sigungu"] == a.name:
-                qa = faq(g["slug"], g["sigungu"] or g["sido"])
-                print(f"{g['sido']} {g['sigungu']}: " + (f"\n  질문: {qa[0]}\n  답: {qa[1]}" if qa else "넣지 않는 쪽"))
+                qas = faqs(g["slug"], g["sigungu"] or g["sido"])
+                print(f"{g['sido']} {g['sigungu']}: " + ("".join(f"\n  질문: {q}\n  답: {a}" for q, a in qas) if qas else "넣지 않는 쪽"))
         return 0
     d = split()
     full = d.get("full") or {}
