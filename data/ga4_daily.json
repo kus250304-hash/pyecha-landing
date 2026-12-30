@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-12-29T12:27+09:00",
+ "updated": "2026-12-30T12:27+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -14575,7 +14575,7 @@
     "구글": 0,
     "유튜브": 0,
     "직접": 3,
-    "기타": 2
+    "기타": 1
    },
    "events": {
     "네이버": {
@@ -14630,7 +14630,7 @@
     }
    },
    "totals": {
-    "sessions": 34,
+    "sessions": 33,
     "quote_submit": 2,
     "call_click": 0,
     "sms_click": 1,
@@ -14653,10 +14653,6 @@
     {
      "source": "(direct) / (none)",
      "sessions": 3
-    },
-    {
-     "source": "(not set) / (not set)",
-     "sessions": 1
     },
     {
      "source": "daum / organic",
@@ -14798,11 +14794,6 @@
      "sessions": 1
     },
     {
-     "page": "/pages/gyeongbuk-pohang-bukgu-sinheung.html",
-     "bucket": "기타",
-     "sessions": 1
-    },
-    {
      "page": "/pages/gyeonggi-yeoju-sang.html",
      "bucket": "네이버",
      "sessions": 1
@@ -14843,6 +14834,328 @@
     },
     "all": {
      "sessions": 0,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    }
+   }
+  },
+  "2026-12-29": {
+   "sessions": {
+    "네이버": 34,
+    "구글": 0,
+    "유튜브": 0,
+    "직접": 2,
+    "기타": 1
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 2,
+     "call_click": 2,
+     "sms_click": 2,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 2,
+     "guard_phone": 1,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "유튜브": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "기타": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    }
+   },
+   "totals": {
+    "sessions": 37,
+    "quote_submit": 2,
+    "call_click": 2,
+    "sms_click": 2,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 2,
+    "guard_phone": 1,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 3
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 23
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 9
+    },
+    {
+     "source": "(direct) / (none)",
+     "sessions": 2
+    },
+    {
+     "source": "blog.naver.com / referral",
+     "sessions": 2
+    },
+    {
+     "source": "(not set) / (not set)",
+     "sessions": 1
+    }
+   ],
+   "pages": [
+    {
+     "page": "/",
+     "quote_submit": 1,
+     "call_click": 0
+    },
+    {
+     "page": "/guide/압류-있는-차-폐차.html",
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
+    },
+    {
+     "page": "/gu/부평구-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    },
+    {
+     "page": "/gu/순천시-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    }
+   ],
+   "landing": [
+    {
+     "page": "/gu/순천시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/guide/폐차-수출-비교.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "(not set)",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "(not set)",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/",
+     "bucket": "직접",
+     "sessions": 1
+    },
+    {
+     "page": "/cases/case-20260911-gyeongbuk-yeongcheon-geumho.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/cases/case-20261026-gyeonggi-seongnam-bundang.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/cases/case-20261028-gyeongbuk-goryeong.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/관악구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/광양시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/괴산군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/대구-동구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/동해시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/부천시-원미구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/부평구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/서귀포시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/서초구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/여수시-폐차장.html",
+     "bucket": "직접",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/완주군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/용인시-처인구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/은평구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/철원군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/청주시-서원구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/충주시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/포천시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/상속차-법인차-서류.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/저당만-있는-차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/폐차-절차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/busan-saha-hadan.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/daegu-bukgu-sangyeok.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/daejeon-yuseong-bongmyeong.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeongbuk-cheongdo-hwayang.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeonggi-seongnam-jungwon-seongnam.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/ulsan-ulju-eonyang.html",
+     "bucket": "네이버",
+     "sessions": 1
+    }
+   ],
+   "quote_dedup": "sessions",
+   "blog": {
+    "ref": {
+     "sessions": 2,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "link": {
+     "sessions": 1,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "all": {
+     "sessions": 2,
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
