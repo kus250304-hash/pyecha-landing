@@ -60,6 +60,8 @@ KINDS = (("/gu/", "구·시군"), ("/si/", "시·도"), ("/pages/", "동"), ("/c
 
 
 def kind(path: str) -> str:
+    if path.startswith("/si/") and path.endswith("시-폐차장.html"):
+        return "시 전체"      # 구가 있는 큰 시의 시 전체 쪽(2026-12-30, scripts/build_city.py). 시·도 쪽 파일은 "경남-폐차장.html" 꼴
     for pre, name in KINDS:
         if path.startswith(pre):
             return name
@@ -80,7 +82,7 @@ def our_rows(items: list[dict], our_host: str) -> list[tuple[int, str]]:
 
 def region_state(rows_by_q: dict[str, list[tuple[int, str]] | None], own_path: str) -> dict:
     """한 지역의 오늘 자리: own = 그 지역 구 쪽의 가장 좋은 순서, alt = 구 쪽 말고 우리 다른 쪽의 가장 좋은 순서."""
-    own = alt = None
+    own = alt = city = None
     err = all(v is None for v in rows_by_q.values())
     for rows in rows_by_q.values():
         for rank, path in rows or []:
@@ -88,9 +90,13 @@ def region_state(rows_by_q: dict[str, list[tuple[int, str]] | None], own_path: s
                 own = rank if own is None else min(own, rank)
             elif alt is None or rank < alt["rank"]:
                 alt = {"rank": rank, "kind": kind(path)}
+            if path != own_path and kind(path) == "시 전체":      # 시 전체 쪽의 자리는 구 쪽이 보여도 따로 적는다
+                city = rank if city is None else min(city, rank)
     out: dict = {"own": own}
     if alt:
         out["alt"] = alt
+    if city:
+        out["city"] = city
     if err:
         out["err"] = True
     return out
@@ -143,9 +149,10 @@ def spot(r: dict | None) -> str:
     if not r or r.get("err"):
         return "못 봄"
     if r.get("own"):
-        return f"{r['own']}번째"
+        return f"{r['own']}번째" + (f"(시 전체 쪽 {r['city']}번째)" if r.get("city") else "")
     if r.get("alt"):
-        return f"구 쪽 없음, 우리 {r['alt']['kind']} 쪽이 {r['alt']['rank']}번째"
+        return (f"구 쪽 없음, 우리 {r['alt']['kind']} 쪽이 {r['alt']['rank']}번째"
+                + (f"(시 전체 쪽 {r['city']}번째)" if r.get("city") and r["alt"]["kind"] != "시 전체" else ""))
     return "안 보임"
 
 
@@ -299,7 +306,14 @@ def test_lines(days: dict, day: str, nm: dict[str, str]) -> list[str]:
     if pilot:
         lines.append("  - 시험에서 따로 보는 곳: " + " · ".join(pilot))
     full = d.get("full") or {}
-    for label, key in (("큰 시 — 넣은 시", "city_A"), ("큰 시 — 그대로 둔 시", "city_B")):   # 시마다 얼굴 쪽 한 장의 자리
+    try:                                                  # 그대로 둔 시에는 2026-12-30 부터 시 전체 쪽을 만들었다(build_city.py)
+        import build_city
+        hub = {c["city"] for c in build_city.load()}
+    except Exception:  # noqa: BLE001
+        hub = set()
+    made = any(full.get(s) in hub for s in d.get("city_B", []))
+    for label, key in (("큰 시 — 구 쪽 한 장에 질문을 넣은 시", "city_A"),
+                       ("큰 시 — 시 전체 쪽을 새로 만든 시" if made else "큰 시 — 그대로 둔 시", "city_B")):   # 시마다 구 쪽 한 장의 자리(+ 시 전체 쪽)
         parts = [f"{full.get(s, nm.get(s, s))} {spot(R.get(s))}" + (f"(← {spot(days[base]['regions'].get(s))})" if base < day else "")
                  for s in d.get(key, [])]
         if parts:

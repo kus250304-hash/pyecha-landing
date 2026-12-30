@@ -59,7 +59,8 @@ ACK = {
 
 def name(path: str) -> str:
     stem = path.rsplit("/", 1)[-1].removesuffix(".html").removesuffix("-폐차장")
-    return stem + ("(시·도)" if path.startswith("/si/") else "")
+    # /si/ 에는 시·도 쪽("경남-폐차장")과 구가 있는 큰 시의 시 전체 쪽("창원시-폐차장", 2026-12-30 build_city.py)이 같이 있다
+    return stem + (("(시 전체)" if stem.endswith("시") else "(시·도)") if path.startswith("/si/") else "")
 
 
 def mmdd(d: str) -> str:

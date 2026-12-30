@@ -180,6 +180,8 @@ def audit(network: bool = True) -> list[dict]:
     today = datetime.now(KST).date().isoformat()
     for u, lm in entries.items():
         path = unquote(u[len(base) + 1:]) or "index.html"
+        if path.endswith("/"):
+            path += "index.html"      # 폴더 주소(/qna/ = qna/index.html — 질문 사전 목록 쪽, 2026-12-15). 12/30 에 가짜 "상 1건"으로 뜨던 것
         if not (ROOT / path).is_file():
             add("사이트맵에 있는데 파일 없음", "상", path)
         if not lm or lm > today:

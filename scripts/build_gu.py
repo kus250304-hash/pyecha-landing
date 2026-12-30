@@ -535,6 +535,8 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], groups: dict
         # 손님이 치는 말 시험(2026-12-30, scripts/phrase_test.py): 넣는 묶음에만, 안심 FAQ 바로 뒤에 질문 둘(절차·서류)
         have_q = {q for q, _ in faqs}
         pf = [qa for qa in phrase_test.faqs(g["slug"], gu) if qa[0] not in have_q]
+        if len(pf) > 1:      # 서류 질문을 넣는 쪽은, 같은 것을 묻는 통화 질문("폐차하려면 서류 뭐가 필요해요?")을 겹쳐 싣지 않는다
+            faqs = [qa for qa in faqs if not phrase_test.same_as_documents_question(qa[0])]
         faqs = faqs[:1] + pf + faqs[1:]
         faq_html = "\n      ".join(faq_item_html(q, tel_text(esc(a)), esc) for q, a in faqs)
         info_rows = "\n        ".join(

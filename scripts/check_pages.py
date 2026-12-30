@@ -668,7 +668,9 @@ def check_si_pages(cfg: dict, sitemap: str, all_sidos: set[str]) -> list[str]:
     want = {si_file(s["sido"]): s for s in si_data}
     have = {p.name for p in (ROOT / "si").glob("*.html")} if (ROOT / "si").exists() else set()
     from build_si import SI_REDIRECTS
-    for name in sorted(have - set(want)):
+    import build_city
+    city_files = {build_city.city_file(c["city"]) for c in build_city.load()}   # 시 전체 쪽(2026-12-30) — check_city_pages 가 본다
+    for name in sorted(have - set(want) - city_files):
         text = (ROOT / "si" / name).read_text(encoding="utf-8")
         if name in SI_REDIRECTS and 'http-equiv="refresh"' in text:
             continue  # 시·도 페이지 대신 둔 자동 이동 페이지(2026-10-20 세종 → gu/세종-폐차장.html)
@@ -728,6 +730,89 @@ def check_si_pages(cfg: dict, sitemap: str, all_sidos: set[str]) -> list[str]:
             problems.append(f"{tag}: 첫 화면(index.html)에 이 시·도 페이지 링크 없음 (build_index.py 실행 필요)")
         if f"/si/{quote(name)}<" not in sitemap:
             problems.append(f"{tag}: sitemap.xml 에 없음")
+    return problems
+
+
+
+def check_city_pages(cfg: dict, sitemap: str, all_sidos: set[str]) -> list[str]:
+    """시 전체 쪽(si/<시>-폐차장.html, 2026-12-30, scripts/build_city.py): data/city.json 과 파일이 맞는지, 그 시 구 쪽 2장 이상과
+    구·동 링크, 필수 문구, 금액·단정 표현, 다른 시도 이름, sitemap, 그 시의 구 쪽·시·도 쪽에서 이 쪽으로 오는 링크.
+    제목은 시·군·구 쪽과 같은 틀이다."""
+    import build_city
+    from build_si import si_file
+    from build_site import gu_file
+    problems = []
+    gu_path = ROOT / "data" / "gu.json"
+    gu_data = json.loads(gu_path.read_text(encoding="utf-8")) if gu_path.exists() else []
+    regions = json.loads(REGIONS_PATH.read_text(encoding="utf-8"))
+    seen = set()
+    for c in build_city.load():
+        sido, city = c["sido"], c["city"]
+        name = build_city.city_file(city)
+        tag = f"시 전체 {city}"
+        if (sido, city) in seen:
+            problems.append(f"{tag}: data/city.json 에 두 번 있음")
+        seen.add((sido, city))
+        if (ROOT / "gu" / name).exists():
+            problems.append(f"{tag}: gu/{name} 가 이미 있는 곳(시 전체가 구 쪽 한 장)에는 만들지 않음")
+        f = ROOT / "si" / name
+        if not f.exists():
+            problems.append(f"{tag}: si/{name} 없음 (build_site.py 실행 필요)")
+            continue
+        html = f.read_text(encoding="utf-8")
+        if PLACEHOLDER_RE.search(html):
+            problems.append(f"{tag}: 템플릿 자리 잔여 {PLACEHOLDER_RE.findall(html)[:3]}")
+        for needle, label in SI_REQUIRED:
+            if needle not in html:
+                problems.append(f"{tag}: {label} 없음")
+        problems += [f"{tag}: {x}" for x in footer_problems(html, cfg)]
+        body = re.sub(r"<style>.*?</style>|<script[^>]*>.*?</script>", "", html, flags=re.DOTALL)
+        for m in PROMISE_RE.finditer(body):
+            problems.append(f"{tag}: 결과 약속 표현 '{m.group(0)}'")
+        for m in GU_BAN_RE.finditer(body):
+            problems.append(f"{tag}: 단정 표현·가짜 숫자 '{m.group(0)}'")
+        for m in AMOUNT_RE.finditer(body):
+            problems.append(f"{tag}: 금액 표현 '{m.group(0)}'")
+        problems += [f"{tag}: {x}" for x in core_problems(html)]
+        for i, form in enumerate(re.findall(r"<form[^>]*>.*?</form>", html, flags=re.DOTALL), 1):
+            if CONSENT_TEXT not in form:
+                problems.append(f"{tag}: 견적 폼 {i}번 버튼 아래에 개인정보처리방침 동의 안내 없음")
+        if NO_SMS_RE.search(html):
+            problems.append(f"{tag}: 문자 버튼이 대표번호(1600-6011)로 감")
+        m = GU_TITLE_RE.search(html)
+        if not m or m.group(1) != city:
+            problems.append(f"{tag}: 제목이 고정 틀 '{city} 폐차장 · 폐차 | 출장 견인 · 말소증 문자 · 수출 비교 | 전화 1600-6011' 과 다름")
+        if not GU_UPDATED_RE.search(html):
+            problems.append(f"{tag}: '최종 업데이트: YYYY년 M월 D일' 줄 없음")
+        if html.count("<h1") != 1:
+            problems.append(f"{tag}: H1 이 {html.count('<h1')}개 (1개여야 함)")
+        for other in all_sidos - {sido}:
+            if other in body:
+                problems.append(f"{tag}: 다른 시도 이름 '{other}' 가 있음")
+        gus = build_city.gus_of(sido, city, gu_data)
+        if len(gus) < build_city.MIN_GU:
+            problems.append(f"{tag}: 구 쪽 {len(gus)}장 ({build_city.MIN_GU}장 이상일 때만 만든다)")
+        for slug in sorted(r["slug"] for r in regions if r["sido"] == sido and r["sigungu"].startswith(city + " ")
+                           and (PAGES_DIR / f'{r["slug"]}.html').exists()):
+            if f'href="../pages/{slug}.html"' not in html:
+                problems.append(f"{tag}: 동 페이지 pages/{slug}.html 링크 없음(구 → 동 목록)")
+        for g in gus:
+            gf = gu_file(g["sido"], g["sigungu"])
+            if f'href="../gu/{gf}"' not in html:
+                problems.append(f"{tag}: 구 페이지 gu/{gf} 링크 없음")
+            gtext = (ROOT / "gu" / gf).read_text(encoding="utf-8") if (ROOT / "gu" / gf).exists() else ""
+            if f'href="../si/{name}"' not in gtext:
+                problems.append(f"{tag}: 구 페이지 gu/{gf} 에 이 시 전체 쪽 링크 없음 (build_site.py 실행 필요)")
+        sido_page = ROOT / "si" / si_file(sido)
+        if sido_page.exists() and f'href="{name}"' not in sido_page.read_text(encoding="utf-8"):
+            problems.append(f"{tag}: 시·도 쪽 si/{si_file(sido)} 에 이 시 전체 쪽 링크 없음 (build_site.py 실행 필요)")
+        if f"/si/{quote(name)}<" not in sitemap:
+            problems.append(f"{tag}: sitemap.xml 에 없음")
+        import phrase_test
+        short = city[:-1]
+        for q in (phrase_test.QUESTION.format(short=short), phrase_test.QUESTION2.format(short=short)):
+            if f'<summary><h3 class="faq-q">{html_lib.escape(q)}</h3></summary>' not in html or f'"name": "{q}"' not in html:
+                problems.append(f"{tag}: 자주 묻는 질문 '{q}' 이 쪽과 구조화 데이터에 다 있어야 함")
     return problems
 
 
@@ -1565,6 +1650,7 @@ def main() -> None:
         errors.extend(check_guide_pages(site_cfg, sitemap))
         errors.extend(check_qna_pages(site_cfg, sitemap))  # 폐차 질문 사전(2026-12-15, scripts/qna.py)
         errors.extend(check_si_pages(site_cfg, sitemap, all_sidos))
+        errors.extend(check_city_pages(site_cfg, sitemap, all_sidos))  # 시 전체 쪽(2026-12-30, scripts/build_city.py)
         errors.extend(check_tow_wording())
         errors.extend(check_video_embeds())
         errors.extend(check_oneplus())

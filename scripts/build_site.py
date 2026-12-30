@@ -494,6 +494,7 @@ def area_links_html(regions: list[dict], gu_data: list[dict], prefix: str = "../
     qna_link(2026-12-15): 안내 글·질문 사전 쪽에서만 "폐차 안내" 줄 끝에 질문 사전 목록 링크 하나(scripts/qna.py)."""
     from build_guide import ALL_GUIDES as GUIDES  # 안내 5장 + 주제 5장(2026-10-14)
     from build_index import SIDO_ORDER
+    import build_city
     gu_keys = {(g["sido"], g["sigungu"]) for g in gu_data}
     blocks = []
 
@@ -509,6 +510,8 @@ def area_links_html(regions: list[dict], gu_data: list[dict], prefix: str = "../
         links = [(f'{prefix}pages/{x["slug"]}.html', f'{x["dong"]} 폐차') for x in others]
         if (r["sido"], r["sigungu"]) in gu_keys:
             links.insert(0, (f'{prefix}gu/{gu_file(r["sido"], r["sigungu"])}', f"{label} 전체 폐차 상담"))
+        # (시 전체 쪽 링크는 동 쪽에는 넣지 않는다 — 동 쪽 파일이 바뀌면 사람이 올린 커밋에서 "pages/ 가 최신인가" 검사(CI)에 걸리고,
+        #  동 쪽은 구 쪽을 거쳐 한 번이면 간다. 구 쪽 맨 아래와 시·도 쪽 구 목록에만 넣는다, 2026-12-30)
         si_href = sido_link(r["sido"], prefix) if r["sigungu"] else None
         if si_href:
             links.insert(0, (si_href, f"{SIDO_SHORT[r['sido']]} 전체 폐차 상담"))
@@ -518,6 +521,8 @@ def area_links_html(regions: list[dict], gu_data: list[dict], prefix: str = "../
         g = here_gu
         others = sorted((x for x in gu_data if x["sido"] == g["sido"] and x["slug"] != g["slug"]), key=lambda x: x["sigungu"])
         links = [(f'{prefix}gu/{gu_file(x["sido"], x["sigungu"])}', f'{x["sigungu"] or SIDO_SHORT[x["sido"]]} 폐차') for x in others]
+        if (ch := build_city.city_href(g["sido"], g["sigungu"], prefix)):   # 구가 있는 큰 시의 시 전체 쪽(2026-12-30)
+            links.insert(0, (ch, f'{g["sigungu"].split()[0]} 전체 폐차 상담'))
         si_href = sido_link(g["sido"], prefix) if g["sigungu"] else None
         if si_href:
             links.insert(0, (si_href, f"{SIDO_SHORT[g['sido']]} 전체 폐차 상담"))
@@ -757,6 +762,10 @@ def main() -> None:
     # 시·도 페이지(/si/, 2026-10-02): 그 시·도의 구 페이지를 모아 잇는다
     from build_si import render_all as render_si
     si_changed = render_si(regions, cfg, gu_data, cases, keep_dates=args.keep_dates)
+
+    # 시 전체 쪽(si/<시>-폐차장.html, 2026-12-30): 구가 있는 큰 시의 구 쪽을 모아 잇는다(scripts/build_city.py, data/city.json)
+    from build_city import render_all as render_city
+    si_changed += render_city(regions, cfg, gu_data, cases, keep_dates=args.keep_dates)
 
     # 공통 안내 페이지(/guide/, 2026-10-01)
     from build_guide import render_all as render_guides

@@ -17,6 +17,8 @@
   둘씩 짝지어 짝마다 한 장은 A, 한 장은 B. 짝 안에서 어느 쪽이 A 인지는 쪽 이름으로만 정한다(사람이 고르지 않는다).
   검색량 순으로만 짝지으면 묶음끼리 방문이 크게 달랐다(12월 60 대 99) — 방문은 검색량으로 잘 안 맞춰진다. 네이버 자리 자료는 쓰지 않는다.
 - 따로 넣는 곳(PILOT): 화면으로 빠진 것이 확인된 강릉시, 방문이 크게 준 포천시. 넣기는 하되 A·B 견줌에서는 뺀다.
+- (2026-12-30 낮 덧붙임) 큰 시 묶음의 "그대로 둔 시" 7곳에는 같은 날 시 전체 쪽(si/<시>-폐차장.html, scripts/build_city.py)을 새로 만들었다.
+  그래서 큰 시 묶음은 "구 쪽 한 장에 질문만 넣은 6곳"과 "시 전체 쪽을 만든 7곳"을 견주는 것이 됐다(시·군 쪽 A·B 132장 견줌은 그대로).
 - 큰 시 묶음(city_A·city_B): 구가 있는 시 13곳(수원·천안·청주 …)은 "수원폐차장"에 맞는 쪽이 따로 없고 구 쪽뿐이다. 지역 검색량의 4분의 1이
   여기 있는데 방문은 가장 적다. 시마다 지난 8주에 가장 많이 들어온 구 쪽 한 장을 "그 시의 얼굴"로 보고, 검색량이 비슷한 시끼리 짝지어
   절반(city_A)의 얼굴 쪽에만 "수원 폐차장은 …" 질문을 넣는다. 수가 적어 A·B 처럼 셈하지는 못하고, 달력의 "검색 많은 곳" 줄에서 시마다 본다.
@@ -106,6 +108,13 @@ def faqs(slug: str, full: str) -> list[tuple[str, str]]:
     h = int(hashlib.sha1(("phrase-test:" + slug).encode("utf-8")).hexdigest(), 16)
     return [(QUESTION.format(short=short), ANSWERS[h % len(ANSWERS)].format(short=short, full=full)),
             (QUESTION2.format(short=short), ANSWERS2[(h // 7) % len(ANSWERS2)].format(short=short, full=full))]
+
+
+def same_as_documents_question(q: str) -> bool:
+    """통화 질문 풀의 서류 질문("폐차하려면 서류 뭐가 필요해요?")인가 — 둘째 질문(QUESTION2)과 같은 것을 물어, 같이 싣지 않는다.
+    지역 질문(gu.json 의 faqs)은 건드리지 않는다."""
+    import variants as V
+    return "서류" in q and "필요" in q and any(q == cq for cq, _ in V.CALL_FAQ)
 
 
 def questions(slug: str) -> list[str]:
@@ -276,11 +285,23 @@ def report() -> list[str]:
     for s in d.get("pilot", []):
         if s in paths:
             lines.append(f"  - 따로 보는 곳 {gu[s]['sigungu']}: 넣기 전 4주 {before[s]} → 넣은 뒤 {after[s]}")
-    for name, label in (("city_A", "큰 시 — 넣은 시"), ("city_B", "큰 시 — 그대로 둔 시")):
+    # 큰 시 묶음: 2026-12-30 낮부터 "그대로 둔 시"에는 시 전체 쪽(scripts/build_city.py)을 새로 만들었다 — 두 길(구 쪽 한 장에 질문 / 시 전체 쪽)을 견준다
+    import build_city
+    hubs = {c["city"]: "/si/" + build_city.city_file(c["city"]) for c in build_city.load()}
+    hub_after = visit_days(days, hubs, d["started"], keys[-1]) if hubs and n_after > 0 else {}
+    full = d.get("full") or {}
+    for name, label in (("city_A", "큰 시 — 구 쪽 한 장에 질문을 넣은 시"), ("city_B", "큰 시 — 그대로 둔 시")):
         sl = [s for s in d.get(name, []) if s in paths]
-        if sl:
-            lines.append(f"  - {label} {len(sl)}곳(얼굴 쪽만): 넣기 전 4주 {sum(before[s] for s in sl)} → 넣은 뒤 {sum(after[s] for s in sl)} — "
-                         + " · ".join(f"{(d.get('full') or {}).get(s, s)} {before[s]}→{after[s]}" for s in sl))
+        if not sl:
+            continue
+        made = [s for s in sl if full.get(s) in hubs]
+        if made and name == "city_B":
+            label = "큰 시 — 시 전체 쪽을 새로 만든 시"
+        lines.append(f"  - {label} {len(sl)}곳(구 쪽 한 장): 넣기 전 4주 {sum(before[s] for s in sl)} → 넣은 뒤 {sum(after[s] for s in sl)} — "
+                     + " · ".join(f"{full.get(s, s)} {before[s]}→{after[s]}" for s in sl))
+        if made:
+            lines.append("    · 새 시 전체 쪽으로 들어온 날: " + " · ".join(f"{full[s]} {hub_after.get(full[s], 0)}" for s in made)
+                         + f" (합 {sum(hub_after.get(full[s], 0) for s in made)})")
     return lines
 
 

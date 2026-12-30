@@ -214,6 +214,12 @@ def render_all(regions: list[dict], cfg: dict, gu_data: list[dict], cases: list[
                else '<span>동별 안내 준비 중</span></a>')
             for g in gus
         )
+        # 시 전체 쪽(2026-12-30, scripts/build_city.py): 구가 있는 큰 시는 구 목록 맨 앞에 "○○시 폐차장" 한 칸(같은 si/ 폴더라 파일 이름만)
+        import build_city
+        gu_list = "".join(
+            f'<a href="{esc(build_city.city_file(c))}"><b>{esc(c)} 폐차장</b>'
+            f'<span>{esc(c)} 구 {len(build_city.gus_of(sido, c, gu_data))}곳 한눈에 보기</span></a>'
+            for c in build_city.cities_of(sido) if len(build_city.gus_of(sido, c, gu_data)) >= build_city.MIN_GU) + gu_list
         dong_list = dong_list_html(regions, gu_data, sido, esc, gu_file)
         my_cases = sorted((c for c in cases if c["sido"] == sido), key=lambda c: c.get("date") or "", reverse=True)
         cases_sub = (f"{si}에서 진행한 실제 사례입니다. 지역은 카드마다 표시됩니다" if my_cases
