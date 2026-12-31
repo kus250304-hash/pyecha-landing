@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2026-12-30T12:27+09:00",
+ "updated": "2026-12-31T12:27+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -14848,7 +14848,7 @@
     "구글": 0,
     "유튜브": 0,
     "직접": 2,
-    "기타": 1
+    "기타": 0
    },
    "events": {
     "네이버": {
@@ -14903,7 +14903,7 @@
     }
    },
    "totals": {
-    "sessions": 37,
+    "sessions": 36,
     "quote_submit": 2,
     "call_click": 2,
     "sms_click": 2,
@@ -14930,10 +14930,6 @@
     {
      "source": "blog.naver.com / referral",
      "sessions": 2
-    },
-    {
-     "source": "(not set) / (not set)",
-     "sessions": 1
     }
    ],
    "pages": [
@@ -14969,11 +14965,6 @@
      "page": "/guide/폐차-수출-비교.html",
      "bucket": "네이버",
      "sessions": 2
-    },
-    {
-     "page": "(not set)",
-     "bucket": "기타",
-     "sessions": 1
     },
     {
      "page": "(not set)",
@@ -15156,6 +15147,293 @@
     },
     "all": {
      "sessions": 2,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    }
+   }
+  },
+  "2026-12-30": {
+   "sessions": {
+    "네이버": 32,
+    "구글": 0,
+    "유튜브": 0,
+    "직접": 0,
+    "기타": 1
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 0,
+     "call_click": 3,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "유튜브": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "기타": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    }
+   },
+   "totals": {
+    "sessions": 33,
+    "quote_submit": 0,
+    "call_click": 3,
+    "sms_click": 0,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 0
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 21
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 7
+    },
+    {
+     "source": "m.blog.naver.com / referral",
+     "sessions": 4
+    },
+    {
+     "source": "(not set) / (not set)",
+     "sessions": 1
+    }
+   ],
+   "pages": [
+    {
+     "page": "/pages/daejeon-daedeok-sintanjin.html",
+     "quote_submit": 0,
+     "call_click": 1
+    },
+    {
+     "page": "/pages/gyeonggi-pyeongtaek-anjung.html",
+     "quote_submit": 0,
+     "call_click": 1
+    },
+    {
+     "page": "/pages/ulsan-ulju-eonyang.html",
+     "quote_submit": 0,
+     "call_click": 1
+    }
+   ],
+   "landing": [
+    {
+     "page": "(not set)",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/pages/daejeon-daedeok-sintanjin.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/pages/gyeonggi-pyeongtaek-anjung.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/cases/case-20261028-chungnam-taean-wonbuk.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/cases/case-20261219-chungbuk-cheongju-seowon-sachang.html",
+     "bucket": "기타",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/광양시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/김해시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/달서구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/담양군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/부평구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/수성구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/여수시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/이천시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/장성군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/정선군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/청주시-청원구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/칠곡군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/합천군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/방치차-오래-세워둔-차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/저당만-있는-차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/busan-namgu-yongho.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/chungnam-geumsan-geumsan.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeongbuk-gyeongju-hwangnam.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeonggi-goyang-ilsanseo-ilsan.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeongnam-changwon-uichang-dongjeong.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/incheon-bupyeong-sipjeong.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/jeonnam-mokpo-yeonsan.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/ulsan-ulju-eonyang.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/si/경북-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    }
+   ],
+   "quote_dedup": "sessions",
+   "blog": {
+    "ref": {
+     "sessions": 4,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "link": {
+     "sessions": 3,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "all": {
+     "sessions": 4,
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
