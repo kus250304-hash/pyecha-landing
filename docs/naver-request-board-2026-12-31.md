@@ -2,7 +2,7 @@
 
 고른 기준은 `scripts/request_board.py` 맨 위. 넣은 날은 아래 묶음 제목 옆에 적는다.
 
-## 1일차 (50개)
+## 1일차 (50개) — 2026-12-31 오후 2시 무렵 병한님이 넣음(요청판 50/50 화면·수집 요청 내역 캡처로 확인)
 
 - https://pyecha119.com/si/%EC%84%B1%EB%82%A8%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — si/성남시-폐차장.html (새로 만든 쪽)
 - https://pyecha119.com/si/%EC%95%88%EC%82%B0%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — si/안산시-폐차장.html (새로 만든 쪽)
