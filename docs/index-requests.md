@@ -2216,3 +2216,16 @@
 - https://pyecha119.com/cases/case-20261216-gyeonggi-siheung.html — cases/case-20261216-gyeonggi-siheung.html (사례 — 새로 올라오거나 이야기가 붙음)
 - https://pyecha119.com/cases/case-20261213-chungbuk-okcheon.html — cases/case-20261213-chungbuk-okcheon.html (사례 — 새로 올라오거나 이야기가 붙음)
 - https://pyecha119.com/cases/case-20261207-gyeongbuk-pohang-namgu-ocheon.html — cases/case-20261207-gyeongbuk-pohang-namgu-ocheon.html (사례 — 새로 올라오거나 이야기가 붙음)
+
+## 2027-01-01 네이버
+
+- https://pyecha119.com/gu/%EC%88%9C%EC%B2%9C%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/순천시-폐차장.html (반응: 최근 7일 전화 1)
+- https://pyecha119.com/pages/daejeon-daedeok-sintanjin.html — pages/daejeon-daedeok-sintanjin.html (반응: 최근 7일 전화 1)
+- https://pyecha119.com/pages/gyeonggi-pyeongtaek-anjung.html — pages/gyeonggi-pyeongtaek-anjung.html (반응: 최근 7일 전화 1)
+- https://pyecha119.com/pages/ulsan-ulju-eonyang.html — pages/ulsan-ulju-eonyang.html (반응: 최근 7일 전화 1)
+- https://pyecha119.com/gu/%EA%B0%95%EC%A7%84%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/강진군-폐차장.html (바뀜: 2026-12-31 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B0%95%ED%99%94%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/강화군-폐차장.html (바뀜: 2026-12-31 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B1%B0%EC%A0%9C%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/거제시-폐차장.html (바뀜: 2026-12-31 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B2%BD%EB%82%A8-%EA%B3%A0%EC%84%B1%EA%B5%B0-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/경남-고성군-폐차장.html (바뀜: 2026-12-31 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B3%B5%EC%A3%BC%EC%8B%9C-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/공주시-폐차장.html (바뀜: 2026-12-31 본문 바뀜(구·시군))
+- https://pyecha119.com/gu/%EA%B4%91%EC%A7%84%EA%B5%AC-%ED%8F%90%EC%B0%A8%EC%9E%A5.html — gu/광진구-폐차장.html (바뀜: 2027-01-01 본문 바뀜(구·시군))

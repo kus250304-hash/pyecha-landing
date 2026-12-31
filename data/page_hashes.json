@@ -59,6 +59,10 @@
 "hash": "7378f845ef4521bd6817",
 "lastmod": "2026-10-28"
 },
+"cases/case-20251229-seoul-gwangjin-jayang.html": {
+"hash": "1494813e7727da0cb65b",
+"lastmod": "2027-01-01"
+},
 "cases/case-20260306-gyeongbuk-andong-unan.html": {
 "hash": "5bae24efbd277119f4f5",
 "lastmod": "2026-10-28"
@@ -440,8 +444,8 @@
 "lastmod": "2026-12-23"
 },
 "gu/광진구-폐차장.html": {
-"hash": "d0b5ffb0d4c3d5220a35",
-"lastmod": "2026-12-23"
+"hash": "df1bea98e9492839bc39",
+"lastmod": "2027-01-01"
 },
 "gu/괴산군-폐차장.html": {
 "hash": "dcf435273841ab123d8f",
@@ -480,8 +484,8 @@
 "lastmod": "2026-12-18"
 },
 "gu/금천구-폐차장.html": {
-"hash": "204d17d1a854f32fe4de",
-"lastmod": "2026-12-25"
+"hash": "bbc43b925cc2d0e19cec",
+"lastmod": "2027-01-01"
 },
 "gu/기장군-폐차장.html": {
 "hash": "daf55231ebc4180f7e10",
@@ -1340,36 +1344,36 @@
 "lastmod": "2026-12-23"
 },
 "guide/고쳐-탈까-폐차할까.html": {
-"hash": "a5b49770fdd99ae43f15",
-"lastmod": "2026-12-30"
+"hash": "d490ca6d96d8dd3e4bfa",
+"lastmod": "2027-01-01"
 },
 "guide/방치차-오래-세워둔-차.html": {
-"hash": "99f5803f243359bf0288",
-"lastmod": "2026-12-31"
+"hash": "be592910a5b5146ec0f2",
+"lastmod": "2027-01-01"
 },
 "guide/상속차-법인차-서류.html": {
-"hash": "f3a207f2e036a6748cbd",
-"lastmod": "2026-12-30"
+"hash": "a52564963ca4cefd7657",
+"lastmod": "2027-01-01"
 },
 "guide/시동-안-걸리는-차.html": {
-"hash": "1a4ea193c45e3c859ff8",
-"lastmod": "2026-12-30"
+"hash": "e9ed98f8496833c86a04",
+"lastmod": "2027-01-01"
 },
 "guide/압류-있는-차-폐차.html": {
-"hash": "ef0bc846980e797cb4d9",
-"lastmod": "2026-12-30"
+"hash": "b8caca0b73a1fcbb0277",
+"lastmod": "2027-01-01"
 },
 "guide/저당만-있는-차.html": {
-"hash": "6b5b8eb79c75b12bf282",
-"lastmod": "2026-12-30"
+"hash": "463139646a2e534983e3",
+"lastmod": "2027-01-01"
 },
 "guide/조기폐차-지원-안내.html": {
 "hash": "3913f2bceb3458363372",
 "lastmod": "2026-12-06"
 },
 "guide/차령초과-폐차.html": {
-"hash": "14ea987d0b5e4d898874",
-"lastmod": "2026-12-30"
+"hash": "6adf7000ad53d762197c",
+"lastmod": "2027-01-01"
 },
 "guide/폐차-금액-정하는-방법.html": {
 "hash": "54f5b1a6b87a398e2119",
@@ -4596,16 +4600,16 @@
 "lastmod": "2026-12-16"
 },
 "pages/seoul-gwangjin-guui.html": {
-"hash": "f7fa193608c5aaeacf42",
-"lastmod": "2026-12-16"
+"hash": "18a44a079ce924654f08",
+"lastmod": "2027-01-01"
 },
 "pages/seoul-gwangjin-junggok.html": {
-"hash": "04279663a16bd98fa341",
-"lastmod": "2026-12-16"
+"hash": "6e6dda005a9612125164",
+"lastmod": "2027-01-01"
 },
 "pages/seoul-gwangjin-neung.html": {
-"hash": "bd9e604b99a55b6c2841",
-"lastmod": "2026-12-16"
+"hash": "9be82172728bc4dc9bf5",
+"lastmod": "2027-01-01"
 },
 "pages/seoul-jongno-changseong.html": {
 "hash": "d91e440c805852e1456a",
@@ -4920,8 +4924,8 @@
 "lastmod": "2026-12-24"
 },
 "qna/index.html": {
-"hash": "7fd9baa4ffcc71f9bda0",
-"lastmod": "2026-12-31"
+"hash": "fe75660f8dd754fc07a9",
+"lastmod": "2027-01-01"
 },
 "qna/견인비-탁송비-따로-내요.html": {
 "hash": "515ddf7f2da88618834f",
@@ -4934,6 +4938,10 @@
 "qna/돈은-언제-입금돼요.html": {
 "hash": "cf20a18fbbce0ac20905",
 "lastmod": "2026-12-16"
+},
+"qna/등록된-지역과-차-있는-곳이-달라도.html": {
+"hash": "87095d45f0887997241d",
+"lastmod": "2027-01-01"
 },
 "qna/말소-나오면-보험료-돌려받아요.html": {
 "hash": "4aae7262e91484e3ffc5",
@@ -4954,6 +4962,10 @@
 "qna/사고-난-차도-가져가요.html": {
 "hash": "66e7d01338bd386bd988",
 "lastmod": "2026-12-30"
+},
+"qna/세금-과태료-계속-나오나요.html": {
+"hash": "863b0e50f281434cafb5",
+"lastmod": "2027-01-01"
 },
 "qna/엔진-죽었는지-살았는지-아는-법.html": {
 "hash": "51608d32582d6653895e",
@@ -5008,8 +5020,8 @@
 "lastmod": "2026-12-31"
 },
 "si/서울-폐차장.html": {
-"hash": "12aa39083fc54b19c4f7",
-"lastmod": "2026-12-25"
+"hash": "98e4a92c02da62d09211",
+"lastmod": "2027-01-01"
 },
 "si/성남시-폐차장.html": {
 "hash": "9ad5a7fa96fd409d66cd",
