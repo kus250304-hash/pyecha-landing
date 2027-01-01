@@ -9,6 +9,17 @@
   python3 scripts/request_board.py page … --since 2026-12-31 --new-since 2026-12-24 --carry "<옛 판 index.html>:3,4"
                                             # 새로 만든 쪽·사례는 12/24부터, 옛 판의 3·4묶음에서 남은 쪽도 같이
 
+  python3 scripts/request_board.py roll --out <폴더>            # 이어 가기: 남은 줄 + 새로 생긴 쪽으로 오늘 판을 다시 만듦
+  python3 scripts/request_board.py entered [--day 1] --note "…"  # 병한님이 넣으신 묶음을 docs/index-requests.md 에 적고 줄에서 뺌
+  python3 scripts/request_board.py queue                         # 지금 남은 줄 수만 보기
+
+이어 가기(2027-01-01 병한님 "1번" — 수집 요청은 날마다): 남은 줄은 data/request_board.json 이 갖고 있다(손으로 고치지 않음).
+roll 은 ① 사이트맵에서 빠진 줄을 빼고 ② 지난번 roll 뒤 새로 만든 쪽·새 사례를 맨 앞에, 본문이 바뀐 쪽을 맨 뒤에 넣고
+③ 50개씩 다시 나눠 판과 docs/naver-request-board.md 를 쓴다. 병한님은 늘 맨 앞 "오늘" 묶음만 넣으면 된다.
+넣은 지 REDO_DAYS(14)일이 안 된 쪽은 본문이 바뀌어도 다시 넣지 않는다 — 구 쪽은 "최근 받은 문의" 줄처럼 날마다 조금씩
+바뀌어서, 바뀔 때마다 넣으면 하루 50개로는 끝이 없다. 다시 넣는 줄은 열쇠(key)를 주소+날짜로 달리해 옛 "넣음" 표시가 안 남게 한다.
+시험의 짝은 둘 다 넣을 수 있을 때만 같이 넣는다.
+
 판 모양(2026-12-30 병한님 "복사하면 색깔이 바뀌어 다른 일 하다가도 헷갈리지 않게"): 줄이 늘 펼쳐져 있고, 복사한 줄은 초록 "넣음",
 다음 줄에는 테두리, 화면 아래에 큰 단추 [다음 주소 복사 · 이름 (n/50)]가 늘 붙어 있다. 수집 요청판은 앞으로 이 모양으로만 만든다.
 
@@ -52,6 +63,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 NEW_FROM = "2026-12-07"          # 네이버 색인 수가 멈춘 날 — 이 뒤로 만든 구 쪽을 먼저
 CONSOLE = "https://searchadvisor.naver.com/console/board"
 WEEKDAY = "월화수목금토일"
+STATE = ROOT / "data/request_board.json"          # 이어 가는 판의 남은 줄(roll·entered 가 씀, 손으로 고치지 않음)
+BOARD_DOC = "docs/naver-request-board.md"         # 지금 판을 사람이 읽는 꼴로
+REQ_LOG = ROOT / "docs/index-requests.md"
+REDO_DAYS = 14                                    # 넣은 지 이만큼 안 된 쪽은 본문이 바뀌어도 다시 넣지 않음
+FRONT = ("새로 만든 쪽", "사례", "네이버 방문이 끊기거나 크게 준 곳")      # roll 에서 맨 앞에 끼우는 종류
 
 
 def site_base() -> str:
@@ -397,8 +413,9 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
     return Promise.resolve(old());
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function left(d) { var n = 0; d.rows.forEach(function (r) { if (!done[r.url]) n++; }); return n; }
-  function nextOf(d) { for (var i = 0; i < d.rows.length; i++) { if (!done[d.rows[i].url]) return d.rows[i]; } return null; }
+  function K(r) { return r.key || r.url; }
+  function left(d) { var n = 0; d.rows.forEach(function (r) { if (!done[K(r)]) n++; }); return n; }
+  function nextOf(d) { for (var i = 0; i < d.rows.length; i++) { if (!done[K(d.rows[i])]) return d.rows[i]; } return null; }
 
   var total = 0; DATA.days.forEach(function (d) { total += d.rows.length; });
   var active = 0;
@@ -417,8 +434,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   function take(r, mark) {
     copy(r.url).then(function (ok) {
       if (!ok) { say('복사가 안 됐습니다. 그 줄의 [복사]를 한 번 더 눌러 보시고, 그래도 안 되면 채팅에 알려 주세요.', true); return; }
-      if (mark) { done[r.url] = true; }
-      last = r.url; save(); paint();
+      if (mark) { done[K(r)] = true; }
+      last = K(r); save(); paint();
       say('복사했습니다: ' + r.title + ' → 서치어드바이저 칸에 Ctrl+V, 확인');
       var nx = nextOf(DATA.days[active]);
       rowEls.forEach(function (x) { if (nx && x.r === nx) { x.row.scrollIntoView({ block: 'nearest' }); } });
@@ -441,7 +458,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
     var all = 0;
     DATA.days.forEach(function (d, di) {
       var n = d.rows.length - left(d); all += n;
-      chips[di].textContent = (di + 1) + '일차 ' + n + '/' + d.rows.length + (n >= d.rows.length ? ' ✓' : '');
+      chips[di].textContent = (d.chip || (di + 1) + '일차') + ' ' + n + '/' + d.rows.length + (n >= d.rows.length ? ' ✓' : '');
       chips[di].classList.toggle('full', n >= d.rows.length);
       chips[di].setAttribute('aria-pressed', di === active ? 'true' : 'false');
     });
@@ -450,7 +467,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
     var d = DATA.days[active], nx = nextOf(d), n = d.rows.length - left(d);
     subEl.textContent = d.label + ' — ' + d.sub;
     rowEls.forEach(function (x) {
-      var st = done[x.r.url] ? (x.r.url === last ? 'just' : 'done') : (x.r === nx ? 'next' : 'todo');
+      var st = done[K(x.r)] ? (K(x.r) === last ? 'just' : 'done') : (x.r === nx ? 'next' : 'todo');
       if (st === x.state) return;
       x.state = st;
       x.row.className = 'row' + (st === 'just' ? ' done just' : st === 'todo' ? '' : ' ' + st);
@@ -458,7 +475,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
       if (st === 'done' || st === 'just') {
         x.act.appendChild(el('span', 'tag', st === 'just' ? '방금 넣음' : '넣음'));
         var u = el('button', 'undo', '되돌리기'); u.type = 'button';
-        u.addEventListener('click', function () { delete done[x.r.url]; if (last === x.r.url) last = ''; save(); paint(); say('되돌렸습니다: ' + x.r.title); });
+        u.addEventListener('click', function () { delete done[K(x.r)]; if (last === K(x.r)) last = ''; save(); paint(); say('되돌렸습니다: ' + x.r.title); });
         var a = el('button', 'btn', '다시 복사'); a.type = 'button';
         a.addEventListener('click', function () { take(x.r, false); });
         x.act.appendChild(u); x.act.appendChild(a);
@@ -469,7 +486,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
       }
     });
     if (nx) { go.disabled = false; go.textContent = '다음 주소 복사 · ' + nx.title + ' (' + (n + 1) + '/' + d.rows.length + ')'; }
-    else { go.disabled = true; go.textContent = (active + 1) + '일차 끝 (' + n + '/' + d.rows.length + ')'; }
+    else { go.disabled = true; go.textContent = (d.chip || (active + 1) + '일차') + ' 끝 (' + n + '/' + d.rows.length + ')'; }
   }
 
   go.addEventListener('click', function () { var nx = nextOf(DATA.days[active]); if (nx) take(nx, true); });
@@ -481,6 +498,188 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 })();
 </script>
 """
+
+
+def requested() -> dict[str, date]:
+    """병한님이 넣으신 쪽 → 마지막으로 넣은 날(docs/index-requests.md 의 "날짜 … 네이버 … 추가(손으로)" 칸)."""
+    out: dict[str, date] = {}
+    base, day = site_base(), None
+    for line in REQ_LOG.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            m = re.match(r"## (\d{4}-\d{2}-\d{2}) .*네이버.*추가\(손으로\)", line)
+            day = date.fromisoformat(m.group(1)) if m else None
+        elif day and line.startswith("- " + base):
+            p = urllib.parse.unquote(line[2:].split(" ", 1)[0])[len(base):]
+            if p not in out or out[p] < day:
+                out[p] = day
+    return out
+
+
+def load_state() -> dict:
+    return json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+
+
+def save_state(st: dict) -> None:
+    STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def full_rows(rows: list[dict]) -> list[dict]:
+    base = site_base()
+    for r in rows:
+        r["url"] = base + urllib.parse.quote(r["path"], safe="/-_.~")
+        r["name"] = r["path"].lstrip("/") or "첫 화면"
+    return rows
+
+
+def rows_from_doc(doc: str, days: set[int]) -> list[dict]:
+    """고른 주소 문서(pick --write 꼴)의 그 묶음들 → 줄. 시험의 넣은 쪽 바로 뒤에 그 짝이 오면 짝으로 묶는다."""
+    base, rows, day, k = site_base(), [], 0, 0
+    for line in (ROOT / doc).read_text(encoding="utf-8").splitlines():
+        m = re.match(r"## (\d+)일차", line)
+        if m:
+            day = int(m.group(1))
+        elif line.startswith("- " + base) and day in days:
+            url, _, rest = line[2:].partition(" — ")
+            why = rest[rest.index("(") + 1:-1] if "(" in rest else ""
+            r = {"path": urllib.parse.unquote(url)[len(base):], "why": why}
+            if why.startswith("시험 — 질문"):
+                k += 1
+                r["pair"] = 1000 + k
+            elif why.startswith("시험 — 그 짝") and rows and rows[-1].get("pair"):
+                r["pair"] = rows[-1]["pair"]
+            rows.append(r)
+    return rows
+
+
+def roll_rows(st: dict, today: date) -> tuple[list[dict], dict]:
+    """남은 줄 + 지난번 뒤에 생긴 것 → 새 줄. (줄, 센 것)"""
+    live = set(sitemap_paths("sitemap-core.xml") + sitemap_paths("sitemap-cases.xml"))
+    queue = [r for r in st.get("rows", []) if r["path"] in live]
+    gone = len(st.get("rows", [])) - len(queue)
+    have = {r["path"] for r in queue}
+    req = requested()
+
+    def ok(r: dict) -> bool:
+        last = req.get(r["path"])
+        return r["path"] not in have and not (last and (today - last).days < REDO_DAYS)
+
+    picked = pick_changed(st.get("rolled") or today.isoformat())
+    pairs: dict[int, list[dict]] = {}
+    for r in picked:
+        if r.get("pair"):
+            pairs.setdefault(r["pair"], []).append(r)
+    front, back = [], []
+    for r in picked:
+        if r.get("pair"):
+            both = pairs[r["pair"]]
+            if len(both) != 2 or not all(ok(x) for x in both):      # 짝은 둘 다 넣을 수 있을 때만
+                continue
+        elif not ok(r):
+            continue
+        row = {"path": r["path"], "why": r["why"], **({"pair": r["pair"]} if r.get("pair") else {})}
+        if r["path"] in req:                                         # 다시 넣는 쪽 — 옛 넣음 표시가 남지 않게
+            row["key"] = site_base() + urllib.parse.quote(r["path"], safe="/-_.~") + "|" + today.isoformat()
+            row["why"] = r["why"] + f" · 다시 넣기(지난번 {req[r['path']].month}/{req[r['path']].day})"
+        (front if r["why"].split(" — ")[0] in FRONT else back).append(row)
+    return front + queue + back, {"front": len(front), "back": len(back), "gone": gone, "kept": len(queue)}
+
+
+def day_chunks(rows: list[dict], start: date, n: int) -> list[dict]:
+    days = []
+    for i, d in enumerate(chunks(full_rows(rows), n)):
+        day = start + timedelta(days=i)
+        kinds: dict[str, int] = {}
+        for r in d:
+            k = r["why"].split("(")[0].split(" — ")[0].split(" · ")[0]
+            kinds[k] = kinds.get(k, 0) + 1
+        days.append({"chip": ("오늘 " if i == 0 else "") + f"{day.month}/{day.day}({WEEKDAY[day.weekday()]})",
+                     "label": f"{day.month}월 {day.day}일({WEEKDAY[day.weekday()]}) · {len(d)}개",
+                     "sub": " · ".join(f"{k} {v}" for k, v in kinds.items()),
+                     "rows": [{"url": r["url"], "name": r["name"], "why": r["why"], **({"key": r["key"]} if r.get("key") else {})} for r in d]})
+    return days
+
+
+def write_page(data: dict, title: str, lead: str, out: Path) -> int:
+    for d in data["days"]:
+        for r in d["rows"]:
+            r["title"], r["show"] = nice(r["name"])
+    page = (PAGE.replace("__TITLE__", html.escape(title)).replace("__LEAD__", html.escape(lead))
+            .replace("__CONSOLE__", CONSOLE)
+            .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(page, encoding="utf-8")
+    return len(page)
+
+
+def write_board_doc(days: list[dict], today: date, counts: dict) -> None:
+    n = sum(len(d["rows"]) for d in days)
+    lines = [f"# 네이버 수집 요청판 — 지금 판 ({today.isoformat()} 아침 기준, {n}개 · {len(days)}묶음)", "",
+             "`python3 scripts/request_board.py roll` 이 다시 씁니다(손으로 고치지 않음). 병한님은 늘 맨 앞 묶음만 넣습니다. "
+             "넣으신 묶음은 `request_board.py entered` 가 `docs/index-requests.md` 로 옮깁니다.",
+             f"이번에: 새로 앞에 넣은 것 {counts['front']} · 뒤에 넣은 것 {counts['back']} · 사이트맵에서 빠져 뺀 것 {counts['gone']}.", ""]
+    for i, d in enumerate(days, 1):
+        lines += [f"## {i}번째 묶음 — {d['label']}", ""]
+        lines += [f"- {r['url']} — {r['name']} ({r['why']})" for r in d["rows"]]
+        lines.append("")
+    (ROOT / BOARD_DOC).write_text("\n".join(lines), encoding="utf-8")
+
+
+def cmd_roll(args) -> int:
+    today = date.fromisoformat(args.today) if args.today else date.today()
+    st = load_state()
+    if args.init:                       # 처음 한 번: 옛 고른 문서의 안 넣은 묶음으로 줄을 세움
+        doc, _, days = args.init.rpartition(":")
+        st = {"id": args.id or "2026-12-31", "rolled": args.since or today.isoformat(),
+              "rows": rows_from_doc(doc, {int(x) for x in days.split(",")})}
+    if not st:
+        raise SystemExit("줄이 없음 — 처음에는 --init <고른 문서>:3,4,5,6 --since YYYY-MM-DD 로 세웁니다")
+    before = [r["path"] for r in st.get("rows", [])]
+    rows, counts = roll_rows(st, today)
+    same = [r["path"] for r in rows] == before and st.get("rolled") and not args.init
+    st["rows"] = [{k: v for k, v in r.items() if k in ("path", "why", "pair", "key")} for r in rows]
+    st["rolled"] = today.isoformat()
+    st["per_day"] = args.per_day
+    days = day_chunks(rows, today, args.per_day)
+    print(f"이어 가기({today.isoformat()}): {len(rows)}개 · {len(days)}묶음 — 앞에 넣음 {counts['front']} · 뒤에 넣음 {counts['back']} · "
+          f"빠진 쪽 {counts['gone']} · 그대로 {counts['kept']}" + (" · 줄은 어제와 같음" if same else ""))
+    for d in days[:3]:
+        print(" ", d["chip"], "|", d["sub"])
+    if args.dry:
+        return 0
+    save_state(st)
+    write_board_doc(days, today, counts)
+    if args.out:
+        lead = (f"날마다 넣는 판입니다. 늘 맨 앞 '오늘' 묶음만 넣으시면 됩니다(지금 {len(rows)}개 · {len(days)}묶음 남음). "
+                "새로 만든 쪽이 생기면 아침마다 맨 앞에 채워 두고, 날짜가 바뀌면 묶음도 다시 나뉩니다. "
+                "복사한 줄은 초록색 '넣음'으로 바뀌고 이 브라우저에 남습니다.")
+        kb = write_page({"id": st["id"], "days": days}, args.title or "폐차119 네이버 수집 요청판", lead, Path(args.out)) // 1024
+        print(f"  판: {Path(args.out) / 'index.html'} ({kb}KB)")
+    return 0
+
+
+def cmd_entered(args) -> int:
+    today = date.fromisoformat(args.today) if args.today else date.today()
+    st = load_state()
+    days = chunks(full_rows(st.get("rows", [])), st.get("per_day", 50))
+    if not 1 <= args.day <= len(days):
+        raise SystemExit(f"그런 묶음이 없음(지금 {len(days)}묶음)")
+    did = days[args.day - 1]
+    text = REQ_LOG.read_text(encoding="utf-8").rstrip("\n")
+    text += (f"\n\n## {today.isoformat()} 네이버 추가(손으로)\n\n요청판(`{BOARD_DOC}`, {st.get('rolled', '')} 아침 판)의 {args.day}번째 묶음 {len(did)}개 — {args.note}\n\n"
+             + "\n".join(f"- {r['url']} — {r['name']} ({r['why']})" for r in did) + "\n")
+    REQ_LOG.write_text(text, encoding="utf-8")
+    gone = {r["path"] for r in did}
+    st["rows"] = [{k: v for k, v in r.items() if k in ("path", "why", "pair", "key")} for r in st["rows"] if r["path"] not in gone]
+    save_state(st)
+    print(f"적음: {len(did)}개 → {REQ_LOG.relative_to(ROOT)} · 남은 줄 {len(st['rows'])}개")
+    return 0
+
+
+def cmd_queue(args) -> int:
+    st = load_state()
+    rows = st.get("rows", [])
+    print(f"남은 줄 {len(rows)}개 · {len(chunks(rows, st.get('per_day', 50)))}묶음 (마지막 이어 가기 {st.get('rolled', '없음')})")
+    return 0
 
 
 def nice(path: str) -> tuple[str, str]:
@@ -583,6 +782,23 @@ def main() -> int:
     p.add_argument("--id", default="", help="판 이름표(넣음 표시를 브라우저에 남기는 열쇠). 없으면 --start 날짜")
     p.add_argument("--new-since", default="", help="새로 만든 쪽·사례만은 이 날짜부터(없으면 --since 와 같음)")
     p.set_defaults(fn=cmd_page)
+    p = sub.add_parser("roll")
+    p.add_argument("--out", default="", help="판(index.html)을 쓸 폴더. 없으면 줄과 문서만 고침")
+    p.add_argument("--per-day", type=int, default=50)
+    p.add_argument("--today", default="", help="시험용 날짜")
+    p.add_argument("--title", default="")
+    p.add_argument("--dry", action="store_true", help="쓰지 않고 보기만")
+    p.add_argument("--init", default="", help='처음 한 번: "<고른 문서>:3,4,5,6" 의 묶음으로 줄을 세움')
+    p.add_argument("--since", default="", help="--init 과 같이: 이 날짜부터 생긴 것을 새로 봄")
+    p.add_argument("--id", default="")
+    p.set_defaults(fn=cmd_roll)
+    p = sub.add_parser("entered")
+    p.add_argument("--day", type=int, default=1)
+    p.add_argument("--note", required=True)
+    p.add_argument("--today", default="")
+    p.set_defaults(fn=cmd_entered)
+    p = sub.add_parser("queue")
+    p.set_defaults(fn=cmd_queue)
     args = ap.parse_args()
     return args.fn(args)
 
