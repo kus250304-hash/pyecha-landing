@@ -55,7 +55,7 @@
 - https://pyecha119.com/cases/case-20261213-chungbuk-okcheon.html — cases/case-20261213-chungbuk-okcheon.html (사례 — 새로 올라오거나 이야기가 붙음)
 - https://pyecha119.com/cases/case-20261207-gyeongbuk-pohang-namgu-ocheon.html — cases/case-20261207-gyeongbuk-pohang-namgu-ocheon.html (사례 — 새로 올라오거나 이야기가 붙음)
 
-## 2일차 (50개)
+## 2일차 (50개) — 2027-01-01 오후 8시 48분~57분 병한님이 넣음(수집 요청 내역 캡처로 마지막 8줄 확인)
 
 - https://pyecha119.com/cases/case-20261223-jeonnam-mokpo-sanjeong.html — cases/case-20261223-jeonnam-mokpo-sanjeong.html (사례 — 새로 올라오거나 이야기가 붙음)
 - https://pyecha119.com/cases/case-20261223-gyeongbuk-gumi-hyeonggok.html — cases/case-20261223-gyeongbuk-gumi-hyeonggok.html (사례 — 새로 올라오거나 이야기가 붙음)
