@@ -1,6 +1,6 @@
 {
  "about": "옛사진 한꺼번에 넣기의 PC 쪽 상태(scripts/old_bulk.py run 이 씀, 손으로 고치지 않음). 숫자와 사진 번호뿐이다.",
- "written": "2026-12-31T13:46:04+09:00",
+ "written": "2027-01-01T13:44:04+09:00",
  "book": "aa65",
  "photos": 6,
  "open": 3,
@@ -36,6 +36,6 @@
  "asks": [],
  "videos": 0,
  "left": 0,
- "mb": 5,
+ "mb": 4,
  "problems": []
 }
