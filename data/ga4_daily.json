@@ -1,6 +1,6 @@
 {
  "property_timezone": "Asia/Seoul",
- "updated": "2027-01-01T12:27+09:00",
+ "updated": "2027-01-02T12:28+09:00",
  "days": {
   "2026-10-20": {
    "sessions": {
@@ -15617,6 +15617,229 @@
      "quote_submit": 0,
      "call_click": 0,
      "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    }
+   }
+  },
+  "2027-01-01": {
+   "sessions": {
+    "네이버": 15,
+    "구글": 0,
+    "유튜브": 0,
+    "직접": 1,
+    "기타": 2
+   },
+   "events": {
+    "네이버": {
+     "quote_submit": 1,
+     "call_click": 1,
+     "sms_click": 2,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "구글": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "유튜브": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "직접": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    },
+    "기타": {
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 0,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0,
+     "guard_phone": 0,
+     "guard_fast": 0,
+     "guard_many": 0
+    }
+   },
+   "totals": {
+    "sessions": 18,
+    "quote_submit": 1,
+    "call_click": 1,
+    "sms_click": 2,
+    "estimate_sms_click": 0,
+    "thanks_sms_click": 0,
+    "guard_phone": 0,
+    "guard_fast": 0,
+    "guard_many": 0,
+    "quote_submit_raw": 4
+   },
+   "sources": [
+    {
+     "source": "m.search.naver.com / referral",
+     "sessions": 13
+    },
+    {
+     "source": "(not set) / (not set)",
+     "sessions": 2
+    },
+    {
+     "source": "(direct) / (none)",
+     "sessions": 1
+    },
+    {
+     "source": "m.blog.naver.com / referral",
+     "sessions": 1
+    },
+    {
+     "source": "naver / organic",
+     "sessions": 1
+    }
+   ],
+   "pages": [
+    {
+     "page": "/guide/저당만-있는-차.html",
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
+    },
+    {
+     "page": "/si/인천-폐차장.html",
+     "quote_submit": 1,
+     "call_click": 0,
+     "quote_submit_raw": 2
+    },
+    {
+     "page": "/gu/서해구-폐차장.html",
+     "quote_submit": 0,
+     "call_click": 1
+    }
+   ],
+   "landing": [
+    {
+     "page": "(not set)",
+     "bucket": "기타",
+     "sessions": 2
+    },
+    {
+     "page": "/guide/폐차-수출-비교.html",
+     "bucket": "네이버",
+     "sessions": 2
+    },
+    {
+     "page": "/",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/",
+     "bucket": "직접",
+     "sessions": 1
+    },
+    {
+     "page": "/cases/case-20261028-gyeongbuk-goryeong.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/부천시-오정구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/서해구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/성북구-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/통영시-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/gu/홍천군-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/방치차-오래-세워둔-차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/guide/저당만-있는-차.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeongnam-gimhae-dongsang.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/gyeongnam-tongyeong-mujeon.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/pages/incheon-bupyeong-sipjeong.html",
+     "bucket": "네이버",
+     "sessions": 1
+    },
+    {
+     "page": "/si/인천-폐차장.html",
+     "bucket": "네이버",
+     "sessions": 1
+    }
+   ],
+   "quote_dedup": "sessions",
+   "blog": {
+    "ref": {
+     "sessions": 1,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 2,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "link": {
+     "sessions": 1,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 2,
+     "estimate_sms_click": 0,
+     "thanks_sms_click": 0
+    },
+    "all": {
+     "sessions": 1,
+     "quote_submit": 0,
+     "call_click": 0,
+     "sms_click": 2,
      "estimate_sms_click": 0,
      "thanks_sms_click": 0
     }
